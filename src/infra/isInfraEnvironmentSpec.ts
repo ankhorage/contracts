@@ -69,8 +69,17 @@ function isEnvironmentShape(value: unknown): value is InfraEnvironmentSpec {
 
 /*** Validate one provider-neutral graph endpoint and its server-side credential reference. */
 function isGraphDatabase(value: unknown): value is InfraGraphDatabaseSpec {
-  if (!isRecord(value) || (value.provider !== 'neo4j' && value.provider !== 'neptune'))
-    return false;
+  if (!isRecord(value)) return false;
+  if (value.provider === 'hydradb') {
+    return isInfraShape(value, {
+      provider: (provider) => provider === 'hydradb',
+      endpoint: isGraphDatabaseEndpoint,
+      credentials: isInfraSecretReference,
+      cypherEngine: (engine) => engine === 'datafusion',
+      mutationAtomicity: (atomicity) => atomicity === 'statement',
+    });
+  }
+  if (value.provider !== 'neo4j' && value.provider !== 'neptune') return false;
   return isInfraShape(value, {
     provider: (provider) => provider === value.provider,
     endpoint: isGraphDatabaseEndpoint,

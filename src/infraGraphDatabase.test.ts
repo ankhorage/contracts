@@ -44,6 +44,44 @@ it('selects the canonical graph database adapter independently from relational s
   expect(result.value).toContain(INFRA_ADAPTER_CATALOG.neptune);
 });
 
+it('selects HydraDB with the verified immutable snapshot write configuration', () => {
+  const environment = {
+    deployment,
+    graphDatabase: {
+      provider: 'hydradb',
+      endpoint: 'https://hydradb.internal.example',
+      credentials,
+      cypherEngine: 'datafusion',
+      mutationAtomicity: 'statement',
+    },
+  } as const satisfies InfraEnvironmentSpec;
+  const result = validateInfraAdapterSelection(environment, [
+    INFRA_ADAPTER_CATALOG.local,
+    INFRA_ADAPTER_CATALOG.minikube,
+    INFRA_ADAPTER_CATALOG.hydradb,
+  ]);
+  expect(result.ok).toBe(true);
+  if (!result.ok) throw new Error('Expected HydraDB adapter selection.');
+  expect(result.value).toContain(INFRA_ADAPTER_CATALOG.hydradb);
+});
+
+it.each([
+  { cypherEngine: 'interpreted', mutationAtomicity: 'statement' },
+  { cypherEngine: 'datafusion', mutationAtomicity: 'transaction' },
+])('rejects an unverified HydraDB write configuration: %j', (configuration) => {
+  expect(
+    isInfraEnvironmentSpec({
+      deployment,
+      graphDatabase: {
+        provider: 'hydradb',
+        endpoint: 'https://hydradb.internal.example',
+        credentials,
+        ...configuration,
+      },
+    }),
+  ).toBe(false);
+});
+
 it.each([
   'https://cluster.neptune.amazonaws.com:8182/gremlin',
   'bolt://cluster.example.com:7687',
