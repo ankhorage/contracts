@@ -166,6 +166,32 @@ it('keeps graph database providers separate from relational database selection',
   expect([graph.provider, descriptor.id]).toEqual(['neo4j', 'neo4j']);
 });
 
+it('keeps the verified HydraDB engine and statement atomicity in the portable graph contract', () => {
+  const graph: InfraGraphDatabaseSpec = {
+    provider: 'hydradb',
+    endpoint: 'https://hydradb.internal.example',
+    credentials: {
+      source: 'secret-store',
+      projectId: 'acquisition',
+      environment: 'production',
+      ref: 'graph/hydradb',
+      key: 'credentials',
+    },
+    cypherEngine: 'datafusion',
+    mutationAtomicity: 'statement',
+  };
+  const descriptor: InfraServiceAdapter['descriptor'] = {
+    id: 'hydradb',
+    package: '@ankhorage/graph-hydradb',
+    kind: 'service',
+    configVersion: 1,
+    capabilities: ['graphDatabase'],
+    targets: [],
+    dependencies: ['workloads'],
+  };
+  expect([graph.provider, descriptor.id]).toEqual(['hydradb', 'hydradb']);
+});
+
 it('requires resolved outputs at the runtime desired-state boundary', () => {
   interface RuntimeInput {
     readonly selection: { readonly provider: 'minikube' };

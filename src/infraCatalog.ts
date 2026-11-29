@@ -97,6 +97,15 @@ export const INFRA_ADAPTER_CATALOG = {
     targets: [],
     dependencies: [],
   },
+  hydradb: {
+    id: 'hydradb',
+    package: '@ankhorage/graph-hydradb',
+    kind: 'service',
+    configVersion: 1,
+    capabilities: ['graphDatabase'],
+    targets: [],
+    dependencies: ['workloads'],
+  },
   cerbos: {
     id: 'cerbos',
     package: '@ankhorage/infra-cerbos',

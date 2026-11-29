@@ -134,6 +134,11 @@ export interface InfraGraphDatabaseConnectionSpec {
 export interface InfraGraphDatabaseConfigMap {
   readonly neo4j: InfraGraphDatabaseConnectionSpec;
   readonly neptune: InfraGraphDatabaseConnectionSpec;
+  /** HydraDB is deployed as a persistent runtime workload with its verified write guarantees. */
+  readonly hydradb: InfraGraphDatabaseConnectionSpec & {
+    readonly cypherEngine: 'datafusion';
+    readonly mutationAtomicity: 'statement';
+  };
 }
 export interface InfraObjectStorageConfigMap {
   readonly supabase: {
