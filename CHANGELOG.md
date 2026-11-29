@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 26.20.0
+
+### Minor Changes
+
+- 979e536: Add the HydraDB graph-database contract with the verified DataFusion engine, statement-level mutation atomicity, and server-side credential reference.
+
 ## 26.19.0
 
 ### Minor Changes

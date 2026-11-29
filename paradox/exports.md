@@ -3666,7 +3666,7 @@ Source: `src/types/infraManifest.ts:10:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:149:1`
+Source: `src/types/infraManifest.ts:154:1`
 
 ### Members
 
@@ -3678,13 +3678,13 @@ Source: `src/types/infraManifest.ts:149:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:182:1`
+Source: `src/types/infraManifest.ts:187:1`
 
 ## InfraAuthzConfigMap
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:159:1`
+Source: `src/types/infraManifest.ts:164:1`
 
 ### Members
 
@@ -3696,7 +3696,7 @@ Source: `src/types/infraManifest.ts:159:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:185:1`
+Source: `src/types/infraManifest.ts:190:1`
 
 ## InfraCapability
 
@@ -3812,7 +3812,7 @@ Source: `src/types/infraManifest.ts:109:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:169:1`
+Source: `src/types/infraManifest.ts:174:1`
 
 ## InfraDeploymentSpec
 
@@ -3855,7 +3855,7 @@ Source: `src/types/infraLifecycle.ts:22:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:208:1`
+Source: `src/types/infraManifest.ts:213:1`
 
 ### Members
 
@@ -3914,6 +3914,7 @@ Source: `src/types/infraManifest.ts:134:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| hydradb | property | `InfraGraphDatabaseConnectionSpec & { readonly cypherEngine: "datafusion"; readonly mutationAtomicity: "statement"; }` | yes |  |
 | neo4j | property | `InfraGraphDatabaseConnectionSpec` | yes |  |
 | neptune | property | `InfraGraphDatabaseConnectionSpec` | yes |  |
 
@@ -3934,7 +3935,7 @@ Source: `src/types/infraManifest.ts:130:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:172:1`
+Source: `src/types/infraManifest.ts:177:1`
 
 ## InfraLedger
 
@@ -3958,7 +3959,7 @@ Source: `src/types/infraLifecycle.ts:89:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:228:1`
+Source: `src/types/infraManifest.ts:233:1`
 
 ### Members
 
@@ -3972,19 +3973,19 @@ Source: `src/types/infraManifest.ts:228:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:220:1`
+Source: `src/types/infraManifest.ts:225:1`
 
 ## InfraModuleRegistry
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:226:1`
+Source: `src/types/infraManifest.ts:231:1`
 
 ## InfraModuleSpec
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:222:1`
+Source: `src/types/infraManifest.ts:227:1`
 
 ### Members
 
@@ -3996,7 +3997,7 @@ Source: `src/types/infraManifest.ts:222:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:199:1`
+Source: `src/types/infraManifest.ts:204:1`
 
 ### Members
 
@@ -4010,7 +4011,7 @@ Source: `src/types/infraManifest.ts:199:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:192:1`
+Source: `src/types/infraManifest.ts:197:1`
 
 ### Members
 
@@ -4023,7 +4024,7 @@ Source: `src/types/infraManifest.ts:192:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:138:1`
+Source: `src/types/infraManifest.ts:143:1`
 
 ### Members
 
@@ -4036,7 +4037,7 @@ Source: `src/types/infraManifest.ts:138:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:177:1`
+Source: `src/types/infraManifest.ts:182:1`
 
 ## InfraOutput
 
@@ -4119,7 +4120,7 @@ Source: `src/types/infraLifecycle.ts:7:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| adapter | property | `"local" \| "hetzner" \| "aws-ec2" \| "minikube" \| "k3s" \| "docker-compose" \| "supabase" \| "neon" \| "neo4j" \| "neptune" \| "cerbos" \| "r2" \| "supabase-vault"` | yes |  |
+| adapter | property | `"local" \| "hetzner" \| "aws-ec2" \| "minikube" \| "k3s" \| "docker-compose" \| "supabase" \| "neon" \| "neo4j" \| "neptune" \| "hydradb" \| "cerbos" \| "r2" \| "supabase-vault"` | yes |  |
 | environment | property | `"local" \| "preview" \| "production"` | yes |  |
 | projectId | property | `string` | yes |  |
 | resourceId | property | `string` | yes |  |
@@ -4255,7 +4256,7 @@ Source: `src/types/infraSecrets.ts:10:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:165:1`
+Source: `src/types/infraManifest.ts:170:1`
 
 ### Members
 
@@ -4267,7 +4268,7 @@ Source: `src/types/infraManifest.ts:165:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:188:1`
+Source: `src/types/infraManifest.ts:193:1`
 
 ## InfraServiceAdapter
 
@@ -4279,7 +4280,7 @@ Source: `src/types/infraAdapters.ts:144:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| descriptor | property | `InfraAdapterDescriptor<"supabase" \| "neon" \| "neo4j" \| "neptune" \| "cerbos" \| "r2" \| "supabase-vault">` | yes |  |
+| descriptor | property | `InfraAdapterDescriptor<"supabase" \| "neon" \| "neo4j" \| "neptune" \| "hydradb" \| "cerbos" \| "r2" \| "supabase-vault">` | yes |  |
 | desiredWorkloadsAsync | method | `(context: InfraExecutionContext) => Promise<InfraResult<readonly InfraWorkloadSpec[]>>` | yes |  |
 | destroyAsync | method | `(context: InfraExecutionContext, request: InfraDestroyRequest) => Promise<InfraResult<InfraReconcileResult>>` | yes |  |
 | planAsync | method | `(context: InfraExecutionContext) => Promise<InfraResult<readonly InfraPlanAction[]>>` | yes |  |

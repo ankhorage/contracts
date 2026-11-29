@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v26.19.0",
+      "value": "v26.20.0",
       "color": "cb3837"
     },
     {
@@ -16216,7 +16216,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 149,
+        "line": 154,
         "column": 1
       },
       "exportPaths": [
@@ -16253,7 +16253,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 182,
+        "line": 187,
         "column": 1
       },
       "exportPaths": [
@@ -16275,7 +16275,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 159,
+        "line": 164,
         "column": 1
       },
       "exportPaths": [
@@ -16307,7 +16307,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 185,
+        "line": 190,
         "column": 1
       },
       "exportPaths": [
@@ -16717,7 +16717,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 169,
+        "line": 174,
         "column": 1
       },
       "exportPaths": [
@@ -16875,7 +16875,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 208,
+        "line": 213,
         "column": 1
       },
       "exportPaths": [
@@ -17118,6 +17118,13 @@
       "signatures": [],
       "members": [
         {
+          "name": "hydradb",
+          "kind": "property",
+          "type": "InfraGraphDatabaseConnectionSpec & { readonly cypherEngine: \"datafusion\"; readonly mutationAtomicity: \"statement\"; }",
+          "required": true,
+          "description": null
+        },
+        {
           "name": "neo4j",
           "kind": "property",
           "type": "InfraGraphDatabaseConnectionSpec",
@@ -17184,7 +17191,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 172,
+        "line": 177,
         "column": 1
       },
       "exportPaths": [
@@ -17283,7 +17290,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 228,
+        "line": 233,
         "column": 1
       },
       "exportPaths": [
@@ -17331,7 +17338,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 220,
+        "line": 225,
         "column": 1
       },
       "exportPaths": [
@@ -17353,7 +17360,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 226,
+        "line": 231,
         "column": 1
       },
       "exportPaths": [
@@ -17375,7 +17382,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 222,
+        "line": 227,
         "column": 1
       },
       "exportPaths": [
@@ -17407,7 +17414,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 199,
+        "line": 204,
         "column": 1
       },
       "exportPaths": [
@@ -17453,7 +17460,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 192,
+        "line": 197,
         "column": 1
       },
       "exportPaths": [
@@ -17490,7 +17497,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 138,
+        "line": 143,
         "column": 1
       },
       "exportPaths": [
@@ -17531,7 +17538,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 177,
+        "line": 182,
         "column": 1
       },
       "exportPaths": [
@@ -17815,7 +17822,7 @@
         {
           "name": "adapter",
           "kind": "property",
-          "type": "\"local\" | \"hetzner\" | \"aws-ec2\" | \"minikube\" | \"k3s\" | \"docker-compose\" | \"supabase\" | \"neon\" | \"neo4j\" | \"neptune\" | \"cerbos\" | \"r2\" | \"supabase-vault\"",
+          "type": "\"local\" | \"hetzner\" | \"aws-ec2\" | \"minikube\" | \"k3s\" | \"docker-compose\" | \"supabase\" | \"neon\" | \"neo4j\" | \"neptune\" | \"hydradb\" | \"cerbos\" | \"r2\" | \"supabase-vault\"",
           "required": true,
           "description": null
         },
@@ -18327,7 +18334,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 165,
+        "line": 170,
         "column": 1
       },
       "exportPaths": [
@@ -18357,7 +18364,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 188,
+        "line": 193,
         "column": 1
       },
       "exportPaths": [
@@ -18401,7 +18408,7 @@
         {
           "name": "descriptor",
           "kind": "property",
-          "type": "InfraAdapterDescriptor<\"supabase\" | \"neon\" | \"neo4j\" | \"neptune\" | \"cerbos\" | \"r2\" | \"supabase-vault\">",
+          "type": "InfraAdapterDescriptor<\"supabase\" | \"neon\" | \"neo4j\" | \"neptune\" | \"hydradb\" | \"cerbos\" | \"r2\" | \"supabase-vault\">",
           "required": true,
           "description": null
         },
@@ -38135,7 +38142,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 82,
+        "line": 91,
         "column": 1
       }
     },
@@ -38146,7 +38153,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 106,
+        "line": 115,
         "column": 1
       }
     },
@@ -38157,7 +38164,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 131,
+        "line": 140,
         "column": 1
       }
     },
@@ -38168,7 +38175,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 142,
+        "line": 151,
         "column": 1
       }
     },
@@ -38179,7 +38186,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 151,
+        "line": 160,
         "column": 1
       }
     },
@@ -38190,7 +38197,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 165,
+        "line": 174,
         "column": 1
       }
     },
@@ -38201,7 +38208,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 176,
+        "line": 185,
         "column": 1
       }
     },
@@ -38212,7 +38219,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 188,
+        "line": 197,
         "column": 1
       }
     },
@@ -38223,7 +38230,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 210,
+        "line": 219,
         "column": 1
       }
     },
@@ -38234,7 +38241,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 220,
+        "line": 229,
         "column": 1
       }
     },
@@ -38245,7 +38252,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 230,
+        "line": 239,
         "column": 1
       }
     },

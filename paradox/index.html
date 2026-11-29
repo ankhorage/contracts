@@ -18356,7 +18356,7 @@ location, dependency graphs, exported APIs, contributor data, and executable pac
       <tr>
             <td><code>descriptor</code></td>
             <td>property</td>
-            <td><code>InfraAdapterDescriptor&lt;&quot;supabase&quot; | &quot;neon&quot; | &quot;neo4j&quot; | &quot;neptune&quot; | &quot;cerbos&quot; | &quot;r2&quot; | &quot;supabase-vault&quot;&gt;</code></td>
+            <td><code>InfraAdapterDescriptor&lt;&quot;supabase&quot; | &quot;neon&quot; | &quot;neo4j&quot; | &quot;neptune&quot; | &quot;hydradb&quot; | &quot;cerbos&quot; | &quot;r2&quot; | &quot;supabase-vault&quot;&gt;</code></td>
             <td>yes</td>
             <td></td>
           </tr><tr>
@@ -18742,7 +18742,7 @@ location, dependency graphs, exported APIs, contributor data, and executable pac
       <tr>
             <td><code>adapter</code></td>
             <td>property</td>
-            <td><code>&quot;local&quot; | &quot;hetzner&quot; | &quot;aws-ec2&quot; | &quot;minikube&quot; | &quot;k3s&quot; | &quot;docker-compose&quot; | &quot;supabase&quot; | &quot;neon&quot; | &quot;neo4j&quot; | &quot;neptune&quot; | &quot;cerbos&quot; | &quot;r2&quot; | &quot;supabase-vault&quot;</code></td>
+            <td><code>&quot;local&quot; | &quot;hetzner&quot; | &quot;aws-ec2&quot; | &quot;minikube&quot; | &quot;k3s&quot; | &quot;docker-compose&quot; | &quot;supabase&quot; | &quot;neon&quot; | &quot;neo4j&quot; | &quot;neptune&quot; | &quot;hydradb&quot; | &quot;cerbos&quot; | &quot;r2&quot; | &quot;supabase-vault&quot;</code></td>
             <td>yes</td>
             <td></td>
           </tr><tr>
@@ -18871,7 +18871,7 @@ location, dependency graphs, exported APIs, contributor data, and executable pac
   </article><article class="item" id="symbol-infraauthconfigmap" data-search="InfraAuthConfigMap  type src/types/infraManifest.ts  AuthFlowConfig AuthOAuthConfig AuthProfileSpec AuthScope AuthSignInSpec AuthSignUpSpec">
     <h4>InfraAuthConfigMap</h4>
     
-    <p class="muted">type • <code>src/types/infraManifest.ts:149:1</code></p>
+    <p class="muted">type • <code>src/types/infraManifest.ts:154:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -18892,7 +18892,7 @@ location, dependency graphs, exported APIs, contributor data, and executable pac
   </article><article class="item" id="symbol-infraauthspec" data-search="InfraAuthSpec  unknown src/types/infraManifest.ts ">
     <h4>InfraAuthSpec</h4>
     
-    <p class="muted">unknown • <code>src/types/infraManifest.ts:182:1</code></p>
+    <p class="muted">unknown • <code>src/types/infraManifest.ts:187:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -18902,7 +18902,7 @@ location, dependency graphs, exported APIs, contributor data, and executable pac
   </article><article class="item" id="symbol-infraauthzconfigmap" data-search="InfraAuthzConfigMap  type src/types/infraManifest.ts  ValueMap">
     <h4>InfraAuthzConfigMap</h4>
     
-    <p class="muted">type • <code>src/types/infraManifest.ts:159:1</code></p>
+    <p class="muted">type • <code>src/types/infraManifest.ts:164:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -18923,7 +18923,7 @@ location, dependency graphs, exported APIs, contributor data, and executable pac
   </article><article class="item" id="symbol-infraauthzspec" data-search="InfraAuthzSpec  unknown src/types/infraManifest.ts ">
     <h4>InfraAuthzSpec</h4>
     
-    <p class="muted">unknown • <code>src/types/infraManifest.ts:185:1</code></p>
+    <p class="muted">unknown • <code>src/types/infraManifest.ts:190:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -19023,7 +19023,7 @@ location, dependency graphs, exported APIs, contributor data, and executable pac
   </article><article class="item" id="symbol-infradatabasespec" data-search="InfraDatabaseSpec  unknown src/types/infraManifest.ts ">
     <h4>InfraDatabaseSpec</h4>
     
-    <p class="muted">unknown • <code>src/types/infraManifest.ts:169:1</code></p>
+    <p class="muted">unknown • <code>src/types/infraManifest.ts:174:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -19043,7 +19043,7 @@ location, dependency graphs, exported APIs, contributor data, and executable pac
   </article><article class="item" id="symbol-infraenvironmentspec" data-search="InfraEnvironmentSpec  type src/types/infraManifest.ts  AuthFlowConfig AuthOAuthConfig AuthProfileSpec AuthScope AuthSignInSpec AuthSignUpSpec InfraDatabaseSpec InfraDeploymentSpec InfraGraphDatabaseSpec InfraNetworkingSpec InfraObjectStorageSpec InfraWorkloadRegistry ValueMap">
     <h4>InfraEnvironmentSpec</h4>
     
-    <p class="muted">type • <code>src/types/infraManifest.ts:208:1</code></p>
+    <p class="muted">type • <code>src/types/infraManifest.ts:213:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -19122,6 +19122,12 @@ location, dependency graphs, exported APIs, contributor data, and executable pac
     <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
     <tbody>
       <tr>
+            <td><code>hydradb</code></td>
+            <td>property</td>
+            <td><code>InfraGraphDatabaseConnectionSpec &amp; { readonly cypherEngine: &quot;datafusion&quot;; readonly mutationAtomicity: &quot;statement&quot;; }</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
             <td><code>neo4j</code></td>
             <td>property</td>
             <td><code>InfraGraphDatabaseConnectionSpec</code></td>
@@ -19166,7 +19172,7 @@ location, dependency graphs, exported APIs, contributor data, and executable pac
   </article><article class="item" id="symbol-infragraphdatabasespec" data-search="InfraGraphDatabaseSpec  unknown src/types/infraManifest.ts ">
     <h4>InfraGraphDatabaseSpec</h4>
     
-    <p class="muted">unknown • <code>src/types/infraManifest.ts:172:1</code></p>
+    <p class="muted">unknown • <code>src/types/infraManifest.ts:177:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -19176,7 +19182,7 @@ location, dependency graphs, exported APIs, contributor data, and executable pac
   </article><article class="item" id="symbol-inframanifest" data-search="InfraManifest  type src/types/infraManifest.ts  ApiDefinitionRegistry InfraEnvironmentSpec InfraModuleRegistry">
     <h4>InfraManifest</h4>
     
-    <p class="muted">type • <code>src/types/infraManifest.ts:228:1</code></p>
+    <p class="muted">type • <code>src/types/infraManifest.ts:233:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -19209,7 +19215,7 @@ location, dependency graphs, exported APIs, contributor data, and executable pac
   </article><article class="item" id="symbol-inframoduleid" data-search="InfraModuleId  unknown src/types/infraManifest.ts ">
     <h4>InfraModuleId</h4>
     
-    <p class="muted">unknown • <code>src/types/infraManifest.ts:220:1</code></p>
+    <p class="muted">unknown • <code>src/types/infraManifest.ts:225:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -19219,7 +19225,7 @@ location, dependency graphs, exported APIs, contributor data, and executable pac
   </article><article class="item" id="symbol-inframoduleregistry" data-search="InfraModuleRegistry  unknown src/types/infraManifest.ts ">
     <h4>InfraModuleRegistry</h4>
     
-    <p class="muted">unknown • <code>src/types/infraManifest.ts:226:1</code></p>
+    <p class="muted">unknown • <code>src/types/infraManifest.ts:231:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -19229,7 +19235,7 @@ location, dependency graphs, exported APIs, contributor data, and executable pac
   </article><article class="item" id="symbol-inframodulespec" data-search="InfraModuleSpec  type src/types/infraManifest.ts  SerializableValue">
     <h4>InfraModuleSpec</h4>
     
-    <p class="muted">type • <code>src/types/infraManifest.ts:222:1</code></p>
+    <p class="muted">type • <code>src/types/infraManifest.ts:227:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -19250,7 +19256,7 @@ location, dependency graphs, exported APIs, contributor data, and executable pac
   </article><article class="item" id="symbol-infranetworkingspec" data-search="InfraNetworkingSpec  type src/types/infraManifest.ts  InfraNetworkingTlsSpec">
     <h4>InfraNetworkingSpec</h4>
     
-    <p class="muted">type • <code>src/types/infraManifest.ts:199:1</code></p>
+    <p class="muted">type • <code>src/types/infraManifest.ts:204:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -19283,7 +19289,7 @@ location, dependency graphs, exported APIs, contributor data, and executable pac
   </article><article class="item" id="symbol-infranetworkingtlsspec" data-search="InfraNetworkingTlsSpec  type src/types/infraManifest.ts ">
     <h4>InfraNetworkingTlsSpec</h4>
     
-    <p class="muted">type • <code>src/types/infraManifest.ts:192:1</code></p>
+    <p class="muted">type • <code>src/types/infraManifest.ts:197:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -19310,7 +19316,7 @@ location, dependency graphs, exported APIs, contributor data, and executable pac
   </article><article class="item" id="symbol-infraobjectstorageconfigmap" data-search="InfraObjectStorageConfigMap  type src/types/infraManifest.ts  InfraControlPlaneCredentialRef InfraS3PersistenceTarget SerializableSet">
     <h4>InfraObjectStorageConfigMap</h4>
     
-    <p class="muted">type • <code>src/types/infraManifest.ts:138:1</code></p>
+    <p class="muted">type • <code>src/types/infraManifest.ts:143:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -19337,7 +19343,7 @@ location, dependency graphs, exported APIs, contributor data, and executable pac
   </article><article class="item" id="symbol-infraobjectstoragespec" data-search="InfraObjectStorageSpec  unknown src/types/infraManifest.ts ">
     <h4>InfraObjectStorageSpec</h4>
     
-    <p class="muted">unknown • <code>src/types/infraManifest.ts:177:1</code></p>
+    <p class="muted">unknown • <code>src/types/infraManifest.ts:182:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -19488,7 +19494,7 @@ location, dependency graphs, exported APIs, contributor data, and executable pac
   </article><article class="item" id="symbol-infrasecretstoreconfigmap" data-search="InfraSecretStoreConfigMap  type src/types/infraManifest.ts ">
     <h4>InfraSecretStoreConfigMap</h4>
     
-    <p class="muted">type • <code>src/types/infraManifest.ts:165:1</code></p>
+    <p class="muted">type • <code>src/types/infraManifest.ts:170:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -19509,7 +19515,7 @@ location, dependency graphs, exported APIs, contributor data, and executable pac
   </article><article class="item" id="symbol-infrasecretstorespec" data-search="InfraSecretStoreSpec  unknown src/types/infraManifest.ts ">
     <h4>InfraSecretStoreSpec</h4>
     
-    <p class="muted">unknown • <code>src/types/infraManifest.ts:188:1</code></p>
+    <p class="muted">unknown • <code>src/types/infraManifest.ts:193:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -30943,47 +30949,47 @@ evaluation, validation, and mappings belong to the consuming adapter, not Contra
     <p>Validate one provider-neutral graph endpoint and its server-side credential reference.</p>
 </article><article class="item" data-search="isGraphDatabaseEndpoint src/infra/isInfraEnvironmentSpec.ts Validate credential-free graph connection URIs without choosing a graph provider.">
     <h3>isGraphDatabaseEndpoint</h3>
-    <p class="muted"><code>src/infra/isInfraEnvironmentSpec.ts:82:1</code></p>
+    <p class="muted"><code>src/infra/isInfraEnvironmentSpec.ts:91:1</code></p>
     <p>Validate credential-free graph connection URIs without choosing a graph provider.</p>
 </article><article class="item" data-search="isDatabase src/infra/isInfraEnvironmentSpec.ts Validate the selected database provider’s non-secret desired resources.">
     <h3>isDatabase</h3>
-    <p class="muted"><code>src/infra/isInfraEnvironmentSpec.ts:106:1</code></p>
+    <p class="muted"><code>src/infra/isInfraEnvironmentSpec.ts:115:1</code></p>
     <p>Validate the selected database provider’s non-secret desired resources.</p>
 </article><article class="item" data-search="isPublicHttpOrigin src/infra/isInfraEnvironmentSpec.ts Public workload configuration uses one canonical absolute HTTP(S) origin without path state.">
     <h3>isPublicHttpOrigin</h3>
-    <p class="muted"><code>src/infra/isInfraEnvironmentSpec.ts:131:1</code></p>
+    <p class="muted"><code>src/infra/isInfraEnvironmentSpec.ts:140:1</code></p>
     <p>Public workload configuration uses one canonical absolute HTTP(S) origin without path state.</p>
 </article><article class="item" data-search="hasNetworkingRelationships src/infra/isInfraEnvironmentSpec.ts Automatic TLS requires one matching HTTPS origin and public DNS hostname.">
     <h3>hasNetworkingRelationships</h3>
-    <p class="muted"><code>src/infra/isInfraEnvironmentSpec.ts:142:1</code></p>
+    <p class="muted"><code>src/infra/isInfraEnvironmentSpec.ts:151:1</code></p>
     <p>Automatic TLS requires one matching HTTPS origin and public DNS hostname.</p>
 </article><article class="item" data-search="isPolicyFiles src/infra/isInfraEnvironmentSpec.ts Validate portable, unique Cerbos policy files without host paths or traversal.">
     <h3>isPolicyFiles</h3>
-    <p class="muted"><code>src/infra/isInfraEnvironmentSpec.ts:151:1</code></p>
+    <p class="muted"><code>src/infra/isInfraEnvironmentSpec.ts:160:1</code></p>
     <p>Validate portable, unique Cerbos policy files without host paths or traversal.</p>
 </article><article class="item" data-search="isScheduledDatabaseBackup src/infra/isInfraEnvironmentSpec.ts Validate provider-neutral scheduled database backup intent.">
     <h3>isScheduledDatabaseBackup</h3>
-    <p class="muted"><code>src/infra/isInfraEnvironmentSpec.ts:165:1</code></p>
+    <p class="muted"><code>src/infra/isInfraEnvironmentSpec.ts:174:1</code></p>
     <p>Validate provider-neutral scheduled database backup intent.</p>
 </article><article class="item" data-search="isS3PersistenceTarget src/infra/isInfraEnvironmentSpec.ts Validate one portable S3-compatible persistence target without resolving credentials.">
     <h3>isS3PersistenceTarget</h3>
-    <p class="muted"><code>src/infra/isInfraEnvironmentSpec.ts:176:1</code></p>
+    <p class="muted"><code>src/infra/isInfraEnvironmentSpec.ts:185:1</code></p>
     <p>Validate one portable S3-compatible persistence target without resolving credentials.</p>
 </article><article class="item" data-search="isObjectStorage src/infra/isInfraEnvironmentSpec.ts Object storage can vary independently from database/auth; there is no implicit auto provider.">
     <h3>isObjectStorage</h3>
-    <p class="muted"><code>src/infra/isInfraEnvironmentSpec.ts:188:1</code></p>
+    <p class="muted"><code>src/infra/isInfraEnvironmentSpec.ts:197:1</code></p>
     <p>Object storage can vary independently from database/auth; there is no implicit auto provider.</p>
 </article><article class="item" data-search="isWorkloads src/infra/isInfraEnvironmentSpec.ts Duplicate desired workload identities cannot be reconciled safely.">
     <h3>isWorkloads</h3>
-    <p class="muted"><code>src/infra/isInfraEnvironmentSpec.ts:210:1</code></p>
+    <p class="muted"><code>src/infra/isInfraEnvironmentSpec.ts:219:1</code></p>
     <p>Duplicate desired workload identities cannot be reconciled safely.</p>
 </article><article class="item" data-search="hasUniquePublishedPorts src/infra/isInfraEnvironmentSpec.ts Prevent two workloads in one environment from claiming the same external listener.">
     <h3>hasUniquePublishedPorts</h3>
-    <p class="muted"><code>src/infra/isInfraEnvironmentSpec.ts:220:1</code></p>
+    <p class="muted"><code>src/infra/isInfraEnvironmentSpec.ts:229:1</code></p>
     <p>Prevent two workloads in one environment from claiming the same external listener.</p>
 </article><article class="item" data-search="hasServiceDependencies src/infra/isInfraEnvironmentSpec.ts Check catalog dependencies against selected sibling capabilities and runtime capabilities.">
     <h3>hasServiceDependencies</h3>
-    <p class="muted"><code>src/infra/isInfraEnvironmentSpec.ts:230:1</code></p>
+    <p class="muted"><code>src/infra/isInfraEnvironmentSpec.ts:239:1</code></p>
     <p>Check catalog dependencies against selected sibling capabilities and runtime capabilities.</p>
 </article>
     </section>
