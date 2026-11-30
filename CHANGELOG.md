@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 27.0.0
+
+### Major Changes
+
+- 0122ce6: Normalize the EC2 provider ID from `aws-ec2` to `ec2`, update the EC2 and Supabase Vault adapter package catalog entries, and add the `s3` object-storage provider.
+
 ## 26.20.1
 
 ### Patch Changes

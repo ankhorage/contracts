@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v26.20.1",
+      "value": "v27.0.0",
       "color": "cb3837"
     },
     {
@@ -16216,7 +16216,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 154,
+        "line": 159,
         "column": 1
       },
       "exportPaths": [
@@ -16253,7 +16253,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 187,
+        "line": 192,
         "column": 1
       },
       "exportPaths": [
@@ -16275,7 +16275,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 164,
+        "line": 169,
         "column": 1
       },
       "exportPaths": [
@@ -16307,7 +16307,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 190,
+        "line": 195,
         "column": 1
       },
       "exportPaths": [
@@ -16445,7 +16445,7 @@
       "signatures": [],
       "members": [
         {
-          "name": "aws-ec2",
+          "name": "ec2",
           "kind": "property",
           "type": "{ readonly region: string; readonly instanceType: string; readonly ami: string; readonly architecture: \"x86_64\" | \"arm64\"; readonly vpcId: string; readonly subnetId: string; readonly securityGroupIds: readonly string[]; readonly credentials?: InfraControlPlaneCredentialRef; readonly iamInstanceProfile?: string; readonly ssh: { readonly keyName: string; readonly credentials: InfraControlPlaneCredentialRef; readonly hostKeyFingerprint: string; readonly authorizedCidrs: readonly string[]; readonly user?: string; readonly port?: number; }; readonly rootVolume?: { readonly sizeGiB?: number; readonly type?: \"gp3\" | \"gp2\" | \"io1\" | \"io2\"; readonly iops?: number; readonly throughputMiBps?: number; readonly deleteOnTermination?: boolean; }; readonly tags?: Readonly<Record<string, string>>; }",
           "required": true,
@@ -16717,7 +16717,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 174,
+        "line": 179,
         "column": 1
       },
       "exportPaths": [
@@ -16875,7 +16875,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 213,
+        "line": 218,
         "column": 1
       },
       "exportPaths": [
@@ -17191,7 +17191,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 177,
+        "line": 182,
         "column": 1
       },
       "exportPaths": [
@@ -17290,7 +17290,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 233,
+        "line": 238,
         "column": 1
       },
       "exportPaths": [
@@ -17338,7 +17338,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 225,
+        "line": 230,
         "column": 1
       },
       "exportPaths": [
@@ -17360,7 +17360,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 231,
+        "line": 236,
         "column": 1
       },
       "exportPaths": [
@@ -17382,7 +17382,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 227,
+        "line": 232,
         "column": 1
       },
       "exportPaths": [
@@ -17414,7 +17414,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 204,
+        "line": 209,
         "column": 1
       },
       "exportPaths": [
@@ -17460,7 +17460,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 197,
+        "line": 202,
         "column": 1
       },
       "exportPaths": [
@@ -17518,6 +17518,13 @@
           "description": null
         },
         {
+          "name": "s3",
+          "kind": "property",
+          "type": "{ readonly bucket: string; readonly region: string; readonly credentials: InfraControlPlaneCredentialRef; }",
+          "required": true,
+          "description": null
+        },
+        {
           "name": "supabase",
           "kind": "property",
           "type": "{ readonly buckets?: SerializableSet; readonly backend?: InfraS3PersistenceTarget; }",
@@ -17538,7 +17545,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 182,
+        "line": 187,
         "column": 1
       },
       "exportPaths": [
@@ -17822,7 +17829,7 @@
         {
           "name": "adapter",
           "kind": "property",
-          "type": "\"local\" | \"hetzner\" | \"aws-ec2\" | \"minikube\" | \"k3s\" | \"docker-compose\" | \"supabase\" | \"neon\" | \"neo4j\" | \"neptune\" | \"hydradb\" | \"cerbos\" | \"r2\" | \"supabase-vault\"",
+          "type": "\"local\" | \"hetzner\" | \"ec2\" | \"minikube\" | \"k3s\" | \"docker-compose\" | \"supabase\" | \"neon\" | \"neo4j\" | \"neptune\" | \"hydradb\" | \"cerbos\" | \"r2\" | \"s3\" | \"supabase-vault\"",
           "required": true,
           "description": null
         },
@@ -18334,7 +18341,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 170,
+        "line": 175,
         "column": 1
       },
       "exportPaths": [
@@ -18364,7 +18371,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 193,
+        "line": 198,
         "column": 1
       },
       "exportPaths": [
@@ -38230,7 +38237,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 219,
+        "line": 227,
         "column": 1
       }
     },
@@ -38241,7 +38248,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 229,
+        "line": 237,
         "column": 1
       }
     },
@@ -38252,7 +38259,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 239,
+        "line": 247,
         "column": 1
       }
     },
