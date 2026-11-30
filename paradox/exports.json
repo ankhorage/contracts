@@ -15296,7 +15296,7 @@
       {
         "name": "descriptor",
         "kind": "property",
-        "type": "InfraAdapterDescriptor<\"supabase\" | \"neon\" | \"neo4j\" | \"neptune\" | \"hydradb\" | \"cerbos\" | \"r2\" | \"supabase-vault\">",
+        "type": "InfraAdapterDescriptor<\"supabase\" | \"neon\" | \"neo4j\" | \"neptune\" | \"hydradb\" | \"cerbos\" | \"r2\" | \"s3\" | \"supabase-vault\">",
         "required": true,
         "description": null
       },

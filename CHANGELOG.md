@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 27.0.1
+
+### Patch Changes
+
+- 0ef4bb0: Include the S3 catalog descriptor in the infrastructure service adapter contract.
+
 ## 27.0.0
 
 ### Major Changes
