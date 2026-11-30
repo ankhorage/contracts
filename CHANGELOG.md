@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 26.20.1
+
+### Patch Changes
+
+- 8f24df7: Fix the HydraDB infrastructure adapter catalog package identity.
+
 ## 26.20.0
 
 ### Minor Changes
