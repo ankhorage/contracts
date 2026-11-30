@@ -2,8 +2,8 @@ import { describe, expect, it } from 'bun:test';
 
 import { INFRA_ADAPTER_CATALOG, INFRA_RUNTIME_COMPATIBILITY, isInfraDeploymentSpec } from './infra';
 
-const awsEc2 = {
-  provider: 'aws-ec2',
+const ec2 = {
+  provider: 'ec2',
   region: 'eu-central-1',
   instanceType: 't3.large',
   ami: 'ami-0123456789abcdef0',
@@ -32,7 +32,7 @@ describe('exact deployment compatibility', () => {
               ? { provider: 'local' }
               : compute.id === 'hetzner'
                 ? { provider: 'hetzner', location: 'nbg1' }
-                : awsEc2,
+                : ec2,
           runtime: { provider: runtime },
         };
         expect(isInfraDeploymentSpec(selection)).toBe(allowed.some((id) => id === compute.id));
@@ -47,7 +47,7 @@ describe('exact deployment compatibility', () => {
     { compute: { provider: 'hetzner' }, runtime: { provider: 'k3s' } },
     { compute: { provider: 'hetzner', location: ' ' }, runtime: { provider: 'k3s' } },
     { compute: { provider: 'local', location: 'nbg1' }, runtime: { provider: 'k3s' } },
-    { compute: { ...awsEc2, securityGroupIds: [], ssh: {} }, runtime: { provider: 'k3s' } },
+    { compute: { ...ec2, securityGroupIds: [], ssh: {} }, runtime: { provider: 'k3s' } },
   ])('rejects unsupported/config-mismatched deployment: %j', (value) => {
     expect(isInfraDeploymentSpec(value)).toBe(false);
   });
@@ -56,7 +56,7 @@ describe('exact deployment compatibility', () => {
     expect(
       isInfraDeploymentSpec({
         compute: {
-          ...awsEc2,
+          ...ec2,
           iamInstanceProfile: 'hydradb-production',
           rootVolume: { sizeGiB: 80, type: 'gp3' },
           tags: { costCenter: 'hydradb' },

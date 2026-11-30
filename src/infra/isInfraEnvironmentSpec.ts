@@ -207,6 +207,14 @@ function isObjectStorage(value: unknown): boolean {
       backend: (backend) => backend === undefined || isS3PersistenceTarget(backend),
     } satisfies InfraShape<Extract<InfraObjectStorageSpec, { readonly provider: 'supabase' }>>);
   }
+  if (value.provider === 's3') {
+    return isInfraShape(value, {
+      provider: (provider) => provider === 's3',
+      bucket: isNonEmptyString,
+      region: isNonEmptyString,
+      credentials: isInfraCredentialRef,
+    } satisfies InfraShape<Extract<InfraObjectStorageSpec, { readonly provider: 's3' }>>);
+  }
   return isInfraShape(value, {
     ...common,
     provider: (provider) => provider === 'r2',

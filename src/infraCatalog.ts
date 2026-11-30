@@ -1,8 +1,8 @@
 /** One compatibility source for manifest types, validation, discovery and configuration UIs. */
 export const INFRA_RUNTIME_COMPATIBILITY = {
   minikube: ['local'],
-  k3s: ['local', 'hetzner', 'aws-ec2'],
-  'docker-compose': ['local', 'hetzner', 'aws-ec2'],
+  k3s: ['local', 'hetzner', 'ec2'],
+  'docker-compose': ['local', 'hetzner', 'ec2'],
 } as const;
 
 /** Canonical package identities. Capabilities describe ownership, not eight mandatory methods. */
@@ -25,9 +25,9 @@ export const INFRA_ADAPTER_CATALOG = {
     targets: ['ssh-host'],
     dependencies: [],
   },
-  'aws-ec2': {
-    id: 'aws-ec2',
-    package: '@ankhorage/infra-aws-ec2',
+  ec2: {
+    id: 'ec2',
+    package: '@ankhorage/infra-ec2',
     kind: 'compute',
     configVersion: 1,
     capabilities: ['compute'],
@@ -124,9 +124,18 @@ export const INFRA_ADAPTER_CATALOG = {
     targets: [],
     dependencies: [],
   },
+  s3: {
+    id: 's3',
+    package: '@ankhorage/infra-s3',
+    kind: 'service',
+    configVersion: 1,
+    capabilities: ['objectStorage'],
+    targets: [],
+    dependencies: [],
+  },
   'supabase-vault': {
     id: 'supabase-vault',
-    package: '@ankhorage/supabase-vault',
+    package: '@ankhorage/infra-supabase-vault',
     kind: 'service',
     configVersion: 1,
     capabilities: ['secretStore'],

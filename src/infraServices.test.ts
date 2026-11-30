@@ -39,6 +39,12 @@ const neonDatabase = {
   database: { name: 'leads' },
   role: { name: 'lead_writer' },
 } as const satisfies InfraEnvironmentSpec['database'];
+const s3Storage = {
+  provider: 's3',
+  bucket: 'ankhorage-assets',
+  region: 'eu-central-1',
+  credentials: { source: 'control-plane', name: 'AWS_S3' },
+} as const satisfies InfraEnvironmentSpec['objectStorage'];
 
 const invalidServiceSelections: Record<string, unknown>[] = [
   { database: { provider: 'postgres' } },
@@ -68,6 +74,7 @@ const invalidServiceSelections: Record<string, unknown>[] = [
   },
   { objectStorage: { provider: 'auto' } },
   { objectStorage: { provider: 's3' } },
+  { objectStorage: { ...s3Storage, bucket: '' } },
   { objectStorage: { provider: 'supabase', buckets: [1] } },
   { objectStorage: { provider: 'supabase', accountId: 'r2-account' } },
   { auth: { provider: 'custom' } },
@@ -122,12 +129,13 @@ const invalidServiceSelections: Record<string, unknown>[] = [
 ];
 
 describe('sibling service configuration', () => {
-  it('accepts Supabase auth, Cerbos and independent R2 storage', () => {
+  it('accepts Supabase auth, Cerbos, R2, and S3 storage', () => {
     expect(isInfraEnvironmentSpec(production)).toBe(true);
     expect(isInfraEnvironmentSpec({ ...production, objectStorage: { provider: 'supabase' } })).toBe(
       true,
     );
     expect(isInfraEnvironmentSpec({ ...local, auth: { provider: 'supabase' } })).toBe(true);
+    expect(isInfraEnvironmentSpec({ ...local, objectStorage: s3Storage })).toBe(true);
   });
 
   it('accepts relational Supabase, Supabase Vault and Neo4j graph persistence together', () => {

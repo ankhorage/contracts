@@ -71,11 +71,11 @@ application shipment and OAuth setup. The schema never chooses a non-local envir
 
 `InfraDeploymentSpec` derives its union from `INFRA_RUNTIME_COMPATIBILITY`:
 
-| Runtime          | Allowed compute               |
-| ---------------- | ----------------------------- |
-| `minikube`       | `local`                       |
-| `k3s`            | `local`, `hetzner`, `aws-ec2` |
-| `docker-compose` | `local`, `hetzner`, `aws-ec2` |
+| Runtime          | Allowed compute           |
+| ---------------- | ------------------------- |
+| `minikube`       | `local`                   |
+| `k3s`            | `local`, `hetzner`, `ec2` |
+| `docker-compose` | `local`, `hetzner`, `ec2` |
 
 Both TypeScript and `isInfraDeploymentSpec` reject Hetzner + Minikube and unknown provider IDs.
 The config maps are provider-specific: for example, Hetzner requires a location; Minikube fields
@@ -83,7 +83,7 @@ cannot be added to a Compose selection; k3s topology requires positive server an
 integers. Additional runtime prerequisites such as host OS, installed binaries, topology feasibility
 and provider credential validity belong to each adapter's read-only `validateAsync` operation.
 
-`aws-ec2` selects an existing AWS VPC, subnet, security groups, key pair, and optional IAM instance
+`ec2` selects an existing AWS VPC, subnet, security groups, key pair, and optional IAM instance
 profile. Its portable configuration names the region, instance type, AMI, AMI architecture, root EBS
 settings, SSH credential reference and expected host-key fingerprint. Security groups must be supplied
 explicitly and SSH source CIDRs must be non-empty; the future provider owns AWS API verification and
@@ -93,9 +93,11 @@ not represented as portable credentials or executable AWS SDK configuration.
 
 Auth, Authz, database, object storage and secret store are sibling capabilities. No dedicated Authz
 is represented by omission, not a `native` infrastructure provider. One selected Supabase adapter
-owns the DB/Auth/ObjectStorage platform even if several of those capabilities select it. R2 remains
-independent. Supabase Vault requires the database capability; dependencies are checked from catalog
-metadata. There is no speculative observability or automatic DNS/CDN vendor selection.
+owns the DB/Auth/ObjectStorage platform even if several of those capabilities select it. R2 and S3
+remain independent. S3 declares only a bucket, region, and control-plane credential reference;
+endpoint configuration remains specific to existing S3-compatible persistence targets. Supabase Vault
+requires the database capability; dependencies are checked from catalog metadata. There is no
+speculative observability or automatic DNS/CDN vendor selection.
 
 Auth routing, sign-in/sign-up, OAuth references and profile intent remain available on
 `InfraAuthSpec`. They are not Navigator flows. Application runtime `supabase-auth`, `supabase-db`
