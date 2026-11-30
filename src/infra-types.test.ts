@@ -182,7 +182,7 @@ it('keeps the verified HydraDB engine and statement atomicity in the portable gr
   };
   const descriptor: InfraServiceAdapter['descriptor'] = {
     id: 'hydradb',
-    package: '@ankhorage/graph-hydradb',
+    package: '@ankhorage/infra-hydradb',
     kind: 'service',
     configVersion: 1,
     capabilities: ['graphDatabase'],
