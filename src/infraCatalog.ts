@@ -99,7 +99,7 @@ export const INFRA_ADAPTER_CATALOG = {
   },
   hydradb: {
     id: 'hydradb',
-    package: '@ankhorage/graph-hydradb',
+    package: '@ankhorage/infra-hydradb',
     kind: 'service',
     configVersion: 1,
     capabilities: ['graphDatabase'],
