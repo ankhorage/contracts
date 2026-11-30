@@ -1,6 +1,7 @@
 import { expect, it } from 'bun:test';
 
 import type { AppEnvironmentId } from './environments';
+import type { INFRA_ADAPTER_CATALOG } from './infra';
 import type {
   InfraAdapterDescriptor,
   InfraAuthSpec,
@@ -245,6 +246,7 @@ it('shares one generic credential port and optional service preparation lifecycl
   type Service = InfraServiceAdapter;
 
   const boundary: readonly [
+    Assignable<typeof INFRA_ADAPTER_CATALOG.s3, Service['descriptor']>,
     Assignable<InfraExecutionContext['credentials'], InfraCredentialPort>,
     Assignable<
       Awaited<ReturnType<InfraCredentialPort['findAsync']>>,
@@ -259,7 +261,7 @@ it('shares one generic credential port and optional service preparation lifecycl
       Exclude<Service['prepareAsync'], undefined>,
       (context: InfraExecutionContext) => Promise<InfraResult<null>>
     >,
-  ] = [true, true, true, true, true];
+  ] = [true, true, true, true, true, true];
 
-  expect(boundary).toEqual([true, true, true, true, true]);
+  expect(boundary).toEqual([true, true, true, true, true, true]);
 });
