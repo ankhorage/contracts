@@ -32,7 +32,7 @@ export interface InfraComputeConfigMap {
       readonly credentials?: InfraControlPlaneCredentialRef;
     };
   };
-  readonly 'aws-ec2': {
+  readonly ec2: {
     readonly region: string;
     readonly instanceType: string;
     readonly ami: string;
@@ -149,6 +149,11 @@ export interface InfraObjectStorageConfigMap {
     readonly buckets?: SerializableSet;
     readonly accountId?: string;
     readonly credentials?: InfraControlPlaneCredentialRef;
+  };
+  readonly s3: {
+    readonly bucket: string;
+    readonly region: string;
+    readonly credentials: InfraControlPlaneCredentialRef;
   };
 }
 export interface InfraAuthConfigMap {

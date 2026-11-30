@@ -204,7 +204,7 @@ describe('adapter package descriptor contracts', () => {
   });
 
   it.each([
-    { package: '@ankhorage/supabase-db' },
+    { package: '@ankhorage/db-supabase' },
     { id: 'custom' },
     { kind: 'runtime' },
     { configVersion: 2 },
@@ -263,5 +263,27 @@ describe('adapter package selection contracts', () => {
         INFRA_ADAPTER_CATALOG.minikube,
       ]).ok,
     ).toBe(false);
+  });
+});
+
+describe('S3 adapter package selection', () => {
+  it('selects the canonical S3 object storage adapter by its bucket intent', () => {
+    const environment = {
+      ...local,
+      objectStorage: {
+        provider: 's3',
+        bucket: 'ankhorage-assets',
+        region: 'eu-central-1',
+        credentials: { source: 'control-plane', name: 'AWS_S3' },
+      },
+    } as const satisfies InfraEnvironmentSpec;
+    const result = validateInfraAdapterSelection(environment, [
+      INFRA_ADAPTER_CATALOG.local,
+      INFRA_ADAPTER_CATALOG.minikube,
+      INFRA_ADAPTER_CATALOG.s3,
+    ]);
+    expect(result.ok).toBe(true);
+    if (!result.ok) throw new Error('Expected S3 adapter selection.');
+    expect(result.value).toContain(INFRA_ADAPTER_CATALOG.s3);
   });
 });

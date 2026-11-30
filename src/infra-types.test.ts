@@ -37,8 +37,8 @@ interface Hetzner {
   readonly provider: 'hetzner';
   readonly location: 'nbg1';
 }
-interface AwsEc2 {
-  readonly provider: 'aws-ec2';
+interface Ec2 {
+  readonly provider: 'ec2';
   readonly region: 'eu-central-1';
   readonly instanceType: 't3.large';
   readonly ami: 'ami-0123456789abcdef0';
@@ -53,6 +53,12 @@ interface AwsEc2 {
     readonly authorizedCidrs: readonly ['203.0.113.10/32'];
   };
 }
+interface S3 {
+  readonly provider: 's3';
+  readonly bucket: 'ankhorage-assets';
+  readonly region: 'eu-central-1';
+  readonly credentials: { readonly source: 'control-plane'; readonly name: 'AWS_S3' };
+}
 interface Runtime<P extends InfraRuntimeProviderId> {
   readonly provider: P;
 }
@@ -65,8 +71,8 @@ it('compiles the entire deployment matrix with exact assignability', () => {
     Assignable<Deployment<Hetzner, Runtime<'minikube'>>, InfraDeploymentSpec>,
     Assignable<Deployment<Hetzner, Runtime<'k3s'>>, InfraDeploymentSpec>,
     Assignable<Deployment<Hetzner, Runtime<'docker-compose'>>, InfraDeploymentSpec>,
-    Assignable<Deployment<AwsEc2, Runtime<'k3s'>>, InfraDeploymentSpec>,
-    Assignable<Deployment<AwsEc2, Runtime<'docker-compose'>>, InfraDeploymentSpec>,
+    Assignable<Deployment<Ec2, Runtime<'k3s'>>, InfraDeploymentSpec>,
+    Assignable<Deployment<Ec2, Runtime<'docker-compose'>>, InfraDeploymentSpec>,
     Assignable<Deployment<{ provider: 'gcp' }, { provider: 'ecs' }>, InfraDeploymentSpec>,
     Assignable<Deployment<Hetzner, { provider: 'eks' }>, InfraDeploymentSpec>,
     Assignable<Deployment<{ provider: 'hetzner' }, Runtime<'k3s'>>, InfraDeploymentSpec>,
@@ -97,7 +103,7 @@ it('closes environment, app-state, bootstrap and privileged-output boundaries', 
     Assignable<{ modules: [] }, InfraManifest>,
     Assignable<{ projectId: string; environment: 'production' }, InfraDestroyRequest>,
     Assignable<
-      Omit<InfraAdapterDescriptor<'supabase'>, 'package'> & { package: '@ankhorage/supabase-db' },
+      Omit<InfraAdapterDescriptor<'supabase'>, 'package'> & { package: '@ankhorage/db-supabase' },
       InfraAdapterDescriptor
     >,
     Assignable<
@@ -108,14 +114,15 @@ it('closes environment, app-state, bootstrap and privileged-output boundaries', 
   expect(closed).toEqual([false, false, false, false, false, false, false, false]);
 });
 
-it('rejects open or fictional service providers in typed selections', () => {
+it('rejects open or fictional service providers while accepting the closed S3 selection', () => {
   const providers: readonly [
     Assignable<{ provider: string }, InfraAuthSpec>,
     Assignable<{ provider: 'native'; kind: 'RBAC' }, InfraAuthzSpec>,
     Assignable<{ provider: 'auto' }, InfraObjectStorageSpec>,
     Assignable<{ provider: 's3' }, InfraObjectStorageSpec>,
-  ] = [false, false, false, false];
-  expect(providers).toEqual([false, false, false, false]);
+    Assignable<S3, InfraObjectStorageSpec>,
+  ] = [false, false, false, false, true];
+  expect(providers).toEqual([false, false, false, false, true]);
 });
 
 it('keeps Neon database resources and its control-plane credential reference in the canonical contract', () => {

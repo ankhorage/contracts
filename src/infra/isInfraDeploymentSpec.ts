@@ -54,7 +54,7 @@ function isCompute(value: unknown): boolean {
 /*** Validate the closed portable AWS EC2 compute selection. */
 function isAwsEc2Compute(value: Readonly<Record<string, unknown>>): boolean {
   return isInfraShape(value, {
-    provider: (provider) => provider === 'aws-ec2',
+    provider: (provider) => provider === 'ec2',
     region: isNonEmptyString,
     instanceType: isNonEmptyString,
     ami: isNonEmptyString,
@@ -85,7 +85,7 @@ function isAwsEc2Compute(value: Readonly<Record<string, unknown>>): boolean {
           deleteOnTermination === undefined || typeof deleteOnTermination === 'boolean',
       }),
     tags: (tags) => tags === undefined || isStringRecord(tags),
-  } satisfies InfraShape<InfraComputeSelection<'aws-ec2'>>);
+  } satisfies InfraShape<InfraComputeSelection<'ec2'>>);
 }
 
 /*** Identify the supported EBS root-volume types. */
