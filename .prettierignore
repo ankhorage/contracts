@@ -3,3 +3,4 @@ dist
 README.md
 paradox/
 src/structure/generated.ts
+ankh.project-revision.json
