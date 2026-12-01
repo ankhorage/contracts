@@ -19,7 +19,7 @@ import { isInfraShape } from './isInfraShape.js';
 /*** Preserve application auth configuration while rejecting nested authorization and unknown providers. */
 export function isInfraAuthSpec(value: unknown): value is InfraAuthSpec {
   return isInfraShape(value, {
-    provider: (provider) => provider === 'supabase',
+    provider: (provider) => provider === 'supabase' || provider === 'neon',
     scope: (scope) => scope === undefined || AUTH_SCOPES.some((item) => item === scope),
     flow: (flow) => flow === undefined || isAuthFlow(flow),
     signIn: (signIn) =>

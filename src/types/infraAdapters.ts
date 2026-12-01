@@ -17,6 +17,8 @@ import type {
   InfraEnvironmentSpec,
   InfraRuntimeProviderId,
   InfraRuntimeSelection,
+  InfraServerlessProviderId,
+  InfraServerlessSelection,
 } from './infraManifest.js';
 import type { InfraControlPlaneCredentialRef, InfraSecretReference } from './infraSecrets.js';
 import type { InfraComputeTarget } from './infraTargets.js';
@@ -137,6 +139,56 @@ export interface InfraRuntimeAdapter<P extends InfraRuntimeProviderId = InfraRun
   generateAsync?(
     context: InfraExecutionContext,
     desired: InfraRuntimeDesiredState<P>,
+  ): Promise<InfraResult<readonly InfraGeneratedArtifact[]>>;
+}
+
+/** Built Worker and static assets supplied by the application toolchain; never bundled by the adapter. */
+export interface InfraServerlessArtifact {
+  /** Built Worker entry module, relative to the project root. */
+  readonly entry: string;
+  /** Built static asset directory, relative to the project root. */
+  readonly assetsDirectory: string;
+}
+
+export interface InfraServerlessDesiredState<
+  P extends InfraServerlessProviderId = InfraServerlessProviderId,
+> {
+  readonly selection: InfraServerlessSelection<P>;
+  readonly artifact: InfraServerlessArtifact;
+  /** Resolved outputs of sibling services available to portable bindings. */
+  readonly availableOutputs: readonly InfraOutput[];
+}
+
+/** Compute-free hosting: one adapter owns script, assets, bindings, secrets and cron lifecycle. */
+export interface InfraServerlessAdapter<
+  P extends InfraServerlessProviderId = InfraServerlessProviderId,
+> {
+  readonly descriptor: InfraAdapterDescriptor<P>;
+  validateAsync(
+    context: InfraExecutionContext,
+    desired: InfraServerlessDesiredState<P>,
+  ): Promise<InfraResult<null>>;
+  planAsync(
+    context: InfraExecutionContext,
+    desired: InfraServerlessDesiredState<P>,
+  ): Promise<InfraResult<readonly InfraPlanAction[]>>;
+  ensureAsync(
+    context: InfraExecutionContext,
+    desired: InfraServerlessDesiredState<P>,
+  ): Promise<InfraResult<InfraReconcileResult>>;
+  statusAsync(
+    context: InfraExecutionContext,
+    desired: InfraServerlessDesiredState<P>,
+  ): Promise<InfraResult<readonly InfraResourceStatus[]>>;
+  destroyAsync(
+    context: InfraExecutionContext,
+    desired: InfraServerlessDesiredState<P>,
+    request: InfraDestroyRequest,
+  ): Promise<InfraResult<InfraReconcileResult>>;
+  /** Emit local development configuration without secret values. */
+  generateAsync?(
+    context: InfraExecutionContext,
+    desired: InfraServerlessDesiredState<P>,
   ): Promise<InfraResult<readonly InfraGeneratedArtifact[]>>;
 }
 
