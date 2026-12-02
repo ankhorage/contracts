@@ -1100,6 +1100,8 @@ graph LR
   export_InfraComputeConfigMap["InfraComputeConfigMap"]
   module_src_types_infraManifest_ts --> export_InfraComputeConfigMap
   export_InfraComputeConfigMap -.-> export_InfraControlPlaneCredentialRef
+  export_InfraComputeDeploymentSpec["InfraComputeDeploymentSpec"]
+  module_src_types_infraManifest_ts --> export_InfraComputeDeploymentSpec
   export_InfraComputeProviderId["InfraComputeProviderId"]
   module_src_types_infraManifest_ts --> export_InfraComputeProviderId
   export_InfraComputeSelection["InfraComputeSelection"]
@@ -1134,12 +1136,7 @@ graph LR
   export_InfraDiagnostic -.-> export_InfraResourceIdentity
   export_InfraEnvironmentSpec["InfraEnvironmentSpec"]
   module_src_types_infraManifest_ts --> export_InfraEnvironmentSpec
-  export_InfraEnvironmentSpec -.-> export_AuthFlowConfig
-  export_InfraEnvironmentSpec -.-> export_AuthOAuthConfig
-  export_InfraEnvironmentSpec -.-> export_AuthProfileSpec
-  export_InfraEnvironmentSpec -.-> export_AuthScope
-  export_InfraEnvironmentSpec -.-> export_AuthSignInSpec
-  export_InfraEnvironmentSpec -.-> export_AuthSignUpSpec
+  export_InfraEnvironmentSpec -.-> export_InfraAuthSpec
   export_InfraEnvironmentSpec -.-> export_InfraDatabaseSpec
   export_InfraEnvironmentSpec -.-> export_InfraDeploymentSpec
   export_InfraEnvironmentSpec -.-> export_InfraGraphDatabaseSpec
@@ -1255,6 +1252,34 @@ graph LR
   module_src_types_infraManifest_ts --> export_InfraSecretStoreConfigMap
   export_InfraSecretStoreSpec["InfraSecretStoreSpec"]
   module_src_types_infraManifest_ts --> export_InfraSecretStoreSpec
+  export_InfraServerlessAdapter["InfraServerlessAdapter"]
+  module_src_types_infraAdapters_ts --> export_InfraServerlessAdapter
+  export_InfraServerlessAdapter -.-> export_InfraAdapterDescriptor
+  export_InfraServerlessAdapter -.-> export_InfraDestroyRequest
+  export_InfraServerlessAdapter -.-> export_InfraExecutionContext
+  export_InfraServerlessAdapter -.-> export_InfraGeneratedArtifact
+  export_InfraServerlessAdapter -.-> export_InfraPlanAction
+  export_InfraServerlessAdapter -.-> export_InfraReconcileResult
+  export_InfraServerlessAdapter -.-> export_InfraResourceStatus
+  export_InfraServerlessAdapter -.-> export_InfraResult
+  export_InfraServerlessAdapter -.-> export_InfraServerlessDesiredState
+  export_InfraServerlessArtifact["InfraServerlessArtifact"]
+  module_src_types_infraAdapters_ts --> export_InfraServerlessArtifact
+  export_InfraServerlessConfigMap["InfraServerlessConfigMap"]
+  module_src_types_infraManifest_ts --> export_InfraServerlessConfigMap
+  export_InfraServerlessConfigMap -.-> export_InfraControlPlaneCredentialRef
+  export_InfraServerlessDeploymentSpec["InfraServerlessDeploymentSpec"]
+  module_src_types_infraManifest_ts --> export_InfraServerlessDeploymentSpec
+  export_InfraServerlessDeploymentSpec -.-> export_InfraControlPlaneCredentialRef
+  export_InfraServerlessDesiredState["InfraServerlessDesiredState"]
+  module_src_types_infraAdapters_ts --> export_InfraServerlessDesiredState
+  export_InfraServerlessDesiredState -.-> export_InfraOutput
+  export_InfraServerlessDesiredState -.-> export_InfraServerlessArtifact
+  export_InfraServerlessDesiredState -.-> export_InfraServerlessSelection
+  export_InfraServerlessProviderId["InfraServerlessProviderId"]
+  module_src_types_infraManifest_ts --> export_InfraServerlessProviderId
+  export_InfraServerlessSelection["InfraServerlessSelection"]
+  module_src_types_infraManifest_ts --> export_InfraServerlessSelection
   export_InfraServiceAdapter["InfraServiceAdapter"]
   module_src_types_infraAdapters_ts --> export_InfraServiceAdapter
   export_InfraServiceAdapter -.-> export_InfraAdapterDescriptor

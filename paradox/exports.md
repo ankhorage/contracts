@@ -3667,7 +3667,7 @@ Source: `src/infraCatalog.ts:2:14`
 
 Kind: `unknown`
 Module: `src/types/infraAdapters.ts`
-Source: `src/types/infraAdapters.ts:26:1`
+Source: `src/types/infraAdapters.ts:28:1`
 
 ## InfraAdapterId
 
@@ -3679,25 +3679,26 @@ Source: `src/types/infraManifest.ts:10:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:159:1`
+Source: `src/types/infraManifest.ts:198:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| neon | property | `{ readonly scope?: AuthScope; readonly flow?: AuthFlowConfig; readonly signIn?: AuthSignInSpec; readonly signUp?: AuthSignUpSpec; readonly oauth?: AuthOAuthConfig; readonly profile?: AuthProfileSpec; }` | yes |  |
 | supabase | property | `{ readonly scope?: AuthScope; readonly flow?: AuthFlowConfig; readonly signIn?: AuthSignInSpec; readonly signUp?: AuthSignUpSpec; readonly oauth?: AuthOAuthConfig; readonly profile?: AuthProfileSpec; }` | yes |  |
 
 ## InfraAuthSpec
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:192:1`
+Source: `src/types/infraManifest.ts:239:1`
 
 ## InfraAuthzConfigMap
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:169:1`
+Source: `src/types/infraManifest.ts:216:1`
 
 ### Members
 
@@ -3709,7 +3710,7 @@ Source: `src/types/infraManifest.ts:169:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:195:1`
+Source: `src/types/infraManifest.ts:242:1`
 
 ## InfraCapability
 
@@ -3721,7 +3722,7 @@ Source: `src/types/infraManifest.ts:11:1`
 
 Kind: `type`
 Module: `src/types/infraAdapters.ts`
-Source: `src/types/infraAdapters.ts:72:1`
+Source: `src/types/infraAdapters.ts:74:1`
 
 ### Members
 
@@ -3739,7 +3740,7 @@ Source: `src/types/infraAdapters.ts:72:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:22:1`
+Source: `src/types/infraManifest.ts:23:1`
 
 ### Members
 
@@ -3748,6 +3749,12 @@ Source: `src/types/infraManifest.ts:22:1`
 | ec2 | property | `{ readonly region: string; readonly instanceType: string; readonly ami: string; readonly architecture: "x86_64" \| "arm64"; readonly vpcId: string; readonly subnetId: string; readonly securityGroupIds: readonly string[]; readonly credentials?: InfraControlPlaneCredentialRef; readonly iamInstanceProfile?: string; readonly ssh: { readonly keyName: string; readonly credentials: InfraControlPlaneCredentialRef; readonly hostKeyFingerprint: string; readonly authorizedCidrs: readonly string[]; readonly user?: string; readonly port?: number; }; readonly rootVolume?: { readonly sizeGiB?: number; readonly type?: "gp3" \| "gp2" \| "io1" \| "io2"; readonly iops?: number; readonly throughputMiBps?: number; readonly deleteOnTermination?: boolean; }; readonly tags?: Readonly<Record<string, string>>; }` | yes |  |
 | hetzner | property | `{ readonly location: string; readonly serverType?: string; readonly image?: string; readonly credentials?: InfraControlPlaneCredentialRef; readonly ssh?: { readonly user?: string; readonly port?: number; readonly credentials?: InfraControlPlaneCredentialRef; }; }` | yes |  |
 | local | property | `{ readonly workingDirectory?: string; }` | yes |  |
+
+## InfraComputeDeploymentSpec
+
+Kind: `unknown`
+Module: `src/types/infraManifest.ts`
+Source: `src/types/infraManifest.ts:116:1`
 
 ## InfraComputeProviderId
 
@@ -3759,13 +3766,13 @@ Source: `src/types/infraManifest.ts:18:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:78:1`
+Source: `src/types/infraManifest.ts:102:1`
 
 ## InfraComputeSnapshot
 
 Kind: `type`
 Module: `src/types/infraAdapters.ts`
-Source: `src/types/infraAdapters.ts:68:1`
+Source: `src/types/infraAdapters.ts:70:1`
 
 ### Members
 
@@ -3798,7 +3805,7 @@ Source: `src/types/infraSecrets.ts:4:1`
 
 Kind: `type`
 Module: `src/types/infraAdapters.ts`
-Source: `src/types/infraAdapters.ts:33:1`
+Source: `src/types/infraAdapters.ts:35:1`
 
 ### Members
 
@@ -3812,7 +3819,7 @@ Source: `src/types/infraAdapters.ts:33:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:109:1`
+Source: `src/types/infraManifest.ts:148:1`
 
 ### Members
 
@@ -3825,13 +3832,13 @@ Source: `src/types/infraManifest.ts:109:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:179:1`
+Source: `src/types/infraManifest.ts:226:1`
 
 ## InfraDeploymentSpec
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:86:1`
+Source: `src/types/infraManifest.ts:130:1`
 
 ## InfraDestroyRequest
 
@@ -3868,13 +3875,13 @@ Source: `src/types/infraLifecycle.ts:22:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:218:1`
+Source: `src/types/infraManifest.ts:265:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| auth | property | `({ readonly provider: "supabase"; } & { readonly scope?: AuthScope; readonly flow?: AuthFlowConfig; readonly signIn?: AuthSignInSpec; readonly signUp?: AuthSignUpSpec; readonly oauth?: AuthOAuthConfig; readonly profile?: AuthProfileSpec; }) \| undefined` | no |  |
+| auth | property | `InfraAuthSpec \| undefined` | no |  |
 | authz | property | `({ readonly provider: "cerbos"; } & { readonly kind: "RBAC" \| "ABAC"; readonly policies?: ValueMap<string, string>; }) \| undefined` | no |  |
 | database | property | `InfraDatabaseSpec \| undefined` | no |  |
 | deployment | property | `InfraDeploymentSpec` | yes |  |
@@ -3888,7 +3895,7 @@ Source: `src/types/infraManifest.ts:218:1`
 
 Kind: `type`
 Module: `src/types/infraAdapters.ts`
-Source: `src/types/infraAdapters.ts:50:1`
+Source: `src/types/infraAdapters.ts:52:1`
 
 ### Members
 
@@ -3921,7 +3928,7 @@ Source: `src/types/infraLifecycle.ts:81:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:134:1`
+Source: `src/types/infraManifest.ts:173:1`
 
 ### Members
 
@@ -3935,7 +3942,7 @@ Source: `src/types/infraManifest.ts:134:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:130:1`
+Source: `src/types/infraManifest.ts:169:1`
 
 ### Members
 
@@ -3948,7 +3955,7 @@ Source: `src/types/infraManifest.ts:130:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:182:1`
+Source: `src/types/infraManifest.ts:229:1`
 
 ## InfraLedger
 
@@ -3972,7 +3979,7 @@ Source: `src/types/infraLifecycle.ts:89:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:238:1`
+Source: `src/types/infraManifest.ts:285:1`
 
 ### Members
 
@@ -3986,19 +3993,19 @@ Source: `src/types/infraManifest.ts:238:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:230:1`
+Source: `src/types/infraManifest.ts:277:1`
 
 ## InfraModuleRegistry
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:236:1`
+Source: `src/types/infraManifest.ts:283:1`
 
 ## InfraModuleSpec
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:232:1`
+Source: `src/types/infraManifest.ts:279:1`
 
 ### Members
 
@@ -4010,7 +4017,7 @@ Source: `src/types/infraManifest.ts:232:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:209:1`
+Source: `src/types/infraManifest.ts:256:1`
 
 ### Members
 
@@ -4024,7 +4031,7 @@ Source: `src/types/infraManifest.ts:209:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:202:1`
+Source: `src/types/infraManifest.ts:249:1`
 
 ### Members
 
@@ -4037,7 +4044,7 @@ Source: `src/types/infraManifest.ts:202:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:143:1`
+Source: `src/types/infraManifest.ts:182:1`
 
 ### Members
 
@@ -4051,7 +4058,7 @@ Source: `src/types/infraManifest.ts:143:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:187:1`
+Source: `src/types/infraManifest.ts:234:1`
 
 ## InfraOutput
 
@@ -4115,7 +4122,7 @@ Source: `src/types/infraManifest.ts:13:1`
 
 Kind: `type`
 Module: `src/types/infraAdapters.ts`
-Source: `src/types/infraAdapters.ts:62:1`
+Source: `src/types/infraAdapters.ts:64:1`
 
 ### Members
 
@@ -4134,7 +4141,7 @@ Source: `src/types/infraLifecycle.ts:7:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| adapter | property | `"local" \| "hetzner" \| "ec2" \| "minikube" \| "k3s" \| "docker-compose" \| "supabase" \| "neon" \| "neo4j" \| "neptune" \| "hydradb" \| "cerbos" \| "r2" \| "s3" \| "supabase-vault"` | yes |  |
+| adapter | property | `"local" \| "hetzner" \| "ec2" \| "minikube" \| "k3s" \| "docker-compose" \| "workers" \| "supabase" \| "neon" \| "neo4j" \| "neptune" \| "hydradb" \| "cerbos" \| "r2" \| "s3" \| "supabase-vault"` | yes |  |
 | environment | property | `"local" \| "preview" \| "production"` | yes |  |
 | projectId | property | `string` | yes |  |
 | resourceId | property | `string` | yes |  |
@@ -4164,7 +4171,7 @@ Source: `src/types/infraLifecycle.ts:31:1`
 
 Kind: `type`
 Module: `src/types/infraAdapters.ts`
-Source: `src/types/infraAdapters.ts:109:1`
+Source: `src/types/infraAdapters.ts:111:1`
 
 ### Members
 
@@ -4183,7 +4190,7 @@ Source: `src/types/infraAdapters.ts:109:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:64:1`
+Source: `src/types/infraManifest.ts:65:1`
 
 ### Members
 
@@ -4197,7 +4204,7 @@ Source: `src/types/infraManifest.ts:64:1`
 
 Kind: `type`
 Module: `src/types/infraAdapters.ts`
-Source: `src/types/infraAdapters.ts:99:1`
+Source: `src/types/infraAdapters.ts:101:1`
 
 ### Members
 
@@ -4218,13 +4225,13 @@ Source: `src/types/infraManifest.ts:19:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:81:1`
+Source: `src/types/infraManifest.ts:105:1`
 
 ## InfraS3PersistenceTarget
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:94:1`
+Source: `src/types/infraManifest.ts:133:1`
 
 ### Members
 
@@ -4240,7 +4247,7 @@ Source: `src/types/infraManifest.ts:94:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:103:1`
+Source: `src/types/infraManifest.ts:142:1`
 
 ### Members
 
@@ -4270,7 +4277,7 @@ Source: `src/types/infraSecrets.ts:10:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:175:1`
+Source: `src/types/infraManifest.ts:222:1`
 
 ### Members
 
@@ -4282,13 +4289,95 @@ Source: `src/types/infraManifest.ts:175:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:198:1`
+Source: `src/types/infraManifest.ts:245:1`
+
+## InfraServerlessAdapter
+
+Kind: `type`
+Module: `src/types/infraAdapters.ts`
+Source: `src/types/infraAdapters.ts:163:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| descriptor | property | `InfraAdapterDescriptor<P>` | yes |  |
+| destroyAsync | method | `(context: InfraExecutionContext, desired: InfraServerlessDesiredState<P>, request: InfraDestroyRequest) => Promise<InfraResult<InfraReconcileResult>>` | yes |  |
+| ensureAsync | method | `(context: InfraExecutionContext, desired: InfraServerlessDesiredState<P>) => Promise<InfraResult<InfraReconcileResult>>` | yes |  |
+| generateAsync | method | `((context: InfraExecutionContext, desired: InfraServerlessDesiredState<P>) => Promise<InfraResult<readonly InfraGeneratedArtifact[]>>) \| undefined` | no |  |
+| planAsync | method | `(context: InfraExecutionContext, desired: InfraServerlessDesiredState<P>) => Promise<InfraResult<readonly InfraPlanAction[]>>` | yes |  |
+| statusAsync | method | `(context: InfraExecutionContext, desired: InfraServerlessDesiredState<P>) => Promise<InfraResult<readonly InfraResourceStatus[]>>` | yes |  |
+| validateAsync | method | `(context: InfraExecutionContext, desired: InfraServerlessDesiredState<P>) => Promise<InfraResult<null>>` | yes |  |
+
+## InfraServerlessArtifact
+
+Kind: `type`
+Module: `src/types/infraAdapters.ts`
+Source: `src/types/infraAdapters.ts:146:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| assetsDirectory | property | `string` | yes |  |
+| entry | property | `string` | yes |  |
+
+## InfraServerlessConfigMap
+
+Kind: `type`
+Module: `src/types/infraManifest.ts`
+Source: `src/types/infraManifest.ts:80:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| workers | property | `{ readonly name?: string; readonly accountId?: string; readonly credentials: InfraControlPlaneCredentialRef; readonly compatibilityDate: string; readonly assets: { readonly directory: string; }; readonly apiRoutes: readonly string[]; readonly vars?: Readonly<Record<string, string>>; readonly secrets?: Readonly<Record<string, InfraControlPlaneCredentialRef>>; readonly domain?: string; readonly crons?: readonly string[]; }` | yes |  |
+
+## InfraServerlessDeploymentSpec
+
+Kind: `type`
+Module: `src/types/infraManifest.ts`
+Source: `src/types/infraManifest.ts:124:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| compute | property | `undefined` | no |  |
+| runtime | property | `{ readonly provider: "workers"; } & { readonly name?: string; readonly accountId?: string; readonly credentials: InfraControlPlaneCredentialRef; readonly compatibilityDate: string; readonly assets: { readonly directory: string; }; readonly apiRoutes: readonly string[]; readonly vars?: Readonly<Record<string, string>>; readonly secrets?: Readonly<Record<string, InfraControlPlaneCredentialRef>>; readonly domain?: string; readonly crons?: readonly string[]; }` | yes |  |
+
+## InfraServerlessDesiredState
+
+Kind: `type`
+Module: `src/types/infraAdapters.ts`
+Source: `src/types/infraAdapters.ts:153:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| artifact | property | `InfraServerlessArtifact` | yes |  |
+| availableOutputs | property | `readonly InfraOutput[]` | yes |  |
+| selection | property | `InfraServerlessSelection<P>` | yes |  |
+
+## InfraServerlessProviderId
+
+Kind: `unknown`
+Module: `src/types/infraManifest.ts`
+Source: `src/types/infraManifest.ts:20:1`
+
+## InfraServerlessSelection
+
+Kind: `unknown`
+Module: `src/types/infraManifest.ts`
+Source: `src/types/infraManifest.ts:109:1`
 
 ## InfraServiceAdapter
 
 Kind: `type`
 Module: `src/types/infraAdapters.ts`
-Source: `src/types/infraAdapters.ts:144:1`
+Source: `src/types/infraAdapters.ts:196:1`
 
 ### Members
 
@@ -4771,7 +4860,7 @@ Preserve application auth configuration while rejecting nested authorization and
 
 Kind: `function`
 Module: `src/infra/isInfraDeploymentSpec.ts`
-Source: `src/infra/isInfraDeploymentSpec.ts:16:1`
+Source: `src/infra/isInfraDeploymentSpec.ts:18:1`
 
 Validate provider-specific config and the exact same compatibility map used by TypeScript.
 

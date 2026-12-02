@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 28.0.0
+
+### Major Changes
+
+- d3459a9: Add the compute-free Cloudflare Workers deployment selection (`runtime.provider: 'workers'`), the `InfraServerlessAdapter` port with its desired-state and artifact types, and Neon Auth (`auth.provider: 'neon'`) provisioned by the Neon infrastructure adapter. `InfraDeploymentSpec.compute` is now optional for serverless deployments.
+
 ## 27.1.0
 
 ### Minor Changes

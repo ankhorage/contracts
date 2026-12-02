@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v27.1.0",
+      "value": "v28.0.0",
       "color": "cb3837"
     },
     {
@@ -1331,6 +1331,7 @@
         "InfraCapability",
         "InfraComputeAdapter",
         "InfraComputeConfigMap",
+        "InfraComputeDeploymentSpec",
         "InfraComputeProviderId",
         "InfraComputeSelection",
         "InfraComputeSnapshot",
@@ -1376,6 +1377,13 @@
         "InfraSecretReference",
         "InfraSecretStoreConfigMap",
         "InfraSecretStoreSpec",
+        "InfraServerlessAdapter",
+        "InfraServerlessArtifact",
+        "InfraServerlessConfigMap",
+        "InfraServerlessDeploymentSpec",
+        "InfraServerlessDesiredState",
+        "InfraServerlessProviderId",
+        "InfraServerlessSelection",
         "InfraServiceAdapter",
         "InfraStatus",
         "InfraWorkloadApiComposition",
@@ -1824,6 +1832,7 @@
         "InfraCapability",
         "InfraComputeAdapter",
         "InfraComputeConfigMap",
+        "InfraComputeDeploymentSpec",
         "InfraComputeProviderId",
         "InfraComputeSelection",
         "InfraComputeSnapshot",
@@ -1869,6 +1878,13 @@
         "InfraSecretReference",
         "InfraSecretStoreConfigMap",
         "InfraSecretStoreSpec",
+        "InfraServerlessAdapter",
+        "InfraServerlessArtifact",
+        "InfraServerlessConfigMap",
+        "InfraServerlessDeploymentSpec",
+        "InfraServerlessDesiredState",
+        "InfraServerlessProviderId",
+        "InfraServerlessSelection",
         "InfraServiceAdapter",
         "InfraStatus",
         "InfraWorkloadApiComposition",
@@ -2855,6 +2871,9 @@
         "InfraReconcileResult",
         "InfraRuntimeAdapter",
         "InfraRuntimeDesiredState",
+        "InfraServerlessAdapter",
+        "InfraServerlessArtifact",
+        "InfraServerlessDesiredState",
         "InfraServiceAdapter"
       ]
     },
@@ -2903,6 +2922,7 @@
         "InfraAuthzSpec",
         "InfraCapability",
         "InfraComputeConfigMap",
+        "InfraComputeDeploymentSpec",
         "InfraComputeProviderId",
         "InfraComputeSelection",
         "InfraDatabaseConfigMap",
@@ -2927,7 +2947,11 @@
         "InfraS3PersistenceTarget",
         "InfraScheduledDatabaseBackupSpec",
         "InfraSecretStoreConfigMap",
-        "InfraSecretStoreSpec"
+        "InfraSecretStoreSpec",
+        "InfraServerlessConfigMap",
+        "InfraServerlessDeploymentSpec",
+        "InfraServerlessProviderId",
+        "InfraServerlessSelection"
       ]
     },
     {
@@ -16213,7 +16237,7 @@
       "modulePath": "src/types/infraAdapters.ts",
       "sourceLocation": {
         "filePath": "src/types/infraAdapters.ts",
-        "line": 26,
+        "line": 28,
         "column": 1
       },
       "exportPaths": [
@@ -16257,7 +16281,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 159,
+        "line": 198,
         "column": 1
       },
       "exportPaths": [
@@ -16273,6 +16297,13 @@
       ],
       "signatures": [],
       "members": [
+        {
+          "name": "neon",
+          "kind": "property",
+          "type": "{ readonly scope?: AuthScope; readonly flow?: AuthFlowConfig; readonly signIn?: AuthSignInSpec; readonly signUp?: AuthSignUpSpec; readonly oauth?: AuthOAuthConfig; readonly profile?: AuthProfileSpec; }",
+          "required": true,
+          "description": null
+        },
         {
           "name": "supabase",
           "kind": "property",
@@ -16294,7 +16325,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 192,
+        "line": 239,
         "column": 1
       },
       "exportPaths": [
@@ -16316,7 +16347,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 169,
+        "line": 216,
         "column": 1
       },
       "exportPaths": [
@@ -16348,7 +16379,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 195,
+        "line": 242,
         "column": 1
       },
       "exportPaths": [
@@ -16392,7 +16423,7 @@
       "modulePath": "src/types/infraAdapters.ts",
       "sourceLocation": {
         "filePath": "src/types/infraAdapters.ts",
-        "line": 72,
+        "line": 74,
         "column": 1
       },
       "exportPaths": [
@@ -16474,7 +16505,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 22,
+        "line": 23,
         "column": 1
       },
       "exportPaths": [
@@ -16510,6 +16541,28 @@
       "structuredRows": []
     },
     {
+      "name": "InfraComputeDeploymentSpec",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/infraManifest.ts",
+      "sourceLocation": {
+        "filePath": "src/types/infraManifest.ts",
+        "line": 116,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "InfraComputeProviderId",
       "title": null,
       "description": null,
@@ -16542,7 +16595,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 78,
+        "line": 102,
         "column": 1
       },
       "exportPaths": [
@@ -16564,7 +16617,7 @@
       "modulePath": "src/types/infraAdapters.ts",
       "sourceLocation": {
         "filePath": "src/types/infraAdapters.ts",
-        "line": 68,
+        "line": 70,
         "column": 1
       },
       "exportPaths": [
@@ -16671,7 +16724,7 @@
       "modulePath": "src/types/infraAdapters.ts",
       "sourceLocation": {
         "filePath": "src/types/infraAdapters.ts",
-        "line": 33,
+        "line": 35,
         "column": 1
       },
       "exportPaths": [
@@ -16718,7 +16771,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 109,
+        "line": 148,
         "column": 1
       },
       "exportPaths": [
@@ -16758,7 +16811,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 179,
+        "line": 226,
         "column": 1
       },
       "exportPaths": [
@@ -16780,7 +16833,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 86,
+        "line": 130,
         "column": 1
       },
       "exportPaths": [
@@ -16916,19 +16969,14 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 218,
+        "line": 265,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
-        "AuthFlowConfig",
-        "AuthOAuthConfig",
-        "AuthProfileSpec",
-        "AuthScope",
-        "AuthSignInSpec",
-        "AuthSignUpSpec",
+        "InfraAuthSpec",
         "InfraDatabaseSpec",
         "InfraDeploymentSpec",
         "InfraGraphDatabaseSpec",
@@ -16942,7 +16990,7 @@
         {
           "name": "auth",
           "kind": "property",
-          "type": "({ readonly provider: \"supabase\"; } & { readonly scope?: AuthScope; readonly flow?: AuthFlowConfig; readonly signIn?: AuthSignInSpec; readonly signUp?: AuthSignUpSpec; readonly oauth?: AuthOAuthConfig; readonly profile?: AuthProfileSpec; }) | undefined",
+          "type": "InfraAuthSpec | undefined",
           "required": false,
           "description": null
         },
@@ -17016,7 +17064,7 @@
       "modulePath": "src/types/infraAdapters.ts",
       "sourceLocation": {
         "filePath": "src/types/infraAdapters.ts",
-        "line": 50,
+        "line": 52,
         "column": 1
       },
       "exportPaths": [
@@ -17147,7 +17195,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 134,
+        "line": 173,
         "column": 1
       },
       "exportPaths": [
@@ -17193,7 +17241,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 130,
+        "line": 169,
         "column": 1
       },
       "exportPaths": [
@@ -17232,7 +17280,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 182,
+        "line": 229,
         "column": 1
       },
       "exportPaths": [
@@ -17331,7 +17379,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 238,
+        "line": 285,
         "column": 1
       },
       "exportPaths": [
@@ -17379,7 +17427,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 230,
+        "line": 277,
         "column": 1
       },
       "exportPaths": [
@@ -17401,7 +17449,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 236,
+        "line": 283,
         "column": 1
       },
       "exportPaths": [
@@ -17423,7 +17471,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 232,
+        "line": 279,
         "column": 1
       },
       "exportPaths": [
@@ -17455,7 +17503,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 209,
+        "line": 256,
         "column": 1
       },
       "exportPaths": [
@@ -17501,7 +17549,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 202,
+        "line": 249,
         "column": 1
       },
       "exportPaths": [
@@ -17538,7 +17586,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 143,
+        "line": 182,
         "column": 1
       },
       "exportPaths": [
@@ -17586,7 +17634,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 187,
+        "line": 234,
         "column": 1
       },
       "exportPaths": [
@@ -17818,7 +17866,7 @@
       "modulePath": "src/types/infraAdapters.ts",
       "sourceLocation": {
         "filePath": "src/types/infraAdapters.ts",
-        "line": 62,
+        "line": 64,
         "column": 1
       },
       "exportPaths": [
@@ -17870,7 +17918,7 @@
         {
           "name": "adapter",
           "kind": "property",
-          "type": "\"local\" | \"hetzner\" | \"ec2\" | \"minikube\" | \"k3s\" | \"docker-compose\" | \"supabase\" | \"neon\" | \"neo4j\" | \"neptune\" | \"hydradb\" | \"cerbos\" | \"r2\" | \"s3\" | \"supabase-vault\"",
+          "type": "\"local\" | \"hetzner\" | \"ec2\" | \"minikube\" | \"k3s\" | \"docker-compose\" | \"workers\" | \"supabase\" | \"neon\" | \"neo4j\" | \"neptune\" | \"hydradb\" | \"cerbos\" | \"r2\" | \"s3\" | \"supabase-vault\"",
           "required": true,
           "description": null
         },
@@ -17985,7 +18033,7 @@
       "modulePath": "src/types/infraAdapters.ts",
       "sourceLocation": {
         "filePath": "src/types/infraAdapters.ts",
-        "line": 109,
+        "line": 111,
         "column": 1
       },
       "exportPaths": [
@@ -18074,7 +18122,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 64,
+        "line": 65,
         "column": 1
       },
       "exportPaths": [
@@ -18118,7 +18166,7 @@
       "modulePath": "src/types/infraAdapters.ts",
       "sourceLocation": {
         "filePath": "src/types/infraAdapters.ts",
-        "line": 99,
+        "line": 101,
         "column": 1
       },
       "exportPaths": [
@@ -18196,7 +18244,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 81,
+        "line": 105,
         "column": 1
       },
       "exportPaths": [
@@ -18218,7 +18266,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 94,
+        "line": 133,
         "column": 1
       },
       "exportPaths": [
@@ -18278,7 +18326,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 103,
+        "line": 142,
         "column": 1
       },
       "exportPaths": [
@@ -18382,7 +18430,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 175,
+        "line": 222,
         "column": 1
       },
       "exportPaths": [
@@ -18412,7 +18460,289 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 198,
+        "line": 245,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "InfraServerlessAdapter",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/infraAdapters.ts",
+      "sourceLocation": {
+        "filePath": "src/types/infraAdapters.ts",
+        "line": 163,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "InfraAdapterDescriptor",
+        "InfraDestroyRequest",
+        "InfraExecutionContext",
+        "InfraGeneratedArtifact",
+        "InfraPlanAction",
+        "InfraReconcileResult",
+        "InfraResourceStatus",
+        "InfraResult",
+        "InfraServerlessDesiredState"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "descriptor",
+          "kind": "property",
+          "type": "InfraAdapterDescriptor<P>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "destroyAsync",
+          "kind": "method",
+          "type": "(context: InfraExecutionContext, desired: InfraServerlessDesiredState<P>, request: InfraDestroyRequest) => Promise<InfraResult<InfraReconcileResult>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "ensureAsync",
+          "kind": "method",
+          "type": "(context: InfraExecutionContext, desired: InfraServerlessDesiredState<P>) => Promise<InfraResult<InfraReconcileResult>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "generateAsync",
+          "kind": "method",
+          "type": "((context: InfraExecutionContext, desired: InfraServerlessDesiredState<P>) => Promise<InfraResult<readonly InfraGeneratedArtifact[]>>) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "planAsync",
+          "kind": "method",
+          "type": "(context: InfraExecutionContext, desired: InfraServerlessDesiredState<P>) => Promise<InfraResult<readonly InfraPlanAction[]>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "statusAsync",
+          "kind": "method",
+          "type": "(context: InfraExecutionContext, desired: InfraServerlessDesiredState<P>) => Promise<InfraResult<readonly InfraResourceStatus[]>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "validateAsync",
+          "kind": "method",
+          "type": "(context: InfraExecutionContext, desired: InfraServerlessDesiredState<P>) => Promise<InfraResult<null>>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "InfraServerlessArtifact",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/infraAdapters.ts",
+      "sourceLocation": {
+        "filePath": "src/types/infraAdapters.ts",
+        "line": 146,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "assetsDirectory",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "entry",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "InfraServerlessConfigMap",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/infraManifest.ts",
+      "sourceLocation": {
+        "filePath": "src/types/infraManifest.ts",
+        "line": 80,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "InfraControlPlaneCredentialRef"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "workers",
+          "kind": "property",
+          "type": "{ readonly name?: string; readonly accountId?: string; readonly credentials: InfraControlPlaneCredentialRef; readonly compatibilityDate: string; readonly assets: { readonly directory: string; }; readonly apiRoutes: readonly string[]; readonly vars?: Readonly<Record<string, string>>; readonly secrets?: Readonly<Record<string, InfraControlPlaneCredentialRef>>; readonly domain?: string; readonly crons?: readonly string[]; }",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "InfraServerlessDeploymentSpec",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/infraManifest.ts",
+      "sourceLocation": {
+        "filePath": "src/types/infraManifest.ts",
+        "line": 124,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "InfraControlPlaneCredentialRef"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "compute",
+          "kind": "property",
+          "type": "undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "runtime",
+          "kind": "property",
+          "type": "{ readonly provider: \"workers\"; } & { readonly name?: string; readonly accountId?: string; readonly credentials: InfraControlPlaneCredentialRef; readonly compatibilityDate: string; readonly assets: { readonly directory: string; }; readonly apiRoutes: readonly string[]; readonly vars?: Readonly<Record<string, string>>; readonly secrets?: Readonly<Record<string, InfraControlPlaneCredentialRef>>; readonly domain?: string; readonly crons?: readonly string[]; }",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "InfraServerlessDesiredState",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/infraAdapters.ts",
+      "sourceLocation": {
+        "filePath": "src/types/infraAdapters.ts",
+        "line": 153,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "InfraOutput",
+        "InfraServerlessArtifact",
+        "InfraServerlessSelection"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "artifact",
+          "kind": "property",
+          "type": "InfraServerlessArtifact",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "availableOutputs",
+          "kind": "property",
+          "type": "readonly InfraOutput[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "selection",
+          "kind": "property",
+          "type": "InfraServerlessSelection<P>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "InfraServerlessProviderId",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/infraManifest.ts",
+      "sourceLocation": {
+        "filePath": "src/types/infraManifest.ts",
+        "line": 20,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "InfraServerlessSelection",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/infraManifest.ts",
+      "sourceLocation": {
+        "filePath": "src/types/infraManifest.ts",
+        "line": 109,
         "column": 1
       },
       "exportPaths": [
@@ -18434,7 +18764,7 @@
       "modulePath": "src/types/infraAdapters.ts",
       "sourceLocation": {
         "filePath": "src/types/infraAdapters.ts",
-        "line": 144,
+        "line": 196,
         "column": 1
       },
       "exportPaths": [
@@ -20118,7 +20448,7 @@
       "modulePath": "src/infra/isInfraDeploymentSpec.ts",
       "sourceLocation": {
         "filePath": "src/infra/isInfraDeploymentSpec.ts",
-        "line": 16,
+        "line": 18,
         "column": 1
       },
       "exportPaths": [
@@ -38102,7 +38432,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraDeploymentSpec.ts",
-        "line": 16,
+        "line": 18,
         "column": 1
       }
     },
@@ -38113,7 +38443,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraDeploymentSpec.ts",
-        "line": 28,
+        "line": 32,
         "column": 1
       }
     },
@@ -38124,7 +38454,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraDeploymentSpec.ts",
-        "line": 55,
+        "line": 59,
         "column": 1
       }
     },
@@ -38135,7 +38465,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraDeploymentSpec.ts",
-        "line": 92,
+        "line": 96,
         "column": 1
       }
     },
@@ -38146,7 +38476,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraDeploymentSpec.ts",
-        "line": 97,
+        "line": 101,
         "column": 1
       }
     },
@@ -38157,7 +38487,51 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraDeploymentSpec.ts",
-        "line": 107,
+        "line": 111,
+        "column": 1
+      }
+    },
+    {
+      "name": "isServerlessDeployment",
+      "description": "Serverless deployments are compute-free; the Workers selection is closed and credential-free.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/infra/isInfraDeploymentSpec.ts",
+        "line": 144,
+        "column": 1
+      }
+    },
+    {
+      "name": "isWorkers",
+      "description": "Validate Cloudflare Workers hosting intent; names and bindings never carry secret values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/infra/isInfraDeploymentSpec.ts",
+        "line": 155,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRelativePath",
+      "description": "Project-relative paths cannot be absolute or traverse outside the project.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/infra/isInfraDeploymentSpec.ts",
+        "line": 178,
+        "column": 1
+      }
+    },
+    {
+      "name": "isBindingRecord",
+      "description": "Binding names are environment-variable style identifiers.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/infra/isInfraDeploymentSpec.ts",
+        "line": 183,
         "column": 1
       }
     },
@@ -38179,7 +38553,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 33,
+        "line": 34,
         "column": 1
       }
     },
@@ -38190,7 +38564,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 71,
+        "line": 72,
         "column": 1
       }
     },
@@ -38201,7 +38575,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 91,
+        "line": 92,
         "column": 1
       }
     },
@@ -38212,7 +38586,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 115,
+        "line": 116,
         "column": 1
       }
     },
@@ -38223,7 +38597,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 140,
+        "line": 141,
         "column": 1
       }
     },
@@ -38234,7 +38608,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 151,
+        "line": 152,
         "column": 1
       }
     },
@@ -38245,7 +38619,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 160,
+        "line": 161,
         "column": 1
       }
     },
@@ -38256,7 +38630,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 174,
+        "line": 175,
         "column": 1
       }
     },
@@ -38267,7 +38641,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 185,
+        "line": 186,
         "column": 1
       }
     },
@@ -38278,7 +38652,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 197,
+        "line": 198,
         "column": 1
       }
     },
@@ -38289,7 +38663,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 227,
+        "line": 228,
         "column": 1
       }
     },
@@ -38300,7 +38674,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 237,
+        "line": 238,
         "column": 1
       }
     },
@@ -38311,7 +38685,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 247,
+        "line": 248,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasNeonAuthDatabase",
+      "description": "Neon Auth is provisioned on the selected Neon project, so it requires the Neon database.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/infra/isInfraEnvironmentSpec.ts",
+        "line": 273,
         "column": 1
       }
     },
@@ -42572,14 +42957,20 @@
       },
       {
         "fromSymbol": "isInfraDeploymentSpec",
-        "toSymbol": "isInfraShape",
-        "callExpression": "isInfraShape",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
         "sourcePath": "src/infra/isInfraDeploymentSpec.ts"
       },
       {
         "fromSymbol": "isInfraDeploymentSpec",
-        "toSymbol": "isRecord",
-        "callExpression": "isRecord",
+        "toSymbol": "isServerlessDeployment",
+        "callExpression": "isServerlessDeployment",
+        "sourcePath": "src/infra/isInfraDeploymentSpec.ts"
+      },
+      {
+        "fromSymbol": "isInfraDeploymentSpec",
+        "toSymbol": "isInfraShape",
+        "callExpression": "isInfraShape",
         "sourcePath": "src/infra/isInfraDeploymentSpec.ts"
       },
       {
@@ -42679,6 +43070,60 @@
         "sourcePath": "src/infra/isInfraDeploymentSpec.ts"
       },
       {
+        "fromSymbol": "isServerlessDeployment",
+        "toSymbol": "isInfraShape",
+        "callExpression": "isInfraShape",
+        "sourcePath": "src/infra/isInfraDeploymentSpec.ts"
+      },
+      {
+        "fromSymbol": "isWorkers",
+        "toSymbol": "isInfraShape",
+        "callExpression": "isInfraShape",
+        "sourcePath": "src/infra/isInfraDeploymentSpec.ts"
+      },
+      {
+        "fromSymbol": "assets",
+        "toSymbol": "isInfraShape",
+        "callExpression": "isInfraShape",
+        "sourcePath": "src/infra/isInfraDeploymentSpec.ts"
+      },
+      {
+        "fromSymbol": "vars",
+        "toSymbol": "isBindingRecord",
+        "callExpression": "isBindingRecord",
+        "sourcePath": "src/infra/isInfraDeploymentSpec.ts"
+      },
+      {
+        "fromSymbol": "secrets",
+        "toSymbol": "isBindingRecord",
+        "callExpression": "isBindingRecord",
+        "sourcePath": "src/infra/isInfraDeploymentSpec.ts"
+      },
+      {
+        "fromSymbol": "crons",
+        "toSymbol": "strings",
+        "callExpression": "infraFields.strings",
+        "sourcePath": "src/infra/isInfraDeploymentSpec.ts"
+      },
+      {
+        "fromSymbol": "isRelativePath",
+        "toSymbol": "isNonEmptyString",
+        "callExpression": "isNonEmptyString",
+        "sourcePath": "src/infra/isInfraDeploymentSpec.ts"
+      },
+      {
+        "fromSymbol": "isBindingRecord",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/infra/isInfraDeploymentSpec.ts"
+      },
+      {
+        "fromSymbol": "src/infra/isInfraDeploymentSpec.ts",
+        "toSymbol": "isEntry",
+        "callExpression": "isEntry",
+        "sourcePath": "src/infra/isInfraDeploymentSpec.ts"
+      },
+      {
         "fromSymbol": "isInfraEnvironmentSpec",
         "toSymbol": "isEnvironmentShape",
         "callExpression": "isEnvironmentShape",
@@ -42688,6 +43133,12 @@
         "fromSymbol": "isInfraEnvironmentSpec",
         "toSymbol": "hasServiceDependencies",
         "callExpression": "hasServiceDependencies",
+        "sourcePath": "src/infra/isInfraEnvironmentSpec.ts"
+      },
+      {
+        "fromSymbol": "isInfraEnvironmentSpec",
+        "toSymbol": "hasNeonAuthDatabase",
+        "callExpression": "hasNeonAuthDatabase",
         "sourcePath": "src/infra/isInfraEnvironmentSpec.ts"
       },
       {
@@ -45697,6 +46148,76 @@
         "sourcePath": "src/types/infraAdapters.ts"
       },
       {
+        "fromSymbol": "InfraServerlessDesiredState",
+        "toType": "InfraOutput",
+        "sourcePath": "src/types/infraAdapters.ts"
+      },
+      {
+        "fromSymbol": "InfraServerlessDesiredState",
+        "toType": "InfraServerlessArtifact",
+        "sourcePath": "src/types/infraAdapters.ts"
+      },
+      {
+        "fromSymbol": "InfraServerlessDesiredState",
+        "toType": "InfraServerlessSelection",
+        "sourcePath": "src/types/infraAdapters.ts"
+      },
+      {
+        "fromSymbol": "InfraServerlessDesiredState",
+        "toType": "P",
+        "sourcePath": "src/types/infraAdapters.ts"
+      },
+      {
+        "fromSymbol": "InfraServerlessAdapter",
+        "toType": "InfraAdapterDescriptor",
+        "sourcePath": "src/types/infraAdapters.ts"
+      },
+      {
+        "fromSymbol": "InfraServerlessAdapter",
+        "toType": "InfraDestroyRequest",
+        "sourcePath": "src/types/infraAdapters.ts"
+      },
+      {
+        "fromSymbol": "InfraServerlessAdapter",
+        "toType": "InfraExecutionContext",
+        "sourcePath": "src/types/infraAdapters.ts"
+      },
+      {
+        "fromSymbol": "InfraServerlessAdapter",
+        "toType": "InfraGeneratedArtifact",
+        "sourcePath": "src/types/infraAdapters.ts"
+      },
+      {
+        "fromSymbol": "InfraServerlessAdapter",
+        "toType": "InfraPlanAction",
+        "sourcePath": "src/types/infraAdapters.ts"
+      },
+      {
+        "fromSymbol": "InfraServerlessAdapter",
+        "toType": "InfraReconcileResult",
+        "sourcePath": "src/types/infraAdapters.ts"
+      },
+      {
+        "fromSymbol": "InfraServerlessAdapter",
+        "toType": "InfraResourceStatus",
+        "sourcePath": "src/types/infraAdapters.ts"
+      },
+      {
+        "fromSymbol": "InfraServerlessAdapter",
+        "toType": "InfraResult",
+        "sourcePath": "src/types/infraAdapters.ts"
+      },
+      {
+        "fromSymbol": "InfraServerlessAdapter",
+        "toType": "InfraServerlessDesiredState",
+        "sourcePath": "src/types/infraAdapters.ts"
+      },
+      {
+        "fromSymbol": "InfraServerlessAdapter",
+        "toType": "P",
+        "sourcePath": "src/types/infraAdapters.ts"
+      },
+      {
         "fromSymbol": "InfraServiceAdapter",
         "toType": "InfraAdapterDescriptor",
         "sourcePath": "src/types/infraAdapters.ts"
@@ -45822,6 +46343,26 @@
         "sourcePath": "src/types/infraManifest.ts"
       },
       {
+        "fromSymbol": "InfraServerlessConfigMap",
+        "toType": "InfraControlPlaneCredentialRef",
+        "sourcePath": "src/types/infraManifest.ts"
+      },
+      {
+        "fromSymbol": "InfraServerlessConfigMap",
+        "toType": "Readonly",
+        "sourcePath": "src/types/infraManifest.ts"
+      },
+      {
+        "fromSymbol": "InfraServerlessDeploymentSpec",
+        "toType": "InfraControlPlaneCredentialRef",
+        "sourcePath": "src/types/infraManifest.ts"
+      },
+      {
+        "fromSymbol": "InfraServerlessDeploymentSpec",
+        "toType": "Readonly",
+        "sourcePath": "src/types/infraManifest.ts"
+      },
+      {
         "fromSymbol": "InfraS3PersistenceTarget",
         "toType": "InfraControlPlaneCredentialRef",
         "sourcePath": "src/types/infraManifest.ts"
@@ -45923,32 +46464,7 @@
       },
       {
         "fromSymbol": "InfraEnvironmentSpec",
-        "toType": "AuthFlowConfig",
-        "sourcePath": "src/types/infraManifest.ts"
-      },
-      {
-        "fromSymbol": "InfraEnvironmentSpec",
-        "toType": "AuthOAuthConfig",
-        "sourcePath": "src/types/infraManifest.ts"
-      },
-      {
-        "fromSymbol": "InfraEnvironmentSpec",
-        "toType": "AuthProfileSpec",
-        "sourcePath": "src/types/infraManifest.ts"
-      },
-      {
-        "fromSymbol": "InfraEnvironmentSpec",
-        "toType": "AuthScope",
-        "sourcePath": "src/types/infraManifest.ts"
-      },
-      {
-        "fromSymbol": "InfraEnvironmentSpec",
-        "toType": "AuthSignInSpec",
-        "sourcePath": "src/types/infraManifest.ts"
-      },
-      {
-        "fromSymbol": "InfraEnvironmentSpec",
-        "toType": "AuthSignUpSpec",
+        "toType": "InfraAuthSpec",
         "sourcePath": "src/types/infraManifest.ts"
       },
       {
