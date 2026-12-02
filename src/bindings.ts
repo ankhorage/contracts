@@ -22,6 +22,12 @@ export interface BindingCapabilityReference {
   readonly result?: string;
 }
 
+/** A portable read of a state entry whose path is resolved from the current binding context. */
+export interface BindingStateExpression {
+  readonly kind: 'state';
+  readonly path: BindingExpression;
+}
+
 /** A portable request to invoke a capability and optionally retain its result in a local slot. */
 export interface BindingInvocation {
   readonly capability: Capability['id'];
@@ -32,6 +38,7 @@ export interface BindingInvocation {
 /** A recursive, serializable value expression used by bindings and invocation inputs. */
 export type BindingExpression =
   | BindingCapabilityReference
+  | BindingStateExpression
   | { readonly kind: 'array'; readonly items: readonly BindingExpression[] }
   | {
       readonly kind: 'fallback';
