@@ -79,7 +79,7 @@ function isBindingCapabilityReference(value: unknown): value is Record<string, u
   );
 }
 
-/*** Validate array, fallback, literal, lookup, object and transform expression forms. */
+/*** Validate array, fallback, literal, lookup, object, state and transform expression forms. */
 function isBindingExpressionNode(value: unknown): boolean {
   if (!isRecord(value)) return false;
 
@@ -89,8 +89,14 @@ function isBindingExpressionNode(value: unknown): boolean {
     isBindingLiteralExpression,
     isBindingLookupExpression,
     isBindingObjectExpression,
+    isBindingStateExpression,
     isBindingTransformExpression,
   ].some((isExpression) => isExpression(value));
+}
+
+/*** Validate a state read whose path is resolved from the same recursive expression vocabulary. */
+function isBindingStateExpression(value: Record<string, unknown>): boolean {
+  return value.kind === 'state' && isBindingExpression(value.path);
 }
 
 /*** Validate an ordered sequence of recursively resolved binding expressions. */

@@ -75,6 +75,26 @@ describe('capability binding contracts', () => {
     expect(expression.kind).toBe('object');
   });
 
+  it('reads a state entry through a repeat-item path expression', () => {
+    const expression: BindingExpression = {
+      kind: 'state',
+      path: {
+        kind: 'array',
+        items: [
+          { kind: 'literal', value: 'repositoryBranches' },
+          { capability: 'runtime.repeat.item', path: 'id' },
+        ],
+      },
+    };
+
+    assertSerializable(expression);
+    expect(
+      isComponentDataBindingRegistry({
+        branch: { componentId: 'branch', props: { value: { value: expression } } },
+      }),
+    ).toBe(true);
+  });
+
   it('uses recursive expressions for transforms, conditions and fallbacks', () => {
     const bindings: ComponentDataBindingRegistry = {
       submit: {
@@ -193,6 +213,17 @@ describe('capability binding contracts', () => {
               },
             },
           },
+        },
+      }),
+    ).toBe(false);
+  });
+
+  it('rejects a state read without a recursive path expression', () => {
+    expect(
+      isComponentDataBindingRegistry({
+        branch: {
+          componentId: 'branch',
+          props: { value: { value: { kind: 'state', path: 'repositoryBranches' } } },
         },
       }),
     ).toBe(false);

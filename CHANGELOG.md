@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 27.1.0
+
+### Minor Changes
+
+- 7856533: Add a portable expression for reading state through a dynamically resolved path.
+
 ## 27.0.1
 
 ### Patch Changes
