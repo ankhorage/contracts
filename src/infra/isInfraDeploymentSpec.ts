@@ -6,6 +6,8 @@ import type {
   InfraComputeSelection,
   InfraDeploymentSpec,
   InfraRuntimeSelection,
+  InfraServerlessDeploymentSpec,
+  InfraServerlessSelection,
 } from '../types/infraManifest.js';
 import type { InfraShape } from '../types/infraValidation.js';
 import { infraFields } from './infraFields.js';
@@ -14,6 +16,8 @@ import { isInfraShape } from './isInfraShape.js';
 
 /*** Validate provider-specific config and the exact same compatibility map used by TypeScript. */
 export function isInfraDeploymentSpec(value: unknown): value is InfraDeploymentSpec {
+  if (isRecord(value) && isRecord(value.runtime) && value.runtime.provider === 'workers')
+    return isServerlessDeployment(value);
   if (!isInfraShape(value, { compute: isCompute, runtime: isRuntime }) || !isRecord(value))
     return false;
   if (!isRecord(value.compute) || !isRecord(value.runtime)) return false;
@@ -134,4 +138,53 @@ function isRuntime(value: unknown): boolean {
     default:
       return false;
   }
+}
+
+/*** Serverless deployments are compute-free; the Workers selection is closed and credential-free. */
+function isServerlessDeployment(value: Readonly<Record<string, unknown>>): boolean {
+  return (
+    value.compute === undefined &&
+    isInfraShape(value, {
+      compute: (compute) => compute === undefined,
+      runtime: isWorkers,
+    } satisfies InfraShape<InfraServerlessDeploymentSpec>)
+  );
+}
+
+/*** Validate Cloudflare Workers hosting intent; names and bindings never carry secret values. */
+function isWorkers(value: unknown): boolean {
+  return isInfraShape(value, {
+    provider: (provider) => provider === 'workers',
+    name: infraFields.optionalText,
+    accountId: infraFields.optionalText,
+    credentials: isInfraCredentialRef,
+    compatibilityDate: (date) => typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date),
+    assets: (assets) => isInfraShape(assets, { directory: isRelativePath }),
+    apiRoutes: (routes) =>
+      Array.isArray(routes) &&
+      routes.length > 0 &&
+      routes.every((route) => typeof route === 'string' && route.startsWith('/')),
+    vars: (vars) =>
+      vars === undefined || isBindingRecord(vars, (entry) => typeof entry === 'string'),
+    secrets: (secrets) => secrets === undefined || isBindingRecord(secrets, isInfraCredentialRef),
+    domain: infraFields.optionalText,
+    crons: (crons) =>
+      crons === undefined ||
+      (Array.isArray(crons) && infraFields.strings(crons) && crons.length > 0),
+  } satisfies InfraShape<InfraServerlessSelection>);
+}
+
+/*** Project-relative paths cannot be absolute or traverse outside the project. */
+function isRelativePath(value: unknown): boolean {
+  return isNonEmptyString(value) && !value.startsWith('/') && !value.split('/').includes('..');
+}
+
+/*** Binding names are environment-variable style identifiers. */
+function isBindingRecord(value: unknown, isEntry: (entry: unknown) => boolean): boolean {
+  return (
+    isRecord(value) &&
+    Object.entries(value).every(
+      ([name, entry]) => /^[A-Za-z_][A-Za-z0-9_]*$/.test(name) && isEntry(entry),
+    )
+  );
 }

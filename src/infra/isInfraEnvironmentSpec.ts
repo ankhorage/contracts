@@ -24,6 +24,7 @@ export function isInfraEnvironmentSpec(value: unknown): value is InfraEnvironmen
   return (
     isEnvironmentShape(value) &&
     hasServiceDependencies(value) &&
+    hasNeonAuthDatabase(value) &&
     hasNetworkingRelationships(value) &&
     hasUniquePublishedPorts(value)
   );
@@ -266,4 +267,9 @@ function hasServiceDependencies(value: InfraEnvironmentSpec): boolean {
   return Object.values(INFRA_ADAPTER_CATALOG)
     .filter((entry) => selections.some((selection) => selection?.provider === entry.id))
     .every((entry) => entry.dependencies.every((dependency) => capabilities.has(dependency)));
+}
+
+/*** Neon Auth is provisioned on the selected Neon project, so it requires the Neon database. */
+function hasNeonAuthDatabase(value: InfraEnvironmentSpec): boolean {
+  return value.auth?.provider !== 'neon' || value.database?.provider === 'neon';
 }

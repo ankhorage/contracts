@@ -143,7 +143,7 @@ it('keeps Neon database resources and its control-plane credential reference in 
     package: '@ankhorage/infra-neon',
     kind: 'service',
     configVersion: 1,
-    capabilities: ['database'],
+    capabilities: ['database', 'auth'],
     targets: [],
     dependencies: [],
   };

@@ -10,7 +10,7 @@ export function validateInfraAdapterSelection(
   installed: readonly unknown[],
 ): InfraResult<readonly InfraAdapterDescriptor[]> {
   const ids = new Set([
-    environment.deployment.compute.provider,
+    environment.deployment.compute?.provider,
     environment.deployment.runtime.provider,
     environment.database?.provider,
     environment.graphDatabase?.provider,

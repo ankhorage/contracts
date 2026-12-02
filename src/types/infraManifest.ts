@@ -17,6 +17,7 @@ export type InfraProviderFor<C extends InfraCapability> = {
 }[InfraAdapterId];
 export type InfraComputeProviderId = InfraProviderFor<'compute'>;
 export type InfraRuntimeProviderId = keyof typeof INFRA_RUNTIME_COMPATIBILITY;
+export type InfraServerlessProviderId = InfraProviderFor<'serverless'>;
 
 /** Non-secret provider configuration; credentials are resolved only at the execution boundary. */
 export interface InfraComputeConfigMap {
@@ -75,6 +76,29 @@ export interface InfraRuntimeConfigMap {
   readonly 'docker-compose': { readonly projectName?: string };
 }
 
+/** Non-secret serverless hosting configuration; control-plane values are references only. */
+export interface InfraServerlessConfigMap {
+  readonly workers: {
+    /** Cloudflare Worker script name; defaults to the project and environment identity. */
+    readonly name?: string;
+    readonly accountId?: string;
+    readonly credentials: InfraControlPlaneCredentialRef;
+    /** Cloudflare compatibility date (YYYY-MM-DD) pinned for deterministic deployments. */
+    readonly compatibilityDate: string;
+    /** Static Assets directory uploaded beside the Worker, relative to the project root. */
+    readonly assets: { readonly directory: string };
+    /** Path patterns that always run the Worker first so API calls never fall through to HTML. */
+    readonly apiRoutes: readonly string[];
+    /** Non-secret plain-text bindings. */
+    readonly vars?: Readonly<Record<string, string>>;
+    /** Worker secret binding name to the control-plane credential whose value is bound at deploy. */
+    readonly secrets?: Readonly<Record<string, InfraControlPlaneCredentialRef>>;
+    readonly domain?: string;
+    /** Declared Cron Trigger expressions. */
+    readonly crons?: readonly string[];
+  };
+}
+
 export type InfraComputeSelection<P extends InfraComputeProviderId = InfraComputeProviderId> = {
   [K in P]: { readonly provider: K } & InfraComputeConfigMap[K];
 }[P];
@@ -82,13 +106,28 @@ export type InfraRuntimeSelection<P extends InfraRuntimeProviderId = InfraRuntim
   [K in P]: { readonly provider: K } & InfraRuntimeConfigMap[K];
 }[P];
 
-/** A discriminated union derived from the runtime catalog, never a Cartesian product. */
-export type InfraDeploymentSpec = {
+export type InfraServerlessSelection<
+  P extends InfraServerlessProviderId = InfraServerlessProviderId,
+> = {
+  [K in P]: { readonly provider: K } & InfraServerlessConfigMap[K];
+}[P];
+
+/** Compute-bound runtimes pair with a compute provider; serverless runtimes own their hosting. */
+export type InfraComputeDeploymentSpec = {
   [R in InfraRuntimeProviderId]: {
     readonly compute: InfraComputeSelection<(typeof INFRA_RUNTIME_COMPATIBILITY)[R][number]>;
     readonly runtime: InfraRuntimeSelection<R>;
   };
 }[InfraRuntimeProviderId];
+
+/** Compute-free deployment owned entirely by one serverless provider. */
+export interface InfraServerlessDeploymentSpec {
+  readonly compute?: undefined;
+  readonly runtime: InfraServerlessSelection;
+}
+
+/** A discriminated union derived from the runtime catalog, never a Cartesian product. */
+export type InfraDeploymentSpec = InfraComputeDeploymentSpec | InfraServerlessDeploymentSpec;
 
 /** Portable S3-compatible persistence target; privileged values stay behind one credential ref. */
 export interface InfraS3PersistenceTarget {
@@ -157,6 +196,14 @@ export interface InfraObjectStorageConfigMap {
   };
 }
 export interface InfraAuthConfigMap {
+  readonly neon: {
+    readonly scope?: AuthScope;
+    readonly flow?: AuthFlowConfig;
+    readonly signIn?: AuthSignInSpec;
+    readonly signUp?: AuthSignUpSpec;
+    readonly oauth?: AuthOAuthConfig;
+    readonly profile?: AuthProfileSpec;
+  };
   readonly supabase: {
     readonly scope?: AuthScope;
     readonly flow?: AuthFlowConfig;
