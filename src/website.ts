@@ -87,12 +87,19 @@ export interface WebsiteObservedNode {
 export interface WebsiteDomNode {
   readonly tagName: string;
   readonly childIndex: number;
+  /** Zero-based position in the parent's complete DOM childNodes sequence, if observed. */
+  readonly domChildIndex?: number;
   readonly attributes: Readonly<Record<string, string>>;
 }
 
-/*** A text run retained separately from its DOM node so inline styled spans are not lost. */
+/*** A text run retained separately from its DOM node so inline styled spans are not lost.
+ * When DOM child positions are observed, retain separate direct text nodes and their whitespace.
+ * Omitted positions mean mixed-content ordering is unavailable; offsets alone do not establish it.
+ */
 export interface WebsiteTextRun {
   readonly sourceRef: string;
+  /** Zero-based position of the direct text node in the owning element's complete childNodes sequence. */
+  readonly domChildIndex?: number;
   readonly text: string;
   readonly start: number;
   readonly end: number;
