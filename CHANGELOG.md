@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 28.1.0
+
+### Minor Changes
+
+- ab3d921: Preserve mixed DOM child ordering with optional positions for elements and direct text runs.
+
 ## 28.0.0
 
 ### Major Changes

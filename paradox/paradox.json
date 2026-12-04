@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v28.0.0",
+      "value": "v28.1.0",
       "color": "cb3837"
     },
     {
@@ -34307,7 +34307,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 157,
+        "line": 164,
         "column": 1
       },
       "exportPaths": [
@@ -34362,7 +34362,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 172,
+        "line": 179,
         "column": 1
       },
       "exportPaths": [
@@ -34401,7 +34401,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 165,
+        "line": 172,
         "column": 1
       },
       "exportPaths": [
@@ -34447,7 +34447,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 277,
+        "line": 284,
         "column": 1
       },
       "exportPaths": [
@@ -34505,7 +34505,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 145,
+        "line": 152,
         "column": 1
       },
       "exportPaths": [
@@ -34544,7 +34544,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 193,
+        "line": 200,
         "column": 1
       },
       "exportPaths": [
@@ -34595,7 +34595,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 262,
+        "line": 269,
         "column": 1
       },
       "exportPaths": [
@@ -34646,7 +34646,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 201,
+        "line": 208,
         "column": 1
       },
       "exportPaths": [
@@ -35070,7 +35070,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 342,
+        "line": 349,
         "column": 1
       },
       "exportPaths": [
@@ -35154,6 +35154,13 @@
           "description": null
         },
         {
+          "name": "domChildIndex",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "tagName",
           "kind": "property",
           "type": "string",
@@ -35174,7 +35181,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 102,
+        "line": 109,
         "column": 1
       },
       "exportPaths": [
@@ -35218,7 +35225,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 109,
+        "line": 116,
         "column": 1
       },
       "exportPaths": [
@@ -35276,7 +35283,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 151,
+        "line": 158,
         "column": 1
       },
       "exportPaths": [
@@ -35364,7 +35371,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 118,
+        "line": 125,
         "column": 1
       },
       "exportPaths": [
@@ -35520,7 +35527,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 270,
+        "line": 277,
         "column": 1
       },
       "exportPaths": [
@@ -35734,7 +35741,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 302,
+        "line": 309,
         "column": 1
       },
       "exportPaths": [
@@ -35795,7 +35802,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 187,
+        "line": 194,
         "column": 1
       },
       "exportPaths": [
@@ -35834,7 +35841,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 178,
+        "line": 185,
         "column": 1
       },
       "exportPaths": [
@@ -35897,7 +35904,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 286,
+        "line": 293,
         "column": 1
       },
       "exportPaths": [
@@ -36005,7 +36012,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 351,
+        "line": 358,
         "column": 1
       },
       "exportPaths": [
@@ -36058,7 +36065,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 311,
+        "line": 318,
         "column": 1
       },
       "exportPaths": [
@@ -36141,7 +36148,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 323,
+        "line": 330,
         "column": 1
       },
       "exportPaths": [
@@ -36187,7 +36194,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 330,
+        "line": 337,
         "column": 1
       },
       "exportPaths": [
@@ -36226,7 +36233,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 132,
+        "line": 139,
         "column": 1
       },
       "exportPaths": [
@@ -36248,7 +36255,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 142,
+        "line": 149,
         "column": 1
       },
       "exportPaths": [
@@ -36757,7 +36764,7 @@
     {
       "name": "WebsiteTextRun",
       "title": null,
-      "description": "A text run retained separately from its DOM node so inline styled spans are not lost.",
+      "description": "A text run retained separately from its DOM node so inline styled spans are not lost.\nWhen DOM child positions are observed, retain separate direct text nodes and their whitespace.\nOmitted positions mean mixed-content ordering is unavailable; offsets alone do not establish it.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -36765,7 +36772,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 94,
+        "line": 99,
         "column": 1
       },
       "exportPaths": [
@@ -36774,6 +36781,13 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [
+        {
+          "name": "domChildIndex",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "end",
           "kind": "property",
@@ -36816,7 +36830,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 336,
+        "line": 343,
         "column": 1
       },
       "exportPaths": [
