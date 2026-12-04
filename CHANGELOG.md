@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 28.1.1
+
+### Patch Changes
+
+- a4f72c4: Update dependencies: `@ankhorage/color-theory`.
+
 ## 28.1.0
 
 ### Minor Changes
