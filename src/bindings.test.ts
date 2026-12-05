@@ -134,6 +134,31 @@ describe('capability binding contracts', () => {
     expect(isComponentDataBindingRegistry(bindings)).toBe(true);
   });
 
+  it('uses a serializable conditional array filter without provider parameters', () => {
+    const expression: BindingExpression = {
+      kind: 'filter',
+      source: { capability: 'api.companies.getByUid', result: 'company' },
+      rules: [
+        {
+          path: 'canton',
+          value: { capability: 'state.search', path: 'canton' },
+          when: {
+            source: { capability: 'state.search', path: 'canton' },
+            operator: 'neq',
+            value: { kind: 'literal', value: '' },
+          },
+        },
+      ],
+    };
+
+    assertSerializable(expression);
+    expect(
+      isComponentDataBindingRegistry({
+        table: { componentId: 'table', props: { rows: { value: expression } } },
+      }),
+    ).toBe(true);
+  });
+
   it('uses a serializable closed lookup expression with a fallback', () => {
     const expression: BindingExpression = {
       kind: 'lookup',
