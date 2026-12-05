@@ -1,4 +1,5 @@
 import type { ValueMap } from './collections.js';
+import type { MediaAssetReference } from './media.js';
 import type { IconSpec, ManifestValue } from './types.js';
 
 export { isAppNavigatorManifest } from './appManifest/navigator.js';
@@ -124,22 +125,59 @@ export interface ResponsiveTabsPresentation {
   expanded: FixedHeadlessTabsPresentation;
 }
 
+/** Serializable reference to a semantic color role resolved by the active application theme. */
+export interface NavigationThemeRoleReference {
+  themeRole: string;
+}
+
+/** Theme roles used for one interactive navigation item. */
+export interface NavigationInteractionAppearance {
+  selected: NavigationThemeRoleReference;
+  hover: NavigationThemeRoleReference;
+  pressed: NavigationThemeRoleReference;
+  disabled: NavigationThemeRoleReference;
+  focus: NavigationThemeRoleReference;
+}
+
+/** Portable branding content reserved for the navigation presentation's branding region. */
+export interface NavigationBranding {
+  logo: MediaAssetReference;
+  label?: string;
+}
+
+/**
+ * Semantic theme and branding inputs for a Headless Tabs presentation.
+ *
+ * Renderers resolve all theme roles and place the branding region; this contract carries no
+ * colors, styles, components, or callbacks.
+ */
+export interface HeadlessTabsAppearance {
+  background: NavigationThemeRoleReference;
+  foreground: NavigationThemeRoleReference;
+  divider: NavigationThemeRoleReference;
+  interaction: NavigationInteractionAppearance;
+  branding?: NavigationBranding;
+}
+
 export type HeadlessTabsPresentationConfig =
   | {
       presentation: FixedHeadlessTabsPresentation;
       responsive?: never;
       customPresentationId?: never;
+      appearance?: HeadlessTabsAppearance;
     }
   | {
       presentation: 'responsive';
       responsive: ResponsiveTabsPresentation;
       customPresentationId?: never;
+      appearance?: HeadlessTabsAppearance;
     }
   | {
       presentation: 'custom';
       responsive?: never;
       /** Serializable registered presentation id. */
       customPresentationId: string;
+      appearance?: never;
     };
 
 export type HeadlessTabsConfig = {
