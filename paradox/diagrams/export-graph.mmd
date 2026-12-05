@@ -520,6 +520,10 @@ graph LR
   module_src_types_rules_ts --> export_AvailableRuleEvidence
   export_AvailableRuleEvidence -.-> export_RulesProvenance
   export_AvailableRuleEvidence -.-> export_SerializableValue
+  export_BindingArrayFilterRule["BindingArrayFilterRule"]
+  module_src_bindings_ts --> export_BindingArrayFilterRule
+  export_BindingArrayFilterRule -.-> export_BindingCondition
+  export_BindingArrayFilterRule -.-> export_BindingExpression
   export_BindingCapabilityReference["BindingCapabilityReference"]
   module_src_bindings_ts --> export_BindingCapabilityReference
   export_BindingCondition["BindingCondition"]

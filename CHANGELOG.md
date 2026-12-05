@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 28.3.0
+
+### Minor Changes
+
+- ff922ed: Add portable conditional array-filter binding expressions.
+
 ## 28.2.0
 
 ### Minor Changes

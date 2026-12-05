@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v28.2.0",
+      "value": "v28.3.0",
       "color": "cb3837"
     },
     {
@@ -428,6 +428,7 @@
         "src/serializable.ts"
       ],
       "exports": [
+        "BindingArrayFilterRule",
         "BindingCapabilityReference",
         "BindingCondition",
         "BindingConditionOperator",
@@ -1133,6 +1134,7 @@
         "AuthUser",
         "AvailableFactEnvelope",
         "AvailableRuleEvidence",
+        "BindingArrayFilterRule",
         "BindingCapabilityReference",
         "BindingCondition",
         "BindingConditionOperator",
@@ -8868,7 +8870,7 @@
       "structuredRows": []
     },
     {
-      "name": "BindingCapabilityReference",
+      "name": "BindingArrayFilterRule",
       "title": null,
       "description": null,
       "isReadme": false,
@@ -8879,6 +8881,53 @@
       "sourceLocation": {
         "filePath": "src/bindings.ts",
         "line": 19,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "BindingCondition",
+        "BindingExpression"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "path",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "value",
+          "kind": "property",
+          "type": "BindingExpression",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "when",
+          "kind": "property",
+          "type": "BindingCondition | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "BindingCapabilityReference",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/bindings.ts",
+      "sourceLocation": {
+        "filePath": "src/bindings.ts",
+        "line": 26,
         "column": 1
       },
       "exportPaths": [
@@ -8922,7 +8971,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 67,
+        "line": 79,
         "column": 1
       },
       "exportPaths": [
@@ -8969,7 +9018,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 64,
+        "line": 76,
         "column": 1
       },
       "exportPaths": [
@@ -9013,7 +9062,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 39,
+        "line": 46,
         "column": 1
       },
       "exportPaths": [
@@ -9035,7 +9084,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 63,
+        "line": 75,
         "column": 1
       },
       "exportPaths": [
@@ -9057,7 +9106,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 62,
+        "line": 74,
         "column": 1
       },
       "exportPaths": [
@@ -9079,7 +9128,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 32,
+        "line": 39,
         "column": 1
       },
       "exportPaths": [
@@ -9125,7 +9174,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 74,
+        "line": 86,
         "column": 1
       },
       "exportPaths": [
@@ -9172,7 +9221,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 80,
+        "line": 92,
         "column": 1
       },
       "exportPaths": [
@@ -9256,7 +9305,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 26,
+        "line": 33,
         "column": 1
       },
       "exportPaths": [
@@ -9483,7 +9532,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 97,
+        "line": 109,
         "column": 1
       },
       "exportPaths": [
@@ -9537,7 +9586,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 104,
+        "line": 116,
         "column": 1
       },
       "exportPaths": [
@@ -14029,7 +14078,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 92,
+        "line": 104,
         "column": 1
       },
       "exportPaths": [
@@ -24595,7 +24644,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 82,
+        "line": 94,
         "column": 1
       },
       "exportPaths": [
@@ -27141,7 +27190,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 90,
+        "line": 102,
         "column": 1
       },
       "exportPaths": [
@@ -37201,7 +37250,7 @@
     },
     {
       "name": "isBindingExpressionNode",
-      "description": "Validate array, fallback, literal, lookup, object, state and transform expression forms.",
+      "description": "Validate array, filter, fallback, literal, lookup, object, state and transform expression forms.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -37217,7 +37266,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 98,
+        "line": 99,
         "column": 1
       }
     },
@@ -37228,7 +37277,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 103,
+        "line": 104,
+        "column": 1
+      }
+    },
+    {
+      "name": "isBindingFilterExpression",
+      "description": "Validate a serializable array source and its conditionally active record equality rules.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/bindings.ts",
+        "line": 111,
+        "column": 1
+      }
+    },
+    {
+      "name": "isBindingArrayFilterRule",
+      "description": "Validate one record path, expected binding value and optional global enablement condition.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/bindings.ts",
+        "line": 121,
         "column": 1
       }
     },
@@ -37239,7 +37310,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 110,
+        "line": 132,
         "column": 1
       }
     },
@@ -37250,7 +37321,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 119,
+        "line": 141,
         "column": 1
       }
     },
@@ -37261,7 +37332,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 124,
+        "line": 146,
         "column": 1
       }
     },
@@ -37272,7 +37343,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 134,
+        "line": 156,
         "column": 1
       }
     },
@@ -37283,7 +37354,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 139,
+        "line": 161,
         "column": 1
       }
     },
@@ -37294,7 +37365,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 148,
+        "line": 170,
         "column": 1
       }
     },
@@ -37305,7 +37376,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 158,
+        "line": 180,
         "column": 1
       }
     },
@@ -37316,7 +37387,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 172,
+        "line": 194,
         "column": 1
       }
     },
@@ -37327,7 +37398,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 182,
+        "line": 204,
         "column": 1
       }
     },
@@ -37338,7 +37409,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 187,
+        "line": 209,
         "column": 1
       }
     },
@@ -37349,7 +37420,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 197,
+        "line": 219,
         "column": 1
       }
     },
@@ -37360,7 +37431,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 208,
+        "line": 230,
         "column": 1
       }
     },
@@ -37371,7 +37442,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 213,
+        "line": 235,
         "column": 1
       }
     },
@@ -41328,6 +41399,30 @@
         "sourcePath": "src/appManifest/bindings.ts"
       },
       {
+        "fromSymbol": "isBindingFilterExpression",
+        "toSymbol": "isBindingExpression",
+        "callExpression": "isBindingExpression",
+        "sourcePath": "src/appManifest/bindings.ts"
+      },
+      {
+        "fromSymbol": "isBindingArrayFilterRule",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/appManifest/bindings.ts"
+      },
+      {
+        "fromSymbol": "isBindingArrayFilterRule",
+        "toSymbol": "isBindingExpression",
+        "callExpression": "isBindingExpression",
+        "sourcePath": "src/appManifest/bindings.ts"
+      },
+      {
+        "fromSymbol": "isBindingArrayFilterRule",
+        "toSymbol": "isBindingCondition",
+        "callExpression": "isBindingCondition",
+        "sourcePath": "src/appManifest/bindings.ts"
+      },
+      {
         "fromSymbol": "isBindingFallbackExpression",
         "toSymbol": "isBindingExpression",
         "callExpression": "isBindingExpression",
@@ -44696,6 +44791,16 @@
       {
         "fromSymbol": "BindingLookupCase",
         "toType": "BindingLookupKey",
+        "sourcePath": "src/bindings.ts"
+      },
+      {
+        "fromSymbol": "BindingArrayFilterRule",
+        "toType": "BindingCondition",
+        "sourcePath": "src/bindings.ts"
+      },
+      {
+        "fromSymbol": "BindingArrayFilterRule",
+        "toType": "BindingExpression",
         "sourcePath": "src/bindings.ts"
       },
       {
