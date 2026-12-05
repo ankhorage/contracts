@@ -1,6 +1,7 @@
 import type {
   CustomNavigatorNode,
   DrawerNavigatorOptions,
+  HeadlessTabsAppearance,
   NavigatorType,
   RouteDefinition,
   StackImplementation,
@@ -12,6 +13,7 @@ import type { NavigatorDependencyRequirement } from './generation.js';
 export interface ResolvedHeadlessTabsPresentation {
   presentation: ResolvedTabsPresentation;
   customPresentationId?: string;
+  appearance?: HeadlessTabsAppearance;
 }
 
 export type ResolvedTabsImplementation = 'headless' | 'javascript' | 'native';
@@ -32,6 +34,7 @@ export interface TabsNavigatorPlan {
   presentation?: ResolvedTabsPresentation;
   presentations?: Readonly<Record<NavigatorResponsiveSize, ResolvedTabsPresentation>>;
   customPresentationId?: string;
+  appearance?: HeadlessTabsAppearance;
   minimizeBehavior?: 'automatic' | 'never' | 'onScrollDown' | 'onScrollUp';
   bottomAccessoryScreenId?: string;
 }

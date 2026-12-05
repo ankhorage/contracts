@@ -14,6 +14,8 @@ test('keeps generation bindings and plan output portable across package boundari
   const bindings: NavigatorGenerationBindings = {
     screens: { home: { module: '@/screens/Home', exportName: 'Home' } },
     guards: {},
+    themeRoleResolver: { module: '@/theme', exportName: 'resolveThemeRole' },
+    brandingMediaResolver: { module: '@/media', exportName: 'resolveBrandingMedia' },
   };
   const file: NavigatorGeneratedFile = {
     path: 'src/app/index.tsx',
