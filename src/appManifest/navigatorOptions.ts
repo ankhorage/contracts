@@ -1,6 +1,7 @@
 import { hasOnlyKeys, isRecord } from '@ankhorage/utility/object';
 import { isOptionalString } from '@ankhorage/utility/string';
 
+import { isMediaAssetReference } from '../media.js';
 import {
   DRAWER_POSITIONS,
   DRAWER_TYPES,
@@ -21,6 +22,7 @@ export function isStackImplementationConfig(value: Record<string, unknown>): boo
       'presentation',
       'responsive',
       'customPresentationId',
+      'appearance',
       'minimizeBehavior',
       'bottomAccessory',
     ])
@@ -180,6 +182,7 @@ function isFullNativeTabsConfig(value: Record<string, unknown>): boolean {
       'presentation',
       'responsive',
       'customPresentationId',
+      'appearance',
     ]) && isNativeTabsFields(value)
   );
 }
@@ -193,6 +196,7 @@ function isJavaScriptTabsConfig(value: Record<string, unknown>): boolean {
       'web',
       'responsive',
       'customPresentationId',
+      'appearance',
       'minimizeBehavior',
       'bottomAccessory',
     ]) &&
@@ -226,7 +230,7 @@ function isNativeTabsFields(value: Record<string, unknown>): boolean {
 function isHeadlessTabsWebConfig(value: unknown): boolean {
   return (
     isRecord(value) &&
-    hasOnlyKeys(value, ['presentation', 'responsive', 'customPresentationId']) &&
+    hasOnlyKeys(value, ['presentation', 'responsive', 'customPresentationId', 'appearance']) &&
     isHeadlessTabsPresentationConfig(value)
   );
 }
@@ -243,6 +247,7 @@ function isHeadlessTabsPresentationConfig(value: Record<string, unknown>): boole
     return false;
   }
   if (!isOptionalString(value.customPresentationId)) return false;
+  if (value.appearance !== undefined && !isHeadlessTabsAppearance(value.appearance)) return false;
   if (contains(FIXED_HEADLESS_TABS_PRESENTATIONS, value.presentation)) {
     return value.responsive === undefined && value.customPresentationId === undefined;
   }
@@ -252,7 +257,59 @@ function isHeadlessTabsPresentationConfig(value: Record<string, unknown>): boole
   return (
     value.responsive === undefined &&
     typeof value.customPresentationId === 'string' &&
-    value.customPresentationId.length > 0
+    value.customPresentationId.length > 0 &&
+    value.appearance === undefined
+  );
+}
+
+/*** Validate semantic theme-role references and optional media-backed navigation branding. */
+function isHeadlessTabsAppearance(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    hasOnlyKeys(value, ['background', 'foreground', 'divider', 'interaction', 'branding']) &&
+    isNavigationThemeRoleReference(value.background) &&
+    isNavigationThemeRoleReference(value.foreground) &&
+    isNavigationThemeRoleReference(value.divider) &&
+    isNavigationInteractionAppearance(value.interaction) &&
+    (value.branding === undefined || isNavigationBranding(value.branding))
+  );
+}
+
+/*** Validate one non-empty semantic theme-role reference without accepting raw colors. */
+function isNavigationThemeRoleReference(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    hasOnlyKeys(value, ['themeRole']) &&
+    typeof value.themeRole === 'string' &&
+    isSemanticThemeRole(value.themeRole)
+  );
+}
+
+/*** Require a namespaced semantic role instead of accepting a literal color value. */
+function isSemanticThemeRole(value: string): boolean {
+  return /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)+$/i.test(value);
+}
+
+/*** Validate theme references for every required interactive navigation state. */
+function isNavigationInteractionAppearance(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    hasOnlyKeys(value, ['selected', 'hover', 'pressed', 'disabled', 'focus']) &&
+    isNavigationThemeRoleReference(value.selected) &&
+    isNavigationThemeRoleReference(value.hover) &&
+    isNavigationThemeRoleReference(value.pressed) &&
+    isNavigationThemeRoleReference(value.disabled) &&
+    isNavigationThemeRoleReference(value.focus)
+  );
+}
+
+/*** Validate optional branding content while delegating logo identity to the canonical media reference. */
+function isNavigationBranding(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    hasOnlyKeys(value, ['logo', 'label']) &&
+    isMediaAssetReference(value.logo) &&
+    isOptionalString(value.label)
   );
 }
 
