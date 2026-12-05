@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 28.4.0
+
+### Minor Changes
+
+- f0a082a: Preserve Headless Tabs appearance through navigator planning and expose theme-role and branding-media generation bindings.
+
 ## 28.3.0
 
 ### Minor Changes

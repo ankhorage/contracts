@@ -1854,7 +1854,7 @@ Source: `src/bindings.ts:6:1`
 
 Kind: `type`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:39:1`
+Source: `src/navigator/planning.ts:42:1`
 
 ### Members
 
@@ -3033,7 +3033,7 @@ Source: `src/bindings.ts:104:1`
 
 Kind: `unknown`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:46:1`
+Source: `src/navigator/planning.ts:49:1`
 
 ## ExternalGraphQlApiDefinition
 
@@ -5591,13 +5591,13 @@ Source: `src/navigator.ts:7:14`
 
 Kind: `unknown`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:56:1`
+Source: `src/navigator/planning.ts:59:1`
 
 ## NavigatorAdapterPlan
 
 Kind: `type`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:68:1`
+Source: `src/navigator/planning.ts:71:1`
 
 ### Members
 
@@ -5614,7 +5614,7 @@ Source: `src/navigator/planning.ts:68:1`
 
 Kind: `unknown`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:78:1`
+Source: `src/navigator/planning.ts:81:1`
 
 ## NavigatorCapabilityDescriptor
 
@@ -5641,7 +5641,7 @@ Source: `src/navigator/catalog.ts:57:1`
 
 Kind: `unknown`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:80:1`
+Source: `src/navigator/planning.ts:83:1`
 
 ## NavigatorCapabilityRequirement
 
@@ -5713,7 +5713,7 @@ Source: `src/navigator.ts:290:1`
 
 Kind: `type`
 Module: `src/navigator/generation.ts`
-Source: `src/navigator/generation.ts:20:1`
+Source: `src/navigator/generation.ts:22:1`
 
 ### Members
 
@@ -5727,7 +5727,7 @@ Source: `src/navigator/generation.ts:20:1`
 
 Kind: `type`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:82:1`
+Source: `src/navigator/planning.ts:85:1`
 
 ### Members
 
@@ -5761,16 +5761,18 @@ Source: `src/navigator/generation.ts:13:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| brandingMediaResolver | property | `NavigatorScreenModule \| undefined` | no |  |
 | guards | property | `Readonly<Record<string, NavigatorScreenModule>>` | yes |  |
 | iconSourceResolver | property | `NavigatorScreenModule \| undefined` | no |  |
 | screens | property | `Readonly<Record<string, NavigatorScreenModule>>` | yes |  |
 | tabPresentations | property | `Readonly<Record<string, NavigatorScreenModule>> \| undefined` | no |  |
+| themeRoleResolver | property | `NavigatorScreenModule \| undefined` | no |  |
 
 ## NavigatorGenerationOptions
 
 Kind: `type`
 Module: `src/navigator/generation.ts`
-Source: `src/navigator/generation.ts:36:1`
+Source: `src/navigator/generation.ts:38:1`
 
 ### Members
 
@@ -5785,7 +5787,7 @@ Source: `src/navigator/generation.ts:36:1`
 
 Kind: `type`
 Module: `src/navigator/generation.ts`
-Source: `src/navigator/generation.ts:26:1`
+Source: `src/navigator/generation.ts:28:1`
 
 ### Members
 
@@ -5814,7 +5816,7 @@ Source: `src/navigator.ts:259:1`
 
 Kind: `type`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:89:1`
+Source: `src/navigator/planning.ts:92:1`
 
 ### Members
 
@@ -5835,7 +5837,7 @@ Source: `src/navigator/planning.ts:89:1`
 
 Kind: `type`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:117:1`
+Source: `src/navigator/planning.ts:120:1`
 
 ### Members
 
@@ -5905,13 +5907,13 @@ Source: `src/navigator/catalog.ts:70:1`
 
 Kind: `unknown`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:126:1`
+Source: `src/navigator/planning.ts:129:1`
 
 ## NavigatorRoutePlan
 
 Kind: `type`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:128:1`
+Source: `src/navigator/planning.ts:131:1`
 
 ### Members
 
@@ -5932,13 +5934,13 @@ Source: `src/navigator/planning.ts:128:1`
 
 Kind: `unknown`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:141:1`
+Source: `src/navigator/planning.ts:144:1`
 
 ## NavigatorScreenModule
 
 Kind: `type`
 Module: `src/navigator/generation.ts`
-Source: `src/navigator/generation.ts:47:1`
+Source: `src/navigator/generation.ts:49:1`
 
 ### Members
 
@@ -5963,7 +5965,7 @@ Source: `src/navigator.ts:189:1`
 
 Kind: `unknown`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:143:1`
+Source: `src/navigator/planning.ts:146:1`
 
 ## NavigatorType
 
@@ -5975,7 +5977,7 @@ Source: `src/navigator.ts:8:1`
 
 Kind: `type`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:145:1`
+Source: `src/navigator/planning.ts:148:1`
 
 ### Members
 
@@ -6552,12 +6554,13 @@ Source: `src/auth.ts:132:1`
 
 Kind: `type`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:12:1`
+Source: `src/navigator/planning.ts:13:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| appearance | property | `HeadlessTabsAppearance \| undefined` | no |  |
 | customPresentationId | property | `string \| undefined` | no |  |
 | presentation | property | `ResolvedTabsPresentation` | yes |  |
 
@@ -6565,13 +6568,13 @@ Source: `src/navigator/planning.ts:12:1`
 
 Kind: `unknown`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:17:1`
+Source: `src/navigator/planning.ts:19:1`
 
 ## ResolvedTabsPresentation
 
 Kind: `unknown`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:19:1`
+Source: `src/navigator/planning.ts:21:1`
 
 ## ResponsiveTabsPresentation
 
@@ -8289,12 +8292,13 @@ Source: `src/navigator.ts:240:1`
 
 Kind: `type`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:27:1`
+Source: `src/navigator/planning.ts:29:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| appearance | property | `HeadlessTabsAppearance \| undefined` | no |  |
 | bottomAccessoryScreenId | property | `string \| undefined` | no |  |
 | customPresentationId | property | `string \| undefined` | no |  |
 | exportName | property | `string` | yes |  |

@@ -1824,6 +1824,7 @@ graph LR
   export_resolveAuthFlow -.-> export_AuthFlowConfig
   export_ResolvedHeadlessTabsPresentation["ResolvedHeadlessTabsPresentation"]
   module_src_navigator_planning_ts --> export_ResolvedHeadlessTabsPresentation
+  export_ResolvedHeadlessTabsPresentation -.-> export_HeadlessTabsAppearance
   export_ResolvedHeadlessTabsPresentation -.-> export_ResolvedTabsPresentation
   export_ResolvedTabsImplementation["ResolvedTabsImplementation"]
   module_src_navigator_planning_ts --> export_ResolvedTabsImplementation
@@ -2266,6 +2267,7 @@ graph LR
   export_TabsNavigatorPlan["TabsNavigatorPlan"]
   module_src_navigator_planning_ts --> export_TabsNavigatorPlan
   export_TabsNavigatorPlan -.-> export_ExpoRouterNavigatorModule
+  export_TabsNavigatorPlan -.-> export_HeadlessTabsAppearance
   export_TabsNavigatorPlan -.-> export_NavigatorApiStability
   export_TabsNavigatorPlan -.-> export_NavigatorResponsiveSize
   export_TabsNavigatorPlan -.-> export_ResolvedTabsImplementation

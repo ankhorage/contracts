@@ -6620,7 +6620,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 39,
+      "line": 42,
       "column": 1
     },
     "exportPaths": [
@@ -10961,7 +10961,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 46,
+      "line": 49,
       "column": 1
     },
     "exportPaths": [
@@ -19732,7 +19732,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 56,
+      "line": 59,
       "column": 1
     },
     "exportPaths": [
@@ -19754,7 +19754,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 68,
+      "line": 71,
       "column": 1
     },
     "exportPaths": [
@@ -19823,7 +19823,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 78,
+      "line": 81,
       "column": 1
     },
     "exportPaths": [
@@ -19945,7 +19945,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 80,
+      "line": 83,
       "column": 1
     },
     "exportPaths": [
@@ -20172,7 +20172,7 @@
     "modulePath": "src/navigator/generation.ts",
     "sourceLocation": {
       "filePath": "src/navigator/generation.ts",
-      "line": 20,
+      "line": 22,
       "column": 1
     },
     "exportPaths": [
@@ -20216,7 +20216,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 82,
+      "line": 85,
       "column": 1
     },
     "exportPaths": [
@@ -20316,6 +20316,13 @@
     "signatures": [],
     "members": [
       {
+        "name": "brandingMediaResolver",
+        "kind": "property",
+        "type": "NavigatorScreenModule | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "guards",
         "kind": "property",
         "type": "Readonly<Record<string, NavigatorScreenModule>>",
@@ -20342,6 +20349,13 @@
         "type": "Readonly<Record<string, NavigatorScreenModule>> | undefined",
         "required": false,
         "description": null
+      },
+      {
+        "name": "themeRoleResolver",
+        "kind": "property",
+        "type": "NavigatorScreenModule | undefined",
+        "required": false,
+        "description": null
       }
     ],
     "structuredRows": []
@@ -20357,7 +20371,7 @@
     "modulePath": "src/navigator/generation.ts",
     "sourceLocation": {
       "filePath": "src/navigator/generation.ts",
-      "line": 36,
+      "line": 38,
       "column": 1
     },
     "exportPaths": [
@@ -20410,7 +20424,7 @@
     "modulePath": "src/navigator/generation.ts",
     "sourceLocation": {
       "filePath": "src/navigator/generation.ts",
-      "line": 26,
+      "line": 28,
       "column": 1
     },
     "exportPaths": [
@@ -20525,7 +20539,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 89,
+      "line": 92,
       "column": 1
     },
     "exportPaths": [
@@ -20626,7 +20640,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 117,
+      "line": 120,
       "column": 1
     },
     "exportPaths": [
@@ -20871,7 +20885,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 126,
+      "line": 129,
       "column": 1
     },
     "exportPaths": [
@@ -20893,7 +20907,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 128,
+      "line": 131,
       "column": 1
     },
     "exportPaths": [
@@ -20990,7 +21004,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 141,
+      "line": 144,
       "column": 1
     },
     "exportPaths": [
@@ -21012,7 +21026,7 @@
     "modulePath": "src/navigator/generation.ts",
     "sourceLocation": {
       "filePath": "src/navigator/generation.ts",
-      "line": 47,
+      "line": 49,
       "column": 1
     },
     "exportPaths": [
@@ -21079,7 +21093,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 143,
+      "line": 146,
       "column": 1
     },
     "exportPaths": [
@@ -21123,7 +21137,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 145,
+      "line": 148,
       "column": 1
     },
     "exportPaths": [
@@ -23149,17 +23163,25 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 12,
+      "line": 13,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
     "relatedSymbols": [
+      "HeadlessTabsAppearance",
       "ResolvedTabsPresentation"
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "appearance",
+        "kind": "property",
+        "type": "HeadlessTabsAppearance | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "customPresentationId",
         "kind": "property",
@@ -23188,7 +23210,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 17,
+      "line": 19,
       "column": 1
     },
     "exportPaths": [
@@ -23210,7 +23232,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 19,
+      "line": 21,
       "column": 1
     },
     "exportPaths": [
@@ -29201,7 +29223,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 27,
+      "line": 29,
       "column": 1
     },
     "exportPaths": [
@@ -29209,6 +29231,7 @@
     ],
     "relatedSymbols": [
       "ExpoRouterNavigatorModule",
+      "HeadlessTabsAppearance",
       "NavigatorApiStability",
       "NavigatorResponsiveSize",
       "ResolvedTabsImplementation",
@@ -29216,6 +29239,13 @@
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "appearance",
+        "kind": "property",
+        "type": "HeadlessTabsAppearance | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "bottomAccessoryScreenId",
         "kind": "property",
