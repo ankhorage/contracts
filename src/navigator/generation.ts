@@ -14,6 +14,8 @@ export interface NavigatorGenerationBindings {
   screens: Readonly<Record<string, NavigatorScreenModule>>;
   guards: Readonly<Record<string, NavigatorScreenModule>>;
   iconSourceResolver?: NavigatorScreenModule;
+  themeRoleResolver?: NavigatorScreenModule;
+  brandingMediaResolver?: NavigatorScreenModule;
   tabPresentations?: Readonly<Record<string, NavigatorScreenModule>>;
 }
 
