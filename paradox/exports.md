@@ -32,7 +32,7 @@ Source: `src/data/refs.ts:15:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:168:1`
+Source: `src/navigator.ts:206:1`
 
 ### Members
 
@@ -787,7 +787,7 @@ Source: `src/types/appManifest.ts:3:1`
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:274:1`
+Source: `src/navigator.ts:312:1`
 
 ## AppRequirements
 
@@ -1896,7 +1896,7 @@ Source: `src/navigator/extensions.ts:3:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:215:1`
+Source: `src/navigator.ts:253:1`
 
 ### Members
 
@@ -2940,19 +2940,19 @@ Source: `src/types/deployStoreListing.ts:117:1`
 
 Kind: `value`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:87:14`
+Source: `src/navigator.ts:88:14`
 
 ## DRAWER_TYPES
 
 Kind: `value`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:90:14`
+Source: `src/navigator.ts:91:14`
 
 ## DrawerNavigatorNode
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:193:1`
+Source: `src/navigator.ts:231:1`
 
 ### Members
 
@@ -2967,7 +2967,7 @@ Source: `src/navigator.ts:193:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:93:1`
+Source: `src/navigator.ts:94:1`
 
 ### Members
 
@@ -2982,13 +2982,13 @@ Source: `src/navigator.ts:93:1`
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:88:1`
+Source: `src/navigator.ts:89:1`
 
 ## DrawerType
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:91:1`
+Source: `src/navigator.ts:92:1`
 
 ## EndpointId
 
@@ -3089,13 +3089,13 @@ Source: `src/secrets.ts:183:1`
 
 Kind: `value`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:100:14`
+Source: `src/navigator.ts:101:14`
 
 ## FixedHeadlessTabsPresentation
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:101:1`
+Source: `src/navigator.ts:102:1`
 
 ## FlowApprovalRequest
 
@@ -3599,31 +3599,47 @@ Source: `src/data/apis.ts:48:1`
 
 Kind: `value`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:103:14`
+Source: `src/navigator.ts:104:14`
+
+## HeadlessTabsAppearance
+
+Kind: `type`
+Module: `src/navigator.ts`
+Source: `src/navigator.ts:154:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| background | property | `NavigationThemeRoleReference` | yes |  |
+| branding | property | `NavigationBranding \| undefined` | no |  |
+| divider | property | `NavigationThemeRoleReference` | yes |  |
+| foreground | property | `NavigationThemeRoleReference` | yes |  |
+| interaction | property | `NavigationInteractionAppearance` | yes |  |
 
 ## HeadlessTabsConfig
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:145:1`
+Source: `src/navigator.ts:183:1`
 
 ## HeadlessTabsPresentation
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:108:1`
+Source: `src/navigator.ts:109:1`
 
 ## HeadlessTabsPresentationConfig
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:127:1`
+Source: `src/navigator.ts:162:1`
 
 ## HeadlessTabsWebConfig
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:149:1`
+Source: `src/navigator.ts:187:1`
 
 ## IconSpec
 
@@ -4986,31 +5002,31 @@ Validate a complete package structural-descriptor document and all resolvable re
 
 Kind: `value`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:43:14`
+Source: `src/navigator.ts:44:14`
 
 ## JAVASCRIPT_TABS_PRESENTATIONS
 
 Kind: `value`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:110:14`
+Source: `src/navigator.ts:111:14`
 
 ## JavaScriptStackPresentation
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:44:1`
+Source: `src/navigator.ts:45:1`
 
 ## JavaScriptStackScreenOptions
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:67:1`
+Source: `src/navigator.ts:68:1`
 
 ## JavaScriptTabsConfig
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:163:1`
+Source: `src/navigator.ts:201:1`
 
 ### Members
 
@@ -5023,7 +5039,7 @@ Source: `src/navigator.ts:163:1`
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:111:1`
+Source: `src/navigator.ts:112:1`
 
 ## KnownAuthOAuthProviderId
 
@@ -5482,13 +5498,13 @@ Source: `src/types.ts:141:1`
 
 Kind: `value`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:113:14`
+Source: `src/navigator.ts:114:14`
 
 ## NativeTabsConfig
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:155:1`
+Source: `src/navigator.ts:193:1`
 
 ### Members
 
@@ -5502,19 +5518,60 @@ Source: `src/navigator.ts:155:1`
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:119:1`
+Source: `src/navigator.ts:120:1`
+
+## NavigationBranding
+
+Kind: `type`
+Module: `src/navigator.ts`
+Source: `src/navigator.ts:143:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| label | property | `string \| undefined` | no |  |
+| logo | property | `MediaAssetReference` | yes |  |
+
+## NavigationInteractionAppearance
+
+Kind: `type`
+Module: `src/navigator.ts`
+Source: `src/navigator.ts:134:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| disabled | property | `NavigationThemeRoleReference` | yes |  |
+| focus | property | `NavigationThemeRoleReference` | yes |  |
+| hover | property | `NavigationThemeRoleReference` | yes |  |
+| pressed | property | `NavigationThemeRoleReference` | yes |  |
+| selected | property | `NavigationThemeRoleReference` | yes |  |
+
+## NavigationThemeRoleReference
+
+Kind: `type`
+Module: `src/navigator.ts`
+Source: `src/navigator.ts:129:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| themeRole | property | `string` | yes |  |
 
 ## NAVIGATOR_PRESETS
 
 Kind: `value`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:9:14`
+Source: `src/navigator.ts:10:14`
 
 ## NAVIGATOR_TYPES
 
 Kind: `value`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:6:14`
+Source: `src/navigator.ts:7:14`
 
 ## NavigatorAdapterId
 
@@ -5629,7 +5686,7 @@ Source: `src/navigator/catalog.ts:76:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:252:1`
+Source: `src/navigator.ts:290:1`
 
 ### Members
 
@@ -5737,7 +5794,7 @@ Source: `src/navigator/catalog.ts:32:1`
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:221:1`
+Source: `src/navigator.ts:259:1`
 
 ## NavigatorNodePlan
 
@@ -5781,7 +5838,7 @@ Source: `src/navigator/planning.ts:117:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:257:1`
+Source: `src/navigator.ts:295:1`
 
 ### Members
 
@@ -5794,7 +5851,7 @@ Source: `src/navigator.ts:257:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:262:1`
+Source: `src/navigator.ts:300:1`
 
 ### Members
 
@@ -5814,7 +5871,7 @@ Source: `src/navigator/catalog.ts:34:1`
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:27:1`
+Source: `src/navigator.ts:28:1`
 
 ## NavigatorPresetDescriptor
 
@@ -5880,7 +5937,7 @@ Source: `src/navigator/generation.ts:47:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:151:1`
+Source: `src/navigator.ts:189:1`
 
 ### Members
 
@@ -5898,7 +5955,7 @@ Source: `src/navigator/planning.ts:143:1`
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:7:1`
+Source: `src/navigator.ts:8:1`
 
 ## NavigatorValidationContext
 
@@ -6506,7 +6563,7 @@ Source: `src/navigator/planning.ts:19:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:121:1`
+Source: `src/navigator.ts:122:1`
 
 ### Members
 
@@ -6520,7 +6577,7 @@ Source: `src/navigator.ts:121:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:229:1`
+Source: `src/navigator.ts:267:1`
 
 ### Members
 
@@ -7086,7 +7143,7 @@ Source: `src/auth.ts:217:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:185:1`
+Source: `src/navigator.ts:223:1`
 
 ### Members
 
@@ -7135,7 +7192,7 @@ Source: `src/types.ts:217:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:204:1`
+Source: `src/navigator.ts:242:1`
 
 ### Members
 
@@ -7152,19 +7209,19 @@ Source: `src/navigator.ts:204:1`
 
 Kind: `value`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:29:14`
+Source: `src/navigator.ts:30:14`
 
 ## STACK_PRESENTATIONS
 
 Kind: `value`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:32:14`
+Source: `src/navigator.ts:33:14`
 
 ## StackHeaderOptions
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:46:1`
+Source: `src/navigator.ts:47:1`
 
 ### Members
 
@@ -7179,31 +7236,31 @@ Source: `src/navigator.ts:46:1`
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:30:1`
+Source: `src/navigator.ts:31:1`
 
 ## StackImplementationConfig
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:71:1`
+Source: `src/navigator.ts:72:1`
 
 ## StackNavigatorNode
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:189:1`
+Source: `src/navigator.ts:227:1`
 
 ## StackPresentation
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:41:1`
+Source: `src/navigator.ts:42:1`
 
 ## StackScreenOptions
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:53:1`
+Source: `src/navigator.ts:54:1`
 
 ## START_OAUTH_AUTHORIZATION_INPUT_SCHEMA
 
@@ -8200,19 +8257,19 @@ Source: `src/types.ts:147:1`
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:177:1`
+Source: `src/navigator.ts:215:1`
 
 ## TabsNavigatorConfig
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:198:1`
+Source: `src/navigator.ts:236:1`
 
 ## TabsNavigatorNode
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:202:1`
+Source: `src/navigator.ts:240:1`
 
 ## TabsNavigatorPlan
 

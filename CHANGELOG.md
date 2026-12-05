@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 28.2.0
+
+### Minor Changes
+
+- 9b24fc6: Add portable Headless Tabs appearance and branding contracts for themed responsive navigation.
+
 ## 28.1.1
 
 ### Patch Changes

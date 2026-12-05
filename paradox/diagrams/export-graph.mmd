@@ -1047,6 +1047,11 @@ graph LR
   module_src_data_apis_ts --> export_GraphQlIntrospectionConfig
   export_HEADLESS_TABS_PRESENTATIONS["HEADLESS_TABS_PRESENTATIONS"]
   module_src_navigator_ts --> export_HEADLESS_TABS_PRESENTATIONS
+  export_HeadlessTabsAppearance["HeadlessTabsAppearance"]
+  module_src_navigator_ts --> export_HeadlessTabsAppearance
+  export_HeadlessTabsAppearance -.-> export_NavigationBranding
+  export_HeadlessTabsAppearance -.-> export_NavigationInteractionAppearance
+  export_HeadlessTabsAppearance -.-> export_NavigationThemeRoleReference
   export_HeadlessTabsConfig["HeadlessTabsConfig"]
   module_src_navigator_ts --> export_HeadlessTabsConfig
   export_HeadlessTabsPresentation["HeadlessTabsPresentation"]
@@ -1548,6 +1553,14 @@ graph LR
   export_NativeTabsConfig -.-> export_NavigatorScreenReference
   export_NativeTabsMinimizeBehavior["NativeTabsMinimizeBehavior"]
   module_src_navigator_ts --> export_NativeTabsMinimizeBehavior
+  export_NavigationBranding["NavigationBranding"]
+  module_src_navigator_ts --> export_NavigationBranding
+  export_NavigationBranding -.-> export_MediaAssetReference
+  export_NavigationInteractionAppearance["NavigationInteractionAppearance"]
+  module_src_navigator_ts --> export_NavigationInteractionAppearance
+  export_NavigationInteractionAppearance -.-> export_NavigationThemeRoleReference
+  export_NavigationThemeRoleReference["NavigationThemeRoleReference"]
+  module_src_navigator_ts --> export_NavigationThemeRoleReference
   export_NAVIGATOR_PRESETS["NAVIGATOR_PRESETS"]
   module_src_navigator_ts --> export_NAVIGATOR_PRESETS
   export_NAVIGATOR_TYPES["NAVIGATOR_TYPES"]

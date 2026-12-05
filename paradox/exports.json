@@ -115,7 +115,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 168,
+      "line": 206,
       "column": 1
     },
     "exportPaths": [
@@ -2834,7 +2834,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 274,
+      "line": 312,
       "column": 1
     },
     "exportPaths": [
@@ -6769,7 +6769,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 215,
+      "line": 253,
       "column": 1
     },
     "exportPaths": [
@@ -10637,7 +10637,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 87,
+      "line": 88,
       "column": 14
     },
     "exportPaths": [
@@ -10659,7 +10659,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 90,
+      "line": 91,
       "column": 14
     },
     "exportPaths": [
@@ -10681,7 +10681,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 193,
+      "line": 231,
       "column": 1
     },
     "exportPaths": [
@@ -10735,7 +10735,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 93,
+      "line": 94,
       "column": 1
     },
     "exportPaths": [
@@ -10786,7 +10786,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 88,
+      "line": 89,
       "column": 1
     },
     "exportPaths": [
@@ -10808,7 +10808,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 91,
+      "line": 92,
       "column": 1
     },
     "exportPaths": [
@@ -11206,7 +11206,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 100,
+      "line": 101,
       "column": 14
     },
     "exportPaths": [
@@ -11228,7 +11228,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 101,
+      "line": 102,
       "column": 1
     },
     "exportPaths": [
@@ -12850,7 +12850,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 103,
+      "line": 104,
       "column": 14
     },
     "exportPaths": [
@@ -12859,6 +12859,68 @@
     "relatedSymbols": [],
     "signatures": [],
     "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "HeadlessTabsAppearance",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/navigator.ts",
+    "sourceLocation": {
+      "filePath": "src/navigator.ts",
+      "line": 154,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "NavigationBranding",
+      "NavigationInteractionAppearance",
+      "NavigationThemeRoleReference"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "background",
+        "kind": "property",
+        "type": "NavigationThemeRoleReference",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "branding",
+        "kind": "property",
+        "type": "NavigationBranding | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "divider",
+        "kind": "property",
+        "type": "NavigationThemeRoleReference",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "foreground",
+        "kind": "property",
+        "type": "NavigationThemeRoleReference",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "interaction",
+        "kind": "property",
+        "type": "NavigationInteractionAppearance",
+        "required": true,
+        "description": null
+      }
+    ],
     "structuredRows": []
   },
   {
@@ -12872,7 +12934,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 145,
+      "line": 183,
       "column": 1
     },
     "exportPaths": [
@@ -12894,7 +12956,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 108,
+      "line": 109,
       "column": 1
     },
     "exportPaths": [
@@ -12916,7 +12978,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 127,
+      "line": 162,
       "column": 1
     },
     "exportPaths": [
@@ -12938,7 +13000,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 149,
+      "line": 187,
       "column": 1
     },
     "exportPaths": [
@@ -17627,7 +17689,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 43,
+      "line": 44,
       "column": 14
     },
     "exportPaths": [
@@ -17649,7 +17711,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 110,
+      "line": 111,
       "column": 14
     },
     "exportPaths": [
@@ -17671,7 +17733,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 44,
+      "line": 45,
       "column": 1
     },
     "exportPaths": [
@@ -17693,7 +17755,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 67,
+      "line": 68,
       "column": 1
     },
     "exportPaths": [
@@ -17715,7 +17777,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 163,
+      "line": 201,
       "column": 1
     },
     "exportPaths": [
@@ -17752,7 +17814,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 111,
+      "line": 112,
       "column": 1
     },
     "exportPaths": [
@@ -19360,7 +19422,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 113,
+      "line": 114,
       "column": 14
     },
     "exportPaths": [
@@ -19382,7 +19444,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 155,
+      "line": 193,
       "column": 1
     },
     "exportPaths": [
@@ -19428,7 +19490,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 119,
+      "line": 120,
       "column": 1
     },
     "exportPaths": [
@@ -19437,6 +19499,135 @@
     "relatedSymbols": [],
     "signatures": [],
     "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "NavigationBranding",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/navigator.ts",
+    "sourceLocation": {
+      "filePath": "src/navigator.ts",
+      "line": 143,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "MediaAssetReference"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "label",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "logo",
+        "kind": "property",
+        "type": "MediaAssetReference",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "NavigationInteractionAppearance",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/navigator.ts",
+    "sourceLocation": {
+      "filePath": "src/navigator.ts",
+      "line": 134,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "NavigationThemeRoleReference"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "disabled",
+        "kind": "property",
+        "type": "NavigationThemeRoleReference",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "focus",
+        "kind": "property",
+        "type": "NavigationThemeRoleReference",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "hover",
+        "kind": "property",
+        "type": "NavigationThemeRoleReference",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "pressed",
+        "kind": "property",
+        "type": "NavigationThemeRoleReference",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "selected",
+        "kind": "property",
+        "type": "NavigationThemeRoleReference",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "NavigationThemeRoleReference",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/navigator.ts",
+    "sourceLocation": {
+      "filePath": "src/navigator.ts",
+      "line": 129,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "themeRole",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
     "structuredRows": []
   },
   {
@@ -19450,7 +19641,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 9,
+      "line": 10,
       "column": 14
     },
     "exportPaths": [
@@ -19472,7 +19663,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 6,
+      "line": 7,
       "column": 14
     },
     "exportPaths": [
@@ -19894,7 +20085,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 252,
+      "line": 290,
       "column": 1
     },
     "exportPaths": [
@@ -20265,7 +20456,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 221,
+      "line": 259,
       "column": 1
     },
     "exportPaths": [
@@ -20459,7 +20650,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 257,
+      "line": 295,
       "column": 1
     },
     "exportPaths": [
@@ -20499,7 +20690,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 262,
+      "line": 300,
       "column": 1
     },
     "exportPaths": [
@@ -20567,7 +20758,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 27,
+      "line": 28,
       "column": 1
     },
     "exportPaths": [
@@ -20811,7 +21002,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 151,
+      "line": 189,
       "column": 1
     },
     "exportPaths": [
@@ -20863,7 +21054,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 7,
+      "line": 8,
       "column": 1
     },
     "exportPaths": [
@@ -22994,7 +23185,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 121,
+      "line": 122,
       "column": 1
     },
     "exportPaths": [
@@ -23038,7 +23229,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 229,
+      "line": 267,
       "column": 1
     },
     "exportPaths": [
@@ -24960,7 +25151,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 185,
+      "line": 223,
       "column": 1
     },
     "exportPaths": [
@@ -25129,7 +25320,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 204,
+      "line": 242,
       "column": 1
     },
     "exportPaths": [
@@ -25197,7 +25388,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 29,
+      "line": 30,
       "column": 14
     },
     "exportPaths": [
@@ -25219,7 +25410,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 32,
+      "line": 33,
       "column": 14
     },
     "exportPaths": [
@@ -25241,7 +25432,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 46,
+      "line": 47,
       "column": 1
     },
     "exportPaths": [
@@ -25292,7 +25483,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 30,
+      "line": 31,
       "column": 1
     },
     "exportPaths": [
@@ -25314,7 +25505,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 71,
+      "line": 72,
       "column": 1
     },
     "exportPaths": [
@@ -25336,7 +25527,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 189,
+      "line": 227,
       "column": 1
     },
     "exportPaths": [
@@ -25358,7 +25549,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 41,
+      "line": 42,
       "column": 1
     },
     "exportPaths": [
@@ -25380,7 +25571,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 53,
+      "line": 54,
       "column": 1
     },
     "exportPaths": [
@@ -28897,7 +29088,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 177,
+      "line": 215,
       "column": 1
     },
     "exportPaths": [
@@ -28919,7 +29110,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 198,
+      "line": 236,
       "column": 1
     },
     "exportPaths": [
@@ -28941,7 +29132,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 202,
+      "line": 240,
       "column": 1
     },
     "exportPaths": [
