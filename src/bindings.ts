@@ -15,6 +15,13 @@ export interface BindingLookupCase {
   readonly value: BindingExpression;
 }
 
+/** One equality rule applied to a serializable record in a filtered binding array. */
+export interface BindingArrayFilterRule {
+  readonly path: BindingDataPath;
+  readonly value: BindingExpression;
+  readonly when?: BindingCondition;
+}
+
 /** A portable reference to a readable capability value or a cached invocation result. */
 export interface BindingCapabilityReference {
   readonly capability: Capability['id'];
@@ -40,6 +47,11 @@ export type BindingExpression =
   | BindingCapabilityReference
   | BindingStateExpression
   | { readonly kind: 'array'; readonly items: readonly BindingExpression[] }
+  | {
+      readonly kind: 'filter';
+      readonly source: BindingExpression;
+      readonly rules: readonly BindingArrayFilterRule[];
+    }
   | {
       readonly kind: 'fallback';
       readonly value: BindingExpression;

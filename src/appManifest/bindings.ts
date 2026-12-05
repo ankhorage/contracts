@@ -79,12 +79,13 @@ function isBindingCapabilityReference(value: unknown): value is Record<string, u
   );
 }
 
-/*** Validate array, fallback, literal, lookup, object, state and transform expression forms. */
+/*** Validate array, filter, fallback, literal, lookup, object, state and transform expression forms. */
 function isBindingExpressionNode(value: unknown): boolean {
   if (!isRecord(value)) return false;
 
   return [
     isBindingArrayExpression,
+    isBindingFilterExpression,
     isBindingFallbackExpression,
     isBindingLiteralExpression,
     isBindingLookupExpression,
@@ -103,6 +104,27 @@ function isBindingStateExpression(value: Record<string, unknown>): boolean {
 function isBindingArrayExpression(value: Record<string, unknown>): boolean {
   return (
     value.kind === 'array' && Array.isArray(value.items) && value.items.every(isBindingExpression)
+  );
+}
+
+/*** Validate a serializable array source and its conditionally active record equality rules. */
+function isBindingFilterExpression(value: Record<string, unknown>): boolean {
+  return (
+    value.kind === 'filter' &&
+    isBindingExpression(value.source) &&
+    Array.isArray(value.rules) &&
+    value.rules.every(isBindingArrayFilterRule)
+  );
+}
+
+/*** Validate one record path, expected binding value and optional global enablement condition. */
+function isBindingArrayFilterRule(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    typeof value.path === 'string' &&
+    value.path.length > 0 &&
+    isBindingExpression(value.value) &&
+    (value.when === undefined || isBindingCondition(value.when))
   );
 }
 
