@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 28.5.0
+
+### Minor Changes
+
+- 3258ca5: Add declarative trailing-edge scheduling to capability invocations.
+
 ## 28.4.0
 
 ### Minor Changes
