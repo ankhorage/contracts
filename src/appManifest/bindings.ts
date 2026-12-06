@@ -64,7 +64,19 @@ function isEventBinding(value: unknown): boolean {
 function isBindingInvocation(value: unknown): boolean {
   return (
     isBindingCapabilityReference(value) &&
-    (value.input === undefined || isBindingInputMap(value.input))
+    (value.input === undefined || isBindingInputMap(value.input)) &&
+    (value.schedule === undefined || isBindingInvocationSchedule(value.schedule))
+  );
+}
+
+/*** Validate one portable trailing-edge invocation schedule. */
+function isBindingInvocationSchedule(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    value.kind === 'debounce' &&
+    typeof value.delayMs === 'number' &&
+    Number.isSafeInteger(value.delayMs) &&
+    value.delayMs > 0
   );
 }
 

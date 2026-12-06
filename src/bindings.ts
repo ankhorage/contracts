@@ -35,11 +35,18 @@ export interface BindingStateExpression {
   readonly path: BindingExpression;
 }
 
+/** A portable trailing-edge schedule for one invocation and its dependent event actions. */
+export interface BindingInvocationSchedule {
+  readonly kind: 'debounce';
+  readonly delayMs: number;
+}
+
 /** A portable request to invoke a capability and optionally retain its result in a local slot. */
 export interface BindingInvocation {
   readonly capability: Capability['id'];
   readonly input?: BindingInputMap;
   readonly result?: string;
+  readonly schedule?: BindingInvocationSchedule;
 }
 
 /** A recursive, serializable value expression used by bindings and invocation inputs. */
