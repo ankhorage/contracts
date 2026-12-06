@@ -33,10 +33,32 @@ describe('capability binding contracts', () => {
         email: { capability: 'event.formChanged', path: 'payload.values.email' },
       },
       result: 'submittedMessage',
+      schedule: { delayMs: 400, kind: 'debounce' },
     };
 
     assertSerializable(target);
     expect(target.capability).toBe('api.contact.createMessage');
+    expect(isScreenDataLoaderDefinition(target)).toBe(true);
+  });
+
+  it('rejects malformed invocation scheduling', () => {
+    expect(
+      isComponentDataBindingRegistry({
+        search: {
+          componentId: 'search',
+          events: {
+            changeText: [
+              {
+                target: {
+                  capability: 'api.search',
+                  schedule: { delayMs: 0, kind: 'debounce' },
+                },
+              },
+            ],
+          },
+        },
+      }),
+    ).toBe(false);
   });
 
   it('references a cached invocation result without modelling another execution target', () => {
