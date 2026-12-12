@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 28.6.0
+
+### Minor Changes
+
+- e41d79c: Add the optional `compilation` declaration (`'emit' | 'source'`) to `RepositoryMetadataBuildTarget`.
+
 ## 28.5.0
 
 ### Minor Changes

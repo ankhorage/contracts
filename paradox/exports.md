@@ -6499,6 +6499,7 @@ Source: `src/metadata.ts:73:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | builder | property | `RepositoryMetadataBuildTargetBuilder \| undefined` | no |  |
+| compilation | property | `RepositoryMetadataBuildTargetCompilation \| undefined` | no |  |
 | entry | property | `string` | yes |  |
 | framework | property | `string` | yes |  |
 | language | property | `string` | yes |  |
@@ -6510,7 +6511,7 @@ Source: `src/metadata.ts:73:1`
 
 Kind: `type`
 Module: `src/metadata.ts`
-Source: `src/metadata.ts:99:1`
+Source: `src/metadata.ts:113:1`
 
 ### Members
 
@@ -6518,11 +6519,17 @@ Source: `src/metadata.ts:99:1`
 | --- | --- | --- | --- | --- |
 | script | property | `string` | yes |  |
 
+## RepositoryMetadataBuildTargetCompilation
+
+Kind: `unknown`
+Module: `src/metadata.ts`
+Source: `src/metadata.ts:102:1`
+
 ## RepositoryMetadataBuildTargetSources
 
 Kind: `type`
 Module: `src/metadata.ts`
-Source: `src/metadata.ts:91:1`
+Source: `src/metadata.ts:105:1`
 
 ### Members
 
@@ -6535,7 +6542,7 @@ Source: `src/metadata.ts:91:1`
 
 Kind: `type`
 Module: `src/metadata.ts`
-Source: `src/metadata.ts:105:1`
+Source: `src/metadata.ts:119:1`
 
 ### Members
 
