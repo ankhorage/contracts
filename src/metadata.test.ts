@@ -3,7 +3,11 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'bun:test';
 
-import type { RepositoryMetadata } from './metadata.js';
+import type {
+  RepositoryMetadata,
+  RepositoryMetadataBuildTarget,
+  RepositoryMetadataBuildTargetSourceCompiler,
+} from './metadata.js';
 
 const fixtureSpecifications = [
   {
@@ -263,5 +267,39 @@ describe('repository metadata build target compilation', () => {
     const target = { ...baseTarget, builder: { script: 'build:web' }, compilation: 'source' };
 
     expect(JSON.parse(JSON.stringify(target))).toEqual(target);
+  });
+});
+
+describe('repository metadata build target source compiler', () => {
+  const baseTarget = {
+    language: 'typescript',
+    framework: 'react',
+    platforms: ['web'],
+    entry: './web',
+    outDir: 'web-dist',
+  };
+
+  it('declares an optional source compiler reference on source targets', () => {
+    const sourceCompiler: RepositoryMetadataBuildTargetSourceCompiler = {
+      config: 'tsconfig.web.json',
+    };
+    const target: RepositoryMetadataBuildTarget = {
+      ...baseTarget,
+      builder: { script: 'build:web' },
+      compilation: 'source',
+      sourceCompiler,
+    };
+
+    expect(target.sourceCompiler).toEqual({ config: 'tsconfig.web.json' });
+    expect(JSON.parse(JSON.stringify(target))).toEqual(target);
+  });
+
+  it('keeps the source compiler reference optional for emit and omitted compilation', () => {
+    const emitted: RepositoryMetadataBuildTarget = { ...baseTarget, compilation: 'emit' };
+    const omitted: RepositoryMetadataBuildTarget = baseTarget;
+
+    expect(emitted.sourceCompiler).toBeUndefined();
+    expect(omitted.sourceCompiler).toBeUndefined();
+    expect(Object.keys(omitted)).not.toContain('sourceCompiler');
   });
 });

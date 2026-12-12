@@ -90,6 +90,12 @@ export interface RepositoryMetadataBuildTarget {
    * `source` requires a declared `builder`; consumers such as Devtools enforce that requirement.
    */
   readonly compilation?: RepositoryMetadataBuildTargetCompilation;
+  /**
+   * A reference to the repository-owned compiler configuration carrying this target's
+   * source-check options. It applies only to `compilation: 'source'`; consumers such as Devtools
+   * reject it on `emit` or omitted compilation.
+   */
+  readonly sourceCompiler?: RepositoryMetadataBuildTargetSourceCompiler;
 }
 
 /**
@@ -100,6 +106,17 @@ export interface RepositoryMetadataBuildTarget {
  * `builder`, which a `source` target must declare.
  */
 export type RepositoryMetadataBuildTargetCompilation = 'emit' | 'source';
+
+/**
+ * A reference to repository-owned TypeScript source-check options for one `source` target.
+ *
+ * The contract only declares where the options live. Configuration generation and validation,
+ * including protection of the mandatory strict NodeNext settings, are owned by Devtools.
+ */
+export interface RepositoryMetadataBuildTargetSourceCompiler {
+  /** The repository-relative path of the compiler configuration file holding the target options. */
+  readonly config: string;
+}
 
 /** Explicit repository-relative source inputs for one build target. */
 export interface RepositoryMetadataBuildTargetSources {
