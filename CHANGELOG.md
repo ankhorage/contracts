@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 28.7.0
+
+### Minor Changes
+
+- bb3a908: Add an optional `sourceCompiler` reference to `RepositoryMetadataBuildTarget` that points to the repository-owned compiler configuration for `compilation: 'source'` targets.
+
 ## 28.6.0
 
 ### Minor Changes

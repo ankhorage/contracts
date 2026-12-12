@@ -1814,11 +1814,14 @@ graph LR
   module_src_metadata_ts --> export_RepositoryMetadataBuildTarget
   export_RepositoryMetadataBuildTarget -.-> export_RepositoryMetadataBuildTargetBuilder
   export_RepositoryMetadataBuildTarget -.-> export_RepositoryMetadataBuildTargetCompilation
+  export_RepositoryMetadataBuildTarget -.-> export_RepositoryMetadataBuildTargetSourceCompiler
   export_RepositoryMetadataBuildTarget -.-> export_RepositoryMetadataBuildTargetSources
   export_RepositoryMetadataBuildTargetBuilder["RepositoryMetadataBuildTargetBuilder"]
   module_src_metadata_ts --> export_RepositoryMetadataBuildTargetBuilder
   export_RepositoryMetadataBuildTargetCompilation["RepositoryMetadataBuildTargetCompilation"]
   module_src_metadata_ts --> export_RepositoryMetadataBuildTargetCompilation
+  export_RepositoryMetadataBuildTargetSourceCompiler["RepositoryMetadataBuildTargetSourceCompiler"]
+  module_src_metadata_ts --> export_RepositoryMetadataBuildTargetSourceCompiler
   export_RepositoryMetadataBuildTargetSources["RepositoryMetadataBuildTargetSources"]
   module_src_metadata_ts --> export_RepositoryMetadataBuildTargetSources
   export_RepositoryMetadataConstraints["RepositoryMetadataConstraints"]

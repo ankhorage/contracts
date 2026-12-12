@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v28.6.0",
+      "value": "v28.7.0",
       "color": "cb3837"
     },
     {
@@ -1564,6 +1564,7 @@
         "RepositoryMetadataBuildTarget",
         "RepositoryMetadataBuildTargetBuilder",
         "RepositoryMetadataBuildTargetCompilation",
+        "RepositoryMetadataBuildTargetSourceCompiler",
         "RepositoryMetadataBuildTargetSources",
         "RepositoryMetadataConstraints",
         "RepositoryMetadataKind",
@@ -2134,6 +2135,7 @@
         "RepositoryMetadataBuildTarget",
         "RepositoryMetadataBuildTargetBuilder",
         "RepositoryMetadataBuildTargetCompilation",
+        "RepositoryMetadataBuildTargetSourceCompiler",
         "RepositoryMetadataBuildTargetSources",
         "RepositoryMetadataConstraints",
         "RepositoryMetadataKind"
@@ -26125,6 +26127,7 @@
       "relatedSymbols": [
         "RepositoryMetadataBuildTargetBuilder",
         "RepositoryMetadataBuildTargetCompilation",
+        "RepositoryMetadataBuildTargetSourceCompiler",
         "RepositoryMetadataBuildTargetSources"
       ],
       "signatures": [],
@@ -26179,6 +26182,13 @@
           "description": null
         },
         {
+          "name": "sourceCompiler",
+          "kind": "property",
+          "type": "RepositoryMetadataBuildTargetSourceCompiler | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "sources",
           "kind": "property",
           "type": "RepositoryMetadataBuildTargetSources | undefined",
@@ -26199,7 +26209,7 @@
       "modulePath": "src/metadata.ts",
       "sourceLocation": {
         "filePath": "src/metadata.ts",
-        "line": 113,
+        "line": 130,
         "column": 1
       },
       "exportPaths": [
@@ -26229,7 +26239,7 @@
       "modulePath": "src/metadata.ts",
       "sourceLocation": {
         "filePath": "src/metadata.ts",
-        "line": 102,
+        "line": 108,
         "column": 1
       },
       "exportPaths": [
@@ -26238,6 +26248,36 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "RepositoryMetadataBuildTargetSourceCompiler",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/metadata.ts",
+      "sourceLocation": {
+        "filePath": "src/metadata.ts",
+        "line": 116,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "config",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -26251,7 +26291,7 @@
       "modulePath": "src/metadata.ts",
       "sourceLocation": {
         "filePath": "src/metadata.ts",
-        "line": 105,
+        "line": 122,
         "column": 1
       },
       "exportPaths": [
@@ -26288,7 +26328,7 @@
       "modulePath": "src/metadata.ts",
       "sourceLocation": {
         "filePath": "src/metadata.ts",
-        "line": 119,
+        "line": 136,
         "column": 1
       },
       "exportPaths": [
@@ -47268,6 +47308,11 @@
       {
         "fromSymbol": "RepositoryMetadataBuildTarget",
         "toType": "RepositoryMetadataBuildTargetCompilation",
+        "sourcePath": "src/metadata.ts"
+      },
+      {
+        "fromSymbol": "RepositoryMetadataBuildTarget",
+        "toType": "RepositoryMetadataBuildTargetSourceCompiler",
         "sourcePath": "src/metadata.ts"
       },
       {

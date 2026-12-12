@@ -6505,13 +6505,14 @@ Source: `src/metadata.ts:73:1`
 | language | property | `string` | yes |  |
 | outDir | property | `string` | yes |  |
 | platforms | property | `readonly string[]` | yes |  |
+| sourceCompiler | property | `RepositoryMetadataBuildTargetSourceCompiler \| undefined` | no |  |
 | sources | property | `RepositoryMetadataBuildTargetSources \| undefined` | no |  |
 
 ## RepositoryMetadataBuildTargetBuilder
 
 Kind: `type`
 Module: `src/metadata.ts`
-Source: `src/metadata.ts:113:1`
+Source: `src/metadata.ts:130:1`
 
 ### Members
 
@@ -6523,13 +6524,25 @@ Source: `src/metadata.ts:113:1`
 
 Kind: `unknown`
 Module: `src/metadata.ts`
-Source: `src/metadata.ts:102:1`
+Source: `src/metadata.ts:108:1`
+
+## RepositoryMetadataBuildTargetSourceCompiler
+
+Kind: `type`
+Module: `src/metadata.ts`
+Source: `src/metadata.ts:116:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| config | property | `string` | yes |  |
 
 ## RepositoryMetadataBuildTargetSources
 
 Kind: `type`
 Module: `src/metadata.ts`
-Source: `src/metadata.ts:105:1`
+Source: `src/metadata.ts:122:1`
 
 ### Members
 
@@ -6542,7 +6555,7 @@ Source: `src/metadata.ts:105:1`
 
 Kind: `type`
 Module: `src/metadata.ts`
-Source: `src/metadata.ts:119:1`
+Source: `src/metadata.ts:136:1`
 
 ### Members
 
