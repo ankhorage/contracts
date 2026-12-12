@@ -85,7 +85,21 @@ export interface RepositoryMetadataBuildTarget {
   readonly sources?: RepositoryMetadataBuildTargetSources;
   /** An optional reference to the repository-owned script that builds this target. */
   readonly builder?: RepositoryMetadataBuildTargetBuilder;
+  /**
+   * How repository tooling compiles this target's authored sources. Omitted means `emit`.
+   * `source` requires a declared `builder`; consumers such as Devtools enforce that requirement.
+   */
+  readonly compilation?: RepositoryMetadataBuildTargetCompilation;
 }
+
+/**
+ * The compilation profile of one build target.
+ *
+ * `emit` (default when omitted): compiler output is the artifact contract. `source`: the
+ * configuration only checks authored sources, and artifact emission is owned by the target's
+ * `builder`, which a `source` target must declare.
+ */
+export type RepositoryMetadataBuildTargetCompilation = 'emit' | 'source';
 
 /** Explicit repository-relative source inputs for one build target. */
 export interface RepositoryMetadataBuildTargetSources {
