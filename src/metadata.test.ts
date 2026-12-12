@@ -228,3 +228,40 @@ describe('repository metadata source ownership', () => {
     });
   });
 });
+
+describe('repository metadata build target compilation', () => {
+  const baseTarget = {
+    language: 'typescript',
+    framework: 'react',
+    platforms: ['web'],
+    entry: './web',
+    outDir: 'web-dist',
+  };
+
+  it('declares emit, source, and omitted compilation profiles', () => {
+    const metadata: RepositoryMetadata = {
+      schemaVersion: 1,
+      kind: 'library',
+      title: 'Compilation library',
+      summary: 'Declares compilation profiles.',
+      purpose: 'Verify the compilation declaration.',
+      build: {
+        targets: {
+          emitted: { ...baseTarget, compilation: 'emit' },
+          sourceChecked: { ...baseTarget, builder: { script: 'build:web' }, compilation: 'source' },
+          omitted: baseTarget,
+        },
+      },
+    };
+
+    expect(metadata.build?.targets.emitted?.compilation).toBe('emit');
+    expect(metadata.build?.targets.sourceChecked?.compilation).toBe('source');
+    expect(metadata.build?.targets.omitted?.compilation).toBeUndefined();
+  });
+
+  it('round-trips a source target with a builder as plain JSON', () => {
+    const target = { ...baseTarget, builder: { script: 'build:web' }, compilation: 'source' };
+
+    expect(JSON.parse(JSON.stringify(target))).toEqual(target);
+  });
+});
