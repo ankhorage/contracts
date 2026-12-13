@@ -2,12 +2,12 @@
 import type { StructureDescriptorDocument } from '@ankhorage/contracts/structure';
 
 export const STRUCTURE_DESCRIPTOR_COMPILER_VERSION = '6.0.3';
-export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:1a046565d8ddd17c9f3e7dc019452c60dd3afa8cc1e2ee577504a31acad0a6ce';
+export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:67a41ddab1018076f1bd77b10d7b2cd3bb957de71ec81d3f6aa529b469b51010';
 
 export const STRUCTURE_DESCRIPTOR = {
   "protocolVersion": 1,
   "packageName": "@ankhorage/contracts",
-  "packageVersion": "28.7.0",
+  "packageVersion": "28.7.1",
   "roots": {
     "auth-flow": "AuthFlowConfig",
     "auth-profile": "AuthProfileSpec",

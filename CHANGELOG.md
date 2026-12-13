@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 28.7.1
+
+### Patch Changes
+
+- 31b7b31: Update dependencies: `@ankhorage/utility`.
+
 ## 28.7.0
 
 ### Minor Changes
