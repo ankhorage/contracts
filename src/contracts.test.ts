@@ -1,8 +1,8 @@
+import { describe, expect, it } from 'bun:test';
 import { readdir, readFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 
 import { COLOR_HARMONIES } from '@ankhorage/color-theory';
-import { describe, expect, it } from 'bun:test';
 
 import {
   type AnkhPackageMetadata,
@@ -143,9 +143,9 @@ describe('contracts', () => {
 
   it('serializes canonical primary-navigation visibility on routes', () => {
     const visibleRoute: RouteDefinition = {
+      expoRouterPath: 'index',
       name: 'home',
       path: '/',
-      expoRouterPath: 'index',
       screenId: 'home-screen',
     };
     const hiddenRoute: RouteDefinition = {
@@ -185,12 +185,12 @@ describe('contracts', () => {
       id: 'theme-default',
       name: 'Default',
       light: {
-        primaryColor: '#3366ff',
         harmony: 'analogous',
+        primaryColor: '#3366ff',
       },
       dark: {
-        primaryColor: '#3366ff',
         harmony: 'analogous',
+        primaryColor: '#3366ff',
       },
     };
 
@@ -203,21 +203,21 @@ describe('contracts', () => {
       id: 'theme-default',
       name: 'Default',
       light: {
-        primaryColor: '#3366ff',
         harmony: 'analogous',
+        primaryColor: '#3366ff',
       },
       dark: {
-        primaryColor: '#7799ff',
         harmony: 'analogous',
+        primaryColor: '#7799ff',
       },
       tokens: {
-        spacing: { m: 18, l: 28 },
-        radii: { m: 10, l: 18 },
+        spacing: { l: 28, m: 18 },
+        radii: { l: 18, m: 10 },
         typography: {
           sizes: { body: 16, lead: 20 },
           weights: { body: '400', strong: '700' },
           headings: {
-            h1: { size: 34, lineHeight: 42, weight: '700' },
+            h1: { lineHeight: 42, size: 34, weight: '700' },
           },
         },
         shadows: { soft: 3 },
@@ -250,8 +250,8 @@ describe('contracts', () => {
             repeat: {
               source: {
                 capability: 'api.nutrition.productsList',
-                result: 'products',
                 path: 'products',
+                result: 'products',
               },
               empty: [
                 {
@@ -290,8 +290,8 @@ describe('contracts', () => {
 
   it('selects in-memory application state independently from infrastructure', () => {
     const state: AppStateSpec = {
-      provider: 'legend',
       persistence: false,
+      provider: 'legend',
     };
     const manifest: Pick<AppManifest, 'infra' | 'state'> = {
       state,
@@ -367,9 +367,9 @@ describe('contracts', () => {
   });
 
   it('serialized theme contains only primaryColor and harmony fields', () => {
-    const mode: ThemeModeConfig = { primaryColor: '#3366ff', harmony: 'complementary' };
-    const keys = Object.keys(mode);
-    expect(keys).toEqual(['primaryColor', 'harmony']);
+    const mode: ThemeModeConfig = { harmony: 'complementary', primaryColor: '#3366ff' };
+    const keys = Object.keys(mode).sort();
+    expect(keys).toEqual(['harmony', 'primaryColor']);
   });
 
   it('does not ship color generation files from contracts', async () => {
@@ -406,11 +406,11 @@ describe('contracts', () => {
 
   it('accepts canonical auth flow config without legacy route fields', () => {
     const authFlow: AuthFlowConfig = {
-      signInRoute: '/sign-in',
-      signUpRoute: '/sign-up',
-      signOutRoute: '/sign-out',
       forgotPasswordRoute: '/forgot-password',
       postSignInRoute: '/',
+      signInRoute: '/sign-in',
+      signOutRoute: '/sign-out',
+      signUpRoute: '/sign-up',
       unauthorizedRoute: '/sign-in',
     };
 
@@ -437,9 +437,9 @@ describe('contracts', () => {
       ok: true,
       data: {
         asset: {
-          storageId: 'default',
           bucket: 'app-assets',
           path: 'images/logo.png',
+          storageId: 'default',
         },
       },
     };
@@ -473,9 +473,9 @@ describe('contracts', () => {
       height: 630,
       contentType: 'image/png',
       metadata: {
+        createdAt: '2026-05-10T00:00:00.000Z',
         fileName: 'logo.png',
         sizeBytes: 123456,
-        createdAt: '2026-05-10T00:00:00.000Z',
       },
     };
 
@@ -544,9 +544,9 @@ describe('contracts', () => {
   it('accepts a provider-neutral CRUD database adapter', async () => {
     const adapter: DbAdapter = {
       capabilities: {
-        transactions: false,
-        returning: true,
         realtime: false,
+        returning: true,
+        transactions: false,
       },
       select() {
         return Promise.resolve({ ok: true, data: [{ id: 'post-1', title: 'Hello' }] });
@@ -569,7 +569,7 @@ describe('contracts', () => {
     const result = await adapter.select({
       table: 'posts',
       filters: [{ field: 'title', operator: 'startsWith', value: 'Hel' }],
-      sort: [{ field: 'title', direction: 'asc' }],
+      sort: [{ direction: 'asc', field: 'title' }],
       page: { limit: 10 },
     });
 
@@ -625,8 +625,8 @@ describe('contracts', () => {
   it('accepts a provider-neutral database admin adapter', async () => {
     const adapter: DbAdminAdapter = {
       capabilities: {
-        schemaGeneration: true,
         directExecution: false,
+        schemaGeneration: true,
       },
       createCollection(input) {
         return Promise.resolve({
@@ -663,7 +663,7 @@ describe('contracts', () => {
       schema: 'public',
       primaryKey: 'id',
       fields: [
-        { name: 'title', type: 'text', required: true },
+        { name: 'title', required: true, type: 'text' },
         { name: 'metadata', type: 'json' },
       ],
     });

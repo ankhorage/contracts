@@ -1,4 +1,5 @@
 import type { AppDeployTargetId } from '../deploy.js';
+
 import type { DeploymentMonetizationAdapter } from './deployMonetization.js';
 import type { DeploymentReleaseAdapter } from './deployRelease.js';
 import type { DeploymentStoreListingAdapter } from './deployStoreListing.js';
@@ -33,16 +34,16 @@ export interface DeploymentProviderCapabilityDescriptor {
 }
 
 export interface DeploymentProviderDescriptor {
+  readonly capabilities: readonly DeploymentProviderCapabilityDescriptor[];
+  readonly displayName: string;
   readonly id: string;
   readonly packageName: string;
-  readonly displayName: string;
-  readonly capabilities: readonly DeploymentProviderCapabilityDescriptor[];
 }
 
 export interface DeploymentCredentialReference {
-  readonly provider: string;
   readonly id: string;
   readonly kind: string;
+  readonly provider: string;
 }
 
 export type DeploymentSecretMaterial = string;
@@ -54,24 +55,24 @@ export type DeploymentSecretResolver = (
 export interface DeploymentFailure {
   readonly code: string;
   readonly message: string;
-  readonly target?: AppDeployTargetId;
   readonly provider?: string;
+  readonly target?: AppDeployTargetId;
 }
 
 export interface DeploymentAuthenticationRequiredAction {
-  readonly type: 'authentication';
-  readonly provider: string;
-  readonly target?: AppDeployTargetId;
   readonly code: string;
   readonly message: string;
+  readonly provider: string;
+  readonly type: 'authentication';
+  readonly target?: AppDeployTargetId;
 }
 
 export interface DeploymentManualAction {
-  readonly type: 'manual-action';
-  readonly target: AppDeployTargetId;
-  readonly provider?: string;
   readonly code: string;
   readonly message: string;
+  readonly target: AppDeployTargetId;
+  readonly type: 'manual-action';
+  readonly provider?: string;
   readonly url?: string;
 }
 
@@ -79,16 +80,16 @@ export type DeploymentRequiredAction =
   DeploymentAuthenticationRequiredAction | DeploymentManualAction;
 
 export type DeploymentProviderResult<T> =
-  | { readonly status: 'completed'; readonly value: T }
-  | { readonly status: 'action-required'; readonly action: DeploymentRequiredAction }
-  | { readonly status: 'failed'; readonly failure: DeploymentFailure };
+  | { readonly action: DeploymentRequiredAction; readonly status: 'action-required' }
+  | { readonly failure: DeploymentFailure; readonly status: 'failed' }
+  | { readonly status: 'completed'; readonly value: T };
 
 export type DeploymentAuthenticationState =
-  | { readonly status: 'authenticated' }
   | {
-      readonly status: 'required';
       readonly action: DeploymentAuthenticationRequiredAction;
-    };
+      readonly status: 'required';
+    }
+  | { readonly status: 'authenticated' };
 
 export interface DeploymentProviderCapabilityState {
   readonly capability: DeploymentCapability;
@@ -97,30 +98,30 @@ export interface DeploymentProviderCapabilityState {
 }
 
 export interface DeploymentAutomatedProvisioningRequirement {
-  readonly type: 'automated';
-  readonly id: string;
-  readonly provider: string;
-  readonly target?: AppDeployTargetId;
   readonly code: string;
+  readonly id: string;
   readonly message: string;
+  readonly provider: string;
+  readonly type: 'automated';
+  readonly target?: AppDeployTargetId;
 }
 
 export type DeploymentProvisioningRequirement =
   | DeploymentAutomatedProvisioningRequirement
-  | { readonly type: 'authentication'; readonly action: DeploymentAuthenticationRequiredAction }
-  | { readonly type: 'manual-action'; readonly action: DeploymentManualAction };
+  | { readonly action: DeploymentAuthenticationRequiredAction; readonly type: 'authentication' }
+  | { readonly action: DeploymentManualAction; readonly type: 'manual-action' };
 
 export interface DeploymentProviderSetupContext {
-  readonly projectRoot: string;
-  readonly target?: AppDeployTargetId;
   readonly credentials: readonly DeploymentCredentialReference[];
+  readonly projectRoot: string;
   readonly resolveSecret: DeploymentSecretResolver;
+  readonly target?: AppDeployTargetId;
 }
 
 export interface DeploymentProviderSetupInspection {
-  readonly provider: string;
   readonly authentication: DeploymentAuthenticationState;
   readonly capabilities: readonly DeploymentProviderCapabilityState[];
+  readonly provider: string;
   readonly provisioning: readonly DeploymentProvisioningRequirement[];
 }
 
@@ -130,8 +131,8 @@ export interface DeploymentProviderSetupAdapter {
 }
 
 export type DeploymentStoreIdentity =
-  | { readonly target: 'android'; readonly packageName: string }
-  | { readonly target: 'ios'; readonly bundleIdentifier: string };
+  | { readonly bundleIdentifier: string; readonly target: 'ios' }
+  | { readonly packageName: string; readonly target: 'android' };
 
 export interface WebDeploymentPublishIntent {
   readonly mode: 'preview' | 'production';
@@ -140,21 +141,21 @@ export interface WebDeploymentPublishIntent {
 }
 
 export interface WebDeploymentPublication {
-  readonly target: 'web';
-  readonly revision: string;
-  readonly provider: string;
   readonly deploymentId: string;
-  readonly url: string;
   readonly production: boolean;
+  readonly provider: string;
+  readonly revision: string;
+  readonly target: 'web';
+  readonly url: string;
 }
 
 export interface WebDeploymentPublishRequest {
-  readonly projectRoot: string;
-  readonly exportDirectory: string;
-  readonly revision: string;
-  readonly intent: WebDeploymentPublishIntent;
   readonly credentials: readonly DeploymentCredentialReference[];
+  readonly exportDirectory: string;
+  readonly intent: WebDeploymentPublishIntent;
+  readonly projectRoot: string;
   readonly resolveSecret: DeploymentSecretResolver;
+  readonly revision: string;
 }
 
 export interface WebDeploymentPublisher {
@@ -171,15 +172,15 @@ export type AndroidReleaseStatus = (typeof ANDROID_RELEASE_STATUSES)[number];
 
 export interface AndroidDeploymentIntent {
   readonly buildProfile: string;
-  readonly track: AndroidDeploymentTrack;
   readonly releaseStatus: AndroidReleaseStatus;
+  readonly track: AndroidDeploymentTrack;
 }
 
 export interface AndroidBuildInspectionRequest {
-  readonly projectRoot: string;
-  readonly packageName: string;
   readonly buildProfile: string;
   readonly credentials: readonly DeploymentCredentialReference[];
+  readonly packageName: string;
+  readonly projectRoot: string;
   readonly resolveSecret: DeploymentSecretResolver;
 }
 
@@ -192,48 +193,48 @@ export interface AndroidBuildRequest extends AndroidBuildInspectionRequest {
 }
 
 export interface AndroidBuildArtifact {
-  readonly provider: string;
+  readonly archiveUrl: string;
   readonly buildId: string;
   readonly buildProfile: string;
   readonly fingerprint: string;
+  readonly provider: string;
   readonly versionCode: number;
-  readonly archiveUrl: string;
 }
 
 export interface AndroidDeploymentBuilder {
+  buildAsync(request: AndroidBuildRequest): Promise<DeploymentProviderResult<AndroidBuildArtifact>>;
   inspectAsync(
     request: AndroidBuildInspectionRequest,
   ): Promise<DeploymentProviderResult<AndroidBuildInspection>>;
-  buildAsync(request: AndroidBuildRequest): Promise<DeploymentProviderResult<AndroidBuildArtifact>>;
 }
 
 export interface AndroidPublishInspectionRequest {
-  readonly packageName: string;
-  readonly track: AndroidDeploymentTrack;
   readonly credentials: readonly DeploymentCredentialReference[];
+  readonly packageName: string;
   readonly resolveSecret: DeploymentSecretResolver;
+  readonly track: AndroidDeploymentTrack;
 }
 
 export interface AndroidPublishInspection {
-  readonly track: AndroidDeploymentTrack;
   readonly activeVersionCodes: readonly number[];
+  readonly track: AndroidDeploymentTrack;
 }
 
 export interface AndroidPublishRequest extends AndroidPublishInspectionRequest {
-  readonly revision: string;
-  readonly releaseStatus: AndroidReleaseStatus;
   readonly artifact: AndroidBuildArtifact;
+  readonly releaseStatus: AndroidReleaseStatus;
+  readonly revision: string;
 }
 
 export interface AndroidDeploymentPublication {
-  readonly target: 'android';
-  readonly revision: string;
+  readonly buildId: string;
   readonly buildProvider: string;
   readonly publishProvider: string;
-  readonly buildId: string;
-  readonly versionCode: number;
-  readonly track: AndroidDeploymentTrack;
   readonly releaseStatus: AndroidReleaseStatus;
+  readonly revision: string;
+  readonly target: 'android';
+  readonly track: AndroidDeploymentTrack;
+  readonly versionCode: number;
 }
 
 export interface AndroidDeploymentPublisher {
@@ -254,10 +255,10 @@ export interface IosDeploymentIntent {
 }
 
 export interface IosBuildInspectionRequest {
-  readonly projectRoot: string;
-  readonly bundleIdentifier: string;
   readonly buildProfile: string;
+  readonly bundleIdentifier: string;
   readonly credentials: readonly DeploymentCredentialReference[];
+  readonly projectRoot: string;
   readonly resolveSecret: DeploymentSecretResolver;
 }
 
@@ -271,48 +272,48 @@ export interface IosBuildRequest extends IosBuildInspectionRequest {
 }
 
 export interface IosBuildArtifact {
-  readonly provider: string;
+  readonly archiveUrl: string;
   readonly buildId: string;
+  readonly buildNumber: string;
   readonly buildProfile: string;
   readonly fingerprint: string;
+  readonly provider: string;
   readonly version: string;
-  readonly buildNumber: string;
-  readonly archiveUrl: string;
 }
 
 export interface IosDeploymentBuilder {
+  buildAsync(request: IosBuildRequest): Promise<DeploymentProviderResult<IosBuildArtifact>>;
   inspectAsync(
     request: IosBuildInspectionRequest,
   ): Promise<DeploymentProviderResult<IosBuildInspection>>;
-  buildAsync(request: IosBuildRequest): Promise<DeploymentProviderResult<IosBuildArtifact>>;
 }
 
 export interface IosPublishInspectionRequest {
   readonly bundleIdentifier: string;
-  readonly version: string;
   readonly credentials: readonly DeploymentCredentialReference[];
   readonly resolveSecret: DeploymentSecretResolver;
+  readonly version: string;
 }
 
 export interface IosPublishInspection {
+  readonly buildNumber: null | string;
   readonly bundleIdentifier: string;
-  readonly version: string | null;
-  readonly buildNumber: string | null;
+  readonly version: null | string;
 }
 
 export interface IosPublishRequest extends IosPublishInspectionRequest {
-  readonly revision: string;
   readonly artifact: IosBuildArtifact;
+  readonly revision: string;
 }
 
 export interface IosDeploymentPublication {
-  readonly target: 'ios';
-  readonly revision: string;
+  readonly buildId: string;
+  readonly buildNumber: string;
   readonly buildProvider: string;
   readonly publishProvider: string;
-  readonly buildId: string;
+  readonly revision: string;
+  readonly target: 'ios';
   readonly version: string;
-  readonly buildNumber: string;
 }
 
 export interface IosDeploymentPublisher {
@@ -327,13 +328,13 @@ export interface IosDeploymentPublisher {
 
 export interface DeploymentProviderRegistration {
   readonly descriptor: DeploymentProviderDescriptor;
-  readonly setup?: DeploymentProviderSetupAdapter;
-  readonly webPublisher?: WebDeploymentPublisher;
   readonly androidBuilder?: AndroidDeploymentBuilder;
   readonly androidPublisher?: AndroidDeploymentPublisher;
   readonly iosBuilder?: IosDeploymentBuilder;
   readonly iosPublisher?: IosDeploymentPublisher;
-  readonly storeListing?: DeploymentStoreListingAdapter;
   readonly monetization?: DeploymentMonetizationAdapter;
   readonly release?: DeploymentReleaseAdapter;
+  readonly setup?: DeploymentProviderSetupAdapter;
+  readonly storeListing?: DeploymentStoreListingAdapter;
+  readonly webPublisher?: WebDeploymentPublisher;
 }

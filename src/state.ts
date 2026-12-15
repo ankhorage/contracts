@@ -6,11 +6,11 @@ export interface AppStateSpec {
   readonly persistence?: false;
 }
 
-export type StatePrimitive = string | number | boolean | null;
+export type StatePrimitive = boolean | null | number | string;
 
 export type StateValue = SerializableValue;
 
-export type StatePath = string | readonly string[];
+export type StatePath = readonly string[] | string;
 
 /** A portable state transition that appends one serializable value to an array. */
 export interface StateAppendUpdate {
@@ -22,9 +22,9 @@ export interface StateAppendUpdate {
 export type StateUpdate = StateAppendUpdate;
 
 export interface StateAdapterCapabilities {
-  readonly subscriptions: boolean;
   readonly computed: boolean;
   readonly persistence: boolean;
+  readonly subscriptions: boolean;
 }
 
 export interface StateAdapterError {
@@ -38,15 +38,15 @@ export type StateSuccess<TValue = void> = [TValue] extends [void]
       readonly ok: true;
     }
   : {
-      readonly ok: true;
       readonly data: TValue;
+      readonly ok: true;
     };
 
 export type StateResult<TValue = void> =
   | StateSuccess<TValue>
   | {
-      readonly ok: false;
       readonly error: StateAdapterError;
+      readonly ok: false;
     };
 
 export interface StateSnapshot<TValue extends StateValue = StateValue> {
@@ -67,13 +67,13 @@ export interface StateAdapter {
 
   get<TValue extends StateValue = StateValue>(path: StatePath): StateResult<TValue | undefined>;
   set<TValue extends StateValue = StateValue>(path: StatePath, value: TValue): StateResult;
-  update?<TValue extends StateValue = StateValue>(
-    path: StatePath,
-    update: StateUpdate,
-  ): StateResult<TValue>;
   subscribe<TValue extends StateValue = StateValue>(
     path: StatePath,
     listener: StateListener<TValue>,
   ): StateResult<StateSubscription>;
   delete?(path: StatePath): StateResult;
+  update?<TValue extends StateValue = StateValue>(
+    path: StatePath,
+    update: StateUpdate,
+  ): StateResult<TValue>;
 }

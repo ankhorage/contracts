@@ -1,4 +1,5 @@
-import type { ValueMap } from './collections.js';
+import type { ValueMap } from '@ankhorage/structure';
+
 import type { DataSchema } from './data/schemas.js';
 import type { AppDeployTargetId } from './deploy.js';
 import type { AppEnvironmentId } from './environments.js';
@@ -60,30 +61,30 @@ export const AUTH_OAUTH_SETUP_CALLBACK_ROLES = ['provider', 'app'] as const;
 export type AuthOAuthSetupCallbackRole = (typeof AUTH_OAUTH_SETUP_CALLBACK_ROLES)[number];
 
 export interface AuthOAuthSetupFieldRequirement {
-  readonly kind: 'field';
   /** Adapter-owned stable key. The contract does not prescribe provider-specific field names. */
   readonly key: string;
+  readonly kind: 'field';
   readonly label: string;
+  readonly persistence: AuthOAuthSetupFieldPersistence;
   readonly required: boolean;
   readonly sensitivity: AuthOAuthSetupFieldSensitivity;
-  readonly persistence: AuthOAuthSetupFieldPersistence;
+  readonly description?: string;
   /** Present only when a field belongs to one application target rather than the backend setup. */
   readonly target?: AppDeployTargetId;
-  readonly description?: string;
 }
 
 export interface AuthOAuthSetupCallbackRequirement {
   readonly kind: 'callback';
-  readonly role: AuthOAuthSetupCallbackRole;
   readonly label: string;
   readonly required: boolean;
+  readonly role: AuthOAuthSetupCallbackRole;
+  readonly description?: string;
   /** App callbacks may be target-specific; provider/backend callbacks normally omit this. */
   readonly target?: AppDeployTargetId;
-  readonly description?: string;
 }
 
 export type AuthOAuthSetupRequirement =
-  AuthOAuthSetupFieldRequirement | AuthOAuthSetupCallbackRequirement;
+  AuthOAuthSetupCallbackRequirement | AuthOAuthSetupFieldRequirement;
 
 /**
  * Adapter-neutral description of the OAuth setup Studio or Doctor should surface for one
@@ -91,12 +92,12 @@ export type AuthOAuthSetupRequirement =
  * values, tokens, callback authorization data, or other secret material.
  */
 export interface AuthOAuthSetupPlan {
-  readonly provider: AuthOAuthProviderId;
-  readonly transport: AuthOAuthTransportId;
   readonly environment: AppEnvironmentId;
+  readonly provider: AuthOAuthProviderId;
+  readonly requirements: readonly AuthOAuthSetupRequirement[];
   /** Enabled application targets considered while deriving this plan. */
   readonly targets: readonly AppDeployTargetId[];
-  readonly requirements: readonly AuthOAuthSetupRequirement[];
+  readonly transport: AuthOAuthTransportId;
 }
 
 /** Backend-owned setup capabilities used by administration planning, separate from runtime OAuth. */
@@ -111,21 +112,21 @@ export interface AuthIdentifier {
 }
 
 export interface AuthFlowConfig {
+  postSignInRoute: string;
   signInRoute: string;
-  signUpRoute?: string;
-  signOutRoute?: string;
   forgotPasswordRoute?: string;
   otpRoute?: string;
-  postSignInRoute: string;
+  signOutRoute?: string;
+  signUpRoute?: string;
   unauthorizedRoute?: string;
 }
 
 export const DEFAULT_AUTH_FLOW = {
-  signInRoute: 'sign-in',
-  signUpRoute: 'sign-up',
-  signOutRoute: 'sign-out',
   forgotPasswordRoute: 'forgot-password',
   postSignInRoute: '/',
+  signInRoute: 'sign-in',
+  signOutRoute: 'sign-out',
+  signUpRoute: 'sign-up',
   unauthorizedRoute: 'sign-in',
 } as const satisfies AuthFlowConfig;
 
@@ -144,50 +145,50 @@ export interface AuthSignUpConfig {
 
 export interface AuthOAuthProviderConfig {
   id: AuthOAuthProviderId;
-  label?: string;
-  enabled?: boolean;
-  scopes?: string[];
-  queryParams?: Record<string, string>;
-  icon?: IconSpec;
   /** Logical server-side secret reference; raw credentials must never be stored here. */
   credentialsRef?: SecretRef;
+  enabled?: boolean;
+  icon?: IconSpec;
+  label?: string;
+  queryParams?: Record<string, string>;
+  scopes?: string[];
 }
 
 export interface AuthOAuthConfig {
-  enabled: boolean;
   callbackRoute: string;
+  enabled: boolean;
   providers: AuthOAuthProviderConfig[];
 }
 
 export interface AuthProviderConfig {
   provider: string;
   signIn: AuthSignInConfig;
-  signUp?: AuthSignUpConfig;
   oauth?: AuthOAuthConfig;
-  passwordReset?: {
-    enabled: boolean;
-  };
   otp?: {
     enabled: boolean;
   };
+  passwordReset?: {
+    enabled: boolean;
+  };
+  signUp?: AuthSignUpConfig;
 }
 
 export interface AuthUser {
   id: string;
+  avatarUrl?: string;
+  displayName?: string;
   email?: string;
+  metadata?: Record<string, unknown>;
   phone?: string;
   username?: string;
-  displayName?: string;
-  avatarUrl?: string;
-  metadata?: Record<string, unknown>;
 }
 
 export interface AuthSession {
   accessToken: string;
-  refreshToken?: string;
-  expiresAt?: number;
-  tokenType?: string;
   user: AuthUser;
+  expiresAt?: number;
+  refreshToken?: string;
+  tokenType?: string;
 }
 
 export interface AuthAdapterError {
@@ -198,28 +199,28 @@ export interface AuthAdapterError {
 
 export type AuthResult<TData = void> =
   | {
-      ok: true;
-      data?: TData;
+      error: AuthAdapterError;
+      ok: false;
     }
   | {
-      ok: false;
-      error: AuthAdapterError;
+      ok: true;
+      data?: TData;
     };
 
 export interface SignInInput {
   identifier: AuthIdentifier;
-  password?: string;
-  otp?: string;
-  redirectTo?: string;
   metadata?: Record<string, unknown>;
+  otp?: string;
+  password?: string;
+  redirectTo?: string;
 }
 
 export interface SignUpInput {
   identifier: AuthIdentifier;
+  metadata?: Record<string, unknown>;
   password?: string;
   profile?: Record<string, unknown>;
   redirectTo?: string;
-  metadata?: Record<string, unknown>;
 }
 
 export interface SignOutInput {
@@ -234,8 +235,8 @@ export interface PasswordResetInput {
 export interface VerifyOtpInput {
   identifier: AuthIdentifier;
   token: string;
-  redirectTo?: string;
   metadata?: Record<string, unknown>;
+  redirectTo?: string;
 }
 
 /**
@@ -434,9 +435,9 @@ export type AuthOAuthErrorCode = (typeof AUTH_OAUTH_ERROR_CODES)[number];
 
 export interface AuthOAuthError extends AuthAdapterError {
   code: AuthOAuthErrorCode;
+  recoverable: boolean;
   stage: AuthOAuthErrorStage;
   provider?: AuthOAuthProviderId;
-  recoverable: boolean;
 }
 
 export const AUTH_OAUTH_TRANSPORT_CANCELLATION_REASONS = [
@@ -467,39 +468,39 @@ export interface AuthOAuthTransportError {
 export interface StartOAuthAuthorizationInput {
   provider: AuthOAuthProviderId;
   redirectUri: string;
-  scopes?: readonly string[];
   queryParams?: ValueMap<string, string>;
+  scopes?: readonly string[];
 }
 
 export interface AuthOAuthAuthorizationRequest {
   attemptId: string;
-  provider: AuthOAuthProviderId;
   authorizationUrl: string;
+  provider: AuthOAuthProviderId;
   redirectUri: string;
 }
 
 export type AuthOAuthStartResult =
   | {
-      ok: true;
       data: AuthOAuthAuthorizationRequest;
+      ok: true;
     }
   | {
-      ok: false;
       error: AuthOAuthError;
+      ok: false;
     };
 
 export type AuthOAuthAuthorizationResponse =
   | {
+      error: AuthOAuthTransportError;
+      type: 'error';
+    }
+  | {
+      reason: AuthOAuthTransportCancellationReason;
+      type: 'cancelled';
+    }
+  | {
       type: 'callback';
       url: string;
-    }
-  | {
-      type: 'cancelled';
-      reason: AuthOAuthTransportCancellationReason;
-    }
-  | {
-      type: 'error';
-      error: AuthOAuthTransportError;
     };
 
 export interface CompleteOAuthAuthorizationInput {
@@ -646,21 +647,21 @@ export const AUTH_OAUTH_COMPLETION_RESULT_SCHEMA = {
 
 export type AuthOAuthCompletionResult =
   | {
-      ok: true;
-      status: 'authenticated';
-      provider: AuthOAuthProviderId;
-      session: AuthSession;
-    }
-  | {
-      ok: false;
-      status: 'cancelled';
-      provider: AuthOAuthProviderId;
-      reason: AuthOAuthCancellationReason;
-    }
-  | {
+      error: AuthOAuthError;
       ok: false;
       status: 'error';
-      error: AuthOAuthError;
+    }
+  | {
+      ok: false;
+      provider: AuthOAuthProviderId;
+      reason: AuthOAuthCancellationReason;
+      status: 'cancelled';
+    }
+  | {
+      ok: true;
+      provider: AuthOAuthProviderId;
+      session: AuthSession;
+      status: 'authenticated';
     };
 
 export interface AuthOAuthCapabilities {
@@ -671,16 +672,16 @@ export interface AuthOAuthCapabilities {
 export interface AuthOAuthAdapter {
   readonly capabilities: AuthOAuthCapabilities;
 
-  startAuthorization(input: StartOAuthAuthorizationInput): Promise<AuthOAuthStartResult>;
   completeAuthorization(input: CompleteOAuthAuthorizationInput): Promise<AuthOAuthCompletionResult>;
+  startAuthorization(input: StartOAuthAuthorizationInput): Promise<AuthOAuthStartResult>;
 }
 
 export interface AuthAdapterCapabilities {
   signInIdentifiers: AuthIdentifierKind[];
-  supportsSignUp: boolean;
-  supportsPasswordReset: boolean;
   supportsOtp: boolean;
+  supportsPasswordReset: boolean;
   supportsSessionRefresh: boolean;
+  supportsSignUp: boolean;
 }
 
 export interface AuthAdapter {
@@ -691,11 +692,11 @@ export interface AuthAdapter {
    */
   readonly oauth?: AuthOAuthAdapter;
 
+  getSession(): Promise<AuthResult<AuthSession | null>>;
   signIn(input: SignInInput): Promise<AuthResult<AuthSession>>;
-  signUp(input: SignUpInput): Promise<AuthResult<AuthSession | AuthUser>>;
   signOut(input?: SignOutInput): Promise<AuthResult>;
 
-  getSession(): Promise<AuthResult<AuthSession | null>>;
+  signUp(input: SignUpInput): Promise<AuthResult<AuthSession | AuthUser>>;
   refreshSession?(): Promise<AuthResult<AuthSession | null>>;
 
   requestPasswordReset?(input: PasswordResetInput): Promise<AuthResult>;

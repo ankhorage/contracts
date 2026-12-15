@@ -2,6 +2,7 @@ import { isRecord } from '@ankhorage/utility/object';
 
 import { INFRA_ADAPTER_CATALOG } from '../infraCatalog.js';
 import type { InfraAdapterDescriptor } from '../types/infraAdapters.js';
+
 import { isInfraShape } from './isInfraShape.js';
 
 /*** Installed adapters must match the canonical identity, capabilities, targets and config version exactly. */

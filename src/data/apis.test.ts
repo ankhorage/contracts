@@ -1,5 +1,6 @@
-import { readOwnProperty } from '@ankhorage/utility/object';
 import { describe, expect, it } from 'bun:test';
+
+import { readOwnProperty } from '@ankhorage/utility/object';
 
 import type {
   ApiDefinitionRegistry,
@@ -24,7 +25,7 @@ function createNutritionApi(): ExternalRestApiDefinition {
         type: 'object',
         required: ['id', 'name'],
         properties: {
-          id: { type: 'string', format: 'uuid' },
+          id: { format: 'uuid', type: 'string' },
           name: { type: 'string' },
         },
       },
@@ -62,14 +63,14 @@ function createProjectsApi(): InternalRestApiDefinition {
         operations: {
           list: {
             id: 'list',
-            protocol: 'http',
             intent: 'read',
+            protocol: 'http',
           },
         },
       },
     },
     handlers: {
-      list: { operationId: 'list', capability: 'projects.list' },
+      list: { capability: 'projects.list', operationId: 'list' },
     },
   };
 }
@@ -114,7 +115,7 @@ describe('canonical API contracts', () => {
         projects: {
           ...api,
           handlers: {
-            list: { operationId: 'list', capability: 'projects.list', handler: 'unsafe' },
+            list: { capability: 'projects.list', handler: 'unsafe', operationId: 'list' },
           },
         },
       }),
@@ -124,7 +125,7 @@ describe('canonical API contracts', () => {
         projects: {
           ...api,
           handlers: {
-            missing: { operationId: 'missing', capability: 'projects.list' },
+            missing: { capability: 'projects.list', operationId: 'missing' },
           },
         },
       }),

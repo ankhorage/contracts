@@ -12,17 +12,17 @@ import type {
 
 test('keeps generation bindings and plan output portable across package boundaries', () => {
   const bindings: NavigatorGenerationBindings = {
-    screens: { home: { module: '@/screens/Home', exportName: 'Home' } },
+    screens: { home: { exportName: 'Home', module: '@/screens/Home' } },
     guards: {},
-    themeRoleResolver: { module: '@/theme', exportName: 'resolveThemeRole' },
-    brandingMediaResolver: { module: '@/media', exportName: 'resolveBrandingMedia' },
+    themeRoleResolver: { exportName: 'resolveThemeRole', module: '@/theme' },
+    brandingMediaResolver: { exportName: 'resolveBrandingMedia', module: '@/media' },
   };
   const file: NavigatorGeneratedFile = {
-    path: 'src/app/index.tsx',
     contents: 'export default Home;',
+    path: 'src/app/index.tsx',
   };
   const plan: NavigatorPlan = {
-    context: { platform: 'web', expoRouterVersion: '57.0.18' },
+    context: { expoRouterVersion: '57.0.18', platform: 'web' },
     root: {
       type: 'slot',
       pointer: '',
@@ -55,7 +55,7 @@ test('keeps generation bindings and plan output portable across package boundari
 test('keeps root generation options portable without assigning route semantics to contracts', () => {
   const options: NavigatorGenerationOptions = {
     rootRedirect: true,
-    rootLayoutWrapper: { module: '@example/runtime', exportName: 'RuntimeProviders' },
+    rootLayoutWrapper: { exportName: 'RuntimeProviders', module: '@example/runtime' },
   };
 
   expect(JSON.parse(JSON.stringify(options))).toEqual(options);

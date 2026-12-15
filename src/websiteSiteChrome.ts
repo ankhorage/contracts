@@ -16,8 +16,6 @@ export interface WebsiteSiteChromeRecognition {
 
 /*** A header or footer candidate that remains page evidence until a consumer compares pages. */
 export interface WebsiteSiteChromeCandidate {
-  readonly id: string;
-  readonly role: 'footer' | 'header';
   /**
    * `page-local` requires source evidence that the element belongs to local content. HTML tag names
    * alone never establish site scope; `site-candidate` likewise remains unconfirmed until compared
@@ -25,40 +23,42 @@ export interface WebsiteSiteChromeCandidate {
    */
   readonly classification: 'ambiguous' | 'page-local' | 'site-candidate';
   readonly confidence: number;
+  readonly id: string;
   readonly memberships: readonly WebsiteSiteChromeMembership[];
+  readonly role: 'footer' | 'header';
   readonly uncertainty: readonly WebsiteMissingValue[];
 }
 
 /*** The observed state of one candidate on one page, including an explicit absence when evaluated. */
 export interface WebsiteSiteChromeMembership {
   readonly pageId: string;
+  readonly source: null | WebsiteSiteChromeSourceEvidence;
   readonly state: 'missing' | 'present' | 'variant';
-  readonly source: WebsiteSiteChromeSourceEvidence | null;
-  readonly subtree: WebsiteSiteChromeSubtree | null;
+  readonly subtree: null | WebsiteSiteChromeSubtree;
 }
 
 /*** DOM, ARIA, ancestry, and viewport evidence for a page-local chrome membership. */
 export interface WebsiteSiteChromeSourceEvidence {
-  readonly sourceRef: string;
-  readonly parentSourceRef: string | null;
   readonly ancestorSourceRefs: readonly string[];
   readonly dom: WebsiteDomNode;
-  readonly semantics: WebsiteSiteChromeSemantics;
   readonly observations: readonly WebsiteSiteChromeViewportObservation[];
+  readonly parentSourceRef: null | string;
+  readonly semantics: WebsiteSiteChromeSemantics;
+  readonly sourceRef: string;
 }
 
 /*** Landmark semantics retained separately from generic DOM attributes for direct classification audit. */
 export interface WebsiteSiteChromeSemantics {
-  readonly ariaLabel: string | null;
-  readonly role: string | null;
+  readonly ariaLabel: null | string;
+  readonly role: null | string;
 }
 
 /*** One measured viewport and state, preserving conditional visibility without inferring a fallback. */
 export interface WebsiteSiteChromeViewportObservation {
-  readonly viewportId: string;
-  readonly stateId: string;
   readonly availability: WebsiteAvailability;
-  readonly rect: WebsiteBoundingRect | null;
+  readonly rect: null | WebsiteBoundingRect;
+  readonly stateId: string;
+  readonly viewportId: string;
   readonly visibility: 'hidden' | 'unknown' | 'visible';
   readonly semanticAttributes?: Readonly<
     Partial<Record<WebsiteSemanticAttributeName, WebsiteSemanticAttributeValue>>
@@ -67,6 +67,6 @@ export interface WebsiteSiteChromeViewportObservation {
 
 /*** The ordered recursive component tree and every source-linked recognition it contains. */
 export interface WebsiteSiteChromeSubtree {
-  readonly root: UiNode;
   readonly nodes: readonly WebsiteRecognizedNode[];
+  readonly root: UiNode;
 }

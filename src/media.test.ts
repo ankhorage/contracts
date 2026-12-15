@@ -10,9 +10,9 @@ function createMediaManifest() {
         id: 'hero',
         name: 'Hero image',
         kind: 'image',
-        source: { kind: 'storage', bucket: 'media', path: 'studio/hero.webp' },
+        source: { bucket: 'media', kind: 'storage', path: 'studio/hero.webp' },
         contentType: 'image/webp',
-        metadata: { width: 1600, height: 900, sizeBytes: 42000 },
+        metadata: { height: 900, sizeBytes: 42000, width: 1600 },
       },
       logo: {
         id: 'logo',

@@ -31,7 +31,7 @@ describe('secret-store contracts', () => {
   test('normalizes project and environment scope', () => {
     expect(normalizeSecretScope({ projectId: ' scanner ', environment: ' local ' })).toEqual({
       ok: true,
-      data: { projectId: 'scanner', environment: 'local' },
+      data: { environment: 'local', projectId: 'scanner' },
     });
   });
 
@@ -61,9 +61,9 @@ describe('secret-store contracts', () => {
 
   test('supports OAuth credential references and canonical infra provider selection', () => {
     const provider: AuthOAuthProviderConfig = {
-      id: 'google',
-      enabled: true,
       credentialsRef: 'auth/oauth/google',
+      enabled: true,
+      id: 'google',
     };
 
     const infra: InfraManifest = {

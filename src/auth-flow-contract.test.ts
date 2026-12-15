@@ -1,7 +1,6 @@
+import { describe, expect, it } from 'bun:test';
 import { readdir, readFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
-
-import { describe, expect, it } from 'bun:test';
 
 import {
   type AppSettings,
@@ -41,8 +40,8 @@ describe('canonical authentication flow contract', () => {
 
   it('preserves an explicitly configured flow without inventing optional routes', () => {
     const configured: AuthFlowConfig = {
-      signInRoute: 'login',
       postSignInRoute: 'dashboard',
+      signInRoute: 'login',
     };
     const resolved = resolveAuthFlow(configured);
 

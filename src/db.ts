@@ -11,15 +11,15 @@ export type DbSuccess<TData = void> = [TData] extends [void]
       readonly ok: true;
     }
   : {
-      readonly ok: true;
       readonly data: TData;
+      readonly ok: true;
     };
 
 export type DbResult<TData = void> =
   | DbSuccess<TData>
   | {
-      readonly ok: false;
       readonly error: DbAdapterError;
+      readonly ok: false;
     };
 
 export type DbSortDirection = 'asc' | 'desc';
@@ -35,7 +35,7 @@ export interface DbPage {
 }
 
 export type DbFilterOperator =
-  'eq' | 'neq' | 'gt' | 'gte' | 'lt' | 'lte' | 'in' | 'contains' | 'startsWith' | 'endsWith';
+  'contains' | 'endsWith' | 'eq' | 'gt' | 'gte' | 'in' | 'lt' | 'lte' | 'neq' | 'startsWith';
 
 export interface DbFilter {
   readonly field: string;
@@ -51,23 +51,23 @@ export interface DbTableInput {
 export interface DbSelectInput extends DbTableInput {
   readonly columns?: readonly string[];
   readonly filters?: readonly DbFilter[];
-  readonly sort?: readonly DbSort[];
   readonly page?: DbPage;
+  readonly sort?: readonly DbSort[];
 }
 
 export interface DbFindByIdInput extends DbTableInput {
-  readonly id: string | number;
-  readonly idField?: string;
+  readonly id: number | string;
   readonly columns?: readonly string[];
+  readonly idField?: string;
 }
 
 export interface DbInsertInput<TRecord extends object = DbRecord> extends DbTableInput {
-  readonly values: TRecord | readonly TRecord[];
+  readonly values: readonly TRecord[] | TRecord;
 }
 
 export interface DbUpdateInput<TRecord extends object = DbRecord> extends DbTableInput {
-  readonly values: Partial<TRecord>;
   readonly filters: readonly DbFilter[];
+  readonly values: Partial<TRecord>;
 }
 
 export interface DbDeleteInput extends DbTableInput {
@@ -75,38 +75,38 @@ export interface DbDeleteInput extends DbTableInput {
 }
 
 export interface DbAdapterCapabilities {
-  readonly transactions: boolean;
-  readonly returning: boolean;
   readonly realtime: boolean;
+  readonly returning: boolean;
+  readonly transactions: boolean;
 }
 
 export interface DbAdapter {
   readonly capabilities: DbAdapterCapabilities;
 
-  select<TRecord extends object = DbRecord>(input: DbSelectInput): Promise<DbResult<TRecord[]>>;
+  delete<TRecord extends object = DbRecord>(input: DbDeleteInput): Promise<DbResult<TRecord[]>>;
   findById<TRecord extends object = DbRecord>(
     input: DbFindByIdInput,
-  ): Promise<DbResult<TRecord | null>>;
+  ): Promise<DbResult<null | TRecord>>;
   insert<TRecord extends object = DbRecord>(
     input: DbInsertInput<TRecord>,
   ): Promise<DbResult<TRecord[]>>;
+  select<TRecord extends object = DbRecord>(input: DbSelectInput): Promise<DbResult<TRecord[]>>;
   update<TRecord extends object = DbRecord>(
     input: DbUpdateInput<TRecord>,
   ): Promise<DbResult<TRecord[]>>;
-  delete<TRecord extends object = DbRecord>(input: DbDeleteInput): Promise<DbResult<TRecord[]>>;
 
   transaction?<TResult>(run: (adapter: DbAdapter) => Promise<TResult>): Promise<DbResult<TResult>>;
 }
 
-export type DbChangeKind = 'insert' | 'update' | 'delete';
+export type DbChangeKind = 'delete' | 'insert' | 'update';
 
 export interface DbChangeEvent<TRecord extends object = DbRecord> {
-  readonly table: string;
-  readonly schema?: string;
   readonly kind: DbChangeKind;
-  readonly record: TRecord | null;
-  readonly previousRecord?: TRecord;
+  readonly record: null | TRecord;
+  readonly table: string;
   readonly committedAt?: string;
+  readonly previousRecord?: TRecord;
+  readonly schema?: string;
 }
 
 export type DbChangeListener<TRecord extends object = DbRecord> = (
@@ -120,7 +120,7 @@ export interface DbSubscription {
 export type DbCollectionSubscriptionInput = DbTableInput;
 
 export interface DbRecordSubscriptionInput extends DbCollectionSubscriptionInput {
-  readonly id: string | number;
+  readonly id: number | string;
   readonly idField?: string;
 }
 
@@ -137,21 +137,21 @@ export interface DbRealtimeAdapter {
   };
 }
 
-export type DbFieldType = 'text' | 'number' | 'boolean' | 'datetime' | 'json' | 'uuid';
+export type DbFieldType = 'boolean' | 'datetime' | 'json' | 'number' | 'text' | 'uuid';
 
 export interface DbFieldDefinition {
   readonly name: string;
   readonly type: DbFieldType;
+  readonly defaultValue?: boolean | null | number | string;
   readonly required?: boolean;
   readonly unique?: boolean;
-  readonly defaultValue?: string | number | boolean | null;
 }
 
 export interface DbCollectionDefinition {
-  readonly name: string;
-  readonly schema?: string;
   readonly fields: readonly DbFieldDefinition[];
+  readonly name: string;
   readonly primaryKey?: string;
+  readonly schema?: string;
 }
 
 export interface DbCollectionReference {
@@ -161,18 +161,18 @@ export interface DbCollectionReference {
 
 export type DbAdminResult =
   | {
-      readonly ok: true;
-      readonly executed: boolean;
-      readonly sql?: string;
+      readonly error: DbAdapterError;
+      readonly ok: false;
     }
   | {
-      readonly ok: false;
-      readonly error: DbAdapterError;
+      readonly executed: boolean;
+      readonly ok: true;
+      readonly sql?: string;
     };
 
 export interface DbAdminAdapterCapabilities {
-  readonly schemaGeneration: boolean;
   readonly directExecution: boolean;
+  readonly schemaGeneration: boolean;
 }
 
 export interface DbAdminAdapter {

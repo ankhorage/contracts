@@ -1,8 +1,7 @@
+import { describe, expect, it } from 'bun:test';
 import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-
-import { describe, expect, it } from 'bun:test';
 
 const packageRoot = process.cwd();
 const temporaryCacheDirectory = join(tmpdir(), 'contracts-infra-consumer-cache');

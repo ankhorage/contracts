@@ -22,7 +22,7 @@ describe('Headless Tabs appearance', () => {
       type: 'tabs',
       implementation: 'headless',
       presentation: 'responsive',
-      responsive: { compact: 'bottom', medium: 'rail', expanded: 'sidebar' },
+      responsive: { compact: 'bottom', expanded: 'sidebar', medium: 'rail' },
       appearance,
       routes: [{ name: 'home', icon: { source: { mediaId: 'navigation-home' } } }],
     } as const satisfies AppNavigatorManifest;

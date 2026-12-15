@@ -1,4 +1,5 @@
 import type { CustomNavigatorNode } from '../navigator.js';
+
 import type { NavigatorApiStability, NavigatorRuntimePlatform } from './planning.js';
 export interface CustomNavigatorConfigIssue {
   code: string;
@@ -7,13 +8,13 @@ export interface CustomNavigatorConfigIssue {
 }
 
 export interface CustomNavigatorRegistration {
-  readonly id: string;
-  readonly platforms: readonly NavigatorRuntimePlatform[];
-  readonly stability: NavigatorApiStability;
-  readonly integration: 'expo-router-standard';
-  readonly router: 'stack' | 'tab';
-  readonly module: string;
   readonly exportName: string;
+  readonly id: string;
+  readonly integration: 'expo-router-standard';
+  readonly module: string;
+  readonly platforms: readonly NavigatorRuntimePlatform[];
+  readonly router: 'stack' | 'tab';
+  readonly stability: NavigatorApiStability;
   readonly validateConfig: (
     config: CustomNavigatorNode['config'],
   ) => readonly CustomNavigatorConfigIssue[];

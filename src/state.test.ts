@@ -60,9 +60,9 @@ function createFakeStateAdapter(): StateAdapter {
 
   return {
     capabilities: {
-      subscriptions: true,
       computed: false,
       persistence: false,
+      subscriptions: true,
     },
     get(path) {
       return { ok: true, data: values.get(pathToKey(path)) };
@@ -141,8 +141,8 @@ describe('StateAdapter', () => {
     const value: StateValue = {
       selectedIds: ['post-1', 'post-2'],
       filters: {
-        search: 'hello',
         onlyPublished: true,
+        search: 'hello',
       },
     };
 

@@ -1,4 +1,5 @@
-import type { ValueMap } from './collections.js';
+import type { ValueMap } from '@ankhorage/structure';
+
 import type { MediaAssetReference } from './media.js';
 import type { IconSpec, ManifestValue } from './types.js';
 
@@ -45,23 +46,23 @@ export const JAVASCRIPT_STACK_PRESENTATIONS = ['card', 'modal', 'transparentModa
 export type JavaScriptStackPresentation = (typeof JAVASCRIPT_STACK_PRESENTATIONS)[number];
 
 export interface StackHeaderOptions {
-  title?: string;
+  headerBackVisible?: boolean;
   headerShown?: boolean;
   headerTransparent?: boolean;
-  headerBackVisible?: boolean;
+  title?: string;
 }
 
 export type StackScreenOptions = StackHeaderOptions &
   (
     | {
-        presentation?: Exclude<StackPresentation, 'formSheet'>;
-        sheetAllowedDetents?: never;
-        sheetGrabberVisible?: never;
-      }
-    | {
         presentation: 'formSheet';
         sheetAllowedDetents?: 'fitToContents' | number[];
         sheetGrabberVisible?: boolean;
+      }
+    | {
+        presentation?: Exclude<StackPresentation, 'formSheet'>;
+        sheetAllowedDetents?: never;
+        sheetGrabberVisible?: never;
       }
   );
 
@@ -71,6 +72,11 @@ export type JavaScriptStackScreenOptions = StackHeaderOptions & {
 
 export type StackImplementationConfig =
   | {
+      /** Expo Router Experimental Stack is alpha, native-only, and available from SDK 56. */
+      implementation: 'experimental';
+      options?: StackHeaderOptions;
+    }
+  | {
       /** Omission selects the stable native stack implementation. */
       implementation?: 'native';
       options?: StackScreenOptions;
@@ -78,11 +84,6 @@ export type StackImplementationConfig =
   | {
       implementation: 'javascript';
       options?: JavaScriptStackScreenOptions;
-    }
-  | {
-      /** Expo Router Experimental Stack is alpha, native-only, and available from SDK 56. */
-      implementation: 'experimental';
-      options?: StackHeaderOptions;
     };
 
 export const DRAWER_POSITIONS = ['left', 'right'] as const;
@@ -94,8 +95,8 @@ export type DrawerType = (typeof DRAWER_TYPES)[number];
 export interface DrawerNavigatorOptions {
   drawerPosition?: DrawerPosition;
   drawerType?: DrawerType;
-  swipeEnabled?: boolean;
   headerShown?: boolean;
+  swipeEnabled?: boolean;
 }
 
 export const FIXED_HEADLESS_TABS_PRESENTATIONS = ['bottom', 'top', 'rail', 'sidebar'] as const;
@@ -121,8 +122,8 @@ export type NativeTabsMinimizeBehavior = (typeof NATIVE_TABS_MINIMIZE_BEHAVIORS)
 
 export interface ResponsiveTabsPresentation {
   compact: FixedHeadlessTabsPresentation;
-  medium?: FixedHeadlessTabsPresentation;
   expanded: FixedHeadlessTabsPresentation;
+  medium?: FixedHeadlessTabsPresentation;
 }
 
 /** Serializable reference to a semantic color role resolved by the active application theme. */
@@ -132,11 +133,11 @@ export interface NavigationThemeRoleReference {
 
 /** Theme roles used for one interactive navigation item. */
 export interface NavigationInteractionAppearance {
-  selected: NavigationThemeRoleReference;
-  hover: NavigationThemeRoleReference;
-  pressed: NavigationThemeRoleReference;
   disabled: NavigationThemeRoleReference;
   focus: NavigationThemeRoleReference;
+  hover: NavigationThemeRoleReference;
+  pressed: NavigationThemeRoleReference;
+  selected: NavigationThemeRoleReference;
 }
 
 /** Portable branding content reserved for the navigation presentation's branding region. */
@@ -153,31 +154,31 @@ export interface NavigationBranding {
  */
 export interface HeadlessTabsAppearance {
   background: NavigationThemeRoleReference;
-  foreground: NavigationThemeRoleReference;
   divider: NavigationThemeRoleReference;
+  foreground: NavigationThemeRoleReference;
   interaction: NavigationInteractionAppearance;
   branding?: NavigationBranding;
 }
 
 export type HeadlessTabsPresentationConfig =
   | {
-      presentation: FixedHeadlessTabsPresentation;
+      /** Serializable registered presentation id. */
+      customPresentationId: string;
+      presentation: 'custom';
+      appearance?: never;
       responsive?: never;
-      customPresentationId?: never;
-      appearance?: HeadlessTabsAppearance;
     }
   | {
       presentation: 'responsive';
       responsive: ResponsiveTabsPresentation;
-      customPresentationId?: never;
       appearance?: HeadlessTabsAppearance;
+      customPresentationId?: never;
     }
   | {
-      presentation: 'custom';
+      presentation: FixedHeadlessTabsPresentation;
+      appearance?: HeadlessTabsAppearance;
+      customPresentationId?: never;
       responsive?: never;
-      /** Serializable registered presentation id. */
-      customPresentationId: string;
-      appearance?: never;
     };
 
 export type HeadlessTabsConfig = {
@@ -192,10 +193,10 @@ export interface NavigatorScreenReference {
 
 export interface NativeTabsConfig {
   implementation: 'native';
-  /** Expo Router Native Tabs is alpha; minimizing is available on iOS 26+ from SDK 55. */
-  minimizeBehavior?: NativeTabsMinimizeBehavior;
   /** Registered screen rendered through NativeTabs.BottomAccessory, available from SDK 55. */
   bottomAccessory?: NavigatorScreenReference;
+  /** Expo Router Native Tabs is alpha; minimizing is available on iOS 26+ from SDK 55. */
+  minimizeBehavior?: NativeTabsMinimizeBehavior;
 }
 
 export interface JavaScriptTabsConfig {
@@ -216,8 +217,8 @@ export type TabsImplementationConfig =
   AdaptiveTabsConfig | HeadlessTabsConfig | JavaScriptTabsConfig | NativeTabsConfig;
 
 interface NavigatorNodeBase {
-  initialRouteName?: string;
   routes: RouteDefinition[];
+  initialRouteName?: string;
 }
 
 export interface SlotNavigatorNode extends NavigatorNodeBase {
@@ -240,19 +241,19 @@ export type TabsNavigatorConfig = {
 export type TabsNavigatorNode = NavigatorNodeBase & TabsNavigatorConfig;
 
 export interface SplitViewNavigatorNode extends NavigatorNodeBase {
-  type: 'split-view';
   columns: {
     primary: NavigatorScreenReference;
     supplementary?: NavigatorScreenReference;
   };
+  type: 'split-view';
   inspector?: NavigatorScreenReference;
   /** Split View is alpha and iOS-only; other platforms fall back to Slot. */
-  topColumnForCollapsing?: 'primary' | 'supplementary' | 'secondary';
+  topColumnForCollapsing?: 'primary' | 'secondary' | 'supplementary';
 }
 
 export interface CustomNavigatorNode extends NavigatorNodeBase {
-  type: 'custom';
   navigatorId: string;
+  type: 'custom';
   config?: ValueMap<string, ManifestValue>;
 }
 
@@ -267,8 +268,6 @@ export type NavigatorNode =
 export interface RouteDefinition {
   /** Stable semantic identity used by manifest policy and initial-route selection. */
   name: string;
-  /** Canonical public URL used for links and navigation actions. */
-  path?: string;
   /**
    * Expo Router module path relative to its owning navigator.
    *
@@ -276,25 +275,27 @@ export interface RouteDefinition {
    * identity differs from both the semantic name and the public URL.
    */
   expoRouterPath?: string;
-  label?: string;
+  guards?: string[];
   icon?: IconSpec;
+  label?: string;
+  navigator?: NavigatorNode;
+  /** Canonical public URL used for links and navigation actions. */
+  path?: string;
+  screenId?: string;
   /** Hide this route from primary Tabs/Drawer presentation without making it unnavigable. */
   showInPrimaryNavigation?: boolean;
-  guards?: string[];
-  screenId?: string;
   /** Presentation applied by the resolved parent stack implementation. */
   stackOptions?: StackScreenOptions;
-  navigator?: NavigatorNode;
 }
 
 export interface NavigatorDefaults {
-  tabs?: TabsImplementationConfig;
   stack?: StackImplementationConfig;
+  tabs?: TabsImplementationConfig;
 }
 
 export interface NavigatorPlatformConfig {
-  tabs?: TabsImplementationConfig;
   stack?: StackImplementationConfig;
+  tabs?: TabsImplementationConfig;
 }
 
 export interface NavigatorPlatforms {
@@ -310,9 +311,9 @@ export interface NavigatorPlatforms {
  * a redundant `root` wrapper. The standalone Navigator capability consumes this slice directly.
  */
 export type AppNavigatorManifest = NavigatorNode & {
-  preset?: NavigatorPreset;
   defaults?: NavigatorDefaults;
   platforms?: NavigatorPlatforms;
+  preset?: NavigatorPreset;
 };
 
 export type {

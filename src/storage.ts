@@ -8,29 +8,29 @@ export interface StorageAdapterError {
 
 export type StorageOkResult<TData> = [TData] extends [void]
   ? { ok: true; data?: undefined }
-  : { ok: true; data: TData };
+  : { data: TData; ok: true };
 
 export type StorageResult<TData = void> =
   | StorageOkResult<TData>
   | {
-      ok: false;
       error: StorageAdapterError;
+      ok: false;
     };
 
 export interface StorageAssetReference {
-  storageId?: string;
   bucket: string;
   path: string;
   publicUrl?: string;
+  storageId?: string;
 }
 
 export interface StorageUploadInput {
-  storageId?: string;
+  body: Uint8Array;
   bucket: string;
   path: string;
-  body: Uint8Array;
-  contentType?: string;
   cacheControl?: string;
+  contentType?: string;
+  storageId?: string;
   upsert?: boolean;
 }
 
@@ -39,15 +39,15 @@ export interface StorageUploadResult {
 }
 
 export interface StorageRemoveInput {
-  storageId?: string;
   bucket: string;
   path: string;
+  storageId?: string;
 }
 
 export interface StoragePublicUrlInput {
-  storageId?: string;
   bucket: string;
   path: string;
+  storageId?: string;
 }
 
 export interface StoragePublicUrlResult {
@@ -55,22 +55,22 @@ export interface StoragePublicUrlResult {
 }
 
 export interface StorageObjectMetadata {
-  storageId?: string;
   bucket: string;
   path: string;
   contentType?: string;
-  sizeBytes?: number;
   createdAt?: string;
-  updatedAt?: string;
   etag?: string;
+  sizeBytes?: number;
+  storageId?: string;
+  updatedAt?: string;
 }
 
 export interface StorageListInput {
-  storageId?: string;
   bucket: string;
-  prefix?: string;
   cursor?: string;
   limit?: number;
+  prefix?: string;
+  storageId?: string;
 }
 
 export interface StorageListResult {
@@ -81,20 +81,20 @@ export interface StorageListResult {
 export type StorageResolvedAccess = 'public' | 'signed';
 
 export interface StorageResolveInput {
-  storageId?: string;
   bucket: string;
   path: string;
   access?: StorageResolvedAccess;
   expiresInSeconds?: number;
+  storageId?: string;
 }
 
 export interface StorageResolvedAsset {
-  storageId?: string;
+  access: StorageResolvedAccess;
   bucket: string;
   path: string;
   url: string;
-  access: StorageResolvedAccess;
   expiresAt?: string;
+  storageId?: string;
 }
 
 export interface StorageResolveResult {
@@ -102,40 +102,40 @@ export interface StorageResolveResult {
 }
 
 export interface ImageMetadata {
+  createdAt?: string;
   fileName?: string;
   sizeBytes?: number;
-  createdAt?: string;
 }
 
 export interface StorageImageAssetSource {
-  kind: 'storage';
-  storageId?: string;
   bucket: string;
+  kind: 'storage';
   path: string;
-  publicUrl?: string;
   alt?: string;
-  width?: number;
-  height?: number;
   contentType?: string;
+  height?: number;
   metadata?: ImageMetadata;
+  publicUrl?: string;
+  storageId?: string;
+  width?: number;
 }
 
 export interface UrlImageAssetSource {
   kind: 'url';
   url: string;
   alt?: string;
-  width?: number;
-  height?: number;
   contentType?: string;
+  height?: number;
   metadata?: ImageMetadata;
+  width?: number;
 }
 
 export type ImageAssetSource = StorageImageAssetSource | UrlImageAssetSource;
 
 export interface StorageAdapter {
-  upload(input: StorageUploadInput): Promise<StorageResult<StorageUploadResult>>;
-  remove(input: StorageRemoveInput): Promise<StorageResult>;
   publicUrl(input: StoragePublicUrlInput): Promise<StorageResult<StoragePublicUrlResult>>;
+  remove(input: StorageRemoveInput): Promise<StorageResult>;
+  upload(input: StorageUploadInput): Promise<StorageResult<StorageUploadResult>>;
   getImageMetadata?(input: StorageAssetReference): Promise<StorageResult<ImageMetadata>>;
 }
 
@@ -165,8 +165,8 @@ export interface MediaStorageAdapter
  * reconstruct the bytes before invoking an adapter.
  */
 export const STORAGE_BYTES_SCHEMA = {
-  type: 'string',
   format: 'base64',
+  type: 'string',
 } as const satisfies DataSchema;
 
 export const STORAGE_IDENTITY_SCHEMA = {

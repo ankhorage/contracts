@@ -6,6 +6,7 @@ import {
   phpRuleResultFixture,
   typescriptRuleResultFixture,
 } from '../test/rules/ruleResultFixtures.js';
+
 import type {
   FactEnvelope,
   GraphProjection,

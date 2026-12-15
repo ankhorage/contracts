@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 
-import { STRUCTURE_DESCRIPTOR } from './structure';
+import { STRUCTURE_DESCRIPTOR } from './structure/generated.js';
 
 test('publishes AuthSignInSpec ordered identifier semantics from the generated owner document', () => {
   expect(STRUCTURE_DESCRIPTOR.roots['auth-sign-in']).toBe('AuthSignInSpec');

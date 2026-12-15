@@ -1,5 +1,7 @@
+import type { EntityRegistry } from '@ankhorage/structure';
+
 import type { Capability } from '../capability.js';
-import type { EntityRegistry } from '../collections.js';
+
 import type { DataEndpointRegistry } from './endpoints.js';
 import type { ApiId, OperationId } from './ids.js';
 import type { CredentialRef } from './refs.js';
@@ -8,8 +10,8 @@ import type { DataContractValue } from './values.js';
 
 /** Declarative operation target resolved only by an approved server-side composer. */
 export interface InternalApiOperationHandlerDeclaration {
-  readonly operationId: OperationId;
   readonly capability: Capability['id'];
+  readonly operationId: OperationId;
 }
 
 export type InternalApiOperationHandlerRegistry = EntityRegistry<
@@ -21,27 +23,27 @@ export type ApiOrigin = 'external' | 'internal';
 export type ApiProtocol = 'graphql' | 'rest';
 
 export interface ApiBaseDefinition {
+  readonly endpoints: DataEndpointRegistry;
   readonly id: ApiId;
   readonly origin: ApiOrigin;
   readonly protocol: ApiProtocol;
-  readonly name?: string;
-  readonly description?: string;
   readonly credential?: CredentialRef;
-  readonly endpoints: DataEndpointRegistry;
-  readonly schemas?: DataSchemaRegistry;
+  readonly description?: string;
   readonly metadata?: DataContractValue;
+  readonly name?: string;
+  readonly schemas?: DataSchemaRegistry;
 }
 
 export interface OpenApiDocumentRef {
-  readonly url?: string;
   readonly documentId?: string;
+  readonly url?: string;
   readonly version?: string;
 }
 
 export interface ExternalRestApiDefinition extends ApiBaseDefinition {
+  readonly baseUrl: string;
   readonly origin: 'external';
   readonly protocol: 'rest';
-  readonly baseUrl: string;
   readonly openApi?: OpenApiDocumentRef;
 }
 
@@ -51,9 +53,9 @@ export interface GraphQlIntrospectionConfig {
 }
 
 export interface ExternalGraphQlApiDefinition extends ApiBaseDefinition {
+  readonly endpointUrl: string;
   readonly origin: 'external';
   readonly protocol: 'graphql';
-  readonly endpointUrl: string;
   readonly introspection?: GraphQlIntrospectionConfig;
 }
 
@@ -65,9 +67,9 @@ export interface ExternalGraphQlApiDefinition extends ApiBaseDefinition {
  * infrastructure/runtime packages may implement it without changing bindings.
  */
 export interface InternalRestApiDefinition extends ApiBaseDefinition {
+  readonly basePath: string;
   readonly origin: 'internal';
   readonly protocol: 'rest';
-  readonly basePath: string;
   /** Operation targets only; executable handlers remain outside the manifest. */
   readonly handlers?: InternalApiOperationHandlerRegistry;
 }

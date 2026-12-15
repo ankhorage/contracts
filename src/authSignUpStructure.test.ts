@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 
-import { STRUCTURE_DESCRIPTOR } from './structure';
+import { STRUCTURE_DESCRIPTOR } from './structure/generated.js';
 
 test('publishes AuthSignUpSpec open-string ordered field semantics from the generated owner document', () => {
   expect(STRUCTURE_DESCRIPTOR.roots['auth-sign-up']).toBe('AuthSignUpSpec');
@@ -14,14 +14,14 @@ test('publishes AuthSignUpSpec open-string ordered field semantics from the gene
       optionalFields: {
         value: {
           kind: 'ordered-list',
-          item: { kind: 'ref', id: 'AuthSignUpField' },
+          item: { id: 'AuthSignUpField', kind: 'ref' },
         },
         optional: true,
       },
       requiredFields: {
         value: {
           kind: 'ordered-list',
-          item: { kind: 'ref', id: 'AuthSignUpField' },
+          item: { id: 'AuthSignUpField', kind: 'ref' },
         },
       },
       signUpPolicy: {

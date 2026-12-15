@@ -14,6 +14,7 @@ import {
 } from '../types.js';
 import type { InfraAuthSpec } from '../types/infraManifest.js';
 import type { InfraShape } from '../types/infraValidation.js';
+
 import { isInfraShape } from './isInfraShape.js';
 
 /*** Preserve application auth configuration while rejecting nested authorization and unknown providers. */

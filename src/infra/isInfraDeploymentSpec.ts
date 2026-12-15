@@ -10,6 +10,7 @@ import type {
   InfraServerlessSelection,
 } from '../types/infraManifest.js';
 import type { InfraShape } from '../types/infraValidation.js';
+
 import { infraFields } from './infraFields.js';
 import { isInfraCredentialRef } from './isInfraCredentialRef.js';
 import { isInfraShape } from './isInfraShape.js';
@@ -93,7 +94,7 @@ function isAwsEc2Compute(value: Readonly<Record<string, unknown>>): boolean {
 }
 
 /*** Identify the supported EBS root-volume types. */
-function isEbsVolumeType(value: unknown): value is 'gp3' | 'gp2' | 'io1' | 'io2' {
+function isEbsVolumeType(value: unknown): value is 'gp2' | 'gp3' | 'io1' | 'io2' {
   return value === 'gp3' || value === 'gp2' || value === 'io1' || value === 'io2';
 }
 

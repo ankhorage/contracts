@@ -9,12 +9,12 @@ import {
 
 const workers = {
   provider: 'workers',
-  credentials: { source: 'control-plane', name: 'CLOUDFLARE_API_TOKEN' },
+  credentials: { name: 'CLOUDFLARE_API_TOKEN', source: 'control-plane' },
   compatibilityDate: '2026-11-01',
   assets: { directory: 'dist' },
   apiRoutes: ['/api/*'],
   vars: { ANKH_ENVIRONMENT: 'production' },
-  secrets: { DATABASE_URL: { source: 'control-plane', name: 'ACQUISITION_DATABASE_URL' } },
+  secrets: { DATABASE_URL: { name: 'ACQUISITION_DATABASE_URL', source: 'control-plane' } },
   crons: ['0 3 * * *'],
 } as const;
 
@@ -23,7 +23,7 @@ const neonDatabase = {
   project: {
     name: 'acquisition',
     regionId: 'aws-eu-central-1',
-    credentials: { source: 'control-plane', name: 'NEON_API_KEY' },
+    credentials: { name: 'NEON_API_KEY', source: 'control-plane' },
   },
 } as const;
 

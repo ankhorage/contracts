@@ -4,6 +4,7 @@ import { isOptionalString } from '@ankhorage/utility/string';
 
 import { isIconSpec } from '../icon.js';
 import { type AppNavigatorManifest, NAVIGATOR_PRESETS, NAVIGATOR_TYPES } from '../navigator.js';
+
 import {
   isDrawerNavigatorOptions,
   isNavigatorScreenReference,
@@ -131,7 +132,7 @@ function isNavigatorJsonValue(value: unknown, ancestors: Set<object>): boolean {
       return false;
     }
   } else {
-    const prototype = Object.getPrototypeOf(value) as object | null;
+    const prototype = Object.getPrototypeOf(value) as null | object;
     if (prototype !== Object.prototype && prototype !== null) return false;
     if (Reflect.ownKeys(value).some((key) => typeof key !== 'string')) return false;
   }

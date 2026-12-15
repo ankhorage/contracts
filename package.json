@@ -1,55 +1,40 @@
 {
   "name": "@ankhorage/contracts",
   "version": "28.7.1",
+  "description": "Serializable app, capability, binding, theme, auth, and secret-store contracts for Ankhorage.",
+  "keywords": [
+    "adapter",
+    "ankhorage",
+    "assets",
+    "auth",
+    "capabilities",
+    "contracts",
+    "manifest",
+    "media",
+    "navigator",
+    "schema",
+    "secret-store",
+    "secrets",
+    "storage",
+    "typescript"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/ankhorage/contracts#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ankhorage/contracts.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ankhorage/contracts/issues"
+  },
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
   "main": "./dist/index.js",
-  "ankh": {
-    "category": "contracts",
-    "provider": null,
-    "structure": {
-      "output": "src/structure/generated.ts",
-      "roots": {
-        "auth-flow": {
-          "source": "src/auth.ts",
-          "export": "AuthFlowConfig"
-        },
-        "auth-profile": {
-          "source": "src/types.ts",
-          "export": "AuthProfileSpec"
-        },
-        "auth-sign-in": {
-          "source": "src/types.ts",
-          "export": "AuthSignInSpec"
-        },
-        "auth-sign-up": {
-          "source": "src/types.ts",
-          "export": "AuthSignUpSpec"
-        },
-        "screen-metadata": {
-          "source": "src/types.ts",
-          "export": "ScreenMetadataSpec"
-        },
-        "screen-requirements": {
-          "source": "src/requirements.ts",
-          "export": "ScreenRequirements"
-        },
-        "theme-config": {
-          "source": "src/types.ts",
-          "export": "ThemeConfig"
-        }
-      }
-    }
-  },
-  "dependencies": {
-    "@ankhorage/color-theory": "^0.4.0",
-    "@ankhorage/utility": "^1.14.0"
-  },
-  "devDependencies": {
-    "@ankhorage/devtools": "^2.18.8",
-    "@ankhorage/paradox": "^0.7.7",
-    "@types/bun": "^1.4.5",
-    "@types/node": "^26.6.12",
-    "typescript": "^6.0.3"
-  },
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -139,10 +124,6 @@
       "types": "./dist/rules.d.ts",
       "default": "./dist/rules.js"
     },
-    "./structure": {
-      "types": "./dist/structure/index.d.ts",
-      "default": "./dist/structure/index.js"
-    },
     "./capability": {
       "types": "./dist/capability.d.ts",
       "default": "./dist/capability.js"
@@ -152,23 +133,6 @@
       "default": "./dist/flow.js"
     }
   },
-  "description": "Serializable app, capability, binding, theme, auth, and secret-store contracts for Ankhorage.",
-  "keywords": [
-    "adapter",
-    "ankhorage",
-    "assets",
-    "auth",
-    "contracts",
-    "manifest",
-    "media",
-    "navigator",
-    "schema",
-    "secret-store",
-    "secrets",
-    "storage",
-    "typescript",
-    "capabilities"
-  ],
   "files": [
     "dist",
     "src",
@@ -177,35 +141,70 @@
     "CHANGELOG.md",
     "LICENSE"
   ],
-  "packageManager": "bun@1.4.5",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/ankhorage/contracts.git"
-  },
-  "homepage": "https://github.com/ankhorage/contracts#readme",
-  "bugs": {
-    "url": "https://github.com/ankhorage/contracts/issues"
+  "ankh": {
+    "category": "contracts",
+    "provider": null,
+    "structure": {
+      "output": "src/structure/generated.ts",
+      "roots": {
+        "auth-flow": {
+          "source": "src/auth.ts",
+          "export": "AuthFlowConfig"
+        },
+        "auth-profile": {
+          "source": "src/types.ts",
+          "export": "AuthProfileSpec"
+        },
+        "auth-sign-in": {
+          "source": "src/types.ts",
+          "export": "AuthSignInSpec"
+        },
+        "auth-sign-up": {
+          "source": "src/types.ts",
+          "export": "AuthSignUpSpec"
+        },
+        "screen-metadata": {
+          "source": "src/types.ts",
+          "export": "ScreenMetadataSpec"
+        },
+        "screen-requirements": {
+          "source": "src/requirements.ts",
+          "export": "ScreenRequirements"
+        },
+        "theme-config": {
+          "source": "src/types.ts",
+          "export": "ThemeConfig"
+        }
+      }
+    }
   },
   "scripts": {
     "build": "rm -rf dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.json",
-    "changeset": "ankhorage-changeset",
-    "changeset:status": "ankhorage-changeset status --since=origin/main",
+    "devtools:changeset:create": "ankh devtools changeset create",
+    "devtools:changeset:status": "ankh devtools changeset status",
+    "devtools:changeset:version": "ankh devtools changeset version",
+    "devtools:fallow:check": "ankh devtools fallow check",
+    "devtools:format:apply": "ankh devtools format apply",
+    "devtools:format:check": "ankh devtools format check",
+    "devtools:knip:check": "ankh devtools knip check",
+    "devtools:lint:apply": "ankh devtools lint apply",
+    "devtools:lint:check": "ankh devtools lint check",
     "docs": "paradox",
-    "lint": "ankhorage-eslint . --max-warnings=0",
-    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
-    "format": "ankhorage-prettier --write .",
-    "format:check": "ankhorage-prettier --check .",
+    "structure:check": "ankhorage-structure check .",
     "test": "bun test src test",
-    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node-esm.json && tsc --noEmit -p tsconfig.infra-tests.json && tsc --noEmit -p tsconfig.rules-tests.json && bun run build && tsc --noEmit -p tsconfig.deploy-provider-consumer.json && bun run structure:check",
-    "version-packages": "ankhorage-changeset version",
-    "knip:check": "ankhorage-knip",
-    "structure:check": "ankhorage-structure check ."
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node-esm.json && tsc --noEmit -p tsconfig.infra-tests.json && tsc --noEmit -p tsconfig.rules-tests.json && bun run build && tsc --noEmit -p tsconfig.deploy-provider-consumer.json && bun run structure:check"
   },
-  "sideEffects": false,
-  "type": "module",
-  "types": "./dist/index.d.ts",
-  "publishConfig": {
-    "access": "public"
+  "dependencies": {
+    "@ankhorage/color-theory": "^0.4.0",
+    "@ankhorage/structure": "^0.2.0",
+    "@ankhorage/utility": "^1.14.0"
   },
-  "license": "MIT"
+  "devDependencies": {
+    "@ankhorage/ankh": "^0.13.12",
+    "@ankhorage/devtools": "^3.3.0",
+    "@ankhorage/paradox": "^0.7.7",
+    "@types/bun": "^1.4.5",
+    "@types/node": "^26.6.12",
+    "typescript": "^6.0.3"
+  }
 }

@@ -1,23 +1,24 @@
-import { readOwnProperty } from '@ankhorage/utility/object';
 import { describe, expect, it } from 'bun:test';
+
+import { readOwnProperty } from '@ankhorage/utility/object';
 
 import { isAppManifest, parseAppManifest } from './appManifest';
 
 function createManifest(): Record<string, unknown> {
   return {
     metadata: {
+      category: 'developer_tools',
       name: 'Example',
       slug: 'example',
-      version: '1.0.0',
-      category: 'developer_tools',
       themeId: 'default',
+      version: '1.0.0',
     },
     themes: {
       default: {
         id: 'default',
         name: 'Default',
-        light: { primaryColor: '#3366ff', harmony: 'analogous' },
-        dark: { primaryColor: '#6699ff', harmony: 'analogous' },
+        light: { harmony: 'analogous', primaryColor: '#3366ff' },
+        dark: { harmony: 'analogous', primaryColor: '#6699ff' },
       },
     },
     activeThemeId: 'default',
@@ -34,11 +35,11 @@ function createManifest(): Record<string, unknown> {
           id: 'hero',
           name: 'Hero image',
           kind: 'image',
-          source: { kind: 'storage', bucket: 'media', path: 'studio/hero.webp' },
+          source: { bucket: 'media', kind: 'storage', path: 'studio/hero.webp' },
         },
       },
     },
-    state: { provider: 'legend', persistence: false },
+    state: { persistence: false, provider: 'legend' },
     infra: {
       environments: {
         local: {
@@ -59,7 +60,7 @@ function createManifest(): Record<string, unknown> {
               type: 'object',
               required: ['id', 'name'],
               properties: {
-                id: { type: 'string', format: 'uuid' },
+                id: { format: 'uuid', type: 'string' },
                 name: { type: 'string' },
               },
             },

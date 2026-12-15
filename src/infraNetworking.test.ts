@@ -14,7 +14,7 @@ describe('Infra networking configuration', () => {
         networking: {
           domain: 'api.example.ch',
           publicBaseUrl: 'https://api.example.ch',
-          tls: { mode: 'acme-http-01', contactEmail: 'infra@example.ch' },
+          tls: { contactEmail: 'infra@example.ch', mode: 'acme-http-01' },
         },
       }),
     ).toBe(true);
@@ -25,26 +25,26 @@ describe('Infra networking configuration', () => {
     { publicBaseUrl: 'ftp://api.example.ch' },
     { publicBaseUrl: 'https://api.example.ch/auth/v1' },
     { publicBaseUrl: 'https://api.example.ch/' },
-    { tls: { mode: 'acme-http-01', contactEmail: 'infra@example.ch' } },
+    { tls: { contactEmail: 'infra@example.ch', mode: 'acme-http-01' } },
     {
       domain: 'api.example.ch',
       publicBaseUrl: 'http://api.example.ch',
-      tls: { mode: 'acme-http-01', contactEmail: 'infra@example.ch' },
+      tls: { contactEmail: 'infra@example.ch', mode: 'acme-http-01' },
     },
     {
       domain: 'api.example.ch',
       publicBaseUrl: 'https://other.example.ch',
-      tls: { mode: 'acme-http-01', contactEmail: 'infra@example.ch' },
+      tls: { contactEmail: 'infra@example.ch', mode: 'acme-http-01' },
     },
     {
       domain: 'api.example.ch',
       publicBaseUrl: 'https://api.example.ch',
-      tls: { mode: 'manual', contactEmail: 'infra@example.ch' },
+      tls: { contactEmail: 'infra@example.ch', mode: 'manual' },
     },
     {
       domain: 'api.example.ch',
       publicBaseUrl: 'https://api.example.ch',
-      tls: { mode: 'acme-http-01', contactEmail: '' },
+      tls: { contactEmail: '', mode: 'acme-http-01' },
     },
   ])('rejects malformed networking intent: %j', (networking) => {
     expect(isInfraEnvironmentSpec({ ...local, networking })).toBe(false);

@@ -15,9 +15,9 @@ export type AdapterKind = 'auth' | 'database' | 'storage' | 'transport' | (strin
 export interface AdapterRef {
   readonly id: AdapterId;
   readonly kind: AdapterKind;
-  readonly packageName?: string;
-  readonly exportName?: string;
   readonly config?: DataContractValue;
+  readonly exportName?: string;
+  readonly packageName?: string;
 }
 
 export interface DatabaseAdapterRef extends AdapterRef {

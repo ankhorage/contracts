@@ -12,11 +12,11 @@ const deployment = {
   runtime: { provider: 'minikube' },
 } as const;
 const credentials = {
-  source: 'secret-store',
-  projectId: 'acquisition',
   environment: 'production',
-  ref: 'graph/default',
   key: 'credentials',
+  projectId: 'acquisition',
+  ref: 'graph/default',
+  source: 'secret-store',
 } as const;
 
 it('selects the canonical graph database adapter independently from relational services', () => {
@@ -26,11 +26,11 @@ it('selects the canonical graph database adapter independently from relational s
       provider: 'neptune',
       endpoint: 'bolt://cluster.neptune.amazonaws.com:8182',
       credentials: {
-        source: 'secret-store',
-        projectId: 'acquisition',
         environment: 'local',
-        ref: 'graph/neptune',
         key: 'credentials',
+        projectId: 'acquisition',
+        ref: 'graph/neptune',
+        source: 'secret-store',
       },
     },
   } as const satisfies InfraEnvironmentSpec;

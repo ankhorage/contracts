@@ -1,4 +1,5 @@
 import type { ColorHarmony } from '@ankhorage/color-theory';
+import type { EntityRegistry } from '@ankhorage/structure';
 
 import type { AuthIdentifierKind, AuthSignUpField } from './auth.js';
 import type {
@@ -6,7 +7,6 @@ import type {
   ComponentDataBindingRegistry,
   ScreenDataLoaderDefinition,
 } from './bindings.js';
-import type { EntityRegistry } from './collections.js';
 import type { DataSourceRegistry } from './data/index.js';
 import type { AppDeployManifest } from './deploy.js';
 import type { InfraManifest } from './infra.js';
@@ -19,21 +19,21 @@ import type { AppStateSpec } from './state.js';
 import type { ThemeGlobalTokenOverrides, ThemeRecipeOverrides } from './theme.js';
 
 export interface ThemeModeConfig {
-  primaryColor: string;
   harmony: ColorHarmony;
+  primaryColor: string;
 }
 
 export type ThemeId = string;
 
 export interface ThemeConfig {
-  id: ThemeId;
-  name: string;
-  light: ThemeModeConfig;
   dark: ThemeModeConfig;
-  /** Theme-global authored token overrides shared by light and dark mode. */
-  tokens?: ThemeGlobalTokenOverrides;
+  id: ThemeId;
+  light: ThemeModeConfig;
+  name: string;
   /** Component/pattern recipe override values; recipe schemas remain package-owned metadata. */
   recipes?: ThemeRecipeOverrides;
+  /** Theme-global authored token overrides shared by light and dark mode. */
+  tokens?: ThemeGlobalTokenOverrides;
 }
 
 export type ThemeRegistry = EntityRegistry<ThemeId, ThemeConfig, 'id'>;
@@ -46,9 +46,9 @@ export interface ComponentEventDto<
   TType extends string = string,
   TPayload extends object = Record<string, ComponentEventPayloadValue>,
 > {
-  readonly type: TType;
-  readonly sourceNodeId: string;
   readonly payload: TPayload;
+  readonly sourceNodeId: string;
+  readonly type: TType;
 }
 
 export type FormSubmitValues = Record<string, ComponentEventPayloadValue>;
@@ -63,8 +63,8 @@ export type FormSubmitEventDto = ComponentEventDto<
 export type ButtonPressEventDto = ComponentEventDto<'button.press', Record<string, never>>;
 
 export interface CollectionItemPressPayload {
-  readonly itemId: string | number;
   readonly item: Record<string, ComponentEventPayloadValue>;
+  readonly itemId: number | string;
 }
 
 export type CollectionItemPressEventDto = ComponentEventDto<
@@ -134,8 +134,8 @@ export const AUTH_PROFILE_UPDATE_STRATEGIES = ['api', 'app'] as const;
 export type AuthProfileUpdateStrategy = (typeof AUTH_PROFILE_UPDATE_STRATEGIES)[number];
 
 interface IconPresentationSpec {
-  size?: number | string;
   color?: string;
+  size?: number | string;
 }
 
 export interface NamedIconSpec extends IconPresentationSpec {
@@ -154,26 +154,26 @@ export type IconSpec = NamedIconSpec | SvgIconSpec;
 
 export interface UiNodeRepeatSpec {
   source: BindingExpression;
+  empty?: readonly UiNode[];
   itemAlias?: string;
   keyPath?: string;
-  empty?: readonly UiNode[];
 }
 
 export interface UiNode {
   id: string;
   type: string;
   alias?: string;
-  props?: Record<string, unknown>;
   children?: UiNode[];
-  style?: Record<string, number | string>;
+  props?: Record<string, unknown>;
   repeat?: UiNodeRepeatSpec;
+  style?: Record<string, number | string>;
 }
 
 export interface ScreenMetadataSpec {
   id: string;
   name: string;
-  title?: string;
   description?: string;
+  title?: string;
 }
 
 export interface ScreenSpec extends ScreenMetadataSpec {
@@ -194,9 +194,9 @@ export interface AuthSignUpSpec {
 
 export interface AuthProfileSpec {
   fields: AuthProfileField[];
-  table?: string;
-  primaryKey?: AuthProfilePrimaryKeyStrategy;
   createStrategy?: AuthProfileCreateStrategy;
+  primaryKey?: AuthProfilePrimaryKeyStrategy;
+  table?: string;
   updateStrategy?: AuthProfileUpdateStrategy;
 }
 
@@ -215,38 +215,38 @@ export interface SplashScreenModeSpec {
 }
 
 export interface SplashScreenSpec extends SplashScreenModeSpec {
+  readonly dark?: SplashScreenModeSpec;
   readonly imageWidth?: number;
   readonly resizeMode?: SplashScreenResizeMode;
-  readonly dark?: SplashScreenModeSpec;
 }
 
 export interface AppManifest {
+  activeThemeId: ThemeId;
+  infra: InfraManifest;
   metadata: {
+    category: AppCategory;
     name: string;
     slug: string;
-    version: string;
-    category: AppCategory;
     themeId: ThemeId;
+    version: string;
     created?: string;
     updated?: string;
   };
-  themes: ThemeRegistry;
-  activeThemeId: ThemeId;
-  activeThemeMode?: 'dark' | 'light';
-  splashScreen?: SplashScreenSpec;
-  /** Studio-managed authoring media. Runtime/user uploads are intentionally separate. */
-  media?: MediaManifest;
-  /** App distribution desired state, separate from environment-specific infrastructure. */
-  deploy?: AppDeployManifest;
-  /** Application runtime state is not provisioned by Infra. */
-  state?: AppStateSpec;
-  /** App-wide capability composition requirements, separate from screen-local requirements. */
-  requires?: AppRequirements;
-  infra: InfraManifest;
   navigator: AppNavigatorManifest;
   screens: EntityRegistry<string, ScreenSpec, 'id'>;
-  dataSources?: DataSourceRegistry;
-  dataBindings?: ComponentDataBindingRegistry;
-  repository?: RepositoryManifest;
   settings: AppSettings;
+  themes: ThemeRegistry;
+  activeThemeMode?: 'dark' | 'light';
+  dataBindings?: ComponentDataBindingRegistry;
+  dataSources?: DataSourceRegistry;
+  /** App distribution desired state, separate from environment-specific infrastructure. */
+  deploy?: AppDeployManifest;
+  /** Studio-managed authoring media. Runtime/user uploads are intentionally separate. */
+  media?: MediaManifest;
+  repository?: RepositoryManifest;
+  /** App-wide capability composition requirements, separate from screen-local requirements. */
+  requires?: AppRequirements;
+  splashScreen?: SplashScreenSpec;
+  /** Application runtime state is not provisioned by Infra. */
+  state?: AppStateSpec;
 }

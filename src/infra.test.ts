@@ -17,24 +17,24 @@ const local = {
 } as const satisfies InfraEnvironmentSpec;
 const production = {
   deployment: {
-    compute: { provider: 'hetzner', location: 'nbg1' },
-    runtime: { provider: 'k3s', topology: { servers: 1, agents: 0 } },
+    compute: { location: 'nbg1', provider: 'hetzner' },
+    runtime: { provider: 'k3s', topology: { agents: 0, servers: 1 } },
   },
   database: { provider: 'supabase' },
   graphDatabase: {
     provider: 'neptune',
     endpoint: 'bolt://cluster.neptune.amazonaws.com:8182',
     credentials: {
-      source: 'secret-store',
-      projectId: 'acquisition',
       environment: 'production',
-      ref: 'graph/neptune',
       key: 'credentials',
+      projectId: 'acquisition',
+      ref: 'graph/neptune',
+      source: 'secret-store',
     },
   },
   auth: { provider: 'supabase' },
   objectStorage: { provider: 'r2', buckets: { media: true } },
-  authz: { provider: 'cerbos', kind: 'ABAC' },
+  authz: { kind: 'ABAC', provider: 'cerbos' },
   secretStore: { provider: 'supabase-vault' },
   networking: { domain: 'api.example.ch', publicBaseUrl: 'https://api.example.ch' },
 } as const satisfies InfraEnvironmentSpec;
@@ -92,9 +92,9 @@ describe('standalone Infra environments', () => {
 
 describe('runtime topology configuration', () => {
   it.each([
-    { provider: 'k3s', topology: { servers: 0, agents: 1 } },
+    { provider: 'k3s', topology: { agents: 1, servers: 0 } },
     { provider: 'k3s', topology: { servers: 1, agents: -1 } },
-    { provider: 'k3s', topology: { servers: 1.5, agents: 0 } },
+    { provider: 'k3s', topology: { agents: 0, servers: 1.5 } },
     { provider: 'k3s', topology: { servers: 1, agents: Infinity } },
     { provider: 'k3s', topology: { servers: 1 } },
     { provider: 'minikube', cpus: 0 },
@@ -110,7 +110,7 @@ describe('runtime topology configuration', () => {
       expect(
         isInfraDeploymentSpec({
           compute,
-          runtime: { provider: 'k3s', topology: { servers: 3, agents: 4 } },
+          runtime: { provider: 'k3s', topology: { agents: 4, servers: 3 } },
         }),
       ).toBe(true);
     }
@@ -134,7 +134,7 @@ describe('Cerbos policy configuration', () => {
   it.each([
     { policies: { '../app.yaml': 'x' } },
     { policies: { 'app.yaml': 42 } },
-    { policies: [{ path: 'app.yaml', content: 'legacy-array-shape' }] },
+    { policies: [{ content: 'legacy-array-shape', path: 'app.yaml' }] },
   ])('rejects unsafe or non-canonical policy files: %j', ({ policies }) => {
     expect(
       isInfraEnvironmentSpec({
@@ -153,7 +153,7 @@ describe('authentication configuration', () => {
         auth: {
           provider: 'supabase',
           scope: 'global',
-          flow: { signInRoute: '/sign-in', postSignInRoute: '/' },
+          flow: { postSignInRoute: '/', signInRoute: '/sign-in' },
           signIn: { identifiers: ['email'] },
           signUp: { requiredFields: ['email', 'password'], signUpPolicy: 'requireVerification' },
           profile: {
@@ -165,7 +165,7 @@ describe('authentication configuration', () => {
           oauth: {
             enabled: true,
             callbackRoute: '/auth/callback',
-            providers: [{ id: 'google', credentialsRef: 'auth/oauth/google' }],
+            providers: [{ credentialsRef: 'auth/oauth/google', id: 'google' }],
           },
         },
       }),
@@ -181,7 +181,7 @@ describe('authentication configuration', () => {
       oauth: {
         enabled: true,
         callbackRoute: '/',
-        providers: [{ id: 'google', clientSecret: 'sentinel' }],
+        providers: [{ clientSecret: 'sentinel', id: 'google' }],
       },
     },
   ])('rejects malformed auth configuration: %j', (config) => {
@@ -228,7 +228,7 @@ describe('adapter package selection contracts', () => {
         project: {
           name: 'zefix-leads',
           regionId: 'aws-eu-central-1',
-          credentials: { source: 'control-plane', name: 'NEON_API_KEY' },
+          credentials: { name: 'NEON_API_KEY', source: 'control-plane' },
         },
       },
     } as const satisfies InfraEnvironmentSpec;
@@ -274,7 +274,7 @@ describe('S3 adapter package selection', () => {
         provider: 's3',
         bucket: 'ankhorage-assets',
         region: 'eu-central-1',
-        credentials: { source: 'control-plane', name: 'AWS_S3' },
+        credentials: { name: 'AWS_S3', source: 'control-plane' },
       },
     } as const satisfies InfraEnvironmentSpec;
     const result = validateInfraAdapterSelection(environment, [

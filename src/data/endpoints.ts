@@ -1,4 +1,5 @@
-import type { EntityRegistry } from '../collections.js';
+import type { EntityRegistry } from '@ankhorage/structure';
+
 import type { EndpointId } from './ids.js';
 import type { DataOperationRegistry } from './operations.js';
 import type { CredentialRef } from './refs.js';
@@ -9,13 +10,13 @@ export type DataEndpointKind = 'database' | 'graphql' | 'http' | (string & {});
 export interface DataEndpointConfig {
   readonly id: EndpointId;
   readonly kind: DataEndpointKind;
-  readonly name?: string;
-  readonly description?: string;
-  readonly baseUrl?: string;
-  readonly path?: string;
-  readonly credential?: CredentialRef;
   readonly operations: DataOperationRegistry;
+  readonly baseUrl?: string;
+  readonly credential?: CredentialRef;
+  readonly description?: string;
   readonly metadata?: DataContractValue;
+  readonly name?: string;
+  readonly path?: string;
 }
 
 export type DataEndpointRegistry = EntityRegistry<EndpointId, DataEndpointConfig, 'id'>;

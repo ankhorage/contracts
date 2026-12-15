@@ -1,7 +1,7 @@
 export interface RepositoryManifest {
-  readonly provider: 'github';
-  readonly owner: string;
-  readonly name: string;
-  readonly url: string;
   readonly defaultBranch: 'main';
+  readonly name: string;
+  readonly owner: string;
+  readonly provider: 'github';
+  readonly url: string;
 }

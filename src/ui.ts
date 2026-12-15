@@ -20,11 +20,11 @@ export type UiComponentPropType =
   | 'typographyWeight';
 
 export type UiComponentPropValue =
-  | string
-  | number
   | boolean
   | null
+  | number
   | readonly UiComponentPropValue[]
+  | string
   | {
       readonly [key: string]: UiComponentPropValue;
     };
@@ -35,12 +35,12 @@ export interface UiComponentPropArrayItemSchema {
 }
 
 export interface UiComponentPropSchema {
-  readonly type: UiComponentPropType;
   readonly category: string;
-  readonly label?: string;
-  readonly enum?: readonly (number | string)[];
+  readonly type: UiComponentPropType;
   readonly default?: UiComponentPropValue;
+  readonly enum?: readonly (number | string)[];
   readonly itemSchema?: readonly UiComponentPropArrayItemSchema[];
+  readonly label?: string;
   readonly mediaKinds?: readonly MediaAssetKind[];
 }
 
@@ -51,13 +51,13 @@ export interface UiComponentBlueprintIcon {
 
 export interface UiComponentBlueprint {
   readonly label: string;
-  readonly icon?: UiComponentBlueprintIcon;
   readonly defaultProps?: Readonly<Record<string, UiComponentPropValue>>;
+  readonly icon?: UiComponentBlueprintIcon;
 }
 
 export interface UiComponentI18nFieldMeta {
-  readonly keyProp: string;
   readonly defaultTextProp: string;
+  readonly keyProp: string;
 }
 
 export interface UiComponentI18nMeta {
@@ -72,13 +72,13 @@ export type UiComponentEventPayloadFieldType =
 export interface UiComponentEventPayloadFieldMeta {
   readonly path: string;
   readonly type: UiComponentEventPayloadFieldType;
-  readonly label?: string;
   readonly description?: string;
+  readonly label?: string;
 }
 
 export interface UiComponentEventMeta {
-  readonly label: string;
   readonly eventType: UiComponentEventPayloadKind;
+  readonly label: string;
   readonly description?: string;
   readonly payloadFields?: readonly UiComponentEventPayloadFieldMeta[];
 }
@@ -97,26 +97,26 @@ export type UiBindableValueType =
 export interface UiBindableValueFieldMeta {
   readonly path: string;
   readonly type: UiBindableValueType;
-  readonly label?: string;
   readonly description?: string;
+  readonly label?: string;
   readonly required?: boolean;
 }
 
 export interface UiBindableValueMeta {
   readonly type: UiBindableValueType;
-  readonly label?: string;
   readonly description?: string;
   readonly fields?: readonly UiBindableValueFieldMeta[];
   readonly itemType?: UiBindableValueType;
+  readonly label?: string;
 }
 
 export interface UiBindablePropMeta {
   readonly value: UiBindableValueMeta;
-  readonly label?: string;
-  readonly description?: string;
-  readonly required?: boolean;
   readonly acceptsFallback?: boolean;
   readonly acceptsTransforms?: boolean;
+  readonly description?: string;
+  readonly label?: string;
+  readonly required?: boolean;
 }
 
 export interface UiBindableEventPayloadMeta {
@@ -125,40 +125,40 @@ export interface UiBindableEventPayloadMeta {
 }
 
 export interface UiBindableEventMeta {
-  readonly label?: string;
   readonly description?: string;
+  readonly label?: string;
   readonly payload?: UiBindableEventPayloadMeta;
 }
 
 export interface UiComponentBindingMeta {
-  readonly props?: Readonly<Record<string, UiBindablePropMeta>>;
   readonly events?: Readonly<Record<string, UiBindableEventMeta>>;
+  readonly props?: Readonly<Record<string, UiBindablePropMeta>>;
 }
 
 export interface UiComponentSlotMeta {
-  readonly label?: string;
   readonly allowedChildren?: readonly string[];
+  readonly label?: string;
 }
 
 export interface UiComponentMeta {
-  readonly name: string;
-  readonly category: UiComponentCategory;
-  readonly description?: string;
-  readonly directManifestNode: boolean;
   readonly allowedChildren: readonly string[];
+  readonly category: UiComponentCategory;
+  readonly directManifestNode: boolean;
+  readonly name: string;
+  readonly props: Readonly<Record<string, UiComponentPropSchema>>;
   readonly bindings?: UiComponentBindingMeta;
   readonly blueprint?: UiComponentBlueprint;
+  readonly description?: string;
   readonly events?: Readonly<Record<string, UiComponentEventMeta>>;
   readonly i18n?: UiComponentI18nMeta;
-  readonly slots?: Readonly<Record<string, UiComponentSlotMeta>>;
   readonly note?: string;
-  readonly props: Readonly<Record<string, UiComponentPropSchema>>;
+  readonly slots?: Readonly<Record<string, UiComponentSlotMeta>>;
 }
 
 export type UiComponentMetaRegistry = Readonly<Record<string, UiComponentMeta>>;
 
 export interface UiComponentPackageManifest {
+  readonly components: UiComponentMetaRegistry;
   readonly packageName: string;
   readonly displayName?: string;
-  readonly components: UiComponentMetaRegistry;
 }
