@@ -4,6 +4,7 @@ import {
   isComponentDataBindingRegistry,
   isScreenDataLoaderDefinition,
 } from './appManifest/bindings';
+
 import type {
   BindingExpression,
   BindingInvocation,
@@ -64,8 +65,8 @@ describe('capability binding contracts', () => {
   it('references a cached invocation result without modelling another execution target', () => {
     const reference: BindingExpression = {
       capability: 'api.products.lookup',
-      result: 'lookup',
       path: 'product.id',
+      result: 'lookup',
     };
 
     assertSerializable(reference);
@@ -80,7 +81,7 @@ describe('capability binding contracts', () => {
         params: {
           kind: 'object',
           fields: {
-            id: { capability: 'api.products.lookup', result: 'lookup', path: 'product.id' },
+            id: { capability: 'api.products.lookup', path: 'product.id', result: 'lookup' },
             tags: {
               kind: 'array',
               items: [

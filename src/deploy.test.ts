@@ -1,7 +1,6 @@
+import { describe, expect, it } from 'bun:test';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-
-import { describe, expect, it } from 'bun:test';
 
 import { isAppManifest } from './appManifest';
 import { APP_DEPLOY_TARGET_IDS, isAppDeployManifest } from './deploy';
@@ -11,18 +10,18 @@ import { INFRA_RUNTIME_COMPATIBILITY } from './infra';
 function createManifest(deploy?: unknown): Record<string, unknown> {
   return {
     metadata: {
+      category: 'developer_tools',
       name: 'Example',
       slug: 'example',
-      version: '1.0.0',
-      category: 'developer_tools',
       themeId: 'default',
+      version: '1.0.0',
     },
     themes: {
       default: {
         id: 'default',
         name: 'Default',
-        light: { primaryColor: '#3366ff', harmony: 'analogous' },
-        dark: { primaryColor: '#6699ff', harmony: 'analogous' },
+        light: { harmony: 'analogous', primaryColor: '#3366ff' },
+        dark: { harmony: 'analogous', primaryColor: '#6699ff' },
       },
     },
     activeThemeId: 'default',
@@ -79,7 +78,7 @@ describe('app deployment contracts', () => {
       isAppDeployManifest({
         targets: {
           android: { enabled: true, package: 'com.example.app' },
-          ios: { enabled: true, bundleIdentifier: 'com.example.app' },
+          ios: { bundleIdentifier: 'com.example.app', enabled: true },
         },
       }),
     ).toBe(true);
@@ -89,8 +88,8 @@ describe('app deployment contracts', () => {
     const web = { enabled: true };
     const android = { enabled: true, package: 'com.example.app', scheme: 'example-app' };
     const ios = {
-      enabled: true,
       bundleIdentifier: 'com.example.app',
+      enabled: true,
       scheme: 'example-app',
     };
     const combinations = [
@@ -136,10 +135,10 @@ describe('app deployment contracts', () => {
       { targets: { android: { enabled: true, package: '' } } },
       { targets: { android: { enabled: true, package: 'com.example.app', scheme: '' } } },
       { targets: { android: { enabled: true, package: 'com.example.app', scheme: '9app' } } },
-      { targets: { ios: { enabled: true, bundleIdentifier: ' ' } } },
+      { targets: { ios: { bundleIdentifier: ' ', enabled: true } } },
       {
         targets: {
-          ios: { enabled: true, bundleIdentifier: 'com.example.app', scheme: 'bad scheme' },
+          ios: { bundleIdentifier: 'com.example.app', enabled: true, scheme: 'bad scheme' },
         },
       },
       { targets: { web: { enabled: true, providers: { publish: '' } } } },

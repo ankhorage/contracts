@@ -1,7 +1,7 @@
+import { isSerializableSet } from '@ankhorage/structure';
 import { isRecord } from '@ankhorage/utility/object';
 import { isNonEmptyString } from '@ankhorage/utility/string';
 
-import { isSerializableSet } from '../collections.js';
 import { INFRA_ADAPTER_CATALOG } from '../infraCatalog.js';
 import type {
   InfraDatabaseSpec,
@@ -12,6 +12,7 @@ import type {
   InfraScheduledDatabaseBackupSpec,
 } from '../types/infraManifest.js';
 import type { InfraShape } from '../types/infraValidation.js';
+
 import { infraFields } from './infraFields.js';
 import { isInfraAuthSpec } from './isInfraAuthSpec.js';
 import { isInfraCredentialRef, isInfraSecretReference } from './isInfraCredentialRef.js';

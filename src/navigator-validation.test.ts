@@ -1,7 +1,6 @@
+import { describe, expect, it } from 'bun:test';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-
-import { describe, expect, it } from 'bun:test';
 
 import { isAppNavigatorManifest } from './appManifest/screens';
 import type {
@@ -22,9 +21,9 @@ describe('app navigator manifest type discrimination', () => {
     };
     // @ts-expect-error Fixed headless tabs do not accept a registered custom presentation id.
     const tabs: HeadlessTabsConfig = {
+      customPresentationId: 'workspace-tabs',
       implementation: 'headless',
       presentation: 'sidebar',
-      customPresentationId: 'workspace-tabs',
     };
     // @ts-expect-error Custom navigator configuration must be serializable manifest values.
     const custom: CustomNavigatorNode = {
@@ -43,9 +42,9 @@ describe('app navigator manifest Expo Router route paths', () => {
     const manifest = {
       type: 'stack',
       routes: [
-        { name: 'home', path: '/', expoRouterPath: '(tabs)/index' },
-        { name: 'article', path: '/articles/42', expoRouterPath: 'articles/[id]' },
-        { name: 'catch-all', path: '/docs/a/b', expoRouterPath: 'docs/[...slug]' },
+        { expoRouterPath: '(tabs)/index', name: 'home', path: '/' },
+        { expoRouterPath: 'articles/[id]', name: 'article', path: '/articles/42' },
+        { expoRouterPath: 'docs/[...slug]', name: 'catch-all', path: '/docs/a/b' },
       ],
     };
 

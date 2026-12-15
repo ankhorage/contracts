@@ -4,6 +4,7 @@ import { isRecord } from '@ankhorage/utility/object';
 import { isInfraManifest } from '../infra/isInfraManifest.js';
 import type { AppRequirements } from '../requirements.js';
 import type { AppManifest } from '../types.js';
+
 import { isComponentDataBindingRegistry } from './bindings.js';
 import { APP_MANIFEST_KEY_POLICY } from './constants.js';
 import { isDataSourceRegistry } from './dataSources.js';

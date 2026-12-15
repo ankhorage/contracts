@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 
 import type { Capability } from './capability';
+
 import type {
   AnkhCommandDescriptor,
   AnkhCommandProviderManifest,

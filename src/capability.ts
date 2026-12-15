@@ -23,15 +23,15 @@ export type CapabilityBindingRole = 'source' | 'target';
  * part of this serializable contract.
  */
 export interface Capability {
-  readonly id: `${string}.${string}`;
-  readonly owner: string;
   readonly access: readonly CapabilityAccess[];
   readonly binding: {
-    readonly kind: CapabilityBindingKind;
     readonly bindableAs: readonly CapabilityBindingRole[];
+    readonly kind: CapabilityBindingKind;
   };
-  readonly label?: string;
+  readonly id: `${string}.${string}`;
+  readonly owner: string;
   readonly description?: string;
   readonly input?: DataSchemaSlot;
+  readonly label?: string;
   readonly output?: DataSchemaSlot;
 }

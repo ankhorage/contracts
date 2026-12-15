@@ -1,5 +1,6 @@
 import type { AppEnvironmentId } from '../environments.js';
 import type { INFRA_ADAPTER_CATALOG } from '../infraCatalog.js';
+
 import type {
   InfraDestroyRequest,
   InfraGeneratedArtifact,
@@ -27,7 +28,7 @@ import type { InfraWorkloadSpec } from './infraWorkload.js';
 /** Package exports must match this exact catalog entry; optional operations are advertised explicitly. */
 export type InfraAdapterDescriptor<P extends InfraAdapterId = InfraAdapterId> = {
   [K in P]: (typeof INFRA_ADAPTER_CATALOG)[K] & {
-    readonly operations?: readonly ('suspend' | 'resume' | 'generate' | 'diagnostics')[];
+    readonly operations?: readonly ('diagnostics' | 'generate' | 'resume' | 'suspend')[];
   };
 }[P];
 
@@ -36,34 +37,34 @@ export interface InfraCredentialPort {
   /** Return a credential bundle when present; absence is not an error. */
   findAsync(
     reference: InfraControlPlaneCredentialRef,
-  ): Promise<InfraResult<Readonly<Record<string, string>> | null>>;
-  /** Resolve a required credential bundle; absence is an error. */
-  resolveAsync(
-    reference: InfraControlPlaneCredentialRef,
-  ): Promise<InfraResult<Readonly<Record<string, string>>>>;
+  ): Promise<InfraResult<null | Readonly<Record<string, string>>>>;
   /** Persist an opaque provider-owned credential bundle without exposing its schema to the host. */
   persistAsync(
     reference: InfraControlPlaneCredentialRef,
     values: Readonly<Record<string, string>>,
   ): Promise<InfraResult<null>>;
+  /** Resolve a required credential bundle; absence is an error. */
+  resolveAsync(
+    reference: InfraControlPlaneCredentialRef,
+  ): Promise<InfraResult<Readonly<Record<string, string>>>>;
 }
 
 /** Trusted execution-only ports. Implementations must not serialize resolved credential values. */
 export interface InfraExecutionContext {
-  readonly projectId: string;
-  readonly environment: AppEnvironmentId;
-  readonly desired: InfraEnvironmentSpec;
-  readonly previous?: InfraLedger;
-  readonly signal?: AbortSignal;
   readonly credentials: InfraCredentialPort;
+  readonly desired: InfraEnvironmentSpec;
+  readonly environment: AppEnvironmentId;
+  readonly projectId: string;
   readonly secrets: {
     resolveAsync(reference: InfraSecretReference): Promise<InfraResult<string>>;
   };
+  readonly previous?: InfraLedger;
+  readonly signal?: AbortSignal;
 }
 
 export interface InfraReconcileResult {
-  readonly resources: readonly InfraOwnedResource[];
   readonly outputs: readonly InfraOutput[];
+  readonly resources: readonly InfraOwnedResource[];
 }
 
 /** Current portable compute state resolved without creating, updating or deleting resources. */
@@ -73,11 +74,14 @@ export interface InfraComputeSnapshot extends InfraReconcileResult {
 
 export interface InfraComputeAdapter<P extends InfraComputeProviderId = InfraComputeProviderId> {
   readonly descriptor: InfraAdapterDescriptor<P>;
-  /** Read-only prerequisites, config and control-plane credential validation. */
-  validateAsync(
+  destroyAsync(
+    context: InfraExecutionContext,
+    request: InfraDestroyRequest,
+  ): Promise<InfraResult<InfraReconcileResult>>;
+  ensureAsync(
     context: InfraExecutionContext,
     selection: InfraComputeSelection<P>,
-  ): Promise<InfraResult<null>>;
+  ): Promise<InfraResult<InfraComputeSnapshot>>;
   /** Read-only discovery for planning and stateless runtime projection. Missing compute is empty. */
   inspectAsync(
     context: InfraExecutionContext,
@@ -87,42 +91,39 @@ export interface InfraComputeAdapter<P extends InfraComputeProviderId = InfraCom
     context: InfraExecutionContext,
     selection: InfraComputeSelection<P>,
   ): Promise<InfraResult<readonly InfraPlanAction[]>>;
-  ensureAsync(
+  statusAsync(context: InfraExecutionContext): Promise<InfraResult<readonly InfraResourceStatus[]>>;
+  /** Read-only prerequisites, config and control-plane credential validation. */
+  validateAsync(
     context: InfraExecutionContext,
     selection: InfraComputeSelection<P>,
-  ): Promise<InfraResult<InfraComputeSnapshot>>;
-  statusAsync(context: InfraExecutionContext): Promise<InfraResult<readonly InfraResourceStatus[]>>;
-  destroyAsync(
-    context: InfraExecutionContext,
-    request: InfraDestroyRequest,
-  ): Promise<InfraResult<InfraReconcileResult>>;
+  ): Promise<InfraResult<null>>;
 }
 
 export interface InfraRuntimeDesiredState<
   P extends InfraRuntimeProviderId = InfraRuntimeProviderId,
 > {
+  /** Previously resolved outputs available to portable workload value references. */
+  readonly availableOutputs: readonly InfraOutput[];
   readonly selection: InfraRuntimeSelection<P>;
   readonly targets: readonly InfraComputeTarget[];
   readonly workloads: readonly InfraWorkloadSpec[];
-  /** Previously resolved outputs available to portable workload value references. */
-  readonly availableOutputs: readonly InfraOutput[];
 }
 
 export interface InfraRuntimeAdapter<P extends InfraRuntimeProviderId = InfraRuntimeProviderId> {
   readonly descriptor: InfraAdapterDescriptor<P>;
-  /** Read-only prerequisites and desired-state validation; no cluster creation. */
-  validateAsync(
+  destroyAsync(
     context: InfraExecutionContext,
     desired: InfraRuntimeDesiredState<P>,
-  ): Promise<InfraResult<null>>;
-  planAsync(
-    context: InfraExecutionContext,
-    desired: InfraRuntimeDesiredState<P>,
-  ): Promise<InfraResult<readonly InfraPlanAction[]>>;
+    request: InfraDestroyRequest,
+  ): Promise<InfraResult<InfraReconcileResult>>;
   ensureAsync(
     context: InfraExecutionContext,
     desired: InfraRuntimeDesiredState<P>,
   ): Promise<InfraResult<InfraReconcileResult>>;
+  planAsync(
+    context: InfraExecutionContext,
+    desired: InfraRuntimeDesiredState<P>,
+  ): Promise<InfraResult<readonly InfraPlanAction[]>>;
   statusAsync(
     context: InfraExecutionContext,
     desired: InfraRuntimeDesiredState<P>,
@@ -131,11 +132,11 @@ export interface InfraRuntimeAdapter<P extends InfraRuntimeProviderId = InfraRun
     context: InfraExecutionContext,
     desired: InfraRuntimeDesiredState<P>,
   ): Promise<InfraResult<InfraReconcileResult>>;
-  destroyAsync(
+  /** Read-only prerequisites and desired-state validation; no cluster creation. */
+  validateAsync(
     context: InfraExecutionContext,
     desired: InfraRuntimeDesiredState<P>,
-    request: InfraDestroyRequest,
-  ): Promise<InfraResult<InfraReconcileResult>>;
+  ): Promise<InfraResult<null>>;
   generateAsync?(
     context: InfraExecutionContext,
     desired: InfraRuntimeDesiredState<P>,
@@ -144,19 +145,19 @@ export interface InfraRuntimeAdapter<P extends InfraRuntimeProviderId = InfraRun
 
 /** Built Worker and static assets supplied by the application toolchain; never bundled by the adapter. */
 export interface InfraServerlessArtifact {
-  /** Built Worker entry module, relative to the project root. */
-  readonly entry: string;
   /** Built static asset directory, relative to the project root. */
   readonly assetsDirectory: string;
+  /** Built Worker entry module, relative to the project root. */
+  readonly entry: string;
 }
 
 export interface InfraServerlessDesiredState<
   P extends InfraServerlessProviderId = InfraServerlessProviderId,
 > {
-  readonly selection: InfraServerlessSelection<P>;
   readonly artifact: InfraServerlessArtifact;
   /** Resolved outputs of sibling services available to portable bindings. */
   readonly availableOutputs: readonly InfraOutput[];
+  readonly selection: InfraServerlessSelection<P>;
 }
 
 /** Compute-free hosting: one adapter owns script, assets, bindings, secrets and cron lifecycle. */
@@ -164,27 +165,27 @@ export interface InfraServerlessAdapter<
   P extends InfraServerlessProviderId = InfraServerlessProviderId,
 > {
   readonly descriptor: InfraAdapterDescriptor<P>;
-  validateAsync(
-    context: InfraExecutionContext,
-    desired: InfraServerlessDesiredState<P>,
-  ): Promise<InfraResult<null>>;
-  planAsync(
-    context: InfraExecutionContext,
-    desired: InfraServerlessDesiredState<P>,
-  ): Promise<InfraResult<readonly InfraPlanAction[]>>;
-  ensureAsync(
-    context: InfraExecutionContext,
-    desired: InfraServerlessDesiredState<P>,
-  ): Promise<InfraResult<InfraReconcileResult>>;
-  statusAsync(
-    context: InfraExecutionContext,
-    desired: InfraServerlessDesiredState<P>,
-  ): Promise<InfraResult<readonly InfraResourceStatus[]>>;
   destroyAsync(
     context: InfraExecutionContext,
     desired: InfraServerlessDesiredState<P>,
     request: InfraDestroyRequest,
   ): Promise<InfraResult<InfraReconcileResult>>;
+  ensureAsync(
+    context: InfraExecutionContext,
+    desired: InfraServerlessDesiredState<P>,
+  ): Promise<InfraResult<InfraReconcileResult>>;
+  planAsync(
+    context: InfraExecutionContext,
+    desired: InfraServerlessDesiredState<P>,
+  ): Promise<InfraResult<readonly InfraPlanAction[]>>;
+  statusAsync(
+    context: InfraExecutionContext,
+    desired: InfraServerlessDesiredState<P>,
+  ): Promise<InfraResult<readonly InfraResourceStatus[]>>;
+  validateAsync(
+    context: InfraExecutionContext,
+    desired: InfraServerlessDesiredState<P>,
+  ): Promise<InfraResult<null>>;
   /** Emit local development configuration without secret values. */
   generateAsync?(
     context: InfraExecutionContext,
@@ -195,32 +196,32 @@ export interface InfraServerlessAdapter<
 /** A service can own several capabilities but contributes one deduplicated platform instance. */
 export interface InfraServiceAdapter {
   readonly descriptor: InfraAdapterDescriptor<
-    | 'supabase'
-    | 'neon'
-    | 'neo4j'
-    | 'neptune'
-    | 'hydradb'
     | 'cerbos'
+    | 'hydradb'
+    | 'neo4j'
+    | 'neon'
+    | 'neptune'
     | 'r2'
     | 's3'
+    | 'supabase'
     | 'supabase-vault'
   >;
-  /** Read-only service config, bootstrap credentials and dependency validation. */
-  validateAsync(context: InfraExecutionContext): Promise<InfraResult<null>>;
-  planAsync(context: InfraExecutionContext): Promise<InfraResult<readonly InfraPlanAction[]>>;
-  /** Mutating pre-runtime preparation invoked only by an orchestrated `up` operation. */
-  prepareAsync?(context: InfraExecutionContext): Promise<InfraResult<null>>;
   desiredWorkloadsAsync(
     context: InfraExecutionContext,
   ): Promise<InfraResult<readonly InfraWorkloadSpec[]>>;
+  destroyAsync(
+    context: InfraExecutionContext,
+    request: InfraDestroyRequest,
+  ): Promise<InfraResult<InfraReconcileResult>>;
+  planAsync(context: InfraExecutionContext): Promise<InfraResult<readonly InfraPlanAction[]>>;
   reconcileAsync(
     context: InfraExecutionContext,
     runtimeOutputs: readonly InfraOutput[],
   ): Promise<InfraResult<InfraReconcileResult>>;
   statusAsync(context: InfraExecutionContext): Promise<InfraResult<readonly InfraResourceStatus[]>>;
-  destroyAsync(
-    context: InfraExecutionContext,
-    request: InfraDestroyRequest,
-  ): Promise<InfraResult<InfraReconcileResult>>;
+  /** Read-only service config, bootstrap credentials and dependency validation. */
+  validateAsync(context: InfraExecutionContext): Promise<InfraResult<null>>;
+  /** Mutating pre-runtime preparation invoked only by an orchestrated `up` operation. */
+  prepareAsync?(context: InfraExecutionContext): Promise<InfraResult<null>>;
   suspendAsync?(context: InfraExecutionContext): Promise<InfraResult<InfraReconcileResult>>;
 }

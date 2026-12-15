@@ -6,7 +6,7 @@ describe('Infra workload API composition', () => {
   it('declares served APIs without selecting a transport or handler', () => {
     const workload = {
       id: 'api',
-      artifact: { kind: 'image', image: 'example/api@sha256:abc' },
+      artifact: { image: 'example/api@sha256:abc', kind: 'image' },
       apis: { apiIds: { projects: true } },
     };
 

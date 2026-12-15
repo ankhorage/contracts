@@ -1,11 +1,11 @@
 import { isRecord } from '@ankhorage/utility/object';
 
 export type SerializableValue =
-  | string
-  | number
   | boolean
   | null
+  | number
   | readonly SerializableValue[]
+  | string
   | {
       readonly [key: string]: SerializableValue;
     };

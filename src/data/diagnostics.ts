@@ -26,18 +26,18 @@ export interface DataSourceDiagnostic {
   readonly apiId?: ApiId;
   readonly dataSourceId?: DataSourceId;
   readonly endpointId?: EndpointId;
+  readonly hint?: string;
   readonly operationId?: OperationId;
   readonly path?: string;
-  readonly hint?: string;
 }
 
 export type DataSourceDiagnosticResult<TData> =
   | {
-      readonly ok: true;
       readonly data: TData;
+      readonly ok: true;
       readonly diagnostics?: readonly DataSourceDiagnostic[];
     }
   | {
-      readonly ok: false;
       readonly diagnostics: readonly DataSourceDiagnostic[];
+      readonly ok: false;
     };

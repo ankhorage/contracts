@@ -1,6 +1,7 @@
 import { expect, it } from 'bun:test';
 
 import typescriptRecognition from '../test/website/fixtures/typescript-recognition.json' with { type: 'json' };
+
 import type { WebsiteRecognitionDocument, WebsiteSiteChromeCandidate } from './website.js';
 
 const websiteRecognitionFixture = typescriptRecognition as unknown as WebsiteRecognitionDocument;

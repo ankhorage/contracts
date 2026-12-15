@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 
-import { STRUCTURE_DESCRIPTOR } from './structure';
+import { STRUCTURE_DESCRIPTOR } from './structure/generated.js';
 
 test('publishes AuthProfileSpec open-string field and finite strategy semantics', () => {
   expect(STRUCTURE_DESCRIPTOR.roots['auth-profile']).toBe('AuthProfileSpec');
@@ -21,7 +21,7 @@ test('publishes AuthProfileSpec open-string field and finite strategy semantics'
       fields: {
         value: {
           kind: 'ordered-list',
-          item: { kind: 'ref', id: 'AuthProfileField' },
+          item: { id: 'AuthProfileField', kind: 'ref' },
         },
       },
       primaryKey: {

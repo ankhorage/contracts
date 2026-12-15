@@ -15,23 +15,23 @@ export interface AppDeployWebTargetConfig {
 export interface AppDeployAndroidTargetConfig {
   readonly enabled: boolean;
   readonly package: string;
+  readonly providers?: AppDeployProviderSelection;
   /** Stable application URI scheme used for target-aware deep links such as OAuth callbacks. */
   readonly scheme?: string;
-  readonly providers?: AppDeployProviderSelection;
 }
 
 export interface AppDeployIosTargetConfig {
-  readonly enabled: boolean;
   readonly bundleIdentifier: string;
+  readonly enabled: boolean;
+  readonly providers?: AppDeployProviderSelection;
   /** Stable application URI scheme used for target-aware deep links such as OAuth callbacks. */
   readonly scheme?: string;
-  readonly providers?: AppDeployProviderSelection;
 }
 
 export interface AppDeployTargets {
-  readonly web?: AppDeployWebTargetConfig;
   readonly android?: AppDeployAndroidTargetConfig;
   readonly ios?: AppDeployIosTargetConfig;
+  readonly web?: AppDeployWebTargetConfig;
 }
 
 export interface AppDeployManifest {

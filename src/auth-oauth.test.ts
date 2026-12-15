@@ -1,8 +1,7 @@
+import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-
-import { describe, expect, it } from 'bun:test';
 
 import {
   AUTH_OAUTH_CANCELLATION_REASONS,
@@ -18,8 +17,8 @@ const session: AuthSession = {
   accessToken: 'access-token',
   refreshToken: 'refresh-token',
   user: {
-    id: 'user-1',
     email: 'person@example.com',
+    id: 'user-1',
   },
 };
 
@@ -65,8 +64,8 @@ describe('OAuth auth contracts', () => {
           enabled: true,
           scopes: ['openid', 'email', 'profile'],
           icon: {
-            provider: 'FontAwesome',
             name: 'google',
+            provider: 'FontAwesome',
           },
         },
         {
@@ -202,9 +201,9 @@ describe('OAuth auth contracts', () => {
             error: {
               code: 'invalid_callback',
               message: 'The OAuth callback is invalid.',
-              stage: 'callback',
               provider: 'google',
               recoverable: true,
+              stage: 'callback',
             },
           });
         },
@@ -213,7 +212,7 @@ describe('OAuth auth contracts', () => {
 
     const cancelled = await adapter.oauth?.completeAuthorization({
       attemptId: 'oauth-attempt-2',
-      response: { type: 'cancelled', reason: 'browser_dismissed' },
+      response: { reason: 'browser_dismissed', type: 'cancelled' },
     });
 
     expect(AUTH_OAUTH_CANCELLATION_REASONS).toContain('provider_denied');

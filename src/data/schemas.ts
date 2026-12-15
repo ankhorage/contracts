@@ -1,4 +1,5 @@
-import type { ValueMap } from '../collections.js';
+import type { ValueMap } from '@ankhorage/structure';
+
 import type { SchemaId } from './ids.js';
 import type { DataContractValue } from './values.js';
 
@@ -10,27 +11,27 @@ export interface DataSchemaRef {
 }
 
 export interface DataSchemaProperty {
-  readonly description?: string;
   readonly schema: DataSchema;
+  readonly description?: string;
 }
 
 export interface DataSchema {
-  readonly type?: DataSchemaPrimitiveType | readonly DataSchemaPrimitiveType[];
-  readonly title?: string;
-  readonly description?: string;
-  readonly enum?: readonly DataContractValue[];
-  readonly const?: DataContractValue;
-  readonly default?: DataContractValue;
-  readonly format?: string;
-  readonly nullable?: boolean;
-  readonly required?: readonly string[];
-  readonly properties?: ValueMap<string, DataSchema>;
   readonly additionalProperties?: boolean | DataSchema;
-  readonly items?: DataSchema;
   readonly allOf?: readonly DataSchema[];
   readonly anyOf?: readonly DataSchema[];
+  readonly const?: DataContractValue;
+  readonly default?: DataContractValue;
+  readonly description?: string;
+  readonly enum?: readonly DataContractValue[];
+  readonly format?: string;
+  readonly items?: DataSchema;
+  readonly nullable?: boolean;
   readonly oneOf?: readonly DataSchema[];
+  readonly properties?: ValueMap<string, DataSchema>;
   readonly ref?: DataSchemaRef;
+  readonly required?: readonly string[];
+  readonly title?: string;
+  readonly type?: DataSchemaPrimitiveType | readonly DataSchemaPrimitiveType[];
 }
 
 export type DataSchemaRegistry = ValueMap<SchemaId, DataSchema>;

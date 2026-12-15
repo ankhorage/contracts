@@ -1,7 +1,6 @@
+import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-
-import { describe, expect, it } from 'bun:test';
 
 import type {
   RepositoryMetadata,
@@ -24,9 +23,9 @@ const fixtureSpecifications = [
       boundaries: ['Does not own application authorization policy.'],
       implements: [
         {
+          interfaceId: 'DatabaseAdapter',
           packageName: '@ankhorage/contracts',
           subpath: './db',
-          interfaceId: 'DatabaseAdapter',
         },
       ],
       constraints: { platforms: ['Node.js'], configuration: ['Requires a PostgreSQL connection.'] },

@@ -1,11 +1,12 @@
 import { COLOR_HARMONIES } from '@ankhorage/color-theory';
+import { isSerializableSet } from '@ankhorage/structure';
 import { isRecord } from '@ankhorage/utility/object';
 import { isOptionalString } from '@ankhorage/utility/string';
 
-import { isSerializableSet } from '../collections.js';
 import { isMediaAssetReference } from '../media.js';
 import { ANKHORAGE_CAPABILITY_NAMES, ANKHORAGE_PERMISSION_NAMES } from '../requirements.js';
 import { APP_CATEGORIES, type ThemeRegistry } from '../types.js';
+
 import { isBindingExpression, isScreenDataLoaderDefinition } from './bindings.js';
 
 export { isAppNavigatorManifest } from './navigator.js';

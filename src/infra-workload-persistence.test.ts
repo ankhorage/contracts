@@ -4,14 +4,14 @@ import { isInfraWorkloadSpec } from './infra';
 
 const workload = {
   id: 'database',
-  artifact: { kind: 'image', image: 'example/database:1' },
+  artifact: { image: 'example/database:1', kind: 'image' },
   persistence: {
     config: {
       id: 'config',
       mountPath: '/etc/database-custom',
-      sizeGiB: 1,
-      seed: 'image',
       retention: 'retain',
+      seed: 'image',
+      sizeGiB: 1,
     },
   },
 } as const;

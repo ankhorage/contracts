@@ -5,7 +5,7 @@ import type {
   DeploymentStoreIdentity,
 } from './deployProvider.js';
 
-export type ReleaseTarget = 'web' | 'android' | 'ios';
+export type ReleaseTarget = 'android' | 'ios' | 'web';
 export type ReleaseRolloutMode = 'immediate' | 'staged';
 
 export interface ReleaseNote {
@@ -19,111 +19,111 @@ export interface ReleaseTargetRollout {
 }
 
 export interface ReleaseRollout {
-  readonly web?: ReleaseTargetRollout;
   readonly android?: ReleaseTargetRollout;
   readonly ios?: ReleaseTargetRollout;
+  readonly web?: ReleaseTargetRollout;
 }
 
 export interface ReleaseDesiredState {
-  readonly version: string;
-  readonly targets: readonly ReleaseTarget[];
   readonly notes: readonly ReleaseNote[];
-  readonly rollout: ReleaseRollout;
   readonly revision: string;
+  readonly rollout: ReleaseRollout;
+  readonly targets: readonly ReleaseTarget[];
+  readonly version: string;
 }
 
 export interface ReleaseObservedWebState {
+  readonly artifactRevision: null | string;
   readonly target: 'web';
-  readonly version: string | null;
-  readonly artifactRevision: string | null;
+  readonly version: null | string;
 }
 
 export interface ReleaseObservedAndroidState {
-  readonly target: 'android';
-  readonly version: string | null;
-  readonly artifactRevision: string | null;
-  readonly versionCodes: readonly string[];
+  readonly artifactRevision: null | string;
   readonly releaseNotes: readonly ReleaseNote[];
-  readonly rolloutStatus: 'missing' | 'draft' | 'inProgress' | 'halted' | 'completed';
+  readonly rolloutStatus: 'completed' | 'draft' | 'halted' | 'inProgress' | 'missing';
+  readonly target: 'android';
+  readonly version: null | string;
+  readonly versionCodes: readonly string[];
   readonly userFraction?: string;
 }
 
 export interface ReleaseObservedIosState {
-  readonly target: 'ios';
-  readonly version: string | null;
-  readonly artifactRevision: string | null;
-  readonly buildNumber: string | null;
+  readonly artifactRevision: null | string;
+  readonly buildNumber: null | string;
+  readonly phasedReleaseState: 'ACTIVE' | 'COMPLETE' | 'INACTIVE' | 'PAUSED' | null;
   readonly releaseNotes: readonly ReleaseNote[];
+  readonly target: 'ios';
+  readonly version: null | string;
   readonly appVersionState?: string;
   readonly releaseType?: string;
   readonly reviewState?: string;
-  readonly phasedReleaseState: 'INACTIVE' | 'ACTIVE' | 'PAUSED' | 'COMPLETE' | null;
 }
 
 export type ReleaseObservedTargetState =
-  ReleaseObservedWebState | ReleaseObservedAndroidState | ReleaseObservedIosState;
+  ReleaseObservedAndroidState | ReleaseObservedIosState | ReleaseObservedWebState;
 
 export interface ReleaseObservedState {
   readonly targets: readonly ReleaseObservedTargetState[];
 }
 
-export type ReleasePlanStatus = 'no-change' | 'changes' | 'waiting' | 'blocked';
-export type ReleaseStepRetry = 'safe' | 'reinspect' | 'never';
+export type ReleasePlanStatus = 'blocked' | 'changes' | 'no-change' | 'waiting';
+export type ReleaseStepRetry = 'never' | 'reinspect' | 'safe';
 export type ReleaseStepOperation =
-  | 'prepare'
   | 'build'
+  | 'prepare'
   | 'publish'
-  | 'sync-notes'
-  | 'submit-review'
+  | 'record'
   | 'release'
   | 'rollout'
-  | 'verify'
-  | 'record';
+  | 'submit-review'
+  | 'sync-notes'
+  | 'verify';
 
 export interface ReleaseDiagnostic {
-  readonly severity: 'warning' | 'error';
   readonly code: string;
   readonly message: string;
-  readonly target?: ReleaseTarget | 'release';
+  readonly severity: 'error' | 'warning';
+  readonly target?: 'release' | ReleaseTarget;
 }
 
 export interface ReleasePlanStep {
-  readonly id: string;
-  readonly target: ReleaseTarget | 'release';
-  readonly operation: ReleaseStepOperation;
   readonly dependsOn: readonly string[];
-  readonly retry: ReleaseStepRetry;
+  readonly id: string;
   readonly irreversible: boolean;
+  readonly operation: ReleaseStepOperation;
+  readonly retry: ReleaseStepRetry;
+  readonly target: 'release' | ReleaseTarget;
 }
 
 export interface ReleasePlan {
-  readonly status: ReleasePlanStatus;
-  readonly desiredRevision: string;
   readonly currentRevision: string;
-  readonly steps: readonly ReleasePlanStep[];
+  readonly desiredRevision: string;
   readonly diagnostics: readonly ReleaseDiagnostic[];
+  readonly status: ReleasePlanStatus;
+  readonly steps: readonly ReleasePlanStep[];
 }
 
 export type ReleaseLifecycleControl =
-  | { readonly target: 'android'; readonly action: 'halt' | 'resume' }
   | {
+      readonly action: 'cancel-phased' | 'cancel-review' | 'pause-phased' | 'resume-phased';
       readonly target: 'ios';
-      readonly action: 'pause-phased' | 'resume-phased' | 'cancel-phased' | 'cancel-review';
-    };
+    }
+  | { readonly action: 'halt' | 'resume'; readonly target: 'android' };
 
 export type ReleaseMutationResult =
-  | { readonly status: 'completed' }
-  | { readonly status: 'blocked'; readonly code: string }
-  | { readonly status: 'failed'; readonly code: string };
+  | { readonly code: string; readonly status: 'blocked' }
+  | { readonly code: string; readonly status: 'failed' }
+  | { readonly status: 'completed' };
 
 export type ReleaseControlExecutionResult =
-  | { readonly status: 'completed'; readonly mutationAttempted: boolean }
-  | { readonly status: 'blocked'; readonly mutationAttempted: false; readonly code: string }
-  | { readonly status: 'failed'; readonly mutationAttempted: boolean; readonly code: string };
+  | { readonly code: string; readonly mutationAttempted: boolean; readonly status: 'failed' }
+  | { readonly code: string; readonly mutationAttempted: false; readonly status: 'blocked' }
+  | { readonly mutationAttempted: boolean; readonly status: 'completed' };
 
 export interface ReleaseAdapterContext {
-  readonly identity: DeploymentStoreIdentity;
   readonly credentials: readonly DeploymentCredentialReference[];
+  readonly identity: DeploymentStoreIdentity;
   readonly resolveSecret: DeploymentSecretResolver;
 }
 
@@ -137,17 +137,17 @@ export interface ReleaseStepExecutionRequest extends ReleaseAdapterContext {
 }
 
 export interface ReleaseControlRequest extends ReleaseAdapterContext {
-  readonly desired: ReleaseDesiredState;
   readonly control: ReleaseLifecycleControl;
+  readonly desired: ReleaseDesiredState;
 }
 
 export type ReleaseObservedNativeState = ReleaseObservedAndroidState | ReleaseObservedIosState;
 
 export interface DeploymentReleaseAdapter {
   readonly target: 'android' | 'ios';
+  controlAsync(request: ReleaseControlRequest): Promise<ReleaseControlExecutionResult>;
+  executeStepAsync(request: ReleaseStepExecutionRequest): Promise<ReleaseMutationResult>;
   inspectAsync(
     request: ReleaseInspectionRequest,
   ): Promise<DeploymentProviderResult<ReleaseObservedNativeState>>;
-  executeStepAsync(request: ReleaseStepExecutionRequest): Promise<ReleaseMutationResult>;
-  controlAsync(request: ReleaseControlRequest): Promise<ReleaseControlExecutionResult>;
 }

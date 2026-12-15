@@ -24,8 +24,8 @@ function createAdaptiveTabs(): AppNavigatorManifest {
       presentation: 'responsive',
       responsive: {
         compact: 'bottom',
-        medium: 'rail',
         expanded: 'sidebar',
+        medium: 'rail',
       },
     },
     routes: [{ name: 'home', path: '/', screenId: 'home' }],
@@ -47,13 +47,13 @@ const VALID_NAVIGATOR_NODES = [
   {
     type: 'stack',
     implementation: 'javascript',
-    options: { presentation: 'transparentModal', headerShown: false },
+    options: { headerShown: false, presentation: 'transparentModal' },
     routes: [],
   },
   {
     type: 'stack',
     implementation: 'experimental',
-    options: { title: 'Profile', headerTransparent: true },
+    options: { headerTransparent: true, title: 'Profile' },
     routes: [],
   },
   {
@@ -301,7 +301,7 @@ describe('app navigator manifest route metadata', () => {
           showInPrimaryNavigation: false,
           navigator: {
             type: 'tabs',
-            routes: [{ name: 'learn', path: '/learn', label: 'Train', screenId: 'learn' }],
+            routes: [{ label: 'Train', name: 'learn', path: '/learn', screenId: 'learn' }],
           },
         },
       ],

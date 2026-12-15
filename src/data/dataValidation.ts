@@ -3,6 +3,7 @@ import { isRecord, readOwnProperty } from '@ankhorage/utility/object';
 import { isOptionalString } from '@ankhorage/utility/string';
 
 import { isSerializableValue } from '../serializable.js';
+
 import type { DataSchema, DataSchemaSlot } from './schemas.js';
 
 const DATA_SCHEMA_TYPES = new Set([

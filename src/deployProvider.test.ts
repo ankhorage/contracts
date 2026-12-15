@@ -1,7 +1,6 @@
+import { describe, expect, it } from 'bun:test';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-
-import { describe, expect, it } from 'bun:test';
 
 import {
   DEPLOYMENT_PROVIDER_CAPABILITY_IDS,
@@ -90,12 +89,12 @@ describe('deployment provider public contracts', () => {
     expect(result).toEqual({
       status: 'completed',
       value: {
-        target: 'web',
-        revision: 'revision-1',
-        provider: 'fake',
         deploymentId: 'fake-deployment',
-        url: 'https://example.test',
         production: true,
+        provider: 'fake',
+        revision: 'revision-1',
+        target: 'web',
+        url: 'https://example.test',
       },
     });
   });

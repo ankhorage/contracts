@@ -13,7 +13,7 @@ const ec2 = {
   securityGroupIds: ['sg-0123456789abcdef0'],
   ssh: {
     keyName: 'project-production',
-    credentials: { source: 'control-plane', name: 'AWS_EC2_SSH' },
+    credentials: { name: 'AWS_EC2_SSH', source: 'control-plane' },
     hostKeyFingerprint: 'SHA256:expected-host-key',
     authorizedCidrs: ['203.0.113.10/32'],
   },
@@ -31,7 +31,7 @@ describe('exact deployment compatibility', () => {
             compute.id === 'local'
               ? { provider: 'local' }
               : compute.id === 'hetzner'
-                ? { provider: 'hetzner', location: 'nbg1' }
+                ? { location: 'nbg1', provider: 'hetzner' }
                 : ec2,
           runtime: { provider: runtime },
         };
@@ -42,11 +42,11 @@ describe('exact deployment compatibility', () => {
 
   it.each([
     { compute: { provider: 'gcp' }, runtime: { provider: 'ecs' } },
-    { compute: { provider: 'hetzner', location: 'nbg1' }, runtime: { provider: 'eks' } },
-    { compute: { provider: 'hetzner', location: 'nbg1' }, runtime: { provider: 'minikube' } },
+    { compute: { location: 'nbg1', provider: 'hetzner' }, runtime: { provider: 'eks' } },
+    { compute: { location: 'nbg1', provider: 'hetzner' }, runtime: { provider: 'minikube' } },
     { compute: { provider: 'hetzner' }, runtime: { provider: 'k3s' } },
-    { compute: { provider: 'hetzner', location: ' ' }, runtime: { provider: 'k3s' } },
-    { compute: { provider: 'local', location: 'nbg1' }, runtime: { provider: 'k3s' } },
+    { compute: { location: ' ', provider: 'hetzner' }, runtime: { provider: 'k3s' } },
+    { compute: { location: 'nbg1', provider: 'local' }, runtime: { provider: 'k3s' } },
     { compute: { ...ec2, securityGroupIds: [], ssh: {} }, runtime: { provider: 'k3s' } },
   ])('rejects unsupported/config-mismatched deployment: %j', (value) => {
     expect(isInfraDeploymentSpec(value)).toBe(false);

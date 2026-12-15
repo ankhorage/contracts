@@ -2,6 +2,7 @@ import { isRecord } from '@ankhorage/utility/object';
 import { isNonEmptyString } from '@ankhorage/utility/string';
 
 import type { InfraWorkloadScalarValue } from '../types/infraWorkload.js';
+
 import { isInfraCredentialRef, isInfraSecretReference } from './isInfraCredentialRef.js';
 import { isInfraShape } from './isInfraShape.js';
 

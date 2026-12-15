@@ -70,11 +70,11 @@ describe('media storage capabilities', () => {
       data: {
         objects: [
           {
-            storageId: 'primary',
             bucket: 'media',
-            path: 'authoring/hero.png',
             contentType: 'image/png',
+            path: 'authoring/hero.png',
             sizeBytes: 4096,
+            storageId: 'primary',
           },
         ],
       },
@@ -94,12 +94,12 @@ describe('media storage capabilities', () => {
       ok: true,
       data: {
         asset: {
-          storageId: 'primary',
-          bucket: 'media',
-          path: 'authoring/hero.png',
-          url: 'https://signed.example.test/media/authoring/hero.png',
           access: 'signed',
+          bucket: 'media',
           expiresAt: '2026-08-12T10:00:00.000Z',
+          path: 'authoring/hero.png',
+          storageId: 'primary',
+          url: 'https://signed.example.test/media/authoring/hero.png',
         },
       },
     });

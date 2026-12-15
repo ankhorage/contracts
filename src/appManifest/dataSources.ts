@@ -7,6 +7,7 @@ import {
   isDataEndpointRegistry,
   isDataSchemaRegistry,
 } from '../data/dataValidation.js';
+
 import { isManifestValue } from './isManifestValue.js';
 
 const DATABASE_SOURCE_KEYS = [

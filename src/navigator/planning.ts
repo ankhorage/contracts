@@ -7,18 +7,19 @@ import type {
   StackImplementation,
   StackScreenOptions,
 } from '../navigator.js';
+
 import type { CustomNavigatorRegistry } from './extensions.js';
 import type { NavigatorDependencyRequirement } from './generation.js';
 
 export interface ResolvedHeadlessTabsPresentation {
   presentation: ResolvedTabsPresentation;
-  customPresentationId?: string;
   appearance?: HeadlessTabsAppearance;
+  customPresentationId?: string;
 }
 
 export type ResolvedTabsImplementation = 'headless' | 'javascript' | 'native';
 
-export type ResolvedTabsPresentation = 'bottom' | 'top' | 'rail' | 'sidebar' | 'custom';
+export type ResolvedTabsPresentation = 'bottom' | 'custom' | 'rail' | 'sidebar' | 'top';
 
 /**
  * Disposable adapter plan for a `tabs` topology.
@@ -27,23 +28,23 @@ export type ResolvedTabsPresentation = 'bottom' | 'top' | 'rail' | 'sidebar' | '
  * never creates another route topology.
  */
 export interface TabsNavigatorPlan {
+  exportName: string;
   implementation: ResolvedTabsImplementation;
   module: ExpoRouterNavigatorModule;
-  exportName: string;
   stability: NavigatorApiStability;
+  appearance?: HeadlessTabsAppearance;
+  bottomAccessoryScreenId?: string;
+  customPresentationId?: string;
+  minimizeBehavior?: 'automatic' | 'never' | 'onScrollDown' | 'onScrollUp';
   presentation?: ResolvedTabsPresentation;
   presentations?: Readonly<Record<NavigatorResponsiveSize, ResolvedTabsPresentation>>;
-  customPresentationId?: string;
-  appearance?: HeadlessTabsAppearance;
-  minimizeBehavior?: 'automatic' | 'never' | 'onScrollDown' | 'onScrollUp';
-  bottomAccessoryScreenId?: string;
 }
 
 export interface CreateNavigatorPlanOptions {
-  platform: NavigatorRuntimePlatform;
   expoRouterVersion: string;
-  responsiveSize?: NavigatorResponsiveSize;
+  platform: NavigatorRuntimePlatform;
   customNavigators?: CustomNavigatorRegistry;
+  responsiveSize?: NavigatorResponsiveSize;
 }
 
 export type ExpoRouterNavigatorModule =
@@ -53,56 +54,55 @@ export type ExpoRouterNavigatorModule =
   | 'expo-router/js-tabs'
   | 'expo-router/js-top-tabs'
   | 'expo-router/ui'
-  | 'expo-router/unstable-split-view'
-  | 'expo-router/unstable-native-tabs';
+  | 'expo-router/unstable-native-tabs'
+  | 'expo-router/unstable-split-view';
 
 export type NavigatorAdapterId =
-  | 'slot'
-  | 'stack.native'
-  | 'stack.javascript'
-  | 'stack.experimental'
+  | 'custom'
   | 'drawer'
-  | 'tabs.native'
-  | 'tabs.javascript'
-  | 'tabs.headless'
+  | 'slot'
   | 'split-view'
-  | 'custom';
+  | 'stack.experimental'
+  | 'stack.javascript'
+  | 'stack.native'
+  | 'tabs.headless'
+  | 'tabs.javascript'
+  | 'tabs.native';
 
 export interface NavigatorAdapterPlan {
   id: NavigatorAdapterId;
+  limitations: readonly string[];
+  stability: NavigatorApiStability;
+  support: NavigatorSupportStatus;
+  exportName?: string;
   /** Built-in Expo Router entry point or an explicitly registered custom module. */
   module?: string;
-  exportName?: string;
-  support: NavigatorSupportStatus;
-  stability: NavigatorApiStability;
-  limitations: readonly string[];
 }
 
-export type NavigatorApiStability = 'stable' | 'alpha';
+export type NavigatorApiStability = 'alpha' | 'stable';
 
 export type NavigatorCapabilityId = string;
 
 export interface NavigatorDiagnostic {
   code: string;
-  severity: 'error' | 'warning';
-  path: string;
   message: string;
+  path: string;
+  severity: 'error' | 'warning';
 }
 
 export interface NavigatorNodePlan {
-  type: NavigatorType;
-  pointer: string;
   adapter: NavigatorAdapterPlan;
-  initialRouteName?: string;
+  pointer: string;
   routes: readonly NavigatorRoutePlan[];
-  stack?: {
-    implementation: StackImplementation;
-    options?: StackScreenOptions;
+  type: NavigatorType;
+  custom?: {
+    navigatorId: string;
+    config?: CustomNavigatorNode['config'];
   };
   drawer?: {
     options?: DrawerNavigatorOptions;
   };
-  tabs?: TabsNavigatorPlan;
+  initialRouteName?: string;
   splitView?: {
     columns: {
       primary: string;
@@ -111,34 +111,35 @@ export interface NavigatorNodePlan {
     inspector?: string;
     topColumnForCollapsing?: 'primary' | 'secondary' | 'supplementary';
   };
-  custom?: {
-    navigatorId: string;
-    config?: CustomNavigatorNode['config'];
+  stack?: {
+    implementation: StackImplementation;
+    options?: StackScreenOptions;
   };
+  tabs?: TabsNavigatorPlan;
 }
 
 export interface NavigatorPlan {
-  context: NavigatorValidationContext;
-  root: NavigatorNodePlan;
-  diagnostics: readonly NavigatorDiagnostic[];
-  support: NavigatorSupportStatus;
   capabilityIds: readonly NavigatorCapabilityId[];
+  context: NavigatorValidationContext;
   dependencies: readonly NavigatorDependencyRequirement[];
+  diagnostics: readonly NavigatorDiagnostic[];
+  root: NavigatorNodePlan;
+  support: NavigatorSupportStatus;
 }
 
-export type NavigatorResponsiveSize = 'compact' | 'medium' | 'expanded';
+export type NavigatorResponsiveSize = 'compact' | 'expanded' | 'medium';
 
 export interface NavigatorRoutePlan {
-  name: string;
-  path?: string;
-  expoRouterPath?: string;
-  label?: string;
-  icon?: RouteDefinition['icon'];
-  showInPrimaryNavigation?: boolean;
   guards: readonly string[];
-  screenId?: string;
-  stackOptions?: StackScreenOptions;
+  name: string;
+  expoRouterPath?: string;
+  icon?: RouteDefinition['icon'];
+  label?: string;
   navigator?: NavigatorNodePlan;
+  path?: string;
+  screenId?: string;
+  showInPrimaryNavigation?: boolean;
+  stackOptions?: StackScreenOptions;
 }
 
 export type NavigatorRuntimePlatform = 'android' | 'ios' | 'web';
@@ -146,6 +147,6 @@ export type NavigatorRuntimePlatform = 'android' | 'ios' | 'web';
 export type NavigatorSupportStatus = 'supported' | 'testing-only' | 'unsupported';
 
 export interface NavigatorValidationContext {
-  platform: NavigatorRuntimePlatform;
   expoRouterVersion: string;
+  platform: NavigatorRuntimePlatform;
 }

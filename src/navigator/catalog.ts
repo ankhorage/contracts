@@ -5,6 +5,7 @@ import type {
   NavigatorType,
   StackPresentation,
 } from '../navigator.js';
+
 import type { NavigatorDependencyRequirement } from './generation.js';
 import type {
   NavigatorApiStability,
@@ -14,29 +15,29 @@ import type {
 } from './planning.js';
 
 export type NavigatorVerificationKind =
-  | 'structural'
-  | 'generation'
-  | 'format'
-  | 'lint'
-  | 'dependency'
-  | 'typescript'
-  | 'install'
-  | 'build'
-  | 'export'
   | 'browser'
+  | 'build'
+  | 'dependency'
+  | 'device'
+  | 'export'
+  | 'format'
+  | 'generation'
+  | 'install'
+  | 'lint'
   | 'simulator'
-  | 'device';
+  | 'structural'
+  | 'typescript';
 
-export type NavigatorVerificationStatus = 'verified' | 'unverified';
+export type NavigatorVerificationStatus = 'unverified' | 'verified';
 
-export type NavigatorImplementation = 'native' | 'javascript' | 'headless' | 'experimental';
+export type NavigatorImplementation = 'experimental' | 'headless' | 'javascript' | 'native';
 
 export type NavigatorPresentation =
-  | StackPresentation
+  | 'three-column'
+  | 'two-column'
   | HeadlessTabsPresentation
   | JavaScriptTabsPresentation
-  | 'two-column'
-  | 'three-column';
+  | StackPresentation;
 
 export interface NavigatorCapabilityVerification {
   kind: NavigatorVerificationKind;
@@ -50,26 +51,26 @@ export interface NavigatorCapabilityTarget {
 }
 
 export interface NavigatorCapabilityRequirement {
-  id: string;
   description: string;
+  id: string;
 }
 
 export interface NavigatorCapabilityDescriptor {
+  dependencies: readonly NavigatorDependencyRequirement[];
   id: NavigatorCapabilityId;
+  incompatibilities: readonly NavigatorCapabilityId[];
+  limitations: readonly string[];
+  requirements: readonly NavigatorCapabilityRequirement[];
+  stability: NavigatorApiStability;
+  targets: readonly NavigatorCapabilityTarget[];
   topology: NavigatorType;
   implementation?: NavigatorImplementation;
   presentation?: NavigatorPresentation;
-  stability: NavigatorApiStability;
-  targets: readonly NavigatorCapabilityTarget[];
-  dependencies: readonly NavigatorDependencyRequirement[];
-  requirements: readonly NavigatorCapabilityRequirement[];
-  incompatibilities: readonly NavigatorCapabilityId[];
-  limitations: readonly string[];
 }
 
 export interface NavigatorPresetDescriptor {
-  id: NavigatorPreset;
   description: string;
+  id: NavigatorPreset;
   topology: readonly NavigatorType[];
 }
 

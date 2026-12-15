@@ -4,7 +4,7 @@ import { isInfraEnvironmentSpec, isInfraWorkloadSpec } from './infra';
 
 const publicWorkload = {
   id: 'api',
-  artifact: { kind: 'image', image: 'example/api:1' },
+  artifact: { image: 'example/api:1', kind: 'image' },
   ports: { http: { port: 8080, publishedPort: 18_080 } },
   exposure: 'public',
 } as const;

@@ -5,20 +5,20 @@ export type SecretStoreProvider = KnownSecretStoreProvider | (string & {});
 export type SecretRef = string;
 
 export interface SecretScope {
-  projectId: string;
   environment: string;
+  projectId: string;
 }
 
 export type SecretPayload = Readonly<Record<string, string>>;
 
 export interface SecretMetadata {
-  ref: SecretRef;
-  scope: SecretScope;
-  kind: string;
-  provider?: string;
   configuredFields: readonly string[];
   createdAt: string;
+  kind: string;
+  ref: SecretRef;
+  scope: SecretScope;
   updatedAt: string;
+  provider?: string;
 }
 
 export const SECRET_STORE_ERROR_CODES = [
@@ -41,13 +41,13 @@ export interface SecretStoreError {
 
 export type SecretStoreOkResult<TData> = [TData] extends [void]
   ? { ok: true; data?: undefined }
-  : { ok: true; data: TData };
+  : { data: TData; ok: true };
 
 export type SecretStoreResult<TData = void> =
   | SecretStoreOkResult<TData>
   | {
-      ok: false;
       error: SecretStoreError;
+      ok: false;
     };
 
 export interface SecretListInput {
@@ -57,32 +57,32 @@ export interface SecretListInput {
 }
 
 export interface SecretGetMetadataInput {
-  scope: SecretScope;
   ref: SecretRef;
+  scope: SecretScope;
 }
 
 export interface SecretCreateInput {
-  scope: SecretScope;
-  ref: SecretRef;
   kind: string;
-  provider?: string;
   payload: SecretPayload;
+  ref: SecretRef;
+  scope: SecretScope;
+  provider?: string;
 }
 
 export interface SecretReplaceInput {
-  scope: SecretScope;
-  ref: SecretRef;
   payload: SecretPayload;
+  ref: SecretRef;
+  scope: SecretScope;
 }
 
 export interface SecretRemoveInput {
-  scope: SecretScope;
   ref: SecretRef;
+  scope: SecretScope;
 }
 
 export interface SecretResolveInput {
-  scope: SecretScope;
   ref: SecretRef;
+  scope: SecretScope;
 }
 
 /**
@@ -92,11 +92,11 @@ export interface SecretResolveInput {
  * metadata operations without forwarding raw secret payloads.
  */
 export interface SecretStoreAdapter {
-  list(input: SecretListInput): Promise<SecretStoreResult<readonly SecretMetadata[]>>;
-  getMetadata(input: SecretGetMetadataInput): Promise<SecretStoreResult<SecretMetadata>>;
   create(input: SecretCreateInput): Promise<SecretStoreResult<SecretMetadata>>;
-  replace(input: SecretReplaceInput): Promise<SecretStoreResult<SecretMetadata>>;
+  getMetadata(input: SecretGetMetadataInput): Promise<SecretStoreResult<SecretMetadata>>;
+  list(input: SecretListInput): Promise<SecretStoreResult<readonly SecretMetadata[]>>;
   remove(input: SecretRemoveInput): Promise<SecretStoreResult>;
+  replace(input: SecretReplaceInput): Promise<SecretStoreResult<SecretMetadata>>;
   resolve(input: SecretResolveInput): Promise<SecretStoreResult<SecretPayload>>;
 }
 

@@ -13,20 +13,20 @@ import type { AppManifest } from './types';
 const defaultTheme = {
   id: 'default',
   name: 'Default',
-  light: { primaryColor: '#3366ff', harmony: 'analogous' },
-  dark: { primaryColor: '#6699ff', harmony: 'analogous' },
+  light: { harmony: 'analogous', primaryColor: '#3366ff' },
+  dark: { harmony: 'analogous', primaryColor: '#6699ff' },
 } as const;
 
 const reference = {
-  source: 'secret-store',
-  projectId: 'example',
   environment: 'local',
-  ref: 'database',
   key: 'password',
+  projectId: 'example',
+  ref: 'database',
+  source: 'secret-store',
 } as const;
 const workload = {
   id: 'backend',
-  artifact: { kind: 'image', image: 'example/backend@sha256:abc' },
+  artifact: { image: 'example/backend@sha256:abc', kind: 'image' },
   command: ['server'],
   args: ['--verbose'],
   ports: { http: { port: 8080, publishedPort: 18_080 } },
@@ -35,17 +35,17 @@ const workload = {
     DB_PASSWORD: { kind: 'secret', reference },
     BOOTSTRAP_PASSWORD: {
       kind: 'credential',
-      reference: { source: 'control-plane', name: 'SUPABASE_BOOTSTRAP' },
+      reference: { name: 'SUPABASE_BOOTSTRAP', source: 'control-plane' },
       key: 'POSTGRES_PASSWORD',
     },
-    DB_HOST: { kind: 'output', resourceId: 'database', output: 'host' },
+    DB_HOST: { kind: 'output', output: 'host', resourceId: 'database' },
     DB_URL: {
       kind: 'template',
       segments: [
         { kind: 'literal', value: 'postgresql://postgres:' },
         {
           kind: 'credential',
-          reference: { source: 'control-plane', name: 'SUPABASE_BOOTSTRAP' },
+          reference: { name: 'SUPABASE_BOOTSTRAP', source: 'control-plane' },
           key: 'POSTGRES_PASSWORD',
         },
         { kind: 'literal', value: '@database:5432/postgres' },
@@ -53,17 +53,17 @@ const workload = {
     },
   },
   files: { '/etc/backend/config.json': { kind: 'literal', value: '{}' } },
-  health: { kind: 'http', port: 8080, path: '/health', intervalSeconds: 5 },
+  health: { intervalSeconds: 5, kind: 'http', path: '/health', port: 8080 },
   resources: { cpuMillis: 500, memoryMiB: 256 },
-  persistence: { data: { id: 'data', mountPath: '/data', sizeGiB: 10, retention: 'retain' } },
+  persistence: { data: { id: 'data', mountPath: '/data', retention: 'retain', sizeGiB: 10 } },
   exposure: 'public',
   replicas: 1,
   dependsOn: { database: true },
 } as const satisfies InfraWorkloadSpec;
 
 const invalidWorkloads = [
-  { artifact: { kind: 'build', dockerfile: 'Dockerfile' } },
-  { artifact: { kind: 'image', image: '' } },
+  { artifact: { dockerfile: 'Dockerfile', kind: 'build' } },
+  { artifact: { image: '', kind: 'image' } },
   { ports: { http: { port: 0 } } },
   { ports: { http: { port: 65536 } } },
   { ports: { http: { port: 1.5 } } },
@@ -75,10 +75,10 @@ const invalidWorkloads = [
   { resources: { memoryMiB: Infinity } },
   { resources: { cpuMillis: 0 } },
   { persistence: { data: { id: 'data', mountPath: '/data', sizeGiB: 1 } } },
-  { persistence: { data: { id: 'data', mountPath: '../data', sizeGiB: 1, retention: 'retain' } } },
+  { persistence: { data: { id: 'data', mountPath: '../data', retention: 'retain', sizeGiB: 1 } } },
   { files: { '/etc/../secret': { kind: 'literal', value: 'x' } } },
-  { health: { kind: 'http', port: 80, path: '/health', failureThreshold: 0 } },
-  { health: { kind: 'tcp', port: 80, path: '/health' } },
+  { health: { failureThreshold: 0, kind: 'http', path: '/health', port: 80 } },
+  { health: { kind: 'tcp', path: '/health', port: 80 } },
   { health: { kind: 'command', command: [] } },
   { nodeSelector: {} },
   { apiVersion: 'apps/v1' },
@@ -90,14 +90,14 @@ const invalidWorkloads = [
   },
   {
     environment: {
-      TOKEN: { kind: 'secret', reference: { source: 'control-plane', name: 'HCLOUD_TOKEN' } },
+      TOKEN: { kind: 'secret', reference: { name: 'HCLOUD_TOKEN', source: 'control-plane' } },
     },
   },
   {
     environment: {
       TOKEN: {
         kind: 'credential',
-        reference: { source: 'control-plane', name: 'SUPABASE_BOOTSTRAP' },
+        reference: { name: 'SUPABASE_BOOTSTRAP', source: 'control-plane' },
       },
     },
   },
@@ -105,7 +105,7 @@ const invalidWorkloads = [
     environment: {
       TOKEN: {
         kind: 'credential',
-        reference: { source: 'secret-store', name: 'SUPABASE_BOOTSTRAP' },
+        reference: { name: 'SUPABASE_BOOTSTRAP', source: 'secret-store' },
         key: 'TOKEN',
       },
     },
@@ -123,7 +123,7 @@ const invalidWorkloads = [
     environment: {
       DATABASE_URL: {
         kind: 'template',
-        segments: [{ kind: 'credential', reference: { source: 'control-plane', name: 'DB' } }],
+        segments: [{ kind: 'credential', reference: { name: 'DB', source: 'control-plane' } }],
       },
     },
   },
@@ -195,11 +195,11 @@ describe('control-plane credential separation', () => {
         compute: {
           provider: 'hetzner',
           location: 'nbg1',
-          credentials: { source: 'control-plane', name: 'HCLOUD' },
+          credentials: { name: 'HCLOUD', source: 'control-plane' },
           ssh: {
             user: 'root',
             port: 22,
-            credentials: { source: 'control-plane', name: 'HETZNER_SSH' },
+            credentials: { name: 'HETZNER_SSH', source: 'control-plane' },
           },
         },
         runtime: { provider: 'k3s' },
@@ -210,7 +210,7 @@ describe('control-plane credential separation', () => {
         compute: {
           provider: 'hetzner',
           location: 'nbg1',
-          ssh: { credentials: { source: 'secret-store', name: 'HETZNER_SSH' } },
+          ssh: { credentials: { name: 'HETZNER_SSH', source: 'secret-store' } },
         },
         runtime: { provider: 'k3s' },
       }),
@@ -233,7 +233,7 @@ describe('stateless lifecycle ledger', () => {
           host: '203.0.113.10',
           port: 22,
           user: 'root',
-          credential: { source: 'control-plane', name: 'HETZNER_SSH' },
+          credential: { name: 'HETZNER_SSH', source: 'control-plane' },
           hostKeyFingerprint: 'SHA256:verified',
         },
       ],
@@ -241,9 +241,9 @@ describe('stateless lifecycle ledger', () => {
       outputs: [
         {
           owner: {
-            projectId: 'example',
-            environment: 'production',
             adapter: 'hetzner',
+            environment: 'production',
+            projectId: 'example',
             resourceId: 'server-0',
           },
           name: 'publicIpv4',
@@ -262,11 +262,11 @@ describe('stateless lifecycle ledger', () => {
 describe('application state boundary', () => {
   const manifest = {
     metadata: {
+      category: 'developer_tools',
       name: 'Example',
       slug: 'example',
-      version: '1.0.0',
-      category: 'developer_tools',
       themeId: 'default',
+      version: '1.0.0',
     },
     themes: { default: defaultTheme },
     activeThemeId: 'default',
@@ -286,7 +286,7 @@ describe('application state boundary', () => {
   it('keeps app state optional and accepts only implemented Legend persistence behavior', () => {
     expect(isAppManifest(manifest)).toBe(true);
     expect(isAppManifest({ ...manifest, state: { provider: 'legend' } })).toBe(true);
-    expect(isAppManifest({ ...manifest, state: { provider: 'legend', persistence: false } })).toBe(
+    expect(isAppManifest({ ...manifest, state: { persistence: false, provider: 'legend' } })).toBe(
       true,
     );
   });

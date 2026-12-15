@@ -1,7 +1,6 @@
+import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-
-import { describe, expect, it } from 'bun:test';
 
 import type {
   FlowApprovalRequest,
@@ -71,7 +70,7 @@ const definition = {
   nodes: [
     {
       id: 'compose',
-      capability: { providerId: '@ankhorage/flow/social', capabilityId: 'post.compose' },
+      capability: { capabilityId: 'post.compose', providerId: '@ankhorage/flow/social' },
       config: {
         audience: { kind: 'inline', value: { segment: 'subscribers' } },
         credential: { kind: 'secret', ref: 'flow/social/publisher' },
@@ -83,8 +82,8 @@ const definition = {
     },
     {
       id: 'notify',
-      capability: { providerId: '@ankhorage/flow/social', capabilityId: 'notification.send' },
-      ports: [{ id: 'post', direction: 'input', required: true }],
+      capability: { capabilityId: 'notification.send', providerId: '@ankhorage/flow/social' },
+      ports: [{ direction: 'input', id: 'post', required: true }],
     },
   ],
   edges: [
@@ -102,7 +101,7 @@ const run = {
   id: 'run-42',
   flow: { id: definition.id, version: definition.version },
   status: 'waiting_for_approval',
-  trigger: { triggerId: 'manual', kind: 'manual' },
+  trigger: { kind: 'manual', triggerId: 'manual' },
   createdAt: '2026-11-12T09:00:00.000Z',
   steps: [
     {
@@ -111,7 +110,7 @@ const run = {
       status: 'succeeded',
       attempt: 1,
       output: {
-        post: { kind: 'artifact', artifactId: 'artifact-post', mediaType: 'application/json' },
+        post: { artifactId: 'artifact-post', kind: 'artifact', mediaType: 'application/json' },
       },
     },
   ],
@@ -123,7 +122,7 @@ const approval = {
   step: { id: 'step-compose', nodeId: 'compose', attempt: 1, runId: run.id },
   status: 'pending',
   requestedAt: '2026-11-12T09:01:00.000Z',
-  context: { kind: 'artifact', artifactId: 'artifact-post' },
+  context: { artifactId: 'artifact-post', kind: 'artifact' },
 } as const satisfies FlowApprovalRequest;
 
 describe('Flow contract serialization', () => {
@@ -143,8 +142,8 @@ describe('Flow contract serialization', () => {
       nodes: [
         {
           id: 'compose',
-          capability: { providerId: '@ankhorage/flow/social', capabilityId: 'post.compose' },
-          ports: [{ id: 'post', direction: 'sideways' }],
+          capability: { capabilityId: 'post.compose', providerId: '@ankhorage/flow/social' },
+          ports: [{ direction: 'sideways', id: 'post' }],
         },
       ],
       edges: [],
@@ -194,7 +193,7 @@ describe('Flow contract boundaries', () => {
           id: 'implicit-root',
           source: { nodeId: 'compose', portId: 'post' },
           target: { nodeId: 'notify', portId: 'post' },
-          condition: { kind: 'value', equals: 'published' },
+          condition: { equals: 'published', kind: 'value' },
         },
       ],
     };

@@ -5,6 +5,7 @@ export type AnkhCommandCategory = string;
 export type AnkhProviderReference = `./${string}`;
 
 export interface AnkhCommandDescriptor {
+  readonly capability: Capability['id'];
   /**
    * Command path relative to the provider category.
    *
@@ -12,22 +13,21 @@ export interface AnkhCommandDescriptor {
    */
   readonly path: readonly string[];
   readonly summary: string;
-  readonly capability: Capability['id'];
   readonly aliases?: readonly string[];
   readonly examples?: readonly string[];
 }
 
 export interface AnkhCommandProviderManifest {
-  readonly id: string;
-  readonly category: AnkhCommandCategory;
-  readonly version: string;
   readonly capabilities: readonly Capability[];
+  readonly category: AnkhCommandCategory;
   readonly commands: readonly AnkhCommandDescriptor[];
+  readonly id: string;
+  readonly version: string;
 }
 
 export interface AnkhStructureRootMetadata {
-  readonly source: string;
   readonly export: string;
+  readonly source: string;
 }
 
 export interface AnkhStructureMetadata {
@@ -36,8 +36,8 @@ export interface AnkhStructureMetadata {
 }
 
 export interface AnkhPackageMetadata {
+  readonly capabilities: readonly Capability[];
   readonly category: AnkhCommandCategory;
   readonly provider: AnkhProviderReference | null;
-  readonly capabilities: readonly Capability[];
   readonly structure?: AnkhStructureMetadata;
 }

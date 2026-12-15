@@ -1,7 +1,8 @@
-import { COLOR_HARMONIES } from '@ankhorage/color-theory';
 import { expect, test } from 'bun:test';
 
-import { STRUCTURE_DESCRIPTOR } from './structure';
+import { COLOR_HARMONIES } from '@ankhorage/color-theory';
+
+import { STRUCTURE_DESCRIPTOR } from './structure/generated.js';
 
 test('publishes ThemeConfig and canonical Theme authoring semantics', () => {
   expect(STRUCTURE_DESCRIPTOR.roots['theme-config']).toBe('ThemeConfig');
@@ -40,6 +41,6 @@ test('publishes ThemeConfig and canonical Theme authoring semantics', () => {
   expect(typography.headings.value).toEqual({
     kind: 'value-map',
     key: { kind: 'scalar', type: 'string' },
-    value: { kind: 'ref', id: 'ThemeTypographyHeadingOverrides' },
+    value: { id: 'ThemeTypographyHeadingOverrides', kind: 'ref' },
   });
 });

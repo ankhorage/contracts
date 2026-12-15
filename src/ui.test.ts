@@ -37,8 +37,8 @@ describe('ui component metadata contracts', () => {
       i18n: {
         fields: [
           {
-            keyProp: 'i18nKey',
             defaultTextProp: 'children',
+            keyProp: 'i18nKey',
           },
         ],
       },
@@ -50,16 +50,16 @@ describe('ui component metadata contracts', () => {
       },
       props: {
         children: {
-          type: 'string',
           category: 'Content',
-          label: 'Label',
           default: 'Continue',
+          label: 'Label',
+          type: 'string',
         },
         disabled: {
-          type: 'boolean',
           category: 'State',
-          label: 'Disabled',
           default: false,
+          label: 'Disabled',
+          type: 'boolean',
         },
         size: {
           type: 'enum',
@@ -91,17 +91,17 @@ describe('ui component metadata contracts', () => {
             {
               key: 'id',
               schema: {
-                type: 'string',
                 category: 'Data',
                 label: 'Column id',
+                type: 'string',
               },
             },
             {
               key: 'label',
               schema: {
-                type: 'string',
                 category: 'Data',
                 label: 'Column label',
+                type: 'string',
               },
             },
           ],
@@ -127,8 +127,8 @@ describe('ui component metadata contracts', () => {
             acceptsFallback: true,
             acceptsTransforms: true,
             value: {
-              type: 'string',
               label: 'Button label',
+              type: 'string',
             },
           },
           disabled: {
@@ -151,20 +151,20 @@ describe('ui component metadata contracts', () => {
       },
       events: {
         press: {
-          label: 'Press',
           eventType: 'button.press',
+          label: 'Press',
         },
       },
       props: {
         children: {
-          type: 'string',
           category: 'Content',
           label: 'Label',
+          type: 'string',
         },
         disabled: {
-          type: 'boolean',
           category: 'State',
           label: 'Disabled',
+          type: 'boolean',
         },
       },
     };
@@ -189,15 +189,15 @@ describe('ui component metadata contracts', () => {
               itemType: 'object',
               fields: [
                 {
-                  path: '$.id',
-                  type: 'string',
                   label: 'ID',
+                  path: '$.id',
                   required: true,
+                  type: 'string',
                 },
                 {
+                  label: 'Title',
                   path: '$.title',
                   type: 'string',
-                  label: 'Title',
                 },
               ],
             },
@@ -210,14 +210,14 @@ describe('ui component metadata contracts', () => {
               eventType: 'collection.itemPress',
               fields: [
                 {
+                  label: 'Item ID',
                   path: 'payload.itemId',
                   type: 'string',
-                  label: 'Item ID',
                 },
                 {
+                  label: 'Item',
                   path: 'payload.item',
                   type: 'record',
-                  label: 'Item',
                 },
               ],
             },
@@ -226,9 +226,9 @@ describe('ui component metadata contracts', () => {
       },
       props: {
         items: {
-          type: 'array',
           category: 'Data',
           label: 'Items',
+          type: 'array',
         },
       },
     };
@@ -259,9 +259,9 @@ describe('ui component metadata contracts', () => {
         },
         props: {
           children: {
-            type: 'string',
             category: 'Content',
             label: 'Text',
+            type: 'string',
           },
         },
       },
@@ -293,8 +293,8 @@ describe('ui component metadata contracts', () => {
             props: {
               fen: {
                 value: {
-                  type: 'string',
                   label: 'FEN',
+                  type: 'string',
                 },
               },
             },
@@ -305,14 +305,14 @@ describe('ui component metadata contracts', () => {
                   eventType: 'chess.move',
                   fields: [
                     {
+                      label: 'From square',
                       path: 'payload.from',
                       type: 'string',
-                      label: 'From square',
                     },
                     {
+                      label: 'To square',
                       path: 'payload.to',
                       type: 'string',
-                      label: 'To square',
                     },
                   ],
                 },
@@ -325,23 +325,23 @@ describe('ui component metadata contracts', () => {
               eventType: 'chess.move',
               payloadFields: [
                 {
+                  label: 'From square',
                   path: 'payload.from',
                   type: 'string',
-                  label: 'From square',
                 },
                 {
+                  label: 'To square',
                   path: 'payload.to',
                   type: 'string',
-                  label: 'To square',
                 },
               ],
             },
           },
           props: {
             fen: {
-              type: 'string',
               category: 'Chess',
               label: 'FEN',
+              type: 'string',
             },
             orientation: {
               type: 'enum',

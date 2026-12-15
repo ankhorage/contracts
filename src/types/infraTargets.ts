@@ -2,18 +2,18 @@ import type { InfraControlPlaneCredentialRef } from './infraSecrets.js';
 
 /** Portable runtime target state contains credential identity only, never resolved values. */
 export type InfraComputeTarget = {
-  readonly id: string;
-  readonly os: 'linux' | 'darwin' | 'windows';
   readonly architecture: 'amd64' | 'arm64';
+  readonly id: string;
+  readonly os: 'darwin' | 'linux' | 'windows';
 } & (
-  | { readonly kind: 'local-host' }
   | {
-      readonly kind: 'ssh-host';
-      readonly host: string;
-      readonly port: number;
-      readonly user: string;
       readonly credential: InfraControlPlaneCredentialRef;
+      readonly host: string;
       /** Expected host key supplied by the compute owner; runtimes must verify host authenticity. */
       readonly hostKeyFingerprint: string;
+      readonly kind: 'ssh-host';
+      readonly port: number;
+      readonly user: string;
     }
+  | { readonly kind: 'local-host' }
 );

@@ -6,8 +6,8 @@ const CHANGE: AdsChangeDescriptor = {
   id: 'change-1',
   stage: 'validate',
   resource: {
-    kind: 'campaign',
     accountId: 'customer-1',
+    kind: 'campaign',
     resourceId: 'campaign-1',
   },
   operation: 'update',
@@ -22,9 +22,9 @@ const CHANGE: AdsChangeDescriptor = {
 
 it('serializes provider-neutral Ads data and optional provider extensions', () => {
   const account: AdsAccount = {
-    id: 'customer-1',
-    displayName: 'Example advertiser',
     currencyCode: 'CHF',
+    displayName: 'Example advertiser',
+    id: 'customer-1',
   };
   const result: AdsResult<AdsChangeDescriptor> = { ok: true, value: CHANGE };
 

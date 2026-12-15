@@ -1,5 +1,6 @@
+import type { EntityRegistry, ValueMap } from '@ankhorage/structure';
+
 import type { Capability } from './capability.js';
-import type { EntityRegistry, ValueMap } from './collections.js';
 import type { SerializableValue } from './serializable.js';
 
 export type ComponentInstanceId = string;
@@ -7,7 +8,7 @@ export type ComponentTypeId = string;
 export type BindingValue = SerializableValue;
 export type BindingDataPath = string;
 export type BindingValueTransform = 'length' | 'lowercase' | 'number' | 'trim' | 'uppercase';
-export type BindingLookupKey = string | number | boolean | null;
+export type BindingLookupKey = boolean | null | number | string;
 
 /** One primitive identity and its recursively resolved closed-lookup result. */
 export interface BindingLookupCase {
@@ -37,8 +38,8 @@ export interface BindingStateExpression {
 
 /** A portable trailing-edge schedule for one invocation and its dependent event actions. */
 export interface BindingInvocationSchedule {
-  readonly kind: 'debounce';
   readonly delayMs: number;
+  readonly kind: 'debounce';
 }
 
 /** A portable request to invoke a capability and optionally retain its result in a local slot. */
@@ -53,29 +54,29 @@ export interface BindingInvocation {
 export type BindingExpression =
   | BindingCapabilityReference
   | BindingStateExpression
-  | { readonly kind: 'array'; readonly items: readonly BindingExpression[] }
   | {
-      readonly kind: 'filter';
+      readonly cases: readonly BindingLookupCase[];
+      readonly fallback: BindingExpression;
+      readonly kind: 'lookup';
       readonly source: BindingExpression;
-      readonly rules: readonly BindingArrayFilterRule[];
     }
   | {
+      readonly fallback: BindingExpression;
       readonly kind: 'fallback';
       readonly value: BindingExpression;
-      readonly fallback: BindingExpression;
+    }
+  | { readonly fields: ValueMap<string, BindingExpression>; readonly kind: 'object' }
+  | { readonly items: readonly BindingExpression[]; readonly kind: 'array' }
+  | {
+      readonly kind: 'filter';
+      readonly rules: readonly BindingArrayFilterRule[];
+      readonly source: BindingExpression;
     }
   | { readonly kind: 'literal'; readonly value: BindingValue }
   | {
-      readonly kind: 'lookup';
-      readonly source: BindingExpression;
-      readonly cases: readonly BindingLookupCase[];
-      readonly fallback: BindingExpression;
-    }
-  | { readonly kind: 'object'; readonly fields: ValueMap<string, BindingExpression> }
-  | {
       readonly kind: 'transform';
-      readonly value: BindingExpression;
       readonly transforms: readonly BindingValueTransform[];
+      readonly value: BindingExpression;
     };
 
 export type BindingInputValue = BindingExpression;
@@ -84,25 +85,25 @@ export type BindingConditionOperator = 'eq' | 'exists' | 'neq' | 'notExists';
 
 /** A condition evaluated from portable binding expressions. */
 export interface BindingCondition {
-  readonly source: BindingExpression;
   readonly operator: BindingConditionOperator;
+  readonly source: BindingExpression;
   readonly value?: BindingExpression;
 }
 
 /** A lifecycle-specific expression rendered when a bound value reaches one state. */
 export interface BindingLifecycleBehavior {
   readonly state: BindingLifecycleState;
-  readonly value?: BindingExpression;
   readonly message?: string;
+  readonly value?: BindingExpression;
 }
 
 export type BindingLifecycleState = 'empty' | 'error' | 'loading';
 
 export interface PropBinding {
   readonly value: BindingExpression;
-  readonly loading?: BindingLifecycleBehavior;
-  readonly error?: BindingLifecycleBehavior;
   readonly empty?: BindingLifecycleBehavior;
+  readonly error?: BindingLifecycleBehavior;
+  readonly loading?: BindingLifecycleBehavior;
 }
 
 /** A screen loader is one capability invocation, optionally storing its result by slot name. */
@@ -116,8 +117,8 @@ export interface EventBinding {
 export interface ComponentDataBinding {
   readonly componentId: ComponentInstanceId;
   readonly componentType?: ComponentTypeId;
-  readonly props?: ValueMap<string, PropBinding>;
   readonly events?: ValueMap<string, readonly EventBinding[]>;
+  readonly props?: ValueMap<string, PropBinding>;
 }
 
 export type ComponentDataBindingRegistry = EntityRegistry<

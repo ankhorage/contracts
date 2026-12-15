@@ -1,21 +1,22 @@
-import type { EntityRegistry, SerializableSet, ValueMap } from '../collections.js';
+import type { EntityRegistry, SerializableSet, ValueMap } from '@ankhorage/structure';
+
 import type { InfraControlPlaneCredentialRef, InfraSecretReference } from './infraSecrets.js';
 
 export interface InfraWorkloadArtifact {
-  readonly kind: 'image';
   /** Prebuilt image, optionally pinned by digest. No registry/build provider requirement. */
   readonly image: string;
+  readonly kind: 'image';
 }
 
 export type InfraWorkloadScalarValue =
-  | { readonly kind: 'literal'; readonly value: string }
-  | { readonly kind: 'secret'; readonly reference: InfraSecretReference }
   | {
+      readonly key: string;
       readonly kind: 'credential';
       readonly reference: InfraControlPlaneCredentialRef;
-      readonly key: string;
     }
-  | { readonly kind: 'output'; readonly resourceId: string; readonly output: string };
+  | { readonly kind: 'literal'; readonly value: string }
+  | { readonly kind: 'output'; readonly output: string; readonly resourceId: string }
+  | { readonly kind: 'secret'; readonly reference: InfraSecretReference };
 
 export type InfraWorkloadValue =
   | InfraWorkloadScalarValue
@@ -33,13 +34,13 @@ export interface InfraWorkloadPort {
 }
 
 export type InfraWorkloadHealthSpec = {
+  readonly failureThreshold?: number;
   readonly intervalSeconds?: number;
   readonly timeoutSeconds?: number;
-  readonly failureThreshold?: number;
 } & (
-  | { readonly kind: 'http'; readonly port: number; readonly path: string }
+  | { readonly command: readonly string[]; readonly kind: 'command' }
+  | { readonly kind: 'http'; readonly path: string; readonly port: number }
   | { readonly kind: 'tcp'; readonly port: number }
-  | { readonly kind: 'command'; readonly command: readonly string[] }
 );
 
 export interface InfraWorkloadResourceSpec {
@@ -50,11 +51,11 @@ export interface InfraWorkloadResourceSpec {
 export interface InfraWorkloadVolumeSpec {
   readonly id: string;
   readonly mountPath: string;
+  /** Persistence survives down and is retained by default on destroy. */
+  readonly retention: 'delete-on-destroy' | 'retain';
   readonly sizeGiB: number;
   /** Seed a newly created empty volume from the image contents at mountPath before workload start. */
   readonly seed?: 'image';
-  /** Persistence survives down and is retained by default on destroy. */
-  readonly retention: 'retain' | 'delete-on-destroy';
 }
 
 /** APIs served by one workload; transport registration and handlers remain package-owned. */
@@ -68,22 +69,22 @@ export type InfraWorkloadFileMap = ValueMap<string, InfraWorkloadValue>;
 export type InfraWorkloadVolumeRegistry = EntityRegistry<string, InfraWorkloadVolumeSpec, 'id'>;
 
 export interface InfraWorkloadSpec {
-  readonly id: InfraWorkloadId;
   readonly artifact: InfraWorkloadArtifact;
-  readonly command?: readonly string[];
-  readonly args?: readonly string[];
-  readonly ports?: InfraWorkloadPortRegistry;
-  readonly environment?: ValueMap<string, InfraWorkloadValue>;
-  readonly files?: InfraWorkloadFileMap;
-  readonly health?: InfraWorkloadHealthSpec;
-  readonly resources?: InfraWorkloadResourceSpec;
-  readonly persistence?: InfraWorkloadVolumeRegistry;
+  readonly id: InfraWorkloadId;
   /** Declarative service-to-API composition for an application environment. */
   readonly apis?: InfraWorkloadApiComposition;
-  readonly exposure?: 'internal' | 'public';
-  readonly replicas?: number;
+  readonly args?: readonly string[];
+  readonly command?: readonly string[];
   /** IDs in the composed desired-state graph; the orchestrator validates missing/cyclic edges. */
   readonly dependsOn?: SerializableSet;
+  readonly environment?: ValueMap<string, InfraWorkloadValue>;
+  readonly exposure?: 'internal' | 'public';
+  readonly files?: InfraWorkloadFileMap;
+  readonly health?: InfraWorkloadHealthSpec;
+  readonly persistence?: InfraWorkloadVolumeRegistry;
+  readonly ports?: InfraWorkloadPortRegistry;
+  readonly replicas?: number;
+  readonly resources?: InfraWorkloadResourceSpec;
 }
 
 export type InfraWorkloadRegistry = EntityRegistry<InfraWorkloadId, InfraWorkloadSpec, 'id'>;

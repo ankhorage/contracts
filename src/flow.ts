@@ -13,17 +13,17 @@ export type FlowProviderCapabilityId = string;
 
 /** A serializable reference to a provider-owned flow capability. */
 export interface FlowProviderCapabilityRef {
-  readonly providerId: string;
   readonly capabilityId: FlowProviderCapabilityId;
+  readonly providerId: string;
 }
 
 /** A persisted artifact reference for data too large or unsuitable for inline graph data. */
 export interface FlowArtifactRef {
-  readonly kind: 'artifact';
   readonly artifactId: FlowArtifactId;
-  readonly mediaType?: string;
+  readonly kind: 'artifact';
   readonly byteLength?: number;
   readonly checksum?: string;
+  readonly mediaType?: string;
 }
 
 /*** A schema-agnostic inline data reference.
@@ -65,21 +65,21 @@ export type FlowNodeConfig = Readonly<Record<string, FlowNodeConfigValue>>;
 
 /** A typed node port. Direction determines whether a node consumes or produces the port value. */
 export interface FlowPortDescriptor {
-  readonly id: FlowPortId;
   readonly direction: 'input' | 'output';
-  readonly label?: string;
-  readonly description?: string;
-  readonly required?: boolean;
+  readonly id: FlowPortId;
   readonly data?: DataSchemaSlot;
+  readonly description?: string;
+  readonly label?: string;
+  readonly required?: boolean;
 }
 
 /** One provider-backed executable step within a portable flow graph. */
 export interface FlowNode {
-  readonly id: FlowNodeId;
   readonly capability: FlowProviderCapabilityRef;
-  readonly label?: string;
-  readonly config?: FlowNodeConfig;
+  readonly id: FlowNodeId;
   readonly ports: readonly FlowPortDescriptor[];
+  readonly config?: FlowNodeConfig;
+  readonly label?: string;
 }
 
 /*** A condition declared on an edge without embedding executable expressions.
@@ -91,9 +91,9 @@ export interface FlowNode {
  * coercion, locale comparison, or executable expressions.
  */
 export type FlowEdgeCondition =
+  | { readonly equals: DataContractValue; readonly kind: 'value'; readonly path: string }
   | { readonly kind: 'always' }
-  | { readonly kind: 'outcome'; readonly outcome: 'failure' | 'success' }
-  | { readonly kind: 'value'; readonly path: string; readonly equals: DataContractValue };
+  | { readonly kind: 'outcome'; readonly outcome: 'failure' | 'success' };
 
 /** A directed connection from one output port to one input port. */
 export interface FlowEdge {
@@ -113,30 +113,30 @@ export interface FlowEdge {
  * restricted, either match is sufficient, following POSIX cron semantics.
  */
 export type FlowTrigger =
-  | { readonly id: string; readonly kind: 'manual' }
   | {
-      readonly id: string;
-      readonly kind: 'schedule';
-      readonly cron: string;
-      readonly timezone?: string;
-    }
-  | {
-      readonly id: string;
-      readonly kind: 'event';
       readonly capability: FlowProviderCapabilityRef;
       readonly event: string;
+      readonly id: string;
+      readonly kind: 'event';
     }
+  | {
+      readonly cron: string;
+      readonly id: string;
+      readonly kind: 'schedule';
+      readonly timezone?: string;
+    }
+  | { readonly id: string; readonly kind: 'manual' }
   | { readonly id: string; readonly kind: 'webhook'; readonly path: string };
 
 /** An immutable revision of a portable workflow graph. */
 export interface FlowDefinition {
-  readonly id: FlowId;
-  readonly version: number;
-  readonly title: string;
-  readonly description?: string;
-  readonly nodes: readonly FlowNode[];
   readonly edges: readonly FlowEdge[];
+  readonly id: FlowId;
+  readonly nodes: readonly FlowNode[];
+  readonly title: string;
   readonly triggers: readonly FlowTrigger[];
+  readonly version: number;
+  readonly description?: string;
 }
 
 /** An immutable workflow revision reference. */
@@ -164,9 +164,9 @@ export interface FlowError {
 
 /** A redaction-safe trace observation emitted by a run or step. */
 export interface FlowTraceEvent {
-  readonly timestamp: string;
   readonly level: 'debug' | 'error' | 'info' | 'warn';
   readonly message: string;
+  readonly timestamp: string;
   readonly attributes?: Readonly<Record<string, DataContractValue>>;
 }
 
@@ -176,30 +176,30 @@ export interface FlowTraceEvent {
  * new step snapshot and attempt number; consumers must not overwrite a completed attempt.
  */
 export interface FlowStepSnapshot {
+  readonly attempt: number;
   readonly id: FlowStepId;
   readonly nodeId: FlowNodeId;
   readonly status: FlowExecutionStatus;
-  readonly attempt: number;
-  readonly startedAt?: string;
   readonly completedAt?: string;
+  readonly error?: FlowError;
   readonly input?: Readonly<Record<FlowPortId, FlowDataRef>>;
   readonly output?: Readonly<Record<FlowPortId, FlowDataRef>>;
-  readonly error?: FlowError;
+  readonly startedAt?: string;
   readonly trace?: readonly FlowTraceEvent[];
 }
 
 /** A stable reference to one immutable step attempt in a run. */
 export interface FlowStepRef {
-  readonly runId: FlowRunId;
+  readonly attempt: number;
   readonly id: FlowStepId;
   readonly nodeId: FlowNodeId;
-  readonly attempt: number;
+  readonly runId: FlowRunId;
 }
 
 /** A reference to the triggering event or request that started a run. */
 export interface FlowRunTrigger {
-  readonly triggerId: string;
   readonly kind: FlowTrigger['kind'];
+  readonly triggerId: string;
   readonly data?: FlowDataRef;
 }
 
@@ -211,24 +211,24 @@ export interface FlowRunTrigger {
  * Consumers must validate these transitions and must retain the referenced definition revision.
  */
 export interface FlowRunSnapshot {
-  readonly id: FlowRunId;
-  readonly flow: FlowDefinitionRef;
-  readonly status: FlowExecutionStatus;
-  readonly trigger: FlowRunTrigger;
   readonly createdAt: string;
-  readonly startedAt?: string;
+  readonly flow: FlowDefinitionRef;
+  readonly id: FlowRunId;
+  readonly status: FlowExecutionStatus;
+  readonly steps: readonly FlowStepSnapshot[];
+  readonly trigger: FlowRunTrigger;
   readonly completedAt?: string;
+  readonly error?: FlowError;
   readonly input?: Readonly<Record<FlowPortId, FlowDataRef>>;
   readonly output?: Readonly<Record<FlowPortId, FlowDataRef>>;
-  readonly steps: readonly FlowStepSnapshot[];
-  readonly error?: FlowError;
+  readonly startedAt?: string;
   readonly trace?: readonly FlowTraceEvent[];
 }
 
 /** A stable reference to a run against one immutable workflow revision. */
 export interface FlowRunRef {
-  readonly id: FlowRunId;
   readonly flow: FlowDefinitionRef;
+  readonly id: FlowRunId;
 }
 
 export type FlowApprovalStatus = 'approved' | 'cancelled' | 'expired' | 'pending' | 'rejected';
@@ -241,14 +241,14 @@ export type FlowApprovalStatus = 'approved' | 'cancelled' | 'expired' | 'pending
  */
 export interface FlowApprovalRequest {
   readonly id: string;
-  readonly runId: FlowRunId;
-  readonly step?: FlowStepRef;
-  readonly status: FlowApprovalStatus;
   readonly requestedAt: string;
-  readonly expiresAt?: string;
-  readonly resolvedAt?: string;
-  readonly requestedBy?: string;
-  readonly resolvedBy?: string;
-  readonly message?: string;
+  readonly runId: FlowRunId;
+  readonly status: FlowApprovalStatus;
   readonly context?: FlowDataRef;
+  readonly expiresAt?: string;
+  readonly message?: string;
+  readonly requestedBy?: string;
+  readonly resolvedAt?: string;
+  readonly resolvedBy?: string;
+  readonly step?: FlowStepRef;
 }

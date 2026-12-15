@@ -35,12 +35,12 @@ describe('data source contracts', () => {
 
   it('supports API identity on shared data diagnostics', () => {
     const diagnostic: DataSourceDiagnostic = {
-      code: 'missing-operation',
-      severity: 'error',
-      message: 'Operation not found.',
       apiId: 'nutrition',
+      code: 'missing-operation',
       endpointId: 'products',
+      message: 'Operation not found.',
       operationId: 'products.list',
+      severity: 'error',
     };
 
     assertSerializable(diagnostic);

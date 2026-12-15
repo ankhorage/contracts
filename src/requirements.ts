@@ -1,5 +1,6 @@
+import type { SerializableSet } from '@ankhorage/structure';
+
 import type { Capability } from './capability.js';
-import type { SerializableSet } from './collections.js';
 
 export const ANKHORAGE_PERMISSION_NAMES = [
   'camera',
@@ -28,13 +29,13 @@ export const ANKHORAGE_CAPABILITY_NAMES = [
 export type AnkhorageCapabilityName = (typeof ANKHORAGE_CAPABILITY_NAMES)[number];
 
 export interface ScreenRequirements {
-  readonly permissions?: SerializableSet<AnkhoragePermissionName>;
   readonly capabilities?: SerializableSet<AnkhorageCapabilityName>;
+  readonly permissions?: SerializableSet<AnkhoragePermissionName>;
 }
 
 export interface ComponentRequirements {
-  readonly permissions?: SerializableSet<AnkhoragePermissionName>;
   readonly capabilities?: SerializableSet<AnkhorageCapabilityName>;
+  readonly permissions?: SerializableSet<AnkhoragePermissionName>;
 }
 
 /** A released package identity that can provide one declared app-wide capability. */

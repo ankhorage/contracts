@@ -6,7 +6,7 @@ const deployment = {
   compute: { provider: 'local' },
   runtime: { provider: 'minikube' },
 } as const;
-const credentials = { source: 'control-plane', name: 'S3_PERSISTENCE' } as const;
+const credentials = { name: 'S3_PERSISTENCE', source: 'control-plane' } as const;
 const target = {
   endpoint: 'https://s3.example.com',
   region: 'eu-central-1',
@@ -46,7 +46,7 @@ it.each([
   { target: { ...target, endpoint: '/relative' } },
   { target: { ...target, region: '' } },
   { target: { ...target, bucket: '' } },
-  { target: { ...target, credentials: { source: 'secret-store', name: 'S3' } } },
+  { target: { ...target, credentials: { name: 'S3', source: 'secret-store' } } },
   { target, intervalHours: 0 },
   { target, intervalHours: 1.5 },
   { target, intervalHours: Number.NaN },

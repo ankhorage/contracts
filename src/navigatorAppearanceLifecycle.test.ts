@@ -35,8 +35,8 @@ test('keeps Headless Tabs appearance through resolution, planning, and generatio
   const bindings: NavigatorGenerationBindings = {
     screens: {},
     guards: {},
-    themeRoleResolver: { module: '@/theme', exportName: 'resolveThemeRole' },
-    brandingMediaResolver: { module: '@/media', exportName: 'resolveBrandingMedia' },
+    themeRoleResolver: { exportName: 'resolveThemeRole', module: '@/theme' },
+    brandingMediaResolver: { exportName: 'resolveBrandingMedia', module: '@/media' },
   };
 
   expect(JSON.parse(JSON.stringify({ resolved, plan, bindings }))).toEqual({

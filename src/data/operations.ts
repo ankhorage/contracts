@@ -1,4 +1,5 @@
-import type { EntityRegistry } from '../collections.js';
+import type { EntityRegistry } from '@ankhorage/structure';
+
 import type { EndpointId, OperationId } from './ids.js';
 import type { CredentialRef } from './refs.js';
 import type { DataSchemaSlot } from './schemas.js';
@@ -14,22 +15,22 @@ export type DataOperationProtocol = 'database' | 'graphql' | 'http' | (string & 
 export type DataOperationParameterLocation = 'body' | 'cookie' | 'header' | 'path' | 'query';
 
 export interface DataOperationParameter extends DataSchemaSlot {
-  readonly name: string;
   readonly location: DataOperationParameterLocation;
-  readonly required?: boolean;
-  readonly description?: string;
+  readonly name: string;
   readonly default?: DataContractValue;
+  readonly description?: string;
+  readonly required?: boolean;
 }
 
 export interface DataOperationRequest extends DataSchemaSlot {
-  readonly parameters?: readonly DataOperationParameter[];
   readonly contentType?: string;
+  readonly parameters?: readonly DataOperationParameter[];
 }
 
 export interface DataOperationResponse extends DataSchemaSlot {
-  readonly status?: number | string;
   readonly contentType?: string;
   readonly description?: string;
+  readonly status?: number | string;
 }
 
 export interface DataOperationPagination {
@@ -43,18 +44,18 @@ export interface DataOperationPagination {
 
 export interface DataOperationConfig {
   readonly id: OperationId;
-  readonly endpointId?: EndpointId;
-  readonly name?: string;
-  readonly description?: string;
-  readonly protocol: DataOperationProtocol;
   readonly intent: DataOperationIntent;
+  readonly protocol: DataOperationProtocol;
+  readonly credential?: CredentialRef;
+  readonly description?: string;
+  readonly endpointId?: EndpointId;
+  readonly metadata?: DataContractValue;
   readonly method?: DataOperationMethod;
+  readonly name?: string;
+  readonly pagination?: DataOperationPagination;
   readonly path?: string;
   readonly request?: DataOperationRequest;
   readonly response?: DataOperationResponse;
-  readonly pagination?: DataOperationPagination;
-  readonly credential?: CredentialRef;
-  readonly metadata?: DataContractValue;
 }
 
 export type DataOperationRegistry = EntityRegistry<OperationId, DataOperationConfig, 'id'>;

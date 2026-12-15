@@ -1,4 +1,4 @@
-import type { ValueMap } from './collections.js';
+import type { ValueMap } from '@ankhorage/structure';
 
 /** Numeric token values authored at theme level. */
 export type ThemeNumericTokenOverrides = ValueMap<string, number>;
@@ -8,8 +8,8 @@ export type ThemeStringTokenOverrides = ValueMap<string, string>;
 
 /** Partial authored override for one semantic heading recipe. */
 export interface ThemeTypographyHeadingOverrides {
-  readonly size?: number;
   readonly lineHeight?: number;
+  readonly size?: number;
   readonly weight?: string;
 }
 
@@ -28,10 +28,10 @@ export interface ThemeTypographyTokenOverrides {
  * into every mode branch.
  */
 export interface ThemeGlobalTokenOverrides {
-  readonly spacing?: ThemeNumericTokenOverrides;
   readonly radii?: ThemeNumericTokenOverrides;
-  readonly typography?: ThemeTypographyTokenOverrides;
   readonly shadows?: ThemeNumericTokenOverrides;
+  readonly spacing?: ThemeNumericTokenOverrides;
+  readonly typography?: ThemeTypographyTokenOverrides;
 }
 
 /** Serializable value supported by the current theme-recipe metadata field kinds. */

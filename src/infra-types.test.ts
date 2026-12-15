@@ -35,30 +35,30 @@ interface Local {
   readonly provider: 'local';
 }
 interface Hetzner {
-  readonly provider: 'hetzner';
   readonly location: 'nbg1';
+  readonly provider: 'hetzner';
 }
 interface Ec2 {
-  readonly provider: 'ec2';
-  readonly region: 'eu-central-1';
-  readonly instanceType: 't3.large';
   readonly ami: 'ami-0123456789abcdef0';
   readonly architecture: 'x86_64';
-  readonly vpcId: 'vpc-0123456789abcdef0';
-  readonly subnetId: 'subnet-0123456789abcdef0';
+  readonly instanceType: 't3.large';
+  readonly provider: 'ec2';
+  readonly region: 'eu-central-1';
   readonly securityGroupIds: readonly ['sg-0123456789abcdef0'];
   readonly ssh: {
-    readonly keyName: 'project-production';
-    readonly credentials: { readonly source: 'control-plane'; readonly name: 'AWS_EC2_SSH' };
-    readonly hostKeyFingerprint: 'SHA256:expected-host-key';
     readonly authorizedCidrs: readonly ['203.0.113.10/32'];
+    readonly credentials: { readonly name: 'AWS_EC2_SSH'; readonly source: 'control-plane' };
+    readonly hostKeyFingerprint: 'SHA256:expected-host-key';
+    readonly keyName: 'project-production';
   };
+  readonly subnetId: 'subnet-0123456789abcdef0';
+  readonly vpcId: 'vpc-0123456789abcdef0';
 }
 interface S3 {
-  readonly provider: 's3';
   readonly bucket: 'ankhorage-assets';
+  readonly credentials: { readonly name: 'AWS_S3'; readonly source: 'control-plane' };
+  readonly provider: 's3';
   readonly region: 'eu-central-1';
-  readonly credentials: { readonly source: 'control-plane'; readonly name: 'AWS_S3' };
 }
 interface Runtime<P extends InfraRuntimeProviderId> {
   readonly provider: P;
@@ -98,11 +98,11 @@ it('compiles the entire deployment matrix with exact assignability', () => {
 it('closes environment, app-state, bootstrap and privileged-output boundaries', () => {
   const closed: readonly [
     Assignable<'staging', AppEnvironmentId>,
-    Assignable<{ provider: 'legend'; persistence: 'local' }, AppStateSpec>,
+    Assignable<{ persistence: 'local'; provider: 'legend' }, AppStateSpec>,
     Assignable<{ provider: 'custom' }, AppStateSpec>,
-    Assignable<{ source: 'secret-store'; ref: string }, InfraControlPlaneCredentialRef>,
+    Assignable<{ ref: string; source: 'secret-store' }, InfraControlPlaneCredentialRef>,
     Assignable<{ modules: [] }, InfraManifest>,
-    Assignable<{ projectId: string; environment: 'production' }, InfraDestroyRequest>,
+    Assignable<{ environment: 'production'; projectId: string }, InfraDestroyRequest>,
     Assignable<
       Omit<InfraAdapterDescriptor<'supabase'>, 'package'> & { package: '@ankhorage/db-supabase' },
       InfraAdapterDescriptor
@@ -118,7 +118,7 @@ it('closes environment, app-state, bootstrap and privileged-output boundaries', 
 it('rejects open or fictional service providers while accepting the closed S3 selection', () => {
   const providers: readonly [
     Assignable<{ provider: string }, InfraAuthSpec>,
-    Assignable<{ provider: 'native'; kind: 'RBAC' }, InfraAuthzSpec>,
+    Assignable<{ kind: 'RBAC'; provider: 'native' }, InfraAuthzSpec>,
     Assignable<{ provider: 'auto' }, InfraObjectStorageSpec>,
     Assignable<{ provider: 's3' }, InfraObjectStorageSpec>,
     Assignable<S3, InfraObjectStorageSpec>,
@@ -132,7 +132,7 @@ it('keeps Neon database resources and its control-plane credential reference in 
     project: {
       name: 'zefix-leads',
       regionId: 'aws-eu-central-1',
-      credentials: { source: 'control-plane', name: 'NEON_API_KEY' },
+      credentials: { name: 'NEON_API_KEY', source: 'control-plane' },
     },
     branch: { name: 'production' },
     database: { name: 'leads' },
@@ -155,11 +155,11 @@ it('keeps graph database providers separate from relational database selection',
     provider: 'neo4j',
     endpoint: 'https://acquisition.databases.neo4j.io',
     credentials: {
-      source: 'secret-store',
-      projectId: 'acquisition',
       environment: 'production',
-      ref: 'graph/neo4j',
       key: 'credentials',
+      projectId: 'acquisition',
+      ref: 'graph/neo4j',
+      source: 'secret-store',
     },
   };
   const descriptor: InfraServiceAdapter['descriptor'] = {
@@ -179,11 +179,11 @@ it('keeps the verified HydraDB engine and statement atomicity in the portable gr
     provider: 'hydradb',
     endpoint: 'https://hydradb.internal.example',
     credentials: {
-      source: 'secret-store',
-      projectId: 'acquisition',
       environment: 'production',
-      ref: 'graph/hydradb',
       key: 'credentials',
+      projectId: 'acquisition',
+      ref: 'graph/hydradb',
+      source: 'secret-store',
     },
     cypherEngine: 'datafusion',
     mutationAtomicity: 'statement',

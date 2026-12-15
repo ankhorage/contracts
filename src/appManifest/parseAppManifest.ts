@@ -1,4 +1,5 @@
 import type { AppManifestParseResult } from '../types/appManifest.js';
+
 import { isAppManifest } from './isAppManifest.js';
 
 /**

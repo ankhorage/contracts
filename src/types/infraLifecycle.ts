@@ -1,110 +1,111 @@
 import type { AppEnvironmentId } from '../environments.js';
+
 import type { InfraAdapterId } from './infraManifest.js';
 import type { InfraSecretReference } from './infraSecrets.js';
 import type { InfraComputeTarget } from './infraTargets.js';
 
 /** Identity must be verified before mutation; unowned resources must never be pruned. */
 export interface InfraResourceIdentity {
-  readonly projectId: string;
-  readonly environment: AppEnvironmentId;
   readonly adapter: InfraAdapterId;
+  readonly environment: AppEnvironmentId;
+  readonly projectId: string;
   readonly resourceId: string;
 }
 
 export interface InfraOwnedResource {
-  readonly identity: InfraResourceIdentity;
-  readonly externalId?: string;
-  readonly persistent: boolean;
-  readonly retention: 'retain' | 'delete-on-destroy';
   readonly dependsOn: readonly InfraResourceIdentity[];
+  readonly identity: InfraResourceIdentity;
+  readonly persistent: boolean;
+  readonly retention: 'delete-on-destroy' | 'retain';
+  readonly externalId?: string;
 }
 
 export interface InfraDiagnostic {
-  readonly severity: 'info' | 'warning' | 'error';
   readonly code: string;
   /** Safe human-readable detail. Tokens and privileged values must be redacted by the producer. */
   readonly message: string;
-  readonly path?: readonly (string | number)[];
+  readonly severity: 'error' | 'info' | 'warning';
   readonly owner?: InfraResourceIdentity;
+  readonly path?: readonly (number | string)[];
 }
 
 export type InfraResult<T> =
-  | { readonly ok: true; readonly value: T; readonly diagnostics: readonly InfraDiagnostic[] }
-  | { readonly ok: false; readonly diagnostics: readonly InfraDiagnostic[] };
+  | { readonly diagnostics: readonly InfraDiagnostic[]; readonly ok: false }
+  | { readonly diagnostics: readonly InfraDiagnostic[]; readonly ok: true; readonly value: T };
 
 export interface InfraPlanAction {
-  readonly owner: InfraResourceIdentity;
-  readonly operation: 'create' | 'update' | 'delete' | 'retain' | 'noop';
-  readonly impact: 'none' | 'interrupts-service' | 'deletes-data';
-  readonly detail: string;
   readonly dependsOn: readonly InfraResourceIdentity[];
+  readonly detail: string;
+  readonly impact: 'deletes-data' | 'interrupts-service' | 'none';
+  readonly operation: 'create' | 'delete' | 'noop' | 'retain' | 'update';
+  readonly owner: InfraResourceIdentity;
 }
 
 export interface InfraPlan {
-  readonly projectId: string;
-  readonly environment: AppEnvironmentId;
   /** Ordered dependency-first; teardown consumers reverse dependency order. */
   readonly actions: readonly InfraPlanAction[];
+  readonly environment: AppEnvironmentId;
+  readonly projectId: string;
 }
 
 export interface InfraResourceStatus {
   readonly owner: InfraResourceIdentity;
   readonly state:
-    'absent' | 'pending' | 'ready' | 'degraded' | 'stopped' | 'retained' | 'failed' | 'unknown';
+    'absent' | 'degraded' | 'failed' | 'pending' | 'ready' | 'retained' | 'stopped' | 'unknown';
   readonly detail?: string;
   readonly diagnostics?: readonly InfraDiagnostic[];
 }
 
 export interface InfraStatus {
-  readonly projectId: string;
   readonly environment: AppEnvironmentId;
-  readonly state: InfraResourceStatus['state'];
+  readonly projectId: string;
   readonly resources: readonly InfraResourceStatus[];
+  readonly state: InfraResourceStatus['state'];
 }
 
 /** A privileged output has a reference, never a value field or environment export name. */
-export type InfraOutput = { readonly owner: InfraResourceIdentity; readonly name: string } & (
+export type InfraOutput = { readonly name: string; readonly owner: InfraResourceIdentity } & (
   | {
-      readonly visibility: 'public';
-      readonly value: string | number | boolean;
-      readonly environmentVariable?: string;
-      readonly reference?: never;
+      readonly reference: InfraSecretReference;
+      readonly visibility: 'secret';
+      readonly environmentVariable?: never;
+      readonly value?: never;
     }
   | {
-      readonly visibility: 'secret';
-      readonly reference: InfraSecretReference;
-      readonly value?: never;
-      readonly environmentVariable?: never;
+      readonly value: boolean | number | string;
+      readonly visibility: 'public';
+      readonly environmentVariable?: string;
+      readonly reference?: never;
     }
 );
 
 export interface InfraGeneratedArtifact {
+  readonly content: string;
   readonly owner: InfraResourceIdentity;
   /** Project-relative file path validated by the writer before touching the filesystem. */
   readonly path: string;
-  readonly content: string;
   readonly executable?: boolean;
 }
 
 export interface InfraLedger {
-  readonly schemaVersion: 1;
-  readonly projectId: string;
+  readonly artifacts: readonly { readonly owner: InfraResourceIdentity; readonly path: string }[];
   readonly environment: AppEnvironmentId;
-  /** Last successfully reconciled portable targets required by stateless runtime operations. */
-  readonly targets: readonly InfraComputeTarget[];
-  readonly resources: readonly InfraOwnedResource[];
   /** Last successfully reconciled public values and privileged references; never resolved secrets. */
   readonly outputs: readonly InfraOutput[];
-  readonly artifacts: readonly { readonly owner: InfraResourceIdentity; readonly path: string }[];
+  readonly projectId: string;
+  readonly resources: readonly InfraOwnedResource[];
+  readonly schemaVersion: 1;
+  /** Last successfully reconciled portable targets required by stateless runtime operations. */
+  readonly targets: readonly InfraComputeTarget[];
 }
 
 /** No default environment or confirmation is possible for destruction. */
 export interface InfraDestroyRequest {
-  readonly projectId: string;
+  readonly confirmation: { readonly environment: AppEnvironmentId; readonly projectId: string };
   readonly environment: AppEnvironmentId;
-  readonly confirmation: { readonly projectId: string; readonly environment: AppEnvironmentId };
   /** Data deletion is a separate, explicit resource-scoped authorization in every environment. */
   readonly persistence:
-    | { readonly policy: 'retain' }
-    | { readonly policy: 'delete'; readonly confirmedResources: readonly InfraResourceIdentity[] };
+    | { readonly confirmedResources: readonly InfraResourceIdentity[]; readonly policy: 'delete' }
+    | { readonly policy: 'retain' };
+  readonly projectId: string;
 }

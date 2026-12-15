@@ -1,18 +1,17 @@
+import type { EntityRegistry } from '@ankhorage/structure';
 import { isRecord } from '@ankhorage/utility/object';
 import { isNonEmptyString } from '@ankhorage/utility/string';
-
-import type { EntityRegistry } from './collections.js';
 
 export const MEDIA_ASSET_KINDS = ['image', 'audio', 'video', 'font', 'file'] as const;
 
 export type MediaAssetKind = (typeof MEDIA_ASSET_KINDS)[number];
 
 export interface MediaStorageSource {
+  readonly bucket: string;
   readonly kind: 'storage';
+  readonly path: string;
   /*** Optional logical storage connection identifier for future multi-storage apps. */
   readonly storageId?: string;
-  readonly bucket: string;
-  readonly path: string;
 }
 
 export interface MediaUrlSource {
@@ -27,22 +26,22 @@ export interface MediaBundledSource {
   readonly path: string;
 }
 
-export type MediaAssetSource = MediaStorageSource | MediaUrlSource | MediaBundledSource;
+export type MediaAssetSource = MediaBundledSource | MediaStorageSource | MediaUrlSource;
 
 export interface MediaAssetMetadata {
+  readonly createdAt?: string;
+  readonly durationMs?: number;
+  readonly height?: number;
   readonly originalFileName?: string;
   readonly sizeBytes?: number;
-  readonly createdAt?: string;
   readonly width?: number;
-  readonly height?: number;
-  readonly durationMs?: number;
 }
 
 /*** Canonical Studio-managed authoring media entry. */
 export interface MediaAsset {
   readonly id: string;
-  readonly name: string;
   readonly kind: MediaAssetKind;
+  readonly name: string;
   readonly source: MediaAssetSource;
   readonly contentType?: string;
   readonly metadata?: MediaAssetMetadata;

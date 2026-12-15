@@ -24,7 +24,7 @@ export interface RulesProvenance {
   };
   readonly source: {
     readonly id: string;
-    readonly revision: string | null;
+    readonly revision: null | string;
   };
 }
 
@@ -103,11 +103,11 @@ export interface RuleFindingSubject {
 
 /*** An optional source location retained with a portable rule finding. */
 export interface RuleFindingSourceLocation {
+  readonly line: number;
+  readonly path: string;
   readonly column?: number;
   readonly endColumn?: number;
   readonly endLine?: number;
-  readonly line: number;
-  readonly path: string;
 }
 
 /*** One serializable finding emitted by a published Rules evaluation. */
@@ -116,8 +116,8 @@ export interface RuleFinding {
   readonly message: string;
   readonly ruleId: string;
   readonly severity: RuleFindingSeverity;
-  readonly sourceLocation?: RuleFindingSourceLocation;
   readonly subjects: readonly RuleFindingSubject[];
+  readonly sourceLocation?: RuleFindingSourceLocation;
 }
 
 /*** The canonical impact levels emitted by the published Rules evaluator. */

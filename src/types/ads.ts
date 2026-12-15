@@ -10,8 +10,8 @@ export type AdsCurrencyCode = Uppercase<string>;
 
 /** Integer monetary amount in micros; no currency conversion is implied by this contract. */
 export interface AdsMoney {
-  readonly currencyCode: AdsCurrencyCode;
   readonly amountMicros: string;
+  readonly currencyCode: AdsCurrencyCode;
 }
 
 /** Common lifecycle status shared by advertising resources. */
@@ -19,7 +19,7 @@ export type AdsResourceStatus = 'active' | 'archived' | 'paused' | 'unknown';
 
 /** JSON-compatible value used by explicitly optional provider extensions and change values. */
 export type AdsValue =
-  boolean | number | string | null | readonly AdsValue[] | { readonly [key: string]: AdsValue };
+  boolean | null | number | readonly AdsValue[] | string | { readonly [key: string]: AdsValue };
 
 /** Provider-specific data that does not alter the common Ads contract. */
 export interface AdsProviderExtension {
@@ -30,16 +30,16 @@ export interface AdsProviderExtension {
 /** Portable identity for an advertising account or customer. */
 export interface AdsAccount {
   readonly id: string;
-  readonly displayName?: string;
   readonly currencyCode?: AdsCurrencyCode;
-  readonly status?: AdsResourceStatus;
+  readonly displayName?: string;
   readonly extensions?: readonly AdsProviderExtension[];
+  readonly status?: AdsResourceStatus;
 }
 
 /** Portable campaign representation owned by an advertising account. */
 export interface AdsCampaign {
-  readonly id: string;
   readonly accountId: string;
+  readonly id: string;
   readonly name: string;
   readonly status: AdsResourceStatus;
   readonly extensions?: readonly AdsProviderExtension[];
@@ -47,9 +47,9 @@ export interface AdsCampaign {
 
 /** Portable ad-group representation owned by a campaign. */
 export interface AdsAdGroup {
-  readonly id: string;
   readonly accountId: string;
   readonly campaignId: string;
+  readonly id: string;
   readonly name: string;
   readonly status: AdsResourceStatus;
   readonly extensions?: readonly AdsProviderExtension[];
@@ -57,11 +57,11 @@ export interface AdsAdGroup {
 
 /** Portable advertisement representation, optionally scoped to an ad group. */
 export interface AdsAd {
-  readonly id: string;
   readonly accountId: string;
   readonly campaignId: string;
-  readonly adGroupId?: string;
+  readonly id: string;
   readonly status: AdsResourceStatus;
+  readonly adGroupId?: string;
   readonly extensions?: readonly AdsProviderExtension[];
 }
 
@@ -73,18 +73,18 @@ export interface AdsConversionSummary {
 
 /** Provider-neutral measured performance for an advertising resource. */
 export interface AdsPerformanceSummary {
-  readonly impressions?: number;
   readonly clicks?: number;
-  readonly cost?: AdsMoney;
   readonly conversions?: AdsConversionSummary;
+  readonly cost?: AdsMoney;
+  readonly impressions?: number;
 }
 
 /** Structured provider or validation failure without executable error behavior. */
 export interface AdsError {
   readonly code: string;
   readonly message: string;
-  readonly path?: readonly string[];
   readonly extensions?: readonly AdsProviderExtension[];
+  readonly path?: readonly string[];
 }
 
 /** Successful result carrying portable response data. */
@@ -95,31 +95,31 @@ export interface AdsSuccessResult<T> {
 
 /** Failed result carrying structured, serializable errors. */
 export interface AdsFailureResult {
-  readonly ok: false;
   readonly errors: readonly AdsError[];
+  readonly ok: false;
 }
 
 /** Structured result for provider-neutral Ads operations. */
 export type AdsResult<T> = AdsFailureResult | AdsSuccessResult<T>;
 
 /** Hierarchy resource kinds addressable by a portable change. */
-export type AdsResourceKind = 'account' | 'campaign' | 'ad-group' | 'ad';
+export type AdsResourceKind = 'account' | 'ad' | 'ad-group' | 'campaign';
 
 /** Lifecycle stage represented by a data-only change descriptor. */
-export type AdsChangeStage = 'prepare' | 'validate' | 'apply';
+export type AdsChangeStage = 'apply' | 'prepare' | 'validate';
 
 /** Data-only description of a planned Ads resource change. */
 export interface AdsChangeDescriptor {
   readonly id: string;
-  readonly stage: AdsChangeStage;
+  readonly operation: 'create' | 'delete' | 'update';
   readonly resource: {
-    readonly kind: AdsResourceKind;
     readonly accountId: string;
-    readonly resourceId?: string;
-    readonly campaignId?: string;
+    readonly kind: AdsResourceKind;
     readonly adGroupId?: string;
+    readonly campaignId?: string;
+    readonly resourceId?: string;
   };
-  readonly operation: 'create' | 'update' | 'delete';
+  readonly stage: AdsChangeStage;
   readonly values: Readonly<Record<string, AdsValue>>;
   readonly extensions?: readonly AdsProviderExtension[];
 }

@@ -1,10 +1,11 @@
+import { isSerializableSet } from '@ankhorage/structure';
 import { isStringArray } from '@ankhorage/utility/array';
 import { isRecord } from '@ankhorage/utility/object';
 import { isNonEmptyString } from '@ankhorage/utility/string';
 
-import { isSerializableSet } from '../collections.js';
 import type { InfraShape } from '../types/infraValidation.js';
 import type { InfraWorkloadSpec } from '../types/infraWorkload.js';
+
 import { infraFields } from './infraFields.js';
 import { isInfraShape } from './isInfraShape.js';
 import { isInfraWorkloadHealth } from './isInfraWorkloadHealth.js';

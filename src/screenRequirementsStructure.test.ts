@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 
-import { STRUCTURE_DESCRIPTOR } from './structure';
+import { STRUCTURE_DESCRIPTOR } from './structure/generated.js';
 
 test('publishes ScreenRequirements set semantics from the generated owner document', () => {
   expect(STRUCTURE_DESCRIPTOR.roots['screen-requirements']).toBe('ScreenRequirements');
