@@ -17,7 +17,6 @@ graph LR
   module_src_bindings_ts["src/bindings.ts"]
   module_src_capability_ts["src/capability.ts"]
   module_src_cli_index_ts["src/cli/index.ts"]
-  module_src_collections_ts["src/collections.ts"]
   module_src_data_apis_ts["src/data/apis.ts"]
   module_src_data_dataValidation_ts["src/data/dataValidation.ts"]
   module_src_data_diagnostics_ts["src/data/diagnostics.ts"]
@@ -68,10 +67,6 @@ graph LR
   module_src_state_ts["src/state.ts"]
   module_src_storage_ts["src/storage.ts"]
   module_src_structure_generated_ts["src/structure/generated.ts"]
-  module_src_structure_index_ts["src/structure/index.ts"]
-  module_src_structure_isStructureDescriptor_ts["src/structure/isStructureDescriptor.ts"]
-  module_src_structure_isStructureDescriptorDocument_ts["src/structure/isStructureDescriptorDocument.ts"]
-  module_src_structure_types_ts["src/structure/types.ts"]
   module_src_theme_ts["src/theme.ts"]
   module_src_types_ts["src/types.ts"]
   module_src_types_ads_ts["src/types/ads.ts"]
@@ -295,7 +290,6 @@ graph LR
   export_AppManifest -.-> export_AppStateSpec
   export_AppManifest -.-> export_ComponentDataBindingRegistry
   export_AppManifest -.-> export_DataSourceRegistry
-  export_AppManifest -.-> export_EntityRegistry
   export_AppManifest -.-> export_InfraManifest
   export_AppManifest -.-> export_MediaManifest
   export_AppManifest -.-> export_RepositoryManifest
@@ -911,8 +905,6 @@ graph LR
   module_src_navigator_ts --> export_DrawerType
   export_EndpointId["EndpointId"]
   module_src_data_ids_ts --> export_EndpointId
-  export_EntityRegistry["EntityRegistry"]
-  module_src_collections_ts --> export_EntityRegistry
   export_EventBinding["EventBinding"]
   module_src_bindings_ts --> export_EventBinding
   export_EventBinding -.-> export_BindingCondition
@@ -1093,7 +1085,6 @@ graph LR
   module_src_types_infraManifest_ts --> export_InfraAuthSpec
   export_InfraAuthzConfigMap["InfraAuthzConfigMap"]
   module_src_types_infraManifest_ts --> export_InfraAuthzConfigMap
-  export_InfraAuthzConfigMap -.-> export_ValueMap
   export_InfraAuthzSpec["InfraAuthzSpec"]
   module_src_types_infraManifest_ts --> export_InfraAuthzSpec
   export_InfraCapability["InfraCapability"]
@@ -1155,7 +1146,6 @@ graph LR
   export_InfraEnvironmentSpec -.-> export_InfraNetworkingSpec
   export_InfraEnvironmentSpec -.-> export_InfraObjectStorageSpec
   export_InfraEnvironmentSpec -.-> export_InfraWorkloadRegistry
-  export_InfraEnvironmentSpec -.-> export_ValueMap
   export_InfraExecutionContext["InfraExecutionContext"]
   module_src_types_infraAdapters_ts --> export_InfraExecutionContext
   export_InfraExecutionContext -.-> export_InfraCredentialPort
@@ -1201,7 +1191,6 @@ graph LR
   module_src_types_infraManifest_ts --> export_InfraObjectStorageConfigMap
   export_InfraObjectStorageConfigMap -.-> export_InfraControlPlaneCredentialRef
   export_InfraObjectStorageConfigMap -.-> export_InfraS3PersistenceTarget
-  export_InfraObjectStorageConfigMap -.-> export_SerializableSet
   export_InfraObjectStorageSpec["InfraObjectStorageSpec"]
   module_src_types_infraManifest_ts --> export_InfraObjectStorageSpec
   export_InfraOutput["InfraOutput"]
@@ -1417,14 +1406,8 @@ graph LR
   module_src_infra_isInfraWorkloadSpec_ts --> export_isInfraWorkloadSpec
   export_isMediaAssetReference["isMediaAssetReference"]
   module_src_media_ts --> export_isMediaAssetReference
-  export_isSerializableSet["isSerializableSet"]
-  module_src_collections_ts --> export_isSerializableSet
   export_isSerializableValue["isSerializableValue"]
   module_src_serializable_ts --> export_isSerializableValue
-  export_isStructureDescriptor["isStructureDescriptor"]
-  module_src_structure_isStructureDescriptor_ts --> export_isStructureDescriptor
-  export_isStructureDescriptorDocument["isStructureDescriptorDocument"]
-  module_src_structure_isStructureDescriptorDocument_ts --> export_isStructureDescriptorDocument
   export_JAVASCRIPT_STACK_PRESENTATIONS["JAVASCRIPT_STACK_PRESENTATIONS"]
   module_src_navigator_ts --> export_JAVASCRIPT_STACK_PRESENTATIONS
   export_JAVASCRIPT_TABS_PRESENTATIONS["JAVASCRIPT_TABS_PRESENTATIONS"]
@@ -1955,8 +1938,6 @@ graph LR
   module_src_secrets_ts --> export_SecretStoreProvider
   export_SecretStoreResult["SecretStoreResult"]
   module_src_secrets_ts --> export_SecretStoreResult
-  export_SerializableSet["SerializableSet"]
-  module_src_collections_ts --> export_SerializableSet
   export_SerializableValue["SerializableValue"]
   module_src_serializable_ts --> export_SerializableValue
   export_SIGN_IN_INPUT_SCHEMA["SIGN_IN_INPUT_SCHEMA"]
@@ -2219,51 +2200,6 @@ graph LR
   module_src_structure_generated_ts --> export_STRUCTURE_DESCRIPTOR_COMPILER_VERSION
   export_STRUCTURE_DESCRIPTOR_FINGERPRINT["STRUCTURE_DESCRIPTOR_FINGERPRINT"]
   module_src_structure_generated_ts --> export_STRUCTURE_DESCRIPTOR_FINGERPRINT
-  export_StructureDescriptor["StructureDescriptor"]
-  module_src_structure_types_ts --> export_StructureDescriptor
-  export_StructureDescriptorDefinition["StructureDescriptorDefinition"]
-  module_src_structure_types_ts --> export_StructureDescriptorDefinition
-  export_StructureDescriptorDefinition -.-> export_StructureDescriptor
-  export_StructureDescriptorDocument["StructureDescriptorDocument"]
-  module_src_structure_types_ts --> export_StructureDescriptorDocument
-  export_StructureDescriptorDocument -.-> export_StructureDescriptorRegistry
-  export_StructureDescriptorId["StructureDescriptorId"]
-  module_src_structure_types_ts --> export_StructureDescriptorId
-  export_StructureDescriptorRegistry["StructureDescriptorRegistry"]
-  module_src_structure_types_ts --> export_StructureDescriptorRegistry
-  export_StructureEntityRegistryDescriptor["StructureEntityRegistryDescriptor"]
-  module_src_structure_types_ts --> export_StructureEntityRegistryDescriptor
-  export_StructureEntityRegistryDescriptor -.-> export_StructureDescriptor
-  export_StructureEnumDescriptor["StructureEnumDescriptor"]
-  module_src_structure_types_ts --> export_StructureEnumDescriptor
-  export_StructureEnumDescriptor -.-> export_StructureLiteralValue
-  export_StructureLiteralValue["StructureLiteralValue"]
-  module_src_structure_types_ts --> export_StructureLiteralValue
-  export_StructureObjectDescriptor["StructureObjectDescriptor"]
-  module_src_structure_types_ts --> export_StructureObjectDescriptor
-  export_StructureObjectDescriptor -.-> export_StructureObjectField
-  export_StructureObjectField["StructureObjectField"]
-  module_src_structure_types_ts --> export_StructureObjectField
-  export_StructureObjectField -.-> export_StructureDescriptor
-  export_StructureOrderedListDescriptor["StructureOrderedListDescriptor"]
-  module_src_structure_types_ts --> export_StructureOrderedListDescriptor
-  export_StructureOrderedListDescriptor -.-> export_StructureDescriptor
-  export_StructureReferenceDescriptor["StructureReferenceDescriptor"]
-  module_src_structure_types_ts --> export_StructureReferenceDescriptor
-  export_StructureScalarDescriptor["StructureScalarDescriptor"]
-  module_src_structure_types_ts --> export_StructureScalarDescriptor
-  export_StructureScalarDescriptor -.-> export_StructureScalarType
-  export_StructureScalarType["StructureScalarType"]
-  module_src_structure_types_ts --> export_StructureScalarType
-  export_StructureSetDescriptor["StructureSetDescriptor"]
-  module_src_structure_types_ts --> export_StructureSetDescriptor
-  export_StructureSetDescriptor -.-> export_StructureDescriptor
-  export_StructureUnionDescriptor["StructureUnionDescriptor"]
-  module_src_structure_types_ts --> export_StructureUnionDescriptor
-  export_StructureUnionDescriptor -.-> export_StructureDescriptor
-  export_StructureValueMapDescriptor["StructureValueMapDescriptor"]
-  module_src_structure_types_ts --> export_StructureValueMapDescriptor
-  export_StructureValueMapDescriptor -.-> export_StructureDescriptor
   export_SvgIconSpec["SvgIconSpec"]
   module_src_types_ts --> export_SvgIconSpec
   export_SvgIconSpec -.-> export_MediaAssetReference
@@ -2406,8 +2342,6 @@ graph LR
   export_validateSecretPayload["validateSecretPayload"]
   module_src_secrets_ts --> export_validateSecretPayload
   export_validateSecretPayload -.-> export_SecretStoreResult
-  export_ValueMap["ValueMap"]
-  module_src_collections_ts --> export_ValueMap
   export_VERIFY_OTP_INPUT_SCHEMA["VERIFY_OTP_INPUT_SCHEMA"]
   module_src_auth_ts --> export_VERIFY_OTP_INPUT_SCHEMA
   export_VerifyOtpInput["VerifyOtpInput"]

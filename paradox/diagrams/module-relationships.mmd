@@ -17,7 +17,6 @@ graph LR
   module_src_bindings_ts["src/bindings.ts"]
   module_src_capability_ts["src/capability.ts"]
   module_src_cli_index_ts["src/cli/index.ts"]
-  module_src_collections_ts["src/collections.ts"]
   module_src_data_apis_ts["src/data/apis.ts"]
   module_src_data_dataValidation_ts["src/data/dataValidation.ts"]
   module_src_data_diagnostics_ts["src/data/diagnostics.ts"]
@@ -68,10 +67,6 @@ graph LR
   module_src_state_ts["src/state.ts"]
   module_src_storage_ts["src/storage.ts"]
   module_src_structure_generated_ts["src/structure/generated.ts"]
-  module_src_structure_index_ts["src/structure/index.ts"]
-  module_src_structure_isStructureDescriptor_ts["src/structure/isStructureDescriptor.ts"]
-  module_src_structure_isStructureDescriptorDocument_ts["src/structure/isStructureDescriptorDocument.ts"]
-  module_src_structure_types_ts["src/structure/types.ts"]
   module_src_theme_ts["src/theme.ts"]
   module_src_types_ts["src/types.ts"]
   module_src_types_ads_ts["src/types/ads.ts"]
@@ -117,23 +112,19 @@ graph LR
   module_src_appManifest_parseAppManifest_ts --> module_src_appManifest_isAppManifest_ts
   module_src_appManifest_parseAppManifest_ts --> module_src_types_appManifest_ts
   module_src_appManifest_screens_ts --> module_src_appManifest_bindings_ts
-  module_src_appManifest_screens_ts --> module_src_collections_ts
   module_src_appManifest_screens_ts --> module_src_media_ts
   module_src_appManifest_screens_ts --> module_src_requirements_ts
   module_src_appManifest_screens_ts --> module_src_types_ts
-  module_src_auth_ts --> module_src_collections_ts
   module_src_auth_ts --> module_src_data_schemas_ts
   module_src_auth_ts --> module_src_deploy_ts
   module_src_auth_ts --> module_src_environments_ts
   module_src_auth_ts --> module_src_secrets_ts
   module_src_auth_ts --> module_src_types_ts
   module_src_bindings_ts --> module_src_capability_ts
-  module_src_bindings_ts --> module_src_collections_ts
   module_src_bindings_ts --> module_src_serializable_ts
   module_src_capability_ts --> module_src_data_schemas_ts
   module_src_cli_index_ts --> module_src_capability_ts
   module_src_data_apis_ts --> module_src_capability_ts
-  module_src_data_apis_ts --> module_src_collections_ts
   module_src_data_apis_ts --> module_src_data_endpoints_ts
   module_src_data_apis_ts --> module_src_data_ids_ts
   module_src_data_apis_ts --> module_src_data_refs_ts
@@ -142,7 +133,6 @@ graph LR
   module_src_data_dataValidation_ts --> module_src_data_schemas_ts
   module_src_data_dataValidation_ts --> module_src_serializable_ts
   module_src_data_diagnostics_ts --> module_src_data_ids_ts
-  module_src_data_endpoints_ts --> module_src_collections_ts
   module_src_data_endpoints_ts --> module_src_data_ids_ts
   module_src_data_endpoints_ts --> module_src_data_operations_ts
   module_src_data_endpoints_ts --> module_src_data_refs_ts
@@ -150,17 +140,14 @@ graph LR
   module_src_data_isApiDefinitionRegistry_ts --> module_src_data_apis_ts
   module_src_data_isApiDefinitionRegistry_ts --> module_src_data_dataValidation_ts
   module_src_data_isApiDefinitionRegistry_ts --> module_src_serializable_ts
-  module_src_data_operations_ts --> module_src_collections_ts
   module_src_data_operations_ts --> module_src_data_ids_ts
   module_src_data_operations_ts --> module_src_data_refs_ts
   module_src_data_operations_ts --> module_src_data_schemas_ts
   module_src_data_operations_ts --> module_src_data_values_ts
   module_src_data_refs_ts --> module_src_data_ids_ts
   module_src_data_refs_ts --> module_src_data_values_ts
-  module_src_data_schemas_ts --> module_src_collections_ts
   module_src_data_schemas_ts --> module_src_data_ids_ts
   module_src_data_schemas_ts --> module_src_data_values_ts
-  module_src_data_sources_ts --> module_src_collections_ts
   module_src_data_sources_ts --> module_src_data_endpoints_ts
   module_src_data_sources_ts --> module_src_data_ids_ts
   module_src_data_sources_ts --> module_src_data_refs_ts
@@ -189,7 +176,6 @@ graph LR
   module_src_infra_isInfraDeploymentSpec_ts --> module_src_infraCatalog_ts
   module_src_infra_isInfraDeploymentSpec_ts --> module_src_types_infraManifest_ts
   module_src_infra_isInfraDeploymentSpec_ts --> module_src_types_infraValidation_ts
-  module_src_infra_isInfraEnvironmentSpec_ts --> module_src_collections_ts
   module_src_infra_isInfraEnvironmentSpec_ts --> module_src_infra_infraFields_ts
   module_src_infra_isInfraEnvironmentSpec_ts --> module_src_infra_isInfraAuthSpec_ts
   module_src_infra_isInfraEnvironmentSpec_ts --> module_src_infra_isInfraCredentialRef_ts
@@ -208,7 +194,6 @@ graph LR
   module_src_infra_isInfraManifest_ts --> module_src_types_infraValidation_ts
   module_src_infra_isInfraWorkloadHealth_ts --> module_src_infra_infraFields_ts
   module_src_infra_isInfraWorkloadHealth_ts --> module_src_infra_isInfraShape_ts
-  module_src_infra_isInfraWorkloadSpec_ts --> module_src_collections_ts
   module_src_infra_isInfraWorkloadSpec_ts --> module_src_infra_infraFields_ts
   module_src_infra_isInfraWorkloadSpec_ts --> module_src_infra_isInfraShape_ts
   module_src_infra_isInfraWorkloadSpec_ts --> module_src_infra_isInfraWorkloadHealth_ts
@@ -226,8 +211,6 @@ graph LR
   module_src_infra_validateInfraAdapterSelection_ts --> module_src_types_infraAdapters_ts
   module_src_infra_validateInfraAdapterSelection_ts --> module_src_types_infraLifecycle_ts
   module_src_infra_validateInfraAdapterSelection_ts --> module_src_types_infraManifest_ts
-  module_src_media_ts --> module_src_collections_ts
-  module_src_navigator_ts --> module_src_collections_ts
   module_src_navigator_ts --> module_src_media_ts
   module_src_navigator_ts --> module_src_types_ts
   module_src_navigator_catalog_ts --> module_src_navigator_ts
@@ -240,19 +223,11 @@ graph LR
   module_src_navigator_planning_ts --> module_src_navigator_extensions_ts
   module_src_navigator_planning_ts --> module_src_navigator_generation_ts
   module_src_requirements_ts --> module_src_capability_ts
-  module_src_requirements_ts --> module_src_collections_ts
   module_src_runtimeCallbacks_ts --> module_src_types_ts
   module_src_state_ts --> module_src_serializable_ts
   module_src_storage_ts --> module_src_data_schemas_ts
-  module_src_structure_generated_ts --> module_src_structure_index_ts
-  module_src_structure_isStructureDescriptor_ts --> module_src_structure_types_ts
-  module_src_structure_isStructureDescriptorDocument_ts --> module_src_structure_isStructureDescriptor_ts
-  module_src_structure_isStructureDescriptorDocument_ts --> module_src_structure_types_ts
-  module_src_structure_types_ts --> module_src_collections_ts
-  module_src_theme_ts --> module_src_collections_ts
   module_src_types_ts --> module_src_auth_ts
   module_src_types_ts --> module_src_bindings_ts
-  module_src_types_ts --> module_src_collections_ts
   module_src_types_ts --> module_src_data_index_ts
   module_src_types_ts --> module_src_deploy_ts
   module_src_types_ts --> module_src_infra_ts
@@ -283,7 +258,6 @@ graph LR
   module_src_types_infraLifecycle_ts --> module_src_types_infraSecrets_ts
   module_src_types_infraLifecycle_ts --> module_src_types_infraTargets_ts
   module_src_types_infraManifest_ts --> module_src_auth_ts
-  module_src_types_infraManifest_ts --> module_src_collections_ts
   module_src_types_infraManifest_ts --> module_src_data_index_ts
   module_src_types_infraManifest_ts --> module_src_environments_ts
   module_src_types_infraManifest_ts --> module_src_infraCatalog_ts
@@ -292,7 +266,6 @@ graph LR
   module_src_types_infraManifest_ts --> module_src_types_infraWorkload_ts
   module_src_types_infraSecrets_ts --> module_src_environments_ts
   module_src_types_infraTargets_ts --> module_src_types_infraSecrets_ts
-  module_src_types_infraWorkload_ts --> module_src_collections_ts
   module_src_types_infraWorkload_ts --> module_src_types_infraSecrets_ts
   module_src_types_rules_ts --> module_src_serializable_ts
   module_src_ui_ts --> module_src_media_ts

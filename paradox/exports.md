@@ -32,7 +32,7 @@ Source: `src/data/refs.ts:15:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:206:1`
+Source: `src/navigator.ts:207:1`
 
 ### Members
 
@@ -120,8 +120,8 @@ Source: `src/types/ads.ts:112:1`
 | --- | --- | --- | --- | --- |
 | extensions | property | `readonly AdsProviderExtension[] \| undefined` | no |  |
 | id | property | `string` | yes |  |
-| operation | property | `"create" \| "update" \| "delete"` | yes |  |
-| resource | property | `{ readonly kind: AdsResourceKind; readonly accountId: string; readonly resourceId?: string; readonly campaignId?: string; readonly adGroupId?: string; }` | yes |  |
+| operation | property | `"create" \| "delete" \| "update"` | yes |  |
+| resource | property | `{ readonly accountId: string; readonly kind: AdsResourceKind; readonly adGroupId?: string; readonly campaignId?: string; readonly resourceId?: string; }` | yes |  |
 | stage | property | `AdsChangeStage` | yes |  |
 | values | property | `Readonly<Record<string, AdsValue>>` | yes |  |
 
@@ -260,19 +260,19 @@ Source: `src/types/ads.ts:21:1`
 
 Kind: `value`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:166:14`
+Source: `src/types/deployProvider.ts:167:14`
 
 ## ANDROID_RELEASE_STATUSES
 
 Kind: `value`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:169:14`
+Source: `src/types/deployProvider.ts:170:14`
 
 ## AndroidBuildArtifact
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:194:1`
+Source: `src/types/deployProvider.ts:195:1`
 
 ### Members
 
@@ -289,7 +289,7 @@ Source: `src/types/deployProvider.ts:194:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:186:1`
+Source: `src/types/deployProvider.ts:187:1`
 
 ### Members
 
@@ -301,7 +301,7 @@ Source: `src/types/deployProvider.ts:186:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:178:1`
+Source: `src/types/deployProvider.ts:179:1`
 
 ### Members
 
@@ -317,7 +317,7 @@ Source: `src/types/deployProvider.ts:178:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:190:1`
+Source: `src/types/deployProvider.ts:191:1`
 
 ### Members
 
@@ -334,7 +334,7 @@ Source: `src/types/deployProvider.ts:190:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:203:1`
+Source: `src/types/deployProvider.ts:204:1`
 
 ### Members
 
@@ -347,7 +347,7 @@ Source: `src/types/deployProvider.ts:203:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:172:1`
+Source: `src/types/deployProvider.ts:173:1`
 
 ### Members
 
@@ -361,7 +361,7 @@ Source: `src/types/deployProvider.ts:172:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:228:1`
+Source: `src/types/deployProvider.ts:229:1`
 
 ### Members
 
@@ -380,7 +380,7 @@ Source: `src/types/deployProvider.ts:228:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:239:1`
+Source: `src/types/deployProvider.ts:240:1`
 
 ### Members
 
@@ -394,13 +394,13 @@ Source: `src/types/deployProvider.ts:239:1`
 
 Kind: `unknown`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:167:1`
+Source: `src/types/deployProvider.ts:168:1`
 
 ## AndroidPublishInspection
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:217:1`
+Source: `src/types/deployProvider.ts:218:1`
 
 ### Members
 
@@ -413,7 +413,7 @@ Source: `src/types/deployProvider.ts:217:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:210:1`
+Source: `src/types/deployProvider.ts:211:1`
 
 ### Members
 
@@ -428,7 +428,7 @@ Source: `src/types/deployProvider.ts:210:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:222:1`
+Source: `src/types/deployProvider.ts:223:1`
 
 ### Members
 
@@ -446,7 +446,7 @@ Source: `src/types/deployProvider.ts:222:1`
 
 Kind: `unknown`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:170:1`
+Source: `src/types/deployProvider.ts:171:1`
 
 ## AnkhCommandCategory
 
@@ -490,25 +490,25 @@ Source: `src/cli/index.ts:20:1`
 
 Kind: `value`
 Module: `src/requirements.ts`
-Source: `src/requirements.ts:17:14`
+Source: `src/requirements.ts:18:14`
 
 ## ANKHORAGE_PERMISSION_NAMES
 
 Kind: `value`
 Module: `src/requirements.ts`
-Source: `src/requirements.ts:4:14`
+Source: `src/requirements.ts:5:14`
 
 ## AnkhorageCapabilityName
 
 Kind: `unknown`
 Module: `src/requirements.ts`
-Source: `src/requirements.ts:28:1`
+Source: `src/requirements.ts:29:1`
 
 ## AnkhoragePermissionName
 
 Kind: `unknown`
 Module: `src/requirements.ts`
-Source: `src/requirements.ts:15:1`
+Source: `src/requirements.ts:16:1`
 
 ## AnkhPackageMetadata
 
@@ -561,7 +561,7 @@ Source: `src/cli/index.ts:28:1`
 
 Kind: `type`
 Module: `src/data/apis.ts`
-Source: `src/data/apis.ts:23:1`
+Source: `src/data/apis.ts:25:1`
 
 ### Members
 
@@ -581,13 +581,13 @@ Source: `src/data/apis.ts:23:1`
 
 Kind: `unknown`
 Module: `src/data/apis.ts`
-Source: `src/data/apis.ts:75:1`
+Source: `src/data/apis.ts:77:1`
 
 ## ApiDefinitionRegistry
 
 Kind: `unknown`
 Module: `src/data/apis.ts`
-Source: `src/data/apis.ts:78:1`
+Source: `src/data/apis.ts:80:1`
 
 ## ApiId
 
@@ -599,13 +599,13 @@ Source: `src/data/ids.ts:1:1`
 
 Kind: `unknown`
 Module: `src/data/apis.ts`
-Source: `src/data/apis.ts:20:1`
+Source: `src/data/apis.ts:22:1`
 
 ## ApiProtocol
 
 Kind: `unknown`
 Module: `src/data/apis.ts`
-Source: `src/data/apis.ts:21:1`
+Source: `src/data/apis.ts:23:1`
 
 ## APP_CATEGORIES
 
@@ -629,7 +629,7 @@ Source: `src/environments.ts:2:14`
 
 Kind: `type`
 Module: `src/requirements.ts`
-Source: `src/requirements.ts:41:1`
+Source: `src/requirements.ts:42:1`
 
 ### Members
 
@@ -641,7 +641,7 @@ Source: `src/requirements.ts:41:1`
 
 Kind: `type`
 Module: `src/requirements.ts`
-Source: `src/requirements.ts:46:1`
+Source: `src/requirements.ts:47:1`
 
 ### Members
 
@@ -767,7 +767,7 @@ Source: `src/types.ts:223:1`
 | deploy | property | `AppDeployManifest \| undefined` | no |  |
 | infra | property | `InfraManifest` | yes |  |
 | media | property | `MediaManifest \| undefined` | no |  |
-| metadata | property | `{ name: string; slug: string; version: string; category: AppCategory; themeId: ThemeId; created?: string; updated?: string; }` | yes |  |
+| metadata | property | `{ category: AppCategory; name: string; slug: string; themeId: ThemeId; version: string; created?: string; updated?: string; }` | yes |  |
 | navigator | property | `AppNavigatorManifest` | yes |  |
 | repository | property | `RepositoryManifest \| undefined` | no |  |
 | requires | property | `AppRequirements \| undefined` | no |  |
@@ -787,13 +787,13 @@ Source: `src/types/appManifest.ts:3:1`
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:312:1`
+Source: `src/navigator.ts:313:1`
 
 ## AppRequirements
 
 Kind: `type`
 Module: `src/requirements.ts`
-Source: `src/requirements.ts:52:1`
+Source: `src/requirements.ts:53:1`
 
 ### Members
 
@@ -830,127 +830,127 @@ Source: `src/state.ts:4:1`
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:282:14`
+Source: `src/auth.ts:283:14`
 
 ## AUTH_EMPTY_INPUT_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:510:14`
+Source: `src/auth.ts:511:14`
 
 ## AUTH_ERROR_RESULT_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:347:14`
+Source: `src/auth.ts:348:14`
 
 ## AUTH_IDENTIFIER_KINDS
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:8:14`
+Source: `src/auth.ts:9:14`
 
 ## AUTH_IDENTIFIER_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:247:14`
+Source: `src/auth.ts:248:14`
 
 ## AUTH_NULLABLE_SESSION_RESULT_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:393:14`
+Source: `src/auth.ts:394:14`
 
 ## AUTH_OAUTH_AUTHORIZATION_REQUEST_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:525:14`
+Source: `src/auth.ts:526:14`
 
 ## AUTH_OAUTH_AUTHORIZATION_RESPONSE_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:570:14`
+Source: `src/auth.ts:571:14`
 
 ## AUTH_OAUTH_CANCELLATION_REASONS
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:449:14`
+Source: `src/auth.ts:450:14`
 
 ## AUTH_OAUTH_COMPLETION_RESULT_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:613:14`
+Source: `src/auth.ts:614:14`
 
 ## AUTH_OAUTH_ERROR_CODES
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:416:14`
+Source: `src/auth.ts:417:14`
 
 ## AUTH_OAUTH_ERROR_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:536:14`
+Source: `src/auth.ts:537:14`
 
 ## AUTH_OAUTH_ERROR_STAGES
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:406:14`
+Source: `src/auth.ts:407:14`
 
 ## AUTH_OAUTH_PROVIDER_IDS
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:21:14`
+Source: `src/auth.ts:22:14`
 
 ## AUTH_OAUTH_SETUP_CALLBACK_ROLES
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:59:14`
+Source: `src/auth.ts:60:14`
 
 ## AUTH_OAUTH_SETUP_FIELD_PERSISTENCE_KINDS
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:49:14`
+Source: `src/auth.ts:50:14`
 
 ## AUTH_OAUTH_SETUP_FIELD_SENSITIVITIES
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:56:14`
+Source: `src/auth.ts:57:14`
 
 ## AUTH_OAUTH_START_RESULT_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:549:14`
+Source: `src/auth.ts:550:14`
 
 ## AUTH_OAUTH_TRANSPORT_CANCELLATION_REASONS
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:442:14`
+Source: `src/auth.ts:443:14`
 
 ## AUTH_OAUTH_TRANSPORT_ERROR_CODES
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:455:14`
+Source: `src/auth.ts:456:14`
 
 ## AUTH_OAUTH_TRANSPORT_IDS
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:45:14`
+Source: `src/auth.ts:46:14`
 
 ## AUTH_PROFILE_CREATE_STRATEGIES
 
@@ -986,13 +986,13 @@ Source: `src/types.ts:108:14`
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:383:14`
+Source: `src/auth.ts:384:14`
 
 ## AUTH_SESSION_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:270:14`
+Source: `src/auth.ts:271:14`
 
 ## AUTH_SIGN_IN_IDENTIFIERS
 
@@ -1004,7 +1004,7 @@ Source: `src/types.ts:111:14`
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:11:14`
+Source: `src/auth.ts:12:14`
 
 ## AUTH_SIGN_UP_POLICIES
 
@@ -1016,25 +1016,25 @@ Source: `src/types.ts:114:14`
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:341:14`
+Source: `src/auth.ts:342:14`
 
 ## AUTH_USER_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:256:14`
+Source: `src/auth.ts:257:14`
 
 ## AUTH_VOID_RESULT_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:379:14`
+Source: `src/auth.ts:380:14`
 
 ## AuthAdapter
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:686:1`
+Source: `src/auth.ts:687:1`
 
 ### Members
 
@@ -1054,7 +1054,7 @@ Source: `src/auth.ts:686:1`
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:678:1`
+Source: `src/auth.ts:679:1`
 
 ### Members
 
@@ -1070,7 +1070,7 @@ Source: `src/auth.ts:678:1`
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:193:1`
+Source: `src/auth.ts:194:1`
 
 ### Members
 
@@ -1084,7 +1084,7 @@ Source: `src/auth.ts:193:1`
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:113:1`
+Source: `src/auth.ts:114:1`
 
 ### Members
 
@@ -1102,7 +1102,7 @@ Source: `src/auth.ts:113:1`
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:108:1`
+Source: `src/auth.ts:109:1`
 
 ### Members
 
@@ -1115,13 +1115,13 @@ Source: `src/auth.ts:108:1`
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:9:1`
+Source: `src/auth.ts:10:1`
 
 ## AuthOAuthAdapter
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:671:1`
+Source: `src/auth.ts:672:1`
 
 ### Members
 
@@ -1135,7 +1135,7 @@ Source: `src/auth.ts:671:1`
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:474:1`
+Source: `src/auth.ts:475:1`
 
 ### Members
 
@@ -1150,19 +1150,19 @@ Source: `src/auth.ts:474:1`
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:491:1`
+Source: `src/auth.ts:492:1`
 
 ## AuthOAuthCancellationReason
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:453:1`
+Source: `src/auth.ts:454:1`
 
 ## AuthOAuthCapabilities
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:666:1`
+Source: `src/auth.ts:667:1`
 
 ### Members
 
@@ -1174,13 +1174,13 @@ Source: `src/auth.ts:666:1`
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:647:1`
+Source: `src/auth.ts:648:1`
 
 ## AuthOAuthConfig
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:156:1`
+Source: `src/auth.ts:157:1`
 
 ### Members
 
@@ -1194,7 +1194,7 @@ Source: `src/auth.ts:156:1`
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:435:1`
+Source: `src/auth.ts:436:1`
 
 ### Members
 
@@ -1211,19 +1211,19 @@ Source: `src/auth.ts:435:1`
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:433:1`
+Source: `src/auth.ts:434:1`
 
 ## AuthOAuthErrorStage
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:414:1`
+Source: `src/auth.ts:415:1`
 
 ## AuthOAuthProviderConfig
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:145:1`
+Source: `src/auth.ts:146:1`
 
 ### Members
 
@@ -1241,13 +1241,13 @@ Source: `src/auth.ts:145:1`
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:43:1`
+Source: `src/auth.ts:44:1`
 
 ## AuthOAuthSetupCallbackRequirement
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:75:1`
+Source: `src/auth.ts:76:1`
 
 ### Members
 
@@ -1264,13 +1264,13 @@ Source: `src/auth.ts:75:1`
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:60:1`
+Source: `src/auth.ts:61:1`
 
 ## AuthOAuthSetupCapabilities
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:103:1`
+Source: `src/auth.ts:104:1`
 
 ### Members
 
@@ -1283,13 +1283,13 @@ Source: `src/auth.ts:103:1`
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:53:1`
+Source: `src/auth.ts:54:1`
 
 ## AuthOAuthSetupFieldRequirement
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:62:1`
+Source: `src/auth.ts:63:1`
 
 ### Members
 
@@ -1308,13 +1308,13 @@ Source: `src/auth.ts:62:1`
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:57:1`
+Source: `src/auth.ts:58:1`
 
 ## AuthOAuthSetupPlan
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:93:1`
+Source: `src/auth.ts:94:1`
 
 ### Members
 
@@ -1330,25 +1330,25 @@ Source: `src/auth.ts:93:1`
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:85:1`
+Source: `src/auth.ts:86:1`
 
 ## AuthOAuthStartResult
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:481:1`
+Source: `src/auth.ts:482:1`
 
 ## AuthOAuthTransportCancellationReason
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:446:1`
+Source: `src/auth.ts:447:1`
 
 ## AuthOAuthTransportError
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:461:1`
+Source: `src/auth.ts:462:1`
 
 ### Members
 
@@ -1362,13 +1362,13 @@ Source: `src/auth.ts:461:1`
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:459:1`
+Source: `src/auth.ts:460:1`
 
 ## AuthOAuthTransportId
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:47:1`
+Source: `src/auth.ts:48:1`
 
 ## AuthProfileCreateStrategy
 
@@ -1414,7 +1414,7 @@ Source: `src/types.ts:134:1`
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:162:1`
+Source: `src/auth.ts:163:1`
 
 ### Members
 
@@ -1431,7 +1431,7 @@ Source: `src/auth.ts:162:1`
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:199:1`
+Source: `src/auth.ts:200:1`
 
 ## AuthScope
 
@@ -1443,7 +1443,7 @@ Source: `src/types.ts:109:1`
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:185:1`
+Source: `src/auth.ts:186:1`
 
 ### Members
 
@@ -1459,7 +1459,7 @@ Source: `src/auth.ts:185:1`
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:136:1`
+Source: `src/auth.ts:137:1`
 
 ### Members
 
@@ -1489,7 +1489,7 @@ Source: `src/types.ts:185:1`
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:140:1`
+Source: `src/auth.ts:141:1`
 
 ### Members
 
@@ -1502,7 +1502,7 @@ Source: `src/auth.ts:140:1`
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:19:1`
+Source: `src/auth.ts:20:1`
 
 ## AuthSignUpPolicy
 
@@ -1528,7 +1528,7 @@ Source: `src/types.ts:189:1`
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:175:1`
+Source: `src/auth.ts:176:1`
 
 ### Members
 
@@ -1588,7 +1588,7 @@ Evidence whose serializable observations are available to consumers.
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:19:1`
+Source: `src/bindings.ts:20:1`
 
 ### Members
 
@@ -1602,7 +1602,7 @@ Source: `src/bindings.ts:19:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:26:1`
+Source: `src/bindings.ts:27:1`
 
 ### Members
 
@@ -1616,7 +1616,7 @@ Source: `src/bindings.ts:26:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:86:1`
+Source: `src/bindings.ts:87:1`
 
 ### Members
 
@@ -1630,37 +1630,37 @@ Source: `src/bindings.ts:86:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:83:1`
+Source: `src/bindings.ts:84:1`
 
 ## BindingDataPath
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:8:1`
+Source: `src/bindings.ts:9:1`
 
 ## BindingExpression
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:53:1`
+Source: `src/bindings.ts:54:1`
 
 ## BindingInputMap
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:82:1`
+Source: `src/bindings.ts:83:1`
 
 ## BindingInputValue
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:81:1`
+Source: `src/bindings.ts:82:1`
 
 ## BindingInvocation
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:45:1`
+Source: `src/bindings.ts:46:1`
 
 ### Members
 
@@ -1675,7 +1675,7 @@ Source: `src/bindings.ts:45:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:39:1`
+Source: `src/bindings.ts:40:1`
 
 ### Members
 
@@ -1688,7 +1688,7 @@ Source: `src/bindings.ts:39:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:93:1`
+Source: `src/bindings.ts:94:1`
 
 ### Members
 
@@ -1702,13 +1702,13 @@ Source: `src/bindings.ts:93:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:99:1`
+Source: `src/bindings.ts:100:1`
 
 ## BindingLookupCase
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:13:1`
+Source: `src/bindings.ts:14:1`
 
 ### Members
 
@@ -1721,13 +1721,13 @@ Source: `src/bindings.ts:13:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:10:1`
+Source: `src/bindings.ts:11:1`
 
 ## BindingStateExpression
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:33:1`
+Source: `src/bindings.ts:34:1`
 
 ### Members
 
@@ -1740,13 +1740,13 @@ Source: `src/bindings.ts:33:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:7:1`
+Source: `src/bindings.ts:8:1`
 
 ## BindingValueTransform
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:9:1`
+Source: `src/bindings.ts:10:1`
 
 ## ButtonPressEventDto
 
@@ -1777,13 +1777,13 @@ Source: `src/types.ts:65:1`
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:604:14`
+Source: `src/auth.ts:605:14`
 
 ## CompleteOAuthAuthorizationInput
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:505:1`
+Source: `src/auth.ts:506:1`
 
 ### Members
 
@@ -1796,7 +1796,7 @@ Source: `src/auth.ts:505:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:116:1`
+Source: `src/bindings.ts:117:1`
 
 ### Members
 
@@ -1811,7 +1811,7 @@ Source: `src/bindings.ts:116:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:123:1`
+Source: `src/bindings.ts:124:1`
 
 ## ComponentEventDto
 
@@ -1843,32 +1843,32 @@ Source: `src/types.ts:43:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:5:1`
+Source: `src/bindings.ts:6:1`
 
 ## ComponentRequirements
 
 Kind: `type`
 Module: `src/requirements.ts`
-Source: `src/requirements.ts:35:1`
+Source: `src/requirements.ts:36:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| capabilities | property | `Readonly<Partial<Record<"notifications" \| "clipboard" \| "barcodeScanner" \| "cameraPreview" \| "ebookReader" \| "mediaPicker" \| "filePicker" \| "location", true>>> \| undefined` | no |  |
-| permissions | property | `Readonly<Partial<Record<"camera" \| "microphone" \| "mediaLibrary" \| "mediaLibraryWrite" \| "locationForeground" \| "locationBackground" \| "notifications" \| "clipboard", true>>> \| undefined` | no |  |
+| capabilities | property | `Readonly<Partial<Record<"barcodeScanner" \| "cameraPreview" \| "ebookReader" \| "mediaPicker" \| "filePicker" \| "location" \| "notifications" \| "clipboard", true>>> \| undefined` | no |  |
+| permissions | property | `Readonly<Partial<Record<"notifications" \| "clipboard" \| "camera" \| "microphone" \| "mediaLibrary" \| "mediaLibraryWrite" \| "locationForeground" \| "locationBackground", true>>> \| undefined` | no |  |
 
 ## ComponentTypeId
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:6:1`
+Source: `src/bindings.ts:7:1`
 
 ## CreateNavigatorPlanOptions
 
 Kind: `type`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:42:1`
+Source: `src/navigator/planning.ts:43:1`
 
 ### Members
 
@@ -1910,7 +1910,7 @@ Source: `src/data/refs.ts:6:1`
 
 Kind: `type`
 Module: `src/navigator/extensions.ts`
-Source: `src/navigator/extensions.ts:3:1`
+Source: `src/navigator/extensions.ts:4:1`
 
 ### Members
 
@@ -1924,7 +1924,7 @@ Source: `src/navigator/extensions.ts:3:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:253:1`
+Source: `src/navigator.ts:254:1`
 
 ### Members
 
@@ -1940,7 +1940,7 @@ Source: `src/navigator.ts:253:1`
 
 Kind: `type`
 Module: `src/navigator/extensions.ts`
-Source: `src/navigator/extensions.ts:9:1`
+Source: `src/navigator/extensions.ts:10:1`
 
 ### Members
 
@@ -1959,7 +1959,7 @@ Source: `src/navigator/extensions.ts:9:1`
 
 Kind: `unknown`
 Module: `src/navigator/extensions.ts`
-Source: `src/navigator/extensions.ts:22:1`
+Source: `src/navigator/extensions.ts:23:1`
 
 ## DatabaseAdapterRef
 
@@ -1981,7 +1981,7 @@ Source: `src/data/refs.ts:23:1`
 
 Kind: `type`
 Module: `src/data/sources.ts`
-Source: `src/data/sources.ts:10:1`
+Source: `src/data/sources.ts:11:1`
 
 ### Members
 
@@ -2019,7 +2019,7 @@ Source: `src/data/diagnostics.ts:3:1`
 
 Kind: `type`
 Module: `src/data/endpoints.ts`
-Source: `src/data/endpoints.ts:9:1`
+Source: `src/data/endpoints.ts:10:1`
 
 ### Members
 
@@ -2039,19 +2039,19 @@ Source: `src/data/endpoints.ts:9:1`
 
 Kind: `unknown`
 Module: `src/data/endpoints.ts`
-Source: `src/data/endpoints.ts:7:1`
+Source: `src/data/endpoints.ts:8:1`
 
 ## DataEndpointRegistry
 
 Kind: `unknown`
 Module: `src/data/endpoints.ts`
-Source: `src/data/endpoints.ts:21:1`
+Source: `src/data/endpoints.ts:22:1`
 
 ## DataOperationConfig
 
 Kind: `type`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:44:1`
+Source: `src/data/operations.ts:45:1`
 
 ### Members
 
@@ -2075,19 +2075,19 @@ Source: `src/data/operations.ts:44:1`
 
 Kind: `unknown`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:7:1`
+Source: `src/data/operations.ts:8:1`
 
 ## DataOperationMethod
 
 Kind: `unknown`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:9:1`
+Source: `src/data/operations.ts:10:1`
 
 ## DataOperationPagination
 
 Kind: `type`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:35:1`
+Source: `src/data/operations.ts:36:1`
 
 ### Members
 
@@ -2104,7 +2104,7 @@ Source: `src/data/operations.ts:35:1`
 
 Kind: `type`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:16:1`
+Source: `src/data/operations.ts:17:1`
 
 ### Members
 
@@ -2122,25 +2122,25 @@ Source: `src/data/operations.ts:16:1`
 
 Kind: `unknown`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:14:1`
+Source: `src/data/operations.ts:15:1`
 
 ## DataOperationProtocol
 
 Kind: `unknown`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:12:1`
+Source: `src/data/operations.ts:13:1`
 
 ## DataOperationRegistry
 
 Kind: `unknown`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:60:1`
+Source: `src/data/operations.ts:61:1`
 
 ## DataOperationRequest
 
 Kind: `type`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:24:1`
+Source: `src/data/operations.ts:25:1`
 
 ### Members
 
@@ -2155,7 +2155,7 @@ Source: `src/data/operations.ts:24:1`
 
 Kind: `type`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:29:1`
+Source: `src/data/operations.ts:30:1`
 
 ### Members
 
@@ -2177,7 +2177,7 @@ Source: `src/data/values.ts:5:1`
 
 Kind: `type`
 Module: `src/data/schemas.ts`
-Source: `src/data/schemas.ts:17:1`
+Source: `src/data/schemas.ts:18:1`
 
 ### Members
 
@@ -2204,13 +2204,13 @@ Source: `src/data/schemas.ts:17:1`
 
 Kind: `unknown`
 Module: `src/data/schemas.ts`
-Source: `src/data/schemas.ts:5:1`
+Source: `src/data/schemas.ts:6:1`
 
 ## DataSchemaProperty
 
 Kind: `type`
 Module: `src/data/schemas.ts`
-Source: `src/data/schemas.ts:12:1`
+Source: `src/data/schemas.ts:13:1`
 
 ### Members
 
@@ -2223,7 +2223,7 @@ Source: `src/data/schemas.ts:12:1`
 
 Kind: `type`
 Module: `src/data/schemas.ts`
-Source: `src/data/schemas.ts:8:1`
+Source: `src/data/schemas.ts:9:1`
 
 ### Members
 
@@ -2235,13 +2235,13 @@ Source: `src/data/schemas.ts:8:1`
 
 Kind: `unknown`
 Module: `src/data/schemas.ts`
-Source: `src/data/schemas.ts:36:1`
+Source: `src/data/schemas.ts:37:1`
 
 ## DataSchemaSlot
 
 Kind: `type`
 Module: `src/data/schemas.ts`
-Source: `src/data/schemas.ts:38:1`
+Source: `src/data/schemas.ts:39:1`
 
 ### Members
 
@@ -2254,7 +2254,7 @@ Source: `src/data/schemas.ts:38:1`
 
 Kind: `unknown`
 Module: `src/data/sources.ts`
-Source: `src/data/sources.ts:22:1`
+Source: `src/data/sources.ts:23:1`
 
 ## DataSourceDiagnostic
 
@@ -2292,13 +2292,13 @@ Source: `src/data/ids.ts:2:1`
 
 Kind: `unknown`
 Module: `src/data/sources.ts`
-Source: `src/data/sources.ts:8:1`
+Source: `src/data/sources.ts:9:1`
 
 ## DataSourceRegistry
 
 Kind: `unknown`
 Module: `src/data/sources.ts`
-Source: `src/data/sources.ts:23:1`
+Source: `src/data/sources.ts:24:1`
 
 ## DbAdapter
 
@@ -2312,7 +2312,7 @@ Source: `src/db.ts:83:1`
 | --- | --- | --- | --- | --- |
 | capabilities | property | `DbAdapterCapabilities` | yes |  |
 | delete | method | `<TRecord extends object = DbRecord>(input: DbDeleteInput) => Promise<DbResult<TRecord[]>>` | yes |  |
-| findById | method | `<TRecord extends object = DbRecord>(input: DbFindByIdInput) => Promise<DbResult<TRecord \| null>>` | yes |  |
+| findById | method | `<TRecord extends object = DbRecord>(input: DbFindByIdInput) => Promise<DbResult<null \| TRecord>>` | yes |  |
 | insert | method | `<TRecord extends object = DbRecord>(input: DbInsertInput<TRecord>) => Promise<DbResult<TRecord[]>>` | yes |  |
 | select | method | `<TRecord extends object = DbRecord>(input: DbSelectInput) => Promise<DbResult<TRecord[]>>` | yes |  |
 | transaction | method | `(<TResult>(run: (adapter: DbAdapter) => Promise<TResult>) => Promise<DbResult<TResult>>) \| undefined` | no |  |
@@ -2668,25 +2668,25 @@ Source: `src/db.ts:68:1`
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:123:14`
+Source: `src/auth.ts:124:14`
 
 ## DEPLOYMENT_CAPABILITIES
 
 Kind: `value`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:6:14`
+Source: `src/types/deployProvider.ts:7:14`
 
 ## DEPLOYMENT_PROVIDER_CAPABILITY_IDS
 
 Kind: `value`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:16:14`
+Source: `src/types/deployProvider.ts:17:14`
 
 ## DeploymentAuthenticationRequiredAction
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:61:1`
+Source: `src/types/deployProvider.ts:62:1`
 
 ### Members
 
@@ -2702,13 +2702,13 @@ Source: `src/types/deployProvider.ts:61:1`
 
 Kind: `unknown`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:86:1`
+Source: `src/types/deployProvider.ts:87:1`
 
 ## DeploymentAutomatedProvisioningRequirement
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:99:1`
+Source: `src/types/deployProvider.ts:100:1`
 
 ### Members
 
@@ -2725,13 +2725,13 @@ Source: `src/types/deployProvider.ts:99:1`
 
 Kind: `unknown`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:14:1`
+Source: `src/types/deployProvider.ts:15:1`
 
 ## DeploymentCredentialReference
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:42:1`
+Source: `src/types/deployProvider.ts:43:1`
 
 ### Members
 
@@ -2745,7 +2745,7 @@ Source: `src/types/deployProvider.ts:42:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:54:1`
+Source: `src/types/deployProvider.ts:55:1`
 
 ### Members
 
@@ -2760,7 +2760,7 @@ Source: `src/types/deployProvider.ts:54:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:69:1`
+Source: `src/types/deployProvider.ts:70:1`
 
 ### Members
 
@@ -2791,7 +2791,7 @@ Source: `src/types/deployMonetization.ts:98:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:30:1`
+Source: `src/types/deployProvider.ts:31:1`
 
 ### Members
 
@@ -2804,13 +2804,13 @@ Source: `src/types/deployProvider.ts:30:1`
 
 Kind: `unknown`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:28:1`
+Source: `src/types/deployProvider.ts:29:1`
 
 ## DeploymentProviderCapabilityState
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:93:1`
+Source: `src/types/deployProvider.ts:94:1`
 
 ### Members
 
@@ -2824,7 +2824,7 @@ Source: `src/types/deployProvider.ts:93:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:35:1`
+Source: `src/types/deployProvider.ts:36:1`
 
 ### Members
 
@@ -2839,7 +2839,7 @@ Source: `src/types/deployProvider.ts:35:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:328:1`
+Source: `src/types/deployProvider.ts:329:1`
 
 ### Members
 
@@ -2860,13 +2860,13 @@ Source: `src/types/deployProvider.ts:328:1`
 
 Kind: `unknown`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:81:1`
+Source: `src/types/deployProvider.ts:82:1`
 
 ## DeploymentProviderSetupAdapter
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:127:1`
+Source: `src/types/deployProvider.ts:128:1`
 
 ### Members
 
@@ -2879,7 +2879,7 @@ Source: `src/types/deployProvider.ts:127:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:113:1`
+Source: `src/types/deployProvider.ts:114:1`
 
 ### Members
 
@@ -2894,7 +2894,7 @@ Source: `src/types/deployProvider.ts:113:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:120:1`
+Source: `src/types/deployProvider.ts:121:1`
 
 ### Members
 
@@ -2909,7 +2909,7 @@ Source: `src/types/deployProvider.ts:120:1`
 
 Kind: `unknown`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:108:1`
+Source: `src/types/deployProvider.ts:109:1`
 
 ## DeploymentReleaseAdapter
 
@@ -2930,25 +2930,25 @@ Source: `src/types/deployRelease.ts:146:1`
 
 Kind: `unknown`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:78:1`
+Source: `src/types/deployProvider.ts:79:1`
 
 ## DeploymentSecretMaterial
 
 Kind: `unknown`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:48:1`
+Source: `src/types/deployProvider.ts:49:1`
 
 ## DeploymentSecretResolver
 
 Kind: `unknown`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:50:1`
+Source: `src/types/deployProvider.ts:51:1`
 
 ## DeploymentStoreIdentity
 
 Kind: `unknown`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:132:1`
+Source: `src/types/deployProvider.ts:133:1`
 
 ## DeploymentStoreListingAdapter
 
@@ -2968,19 +2968,19 @@ Source: `src/types/deployStoreListing.ts:117:1`
 
 Kind: `value`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:88:14`
+Source: `src/navigator.ts:89:14`
 
 ## DRAWER_TYPES
 
 Kind: `value`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:91:14`
+Source: `src/navigator.ts:92:14`
 
 ## DrawerNavigatorNode
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:231:1`
+Source: `src/navigator.ts:232:1`
 
 ### Members
 
@@ -2995,7 +2995,7 @@ Source: `src/navigator.ts:231:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:94:1`
+Source: `src/navigator.ts:95:1`
 
 ### Members
 
@@ -3010,13 +3010,13 @@ Source: `src/navigator.ts:94:1`
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:89:1`
+Source: `src/navigator.ts:90:1`
 
 ## DrawerType
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:92:1`
+Source: `src/navigator.ts:93:1`
 
 ## EndpointId
 
@@ -3024,17 +3024,11 @@ Kind: `unknown`
 Module: `src/data/ids.ts`
 Source: `src/data/ids.ts:3:1`
 
-## EntityRegistry
-
-Kind: `unknown`
-Module: `src/collections.ts`
-Source: `src/collections.ts:4:1`
-
 ## EventBinding
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:111:1`
+Source: `src/bindings.ts:112:1`
 
 ### Members
 
@@ -3047,13 +3041,13 @@ Source: `src/bindings.ts:111:1`
 
 Kind: `unknown`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:49:1`
+Source: `src/navigator/planning.ts:50:1`
 
 ## ExternalGraphQlApiDefinition
 
 Kind: `type`
 Module: `src/data/apis.ts`
-Source: `src/data/apis.ts:53:1`
+Source: `src/data/apis.ts:55:1`
 
 ### Members
 
@@ -3075,7 +3069,7 @@ Source: `src/data/apis.ts:53:1`
 
 Kind: `type`
 Module: `src/data/apis.ts`
-Source: `src/data/apis.ts:41:1`
+Source: `src/data/apis.ts:43:1`
 
 ### Members
 
@@ -3117,13 +3111,13 @@ Source: `src/secrets.ts:183:1`
 
 Kind: `value`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:101:14`
+Source: `src/navigator.ts:102:14`
 
 ## FixedHeadlessTabsPresentation
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:102:1`
+Source: `src/navigator.ts:103:1`
 
 ## FlowApprovalRequest
 
@@ -3441,7 +3435,7 @@ Source: `src/flow.ts:200:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | data | property | `FlowDataRef \| undefined` | no |  |
-| kind | property | `"manual" \| "schedule" \| "event" \| "webhook"` | yes |  |
+| kind | property | `"event" \| "schedule" \| "manual" \| "webhook"` | yes |  |
 | triggerId | property | `string` | yes |  |
 
 ## FlowSecretRef
@@ -3614,7 +3608,7 @@ One evaluated rule node in a portable Rules graph projection.
 
 Kind: `type`
 Module: `src/data/apis.ts`
-Source: `src/data/apis.ts:48:1`
+Source: `src/data/apis.ts:50:1`
 
 ### Members
 
@@ -3627,13 +3621,13 @@ Source: `src/data/apis.ts:48:1`
 
 Kind: `value`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:104:14`
+Source: `src/navigator.ts:105:14`
 
 ## HeadlessTabsAppearance
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:154:1`
+Source: `src/navigator.ts:155:1`
 
 ### Members
 
@@ -3649,25 +3643,25 @@ Source: `src/navigator.ts:154:1`
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:183:1`
+Source: `src/navigator.ts:184:1`
 
 ## HeadlessTabsPresentation
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:109:1`
+Source: `src/navigator.ts:110:1`
 
 ## HeadlessTabsPresentationConfig
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:162:1`
+Source: `src/navigator.ts:163:1`
 
 ## HeadlessTabsWebConfig
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:187:1`
+Source: `src/navigator.ts:188:1`
 
 ## IconSpec
 
@@ -3711,62 +3705,62 @@ Source: `src/infraCatalog.ts:2:14`
 
 Kind: `unknown`
 Module: `src/types/infraAdapters.ts`
-Source: `src/types/infraAdapters.ts:28:1`
+Source: `src/types/infraAdapters.ts:29:1`
 
 ## InfraAdapterId
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:10:1`
+Source: `src/types/infraManifest.ts:12:1`
 
 ## InfraAuthConfigMap
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:198:1`
+Source: `src/types/infraManifest.ts:200:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| neon | property | `{ readonly scope?: AuthScope; readonly flow?: AuthFlowConfig; readonly signIn?: AuthSignInSpec; readonly signUp?: AuthSignUpSpec; readonly oauth?: AuthOAuthConfig; readonly profile?: AuthProfileSpec; }` | yes |  |
-| supabase | property | `{ readonly scope?: AuthScope; readonly flow?: AuthFlowConfig; readonly signIn?: AuthSignInSpec; readonly signUp?: AuthSignUpSpec; readonly oauth?: AuthOAuthConfig; readonly profile?: AuthProfileSpec; }` | yes |  |
+| neon | property | `{ readonly flow?: AuthFlowConfig; readonly oauth?: AuthOAuthConfig; readonly profile?: AuthProfileSpec; readonly scope?: AuthScope; readonly signIn?: AuthSignInSpec; readonly signUp?: AuthSignUpSpec; }` | yes |  |
+| supabase | property | `{ readonly flow?: AuthFlowConfig; readonly oauth?: AuthOAuthConfig; readonly profile?: AuthProfileSpec; readonly scope?: AuthScope; readonly signIn?: AuthSignInSpec; readonly signUp?: AuthSignUpSpec; }` | yes |  |
 
 ## InfraAuthSpec
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:239:1`
+Source: `src/types/infraManifest.ts:241:1`
 
 ## InfraAuthzConfigMap
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:216:1`
+Source: `src/types/infraManifest.ts:218:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| cerbos | property | `{ readonly kind: "RBAC" \| "ABAC"; readonly policies?: ValueMap<string, string>; }` | yes |  |
+| cerbos | property | `{ readonly kind: "ABAC" \| "RBAC"; readonly policies?: ValueMap<string, string>; }` | yes |  |
 
 ## InfraAuthzSpec
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:242:1`
+Source: `src/types/infraManifest.ts:244:1`
 
 ## InfraCapability
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:11:1`
+Source: `src/types/infraManifest.ts:13:1`
 
 ## InfraComputeAdapter
 
 Kind: `type`
 Module: `src/types/infraAdapters.ts`
-Source: `src/types/infraAdapters.ts:74:1`
+Source: `src/types/infraAdapters.ts:75:1`
 
 ### Members
 
@@ -3784,39 +3778,39 @@ Source: `src/types/infraAdapters.ts:74:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:23:1`
+Source: `src/types/infraManifest.ts:25:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| ec2 | property | `{ readonly region: string; readonly instanceType: string; readonly ami: string; readonly architecture: "x86_64" \| "arm64"; readonly vpcId: string; readonly subnetId: string; readonly securityGroupIds: readonly string[]; readonly credentials?: InfraControlPlaneCredentialRef; readonly iamInstanceProfile?: string; readonly ssh: { readonly keyName: string; readonly credentials: InfraControlPlaneCredentialRef; readonly hostKeyFingerprint: string; readonly authorizedCidrs: readonly string[]; readonly user?: string; readonly port?: number; }; readonly rootVolume?: { readonly sizeGiB?: number; readonly type?: "gp3" \| "gp2" \| "io1" \| "io2"; readonly iops?: number; readonly throughputMiBps?: number; readonly deleteOnTermination?: boolean; }; readonly tags?: Readonly<Record<string, string>>; }` | yes |  |
-| hetzner | property | `{ readonly location: string; readonly serverType?: string; readonly image?: string; readonly credentials?: InfraControlPlaneCredentialRef; readonly ssh?: { readonly user?: string; readonly port?: number; readonly credentials?: InfraControlPlaneCredentialRef; }; }` | yes |  |
+| ec2 | property | `{ readonly ami: string; readonly architecture: "arm64" \| "x86_64"; readonly instanceType: string; readonly region: string; readonly securityGroupIds: readonly string[]; readonly ssh: { readonly authorizedCidrs: readonly string[]; readonly credentials: InfraControlPlaneCredentialRef; readonly hostKeyFingerprint: string; readonly keyName: string; readonly port?: number; readonly user?: string; }; readonly subnetId: string; readonly vpcId: string; readonly credentials?: InfraControlPlaneCredentialRef; readonly iamInstanceProfile?: string; readonly rootVolume?: { readonly deleteOnTermination?: boolean; readonly iops?: number; readonly sizeGiB?: number; readonly throughputMiBps?: number; readonly type?: "gp2" \| "gp3" \| "io1" \| "io2"; }; readonly tags?: Readonly<Record<string, string>>; }` | yes |  |
+| hetzner | property | `{ readonly location: string; readonly credentials?: InfraControlPlaneCredentialRef; readonly image?: string; readonly serverType?: string; readonly ssh?: { readonly credentials?: InfraControlPlaneCredentialRef; readonly port?: number; readonly user?: string; }; }` | yes |  |
 | local | property | `{ readonly workingDirectory?: string; }` | yes |  |
 
 ## InfraComputeDeploymentSpec
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:116:1`
+Source: `src/types/infraManifest.ts:118:1`
 
 ## InfraComputeProviderId
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:18:1`
+Source: `src/types/infraManifest.ts:20:1`
 
 ## InfraComputeSelection
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:102:1`
+Source: `src/types/infraManifest.ts:104:1`
 
 ## InfraComputeSnapshot
 
 Kind: `type`
 Module: `src/types/infraAdapters.ts`
-Source: `src/types/infraAdapters.ts:70:1`
+Source: `src/types/infraAdapters.ts:71:1`
 
 ### Members
 
@@ -3849,13 +3843,13 @@ Source: `src/types/infraSecrets.ts:4:1`
 
 Kind: `type`
 Module: `src/types/infraAdapters.ts`
-Source: `src/types/infraAdapters.ts:35:1`
+Source: `src/types/infraAdapters.ts:36:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| findAsync | method | `(reference: InfraControlPlaneCredentialRef) => Promise<InfraResult<Readonly<Record<string, string>> \| null>>` | yes |  |
+| findAsync | method | `(reference: InfraControlPlaneCredentialRef) => Promise<InfraResult<null \| Readonly<Record<string, string>>>>` | yes |  |
 | persistAsync | method | `(reference: InfraControlPlaneCredentialRef, values: Readonly<Record<string, string>>) => Promise<InfraResult<null>>` | yes |  |
 | resolveAsync | method | `(reference: InfraControlPlaneCredentialRef) => Promise<InfraResult<Readonly<Record<string, string>>>>` | yes |  |
 
@@ -3863,47 +3857,47 @@ Source: `src/types/infraAdapters.ts:35:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:148:1`
+Source: `src/types/infraManifest.ts:150:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| neon | property | `{ readonly project: { readonly name: string; readonly regionId: string; readonly credentials: InfraControlPlaneCredentialRef; }; readonly branch?: { readonly name: string; }; readonly database?: { readonly name: string; }; readonly role?: { readonly name: string; }; }` | yes |  |
-| supabase | property | `{ readonly tier?: "dev" \| "prod"; readonly backup?: InfraScheduledDatabaseBackupSpec; }` | yes |  |
+| neon | property | `{ readonly project: { readonly credentials: InfraControlPlaneCredentialRef; readonly name: string; readonly regionId: string; }; readonly branch?: { readonly name: string; }; readonly database?: { readonly name: string; }; readonly role?: { readonly name: string; }; }` | yes |  |
+| supabase | property | `{ readonly backup?: InfraScheduledDatabaseBackupSpec; readonly tier?: "dev" \| "prod"; }` | yes |  |
 
 ## InfraDatabaseSpec
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:226:1`
+Source: `src/types/infraManifest.ts:228:1`
 
 ## InfraDeploymentSpec
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:130:1`
+Source: `src/types/infraManifest.ts:132:1`
 
 ## InfraDestroyRequest
 
 Kind: `type`
 Module: `src/types/infraLifecycle.ts`
-Source: `src/types/infraLifecycle.ts:102:1`
+Source: `src/types/infraLifecycle.ts:103:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| confirmation | property | `{ readonly projectId: string; readonly environment: AppEnvironmentId; }` | yes |  |
+| confirmation | property | `{ readonly environment: AppEnvironmentId; readonly projectId: string; }` | yes |  |
 | environment | property | `"local" \| "preview" \| "production"` | yes |  |
-| persistence | property | `{ readonly policy: "retain"; } \| { readonly policy: "delete"; readonly confirmedResources: readonly InfraResourceIdentity[]; }` | yes |  |
+| persistence | property | `{ readonly confirmedResources: readonly InfraResourceIdentity[]; readonly policy: "delete"; } \| { readonly policy: "retain"; }` | yes |  |
 | projectId | property | `string` | yes |  |
 
 ## InfraDiagnostic
 
 Kind: `type`
 Module: `src/types/infraLifecycle.ts`
-Source: `src/types/infraLifecycle.ts:22:1`
+Source: `src/types/infraLifecycle.ts:23:1`
 
 ### Members
 
@@ -3919,14 +3913,14 @@ Source: `src/types/infraLifecycle.ts:22:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:265:1`
+Source: `src/types/infraManifest.ts:267:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | auth | property | `InfraAuthSpec \| undefined` | no |  |
-| authz | property | `({ readonly provider: "cerbos"; } & { readonly kind: "RBAC" \| "ABAC"; readonly policies?: ValueMap<string, string>; }) \| undefined` | no |  |
+| authz | property | `({ readonly provider: "cerbos"; } & { readonly kind: "ABAC" \| "RBAC"; readonly policies?: ValueMap<string, string>; }) \| undefined` | no |  |
 | database | property | `InfraDatabaseSpec \| undefined` | no |  |
 | deployment | property | `InfraDeploymentSpec` | yes |  |
 | graphDatabase | property | `InfraGraphDatabaseSpec \| undefined` | no |  |
@@ -3939,7 +3933,7 @@ Source: `src/types/infraManifest.ts:265:1`
 
 Kind: `type`
 Module: `src/types/infraAdapters.ts`
-Source: `src/types/infraAdapters.ts:52:1`
+Source: `src/types/infraAdapters.ts:53:1`
 
 ### Members
 
@@ -3957,7 +3951,7 @@ Source: `src/types/infraAdapters.ts:52:1`
 
 Kind: `type`
 Module: `src/types/infraLifecycle.ts`
-Source: `src/types/infraLifecycle.ts:81:1`
+Source: `src/types/infraLifecycle.ts:82:1`
 
 ### Members
 
@@ -3972,7 +3966,7 @@ Source: `src/types/infraLifecycle.ts:81:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:173:1`
+Source: `src/types/infraManifest.ts:175:1`
 
 ### Members
 
@@ -3986,7 +3980,7 @@ Source: `src/types/infraManifest.ts:173:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:169:1`
+Source: `src/types/infraManifest.ts:171:1`
 
 ### Members
 
@@ -3999,13 +3993,13 @@ Source: `src/types/infraManifest.ts:169:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:229:1`
+Source: `src/types/infraManifest.ts:231:1`
 
 ## InfraLedger
 
 Kind: `type`
 Module: `src/types/infraLifecycle.ts`
-Source: `src/types/infraLifecycle.ts:89:1`
+Source: `src/types/infraLifecycle.ts:90:1`
 
 ### Members
 
@@ -4023,7 +4017,7 @@ Source: `src/types/infraLifecycle.ts:89:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:285:1`
+Source: `src/types/infraManifest.ts:287:1`
 
 ### Members
 
@@ -4037,19 +4031,19 @@ Source: `src/types/infraManifest.ts:285:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:277:1`
+Source: `src/types/infraManifest.ts:279:1`
 
 ## InfraModuleRegistry
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:283:1`
+Source: `src/types/infraManifest.ts:285:1`
 
 ## InfraModuleSpec
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:279:1`
+Source: `src/types/infraManifest.ts:281:1`
 
 ### Members
 
@@ -4061,7 +4055,7 @@ Source: `src/types/infraManifest.ts:279:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:256:1`
+Source: `src/types/infraManifest.ts:258:1`
 
 ### Members
 
@@ -4075,7 +4069,7 @@ Source: `src/types/infraManifest.ts:256:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:249:1`
+Source: `src/types/infraManifest.ts:251:1`
 
 ### Members
 
@@ -4088,33 +4082,33 @@ Source: `src/types/infraManifest.ts:249:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:182:1`
+Source: `src/types/infraManifest.ts:184:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| r2 | property | `{ readonly buckets?: SerializableSet; readonly accountId?: string; readonly credentials?: InfraControlPlaneCredentialRef; }` | yes |  |
-| s3 | property | `{ readonly bucket: string; readonly region: string; readonly credentials: InfraControlPlaneCredentialRef; }` | yes |  |
-| supabase | property | `{ readonly buckets?: SerializableSet; readonly backend?: InfraS3PersistenceTarget; }` | yes |  |
+| r2 | property | `{ readonly accountId?: string; readonly buckets?: SerializableSet; readonly credentials?: InfraControlPlaneCredentialRef; }` | yes |  |
+| s3 | property | `{ readonly bucket: string; readonly credentials: InfraControlPlaneCredentialRef; readonly region: string; }` | yes |  |
+| supabase | property | `{ readonly backend?: InfraS3PersistenceTarget; readonly buckets?: SerializableSet; }` | yes |  |
 
 ## InfraObjectStorageSpec
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:234:1`
+Source: `src/types/infraManifest.ts:236:1`
 
 ## InfraOutput
 
 Kind: `unknown`
 Module: `src/types/infraLifecycle.ts`
-Source: `src/types/infraLifecycle.ts:66:1`
+Source: `src/types/infraLifecycle.ts:67:1`
 
 ## InfraOwnedResource
 
 Kind: `type`
 Module: `src/types/infraLifecycle.ts`
-Source: `src/types/infraLifecycle.ts:14:1`
+Source: `src/types/infraLifecycle.ts:15:1`
 
 ### Members
 
@@ -4124,13 +4118,13 @@ Source: `src/types/infraLifecycle.ts:14:1`
 | externalId | property | `string \| undefined` | no |  |
 | identity | property | `InfraResourceIdentity` | yes |  |
 | persistent | property | `boolean` | yes |  |
-| retention | property | `"retain" \| "delete-on-destroy"` | yes |  |
+| retention | property | `"delete-on-destroy" \| "retain"` | yes |  |
 
 ## InfraPlan
 
 Kind: `type`
 Module: `src/types/infraLifecycle.ts`
-Source: `src/types/infraLifecycle.ts:43:1`
+Source: `src/types/infraLifecycle.ts:44:1`
 
 ### Members
 
@@ -4144,7 +4138,7 @@ Source: `src/types/infraLifecycle.ts:43:1`
 
 Kind: `type`
 Module: `src/types/infraLifecycle.ts`
-Source: `src/types/infraLifecycle.ts:35:1`
+Source: `src/types/infraLifecycle.ts:36:1`
 
 ### Members
 
@@ -4152,21 +4146,21 @@ Source: `src/types/infraLifecycle.ts:35:1`
 | --- | --- | --- | --- | --- |
 | dependsOn | property | `readonly InfraResourceIdentity[]` | yes |  |
 | detail | property | `string` | yes |  |
-| impact | property | `"none" \| "interrupts-service" \| "deletes-data"` | yes |  |
-| operation | property | `"create" \| "update" \| "delete" \| "retain" \| "noop"` | yes |  |
+| impact | property | `"deletes-data" \| "interrupts-service" \| "none"` | yes |  |
+| operation | property | `"create" \| "delete" \| "update" \| "retain" \| "noop"` | yes |  |
 | owner | property | `InfraResourceIdentity` | yes |  |
 
 ## InfraProviderFor
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:13:1`
+Source: `src/types/infraManifest.ts:15:1`
 
 ## InfraReconcileResult
 
 Kind: `type`
 Module: `src/types/infraAdapters.ts`
-Source: `src/types/infraAdapters.ts:64:1`
+Source: `src/types/infraAdapters.ts:65:1`
 
 ### Members
 
@@ -4179,7 +4173,7 @@ Source: `src/types/infraAdapters.ts:64:1`
 
 Kind: `type`
 Module: `src/types/infraLifecycle.ts`
-Source: `src/types/infraLifecycle.ts:7:1`
+Source: `src/types/infraLifecycle.ts:8:1`
 
 ### Members
 
@@ -4194,7 +4188,7 @@ Source: `src/types/infraLifecycle.ts:7:1`
 
 Kind: `type`
 Module: `src/types/infraLifecycle.ts`
-Source: `src/types/infraLifecycle.ts:50:1`
+Source: `src/types/infraLifecycle.ts:51:1`
 
 ### Members
 
@@ -4203,19 +4197,19 @@ Source: `src/types/infraLifecycle.ts:50:1`
 | detail | property | `string \| undefined` | no |  |
 | diagnostics | property | `readonly InfraDiagnostic[] \| undefined` | no |  |
 | owner | property | `InfraResourceIdentity` | yes |  |
-| state | property | `"unknown" \| "failed" \| "pending" \| "absent" \| "ready" \| "degraded" \| "stopped" \| "retained"` | yes |  |
+| state | property | `"unknown" \| "failed" \| "pending" \| "absent" \| "degraded" \| "ready" \| "retained" \| "stopped"` | yes |  |
 
 ## InfraResult
 
 Kind: `unknown`
 Module: `src/types/infraLifecycle.ts`
-Source: `src/types/infraLifecycle.ts:31:1`
+Source: `src/types/infraLifecycle.ts:32:1`
 
 ## InfraRuntimeAdapter
 
 Kind: `type`
 Module: `src/types/infraAdapters.ts`
-Source: `src/types/infraAdapters.ts:111:1`
+Source: `src/types/infraAdapters.ts:112:1`
 
 ### Members
 
@@ -4234,21 +4228,21 @@ Source: `src/types/infraAdapters.ts:111:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:65:1`
+Source: `src/types/infraManifest.ts:67:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | docker-compose | property | `{ readonly projectName?: string; }` | yes |  |
-| k3s | property | `{ readonly version?: string; readonly topology?: { readonly servers: number; readonly agents: number; }; }` | yes |  |
-| minikube | property | `{ readonly profile?: string; readonly driver?: "docker" \| "podman"; readonly cpus?: number; readonly memoryMiB?: number; }` | yes |  |
+| k3s | property | `{ readonly topology?: { readonly agents: number; readonly servers: number; }; readonly version?: string; }` | yes |  |
+| minikube | property | `{ readonly cpus?: number; readonly driver?: "docker" \| "podman"; readonly memoryMiB?: number; readonly profile?: string; }` | yes |  |
 
 ## InfraRuntimeDesiredState
 
 Kind: `type`
 Module: `src/types/infraAdapters.ts`
-Source: `src/types/infraAdapters.ts:101:1`
+Source: `src/types/infraAdapters.ts:102:1`
 
 ### Members
 
@@ -4263,19 +4257,19 @@ Source: `src/types/infraAdapters.ts:101:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:19:1`
+Source: `src/types/infraManifest.ts:21:1`
 
 ## InfraRuntimeSelection
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:105:1`
+Source: `src/types/infraManifest.ts:107:1`
 
 ## InfraS3PersistenceTarget
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:133:1`
+Source: `src/types/infraManifest.ts:135:1`
 
 ### Members
 
@@ -4291,7 +4285,7 @@ Source: `src/types/infraManifest.ts:133:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:142:1`
+Source: `src/types/infraManifest.ts:144:1`
 
 ### Members
 
@@ -4321,7 +4315,7 @@ Source: `src/types/infraSecrets.ts:10:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:222:1`
+Source: `src/types/infraManifest.ts:224:1`
 
 ### Members
 
@@ -4333,13 +4327,13 @@ Source: `src/types/infraManifest.ts:222:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:245:1`
+Source: `src/types/infraManifest.ts:247:1`
 
 ## InfraServerlessAdapter
 
 Kind: `type`
 Module: `src/types/infraAdapters.ts`
-Source: `src/types/infraAdapters.ts:163:1`
+Source: `src/types/infraAdapters.ts:164:1`
 
 ### Members
 
@@ -4357,7 +4351,7 @@ Source: `src/types/infraAdapters.ts:163:1`
 
 Kind: `type`
 Module: `src/types/infraAdapters.ts`
-Source: `src/types/infraAdapters.ts:146:1`
+Source: `src/types/infraAdapters.ts:147:1`
 
 ### Members
 
@@ -4370,32 +4364,32 @@ Source: `src/types/infraAdapters.ts:146:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:80:1`
+Source: `src/types/infraManifest.ts:82:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| workers | property | `{ readonly name?: string; readonly accountId?: string; readonly credentials: InfraControlPlaneCredentialRef; readonly compatibilityDate: string; readonly assets: { readonly directory: string; }; readonly apiRoutes: readonly string[]; readonly vars?: Readonly<Record<string, string>>; readonly secrets?: Readonly<Record<string, InfraControlPlaneCredentialRef>>; readonly domain?: string; readonly crons?: readonly string[]; }` | yes |  |
+| workers | property | `{ readonly apiRoutes: readonly string[]; readonly assets: { readonly directory: string; }; readonly compatibilityDate: string; readonly credentials: InfraControlPlaneCredentialRef; readonly accountId?: string; readonly crons?: readonly string[]; readonly domain?: string; readonly name?: string; readonly secrets?: Readonly<Record<string, InfraControlPlaneCredentialRef>>; readonly vars?: Readonly<Record<string, string>>; }` | yes |  |
 
 ## InfraServerlessDeploymentSpec
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:124:1`
+Source: `src/types/infraManifest.ts:126:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | compute | property | `undefined` | no |  |
-| runtime | property | `{ readonly provider: "workers"; } & { readonly name?: string; readonly accountId?: string; readonly credentials: InfraControlPlaneCredentialRef; readonly compatibilityDate: string; readonly assets: { readonly directory: string; }; readonly apiRoutes: readonly string[]; readonly vars?: Readonly<Record<string, string>>; readonly secrets?: Readonly<Record<string, InfraControlPlaneCredentialRef>>; readonly domain?: string; readonly crons?: readonly string[]; }` | yes |  |
+| runtime | property | `{ readonly provider: "workers"; } & { readonly apiRoutes: readonly string[]; readonly assets: { readonly directory: string; }; readonly compatibilityDate: string; readonly credentials: InfraControlPlaneCredentialRef; readonly accountId?: string; readonly crons?: readonly string[]; readonly domain?: string; readonly name?: string; readonly secrets?: Readonly<Record<string, InfraControlPlaneCredentialRef>>; readonly vars?: Readonly<Record<string, string>>; }` | yes |  |
 
 ## InfraServerlessDesiredState
 
 Kind: `type`
 Module: `src/types/infraAdapters.ts`
-Source: `src/types/infraAdapters.ts:153:1`
+Source: `src/types/infraAdapters.ts:154:1`
 
 ### Members
 
@@ -4409,19 +4403,19 @@ Source: `src/types/infraAdapters.ts:153:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:20:1`
+Source: `src/types/infraManifest.ts:22:1`
 
 ## InfraServerlessSelection
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:109:1`
+Source: `src/types/infraManifest.ts:111:1`
 
 ## InfraServiceAdapter
 
 Kind: `type`
 Module: `src/types/infraAdapters.ts`
-Source: `src/types/infraAdapters.ts:196:1`
+Source: `src/types/infraAdapters.ts:197:1`
 
 ### Members
 
@@ -4441,7 +4435,7 @@ Source: `src/types/infraAdapters.ts:196:1`
 
 Kind: `type`
 Module: `src/types/infraLifecycle.ts`
-Source: `src/types/infraLifecycle.ts:58:1`
+Source: `src/types/infraLifecycle.ts:59:1`
 
 ### Members
 
@@ -4450,13 +4444,13 @@ Source: `src/types/infraLifecycle.ts:58:1`
 | environment | property | `"local" \| "preview" \| "production"` | yes |  |
 | projectId | property | `string` | yes |  |
 | resources | property | `readonly InfraResourceStatus[]` | yes |  |
-| state | property | `"unknown" \| "failed" \| "pending" \| "absent" \| "ready" \| "degraded" \| "stopped" \| "retained"` | yes |  |
+| state | property | `"unknown" \| "failed" \| "pending" \| "absent" \| "degraded" \| "ready" \| "retained" \| "stopped"` | yes |  |
 
 ## InfraWorkloadApiComposition
 
 Kind: `type`
 Module: `src/types/infraWorkload.ts`
-Source: `src/types/infraWorkload.ts:61:1`
+Source: `src/types/infraWorkload.ts:62:1`
 
 ### Members
 
@@ -4468,7 +4462,7 @@ Source: `src/types/infraWorkload.ts:61:1`
 
 Kind: `type`
 Module: `src/types/infraWorkload.ts`
-Source: `src/types/infraWorkload.ts:4:1`
+Source: `src/types/infraWorkload.ts:5:1`
 
 ### Members
 
@@ -4481,25 +4475,25 @@ Source: `src/types/infraWorkload.ts:4:1`
 
 Kind: `unknown`
 Module: `src/types/infraWorkload.ts`
-Source: `src/types/infraWorkload.ts:67:1`
+Source: `src/types/infraWorkload.ts:68:1`
 
 ## InfraWorkloadHealthSpec
 
 Kind: `unknown`
 Module: `src/types/infraWorkload.ts`
-Source: `src/types/infraWorkload.ts:35:1`
+Source: `src/types/infraWorkload.ts:36:1`
 
 ## InfraWorkloadId
 
 Kind: `unknown`
 Module: `src/types/infraWorkload.ts`
-Source: `src/types/infraWorkload.ts:65:1`
+Source: `src/types/infraWorkload.ts:66:1`
 
 ## InfraWorkloadPort
 
 Kind: `type`
 Module: `src/types/infraWorkload.ts`
-Source: `src/types/infraWorkload.ts:28:1`
+Source: `src/types/infraWorkload.ts:29:1`
 
 ### Members
 
@@ -4513,19 +4507,19 @@ Source: `src/types/infraWorkload.ts:28:1`
 
 Kind: `unknown`
 Module: `src/types/infraWorkload.ts`
-Source: `src/types/infraWorkload.ts:66:1`
+Source: `src/types/infraWorkload.ts:67:1`
 
 ## InfraWorkloadRegistry
 
 Kind: `unknown`
 Module: `src/types/infraWorkload.ts`
-Source: `src/types/infraWorkload.ts:89:1`
+Source: `src/types/infraWorkload.ts:90:1`
 
 ## InfraWorkloadResourceSpec
 
 Kind: `type`
 Module: `src/types/infraWorkload.ts`
-Source: `src/types/infraWorkload.ts:45:1`
+Source: `src/types/infraWorkload.ts:46:1`
 
 ### Members
 
@@ -4538,13 +4532,13 @@ Source: `src/types/infraWorkload.ts:45:1`
 
 Kind: `unknown`
 Module: `src/types/infraWorkload.ts`
-Source: `src/types/infraWorkload.ts:10:1`
+Source: `src/types/infraWorkload.ts:11:1`
 
 ## InfraWorkloadSpec
 
 Kind: `type`
 Module: `src/types/infraWorkload.ts`
-Source: `src/types/infraWorkload.ts:70:1`
+Source: `src/types/infraWorkload.ts:71:1`
 
 ### Members
 
@@ -4569,19 +4563,19 @@ Source: `src/types/infraWorkload.ts:70:1`
 
 Kind: `unknown`
 Module: `src/types/infraWorkload.ts`
-Source: `src/types/infraWorkload.ts:20:1`
+Source: `src/types/infraWorkload.ts:21:1`
 
 ## InfraWorkloadVolumeRegistry
 
 Kind: `unknown`
 Module: `src/types/infraWorkload.ts`
-Source: `src/types/infraWorkload.ts:68:1`
+Source: `src/types/infraWorkload.ts:69:1`
 
 ## InfraWorkloadVolumeSpec
 
 Kind: `type`
 Module: `src/types/infraWorkload.ts`
-Source: `src/types/infraWorkload.ts:50:1`
+Source: `src/types/infraWorkload.ts:51:1`
 
 ### Members
 
@@ -4589,7 +4583,7 @@ Source: `src/types/infraWorkload.ts:50:1`
 | --- | --- | --- | --- | --- |
 | id | property | `string` | yes |  |
 | mountPath | property | `string` | yes |  |
-| retention | property | `"retain" \| "delete-on-destroy"` | yes |  |
+| retention | property | `"delete-on-destroy" \| "retain"` | yes |  |
 | seed | property | `"image" \| undefined` | no |  |
 | sizeGiB | property | `number` | yes |  |
 
@@ -4597,7 +4591,7 @@ Source: `src/types/infraWorkload.ts:50:1`
 
 Kind: `type`
 Module: `src/data/apis.ts`
-Source: `src/data/apis.ts:10:1`
+Source: `src/data/apis.ts:12:1`
 
 ### Members
 
@@ -4610,13 +4604,13 @@ Source: `src/data/apis.ts:10:1`
 
 Kind: `unknown`
 Module: `src/data/apis.ts`
-Source: `src/data/apis.ts:15:1`
+Source: `src/data/apis.ts:17:1`
 
 ## InternalRestApiDefinition
 
 Kind: `type`
 Module: `src/data/apis.ts`
-Source: `src/data/apis.ts:67:1`
+Source: `src/data/apis.ts:69:1`
 
 ### Members
 
@@ -4638,7 +4632,7 @@ Source: `src/data/apis.ts:67:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:273:1`
+Source: `src/types/deployProvider.ts:274:1`
 
 ### Members
 
@@ -4656,7 +4650,7 @@ Source: `src/types/deployProvider.ts:273:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:264:1`
+Source: `src/types/deployProvider.ts:265:1`
 
 ### Members
 
@@ -4668,7 +4662,7 @@ Source: `src/types/deployProvider.ts:264:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:256:1`
+Source: `src/types/deployProvider.ts:257:1`
 
 ### Members
 
@@ -4684,7 +4678,7 @@ Source: `src/types/deployProvider.ts:256:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:268:1`
+Source: `src/types/deployProvider.ts:269:1`
 
 ### Members
 
@@ -4702,7 +4696,7 @@ Source: `src/types/deployProvider.ts:268:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:283:1`
+Source: `src/types/deployProvider.ts:284:1`
 
 ### Members
 
@@ -4715,7 +4709,7 @@ Source: `src/types/deployProvider.ts:283:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:251:1`
+Source: `src/types/deployProvider.ts:252:1`
 
 ### Members
 
@@ -4728,7 +4722,7 @@ Source: `src/types/deployProvider.ts:251:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:308:1`
+Source: `src/types/deployProvider.ts:309:1`
 
 ### Members
 
@@ -4746,7 +4740,7 @@ Source: `src/types/deployProvider.ts:308:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:318:1`
+Source: `src/types/deployProvider.ts:319:1`
 
 ### Members
 
@@ -4760,7 +4754,7 @@ Source: `src/types/deployProvider.ts:318:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:297:1`
+Source: `src/types/deployProvider.ts:298:1`
 
 ### Members
 
@@ -4774,7 +4768,7 @@ Source: `src/types/deployProvider.ts:297:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:290:1`
+Source: `src/types/deployProvider.ts:291:1`
 
 ### Members
 
@@ -4789,7 +4783,7 @@ Source: `src/types/deployProvider.ts:290:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:303:1`
+Source: `src/types/deployProvider.ts:304:1`
 
 ### Members
 
@@ -4820,7 +4814,7 @@ Validate authored application deployment configuration.
 
 Kind: `function`
 Module: `src/appManifest/isAppManifest.ts`
-Source: `src/appManifest/isAppManifest.ts:22:1`
+Source: `src/appManifest/isAppManifest.ts:23:1`
 
 Return whether an unknown value satisfies the canonical AppManifest shape.
 
@@ -4834,7 +4828,7 @@ Return whether an unknown value satisfies the canonical AppManifest shape.
 
 Kind: `function`
 Module: `src/appManifest/navigator.ts`
-Source: `src/appManifest/navigator.ts:16:1`
+Source: `src/appManifest/navigator.ts:17:1`
 
 Validate the complete serialized `AppManifest.navigator` slice.
 
@@ -4848,7 +4842,7 @@ Validate the complete serialized `AppManifest.navigator` slice.
 
 Kind: `function`
 Module: `src/data/dataValidation.ts`
-Source: `src/data/dataValidation.ts:158:1`
+Source: `src/data/dataValidation.ts:159:1`
 
 Validate supported schema types, constraints and compositions.
 
@@ -4862,7 +4856,7 @@ Validate supported schema types, constraints and compositions.
 
 Kind: `function`
 Module: `src/data/dataValidation.ts`
-Source: `src/data/dataValidation.ts:149:1`
+Source: `src/data/dataValidation.ts:150:1`
 
 Validate an inline schema or named schema-reference slot.
 
@@ -4876,7 +4870,7 @@ Validate an inline schema or named schema-reference slot.
 
 Kind: `function`
 Module: `src/infra/isInfraAdapterDescriptor.ts`
-Source: `src/infra/isInfraAdapterDescriptor.ts:8:1`
+Source: `src/infra/isInfraAdapterDescriptor.ts:9:1`
 
 Installed adapters must match the canonical identity, capabilities, targets and config version exactly.
 
@@ -4890,7 +4884,7 @@ Installed adapters must match the canonical identity, capabilities, targets and 
 
 Kind: `function`
 Module: `src/infra/isInfraAuthSpec.ts`
-Source: `src/infra/isInfraAuthSpec.ts:20:1`
+Source: `src/infra/isInfraAuthSpec.ts:21:1`
 
 Preserve application auth configuration while rejecting nested authorization and unknown providers.
 
@@ -4904,7 +4898,7 @@ Preserve application auth configuration while rejecting nested authorization and
 
 Kind: `function`
 Module: `src/infra/isInfraDeploymentSpec.ts`
-Source: `src/infra/isInfraDeploymentSpec.ts:18:1`
+Source: `src/infra/isInfraDeploymentSpec.ts:19:1`
 
 Validate provider-specific config and the exact same compatibility map used by TypeScript.
 
@@ -4918,7 +4912,7 @@ Validate provider-specific config and the exact same compatibility map used by T
 
 Kind: `function`
 Module: `src/infra/isInfraEnvironmentSpec.ts`
-Source: `src/infra/isInfraEnvironmentSpec.ts:23:1`
+Source: `src/infra/isInfraEnvironmentSpec.ts:24:1`
 
 Validate sibling capabilities and their required relationships within one environment.
 
@@ -4932,7 +4926,7 @@ Validate sibling capabilities and their required relationships within one enviro
 
 Kind: `function`
 Module: `src/infra/isInfraManifest.ts`
-Source: `src/infra/isInfraManifest.ts:12:1`
+Source: `src/infra/isInfraManifest.ts:13:1`
 
 Validate standalone infrastructure without AppManifest, Deploy or provider package side effects.
 
@@ -4946,7 +4940,7 @@ Validate standalone infrastructure without AppManifest, Deploy or provider packa
 
 Kind: `function`
 Module: `src/infra/isInfraWorkloadSpec.ts`
-Source: `src/infra/isInfraWorkloadSpec.ts:14:1`
+Source: `src/infra/isInfraWorkloadSpec.ts:15:1`
 
 Validate the portable desired workload; runtime-specific fields and plaintext secret objects fail.
 
@@ -4960,23 +4954,9 @@ Validate the portable desired workload; runtime-specific fields and plaintext se
 
 Kind: `function`
 Module: `src/media.ts`
-Source: `src/media.ts:64:1`
+Source: `src/media.ts:63:1`
 
 Validate an authored media reference with exactly one enumerable key and a non-empty media ID.
-
-### Signatures
-
-- `(value: unknown) => boolean`
-  - value: `unknown`
-  - returns: `boolean`
-
-## isSerializableSet
-
-Kind: `function`
-Module: `src/collections.ts`
-Source: `src/collections.ts:16:1`
-
-Validate the canonical JSON-safe representation for unordered string membership.
 
 ### Signatures
 
@@ -4998,63 +4978,35 @@ Validate recursively serializable manifest/config values without accepting funct
   - value: `unknown`
   - returns: `boolean`
 
-## isStructureDescriptor
-
-Kind: `function`
-Module: `src/structure/isStructureDescriptor.ts`
-Source: `src/structure/isStructureDescriptor.ts:7:1`
-
-Validate one standalone structural descriptor without resolving external/local references.
-
-### Signatures
-
-- `(value: unknown) => boolean`
-  - value: `unknown`
-  - returns: `boolean`
-
-## isStructureDescriptorDocument
-
-Kind: `function`
-Module: `src/structure/isStructureDescriptorDocument.ts`
-Source: `src/structure/isStructureDescriptorDocument.ts:14:1`
-
-Validate a complete package structural-descriptor document and all resolvable references.
-
-### Signatures
-
-- `(value: unknown) => boolean`
-  - value: `unknown`
-  - returns: `boolean`
-
 ## JAVASCRIPT_STACK_PRESENTATIONS
 
 Kind: `value`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:44:14`
+Source: `src/navigator.ts:45:14`
 
 ## JAVASCRIPT_TABS_PRESENTATIONS
 
 Kind: `value`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:111:14`
+Source: `src/navigator.ts:112:14`
 
 ## JavaScriptStackPresentation
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:45:1`
+Source: `src/navigator.ts:46:1`
 
 ## JavaScriptStackScreenOptions
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:68:1`
+Source: `src/navigator.ts:69:1`
 
 ## JavaScriptTabsConfig
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:201:1`
+Source: `src/navigator.ts:202:1`
 
 ### Members
 
@@ -5067,19 +5019,19 @@ Source: `src/navigator.ts:201:1`
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:112:1`
+Source: `src/navigator.ts:113:1`
 
 ## KnownAuthOAuthProviderId
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:42:1`
+Source: `src/auth.ts:43:1`
 
 ## KnownAuthOAuthTransportId
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:46:1`
+Source: `src/auth.ts:47:1`
 
 ## KnownAuthProfileField
 
@@ -5091,7 +5043,7 @@ Source: `src/types.ts:124:1`
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:18:1`
+Source: `src/auth.ts:19:1`
 
 ## KnownComponentEventDto
 
@@ -5115,13 +5067,13 @@ Source: `src/types.ts:41:1`
 
 Kind: `value`
 Module: `src/media.ts`
-Source: `src/media.ts:6:14`
+Source: `src/media.ts:5:14`
 
 ## MediaAsset
 
 Kind: `type`
 Module: `src/media.ts`
-Source: `src/media.ts:42:1`
+Source: `src/media.ts:41:1`
 
 Canonical Studio-managed authoring media entry.
 
@@ -5140,13 +5092,13 @@ Canonical Studio-managed authoring media entry.
 
 Kind: `unknown`
 Module: `src/media.ts`
-Source: `src/media.ts:8:1`
+Source: `src/media.ts:7:1`
 
 ## MediaAssetMetadata
 
 Kind: `type`
 Module: `src/media.ts`
-Source: `src/media.ts:32:1`
+Source: `src/media.ts:31:1`
 
 ### Members
 
@@ -5163,7 +5115,7 @@ Source: `src/media.ts:32:1`
 
 Kind: `type`
 Module: `src/media.ts`
-Source: `src/media.ts:59:1`
+Source: `src/media.ts:58:1`
 
 Stable component/property reference to one entry in `AppManifest.media.assets`.
 
@@ -5177,19 +5129,19 @@ Stable component/property reference to one entry in `AppManifest.media.assets`.
 
 Kind: `unknown`
 Module: `src/media.ts`
-Source: `src/media.ts:51:1`
+Source: `src/media.ts:50:1`
 
 ## MediaAssetSource
 
 Kind: `unknown`
 Module: `src/media.ts`
-Source: `src/media.ts:30:1`
+Source: `src/media.ts:29:1`
 
 ## MediaBundledSource
 
 Kind: `type`
 Module: `src/media.ts`
-Source: `src/media.ts:24:1`
+Source: `src/media.ts:23:1`
 
 ### Members
 
@@ -5202,7 +5154,7 @@ Source: `src/media.ts:24:1`
 
 Kind: `type`
 Module: `src/media.ts`
-Source: `src/media.ts:54:1`
+Source: `src/media.ts:53:1`
 
 App-authoring media pool. Runtime/user-generated uploads do not belong here.
 
@@ -5233,7 +5185,7 @@ Source: `src/storage.ts:157:1`
 
 Kind: `type`
 Module: `src/media.ts`
-Source: `src/media.ts:10:1`
+Source: `src/media.ts:9:1`
 
 ### Members
 
@@ -5248,7 +5200,7 @@ Source: `src/media.ts:10:1`
 
 Kind: `type`
 Module: `src/media.ts`
-Source: `src/media.ts:18:1`
+Source: `src/media.ts:17:1`
 
 ### Members
 
@@ -5415,7 +5367,7 @@ Source: `src/types/deployMonetization.ts:79:1`
 | currentRevision | property | `string` | yes |  |
 | desiredRevision | property | `string` | yes |  |
 | diagnostics | property | `readonly MonetizationDiagnostic[]` | yes |  |
-| status | property | `"no-change" \| "changes" \| "blocked"` | yes |  |
+| status | property | `"blocked" \| "changes" \| "no-change"` | yes |  |
 | steps | property | `readonly MonetizationPlanStep[]` | yes |  |
 
 ## MonetizationPlanStep
@@ -5429,7 +5381,7 @@ Source: `src/types/deployMonetization.ts:67:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | id | property | `string` | yes |  |
-| operation | property | `"ensure-subscription-family" \| "create-product" \| "update-metadata" \| "update-price" \| "update-subscription"` | yes |  |
+| operation | property | `"create-product" \| "ensure-subscription-family" \| "update-metadata" \| "update-price" \| "update-subscription"` | yes |  |
 | productId | property | `string` | yes |  |
 | target | property | `"android" \| "ios"` | yes |  |
 
@@ -5526,13 +5478,13 @@ Source: `src/types.ts:141:1`
 
 Kind: `value`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:114:14`
+Source: `src/navigator.ts:115:14`
 
 ## NativeTabsConfig
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:193:1`
+Source: `src/navigator.ts:194:1`
 
 ### Members
 
@@ -5546,13 +5498,13 @@ Source: `src/navigator.ts:193:1`
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:120:1`
+Source: `src/navigator.ts:121:1`
 
 ## NavigationBranding
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:143:1`
+Source: `src/navigator.ts:144:1`
 
 ### Members
 
@@ -5565,7 +5517,7 @@ Source: `src/navigator.ts:143:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:134:1`
+Source: `src/navigator.ts:135:1`
 
 ### Members
 
@@ -5581,7 +5533,7 @@ Source: `src/navigator.ts:134:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:129:1`
+Source: `src/navigator.ts:130:1`
 
 ### Members
 
@@ -5593,25 +5545,25 @@ Source: `src/navigator.ts:129:1`
 
 Kind: `value`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:10:14`
+Source: `src/navigator.ts:11:14`
 
 ## NAVIGATOR_TYPES
 
 Kind: `value`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:7:14`
+Source: `src/navigator.ts:8:14`
 
 ## NavigatorAdapterId
 
 Kind: `unknown`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:59:1`
+Source: `src/navigator/planning.ts:60:1`
 
 ## NavigatorAdapterPlan
 
 Kind: `type`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:71:1`
+Source: `src/navigator/planning.ts:72:1`
 
 ### Members
 
@@ -5628,13 +5580,13 @@ Source: `src/navigator/planning.ts:71:1`
 
 Kind: `unknown`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:81:1`
+Source: `src/navigator/planning.ts:82:1`
 
 ## NavigatorCapabilityDescriptor
 
 Kind: `type`
 Module: `src/navigator/catalog.ts`
-Source: `src/navigator/catalog.ts:57:1`
+Source: `src/navigator/catalog.ts:58:1`
 
 ### Members
 
@@ -5655,13 +5607,13 @@ Source: `src/navigator/catalog.ts:57:1`
 
 Kind: `unknown`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:83:1`
+Source: `src/navigator/planning.ts:84:1`
 
 ## NavigatorCapabilityRequirement
 
 Kind: `type`
 Module: `src/navigator/catalog.ts`
-Source: `src/navigator/catalog.ts:52:1`
+Source: `src/navigator/catalog.ts:53:1`
 
 ### Members
 
@@ -5674,7 +5626,7 @@ Source: `src/navigator/catalog.ts:52:1`
 
 Kind: `type`
 Module: `src/navigator/catalog.ts`
-Source: `src/navigator/catalog.ts:46:1`
+Source: `src/navigator/catalog.ts:47:1`
 
 ### Members
 
@@ -5688,7 +5640,7 @@ Source: `src/navigator/catalog.ts:46:1`
 
 Kind: `type`
 Module: `src/navigator/catalog.ts`
-Source: `src/navigator/catalog.ts:41:1`
+Source: `src/navigator/catalog.ts:42:1`
 
 ### Members
 
@@ -5701,7 +5653,7 @@ Source: `src/navigator/catalog.ts:41:1`
 
 Kind: `type`
 Module: `src/navigator/catalog.ts`
-Source: `src/navigator/catalog.ts:76:1`
+Source: `src/navigator/catalog.ts:77:1`
 
 ### Members
 
@@ -5714,7 +5666,7 @@ Source: `src/navigator/catalog.ts:76:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:290:1`
+Source: `src/navigator.ts:291:1`
 
 ### Members
 
@@ -5741,7 +5693,7 @@ Source: `src/navigator/generation.ts:22:1`
 
 Kind: `type`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:85:1`
+Source: `src/navigator/planning.ts:86:1`
 
 ### Members
 
@@ -5818,19 +5770,19 @@ Source: `src/navigator/generation.ts:28:1`
 
 Kind: `unknown`
 Module: `src/navigator/catalog.ts`
-Source: `src/navigator/catalog.ts:32:1`
+Source: `src/navigator/catalog.ts:33:1`
 
 ## NavigatorNode
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:259:1`
+Source: `src/navigator.ts:260:1`
 
 ## NavigatorNodePlan
 
 Kind: `type`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:92:1`
+Source: `src/navigator/planning.ts:93:1`
 
 ### Members
 
@@ -5851,7 +5803,7 @@ Source: `src/navigator/planning.ts:92:1`
 
 Kind: `type`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:120:1`
+Source: `src/navigator/planning.ts:121:1`
 
 ### Members
 
@@ -5868,7 +5820,7 @@ Source: `src/navigator/planning.ts:120:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:295:1`
+Source: `src/navigator.ts:296:1`
 
 ### Members
 
@@ -5881,7 +5833,7 @@ Source: `src/navigator.ts:295:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:300:1`
+Source: `src/navigator.ts:301:1`
 
 ### Members
 
@@ -5895,19 +5847,19 @@ Source: `src/navigator.ts:300:1`
 
 Kind: `unknown`
 Module: `src/navigator/catalog.ts`
-Source: `src/navigator/catalog.ts:34:1`
+Source: `src/navigator/catalog.ts:35:1`
 
 ## NavigatorPreset
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:28:1`
+Source: `src/navigator.ts:29:1`
 
 ## NavigatorPresetDescriptor
 
 Kind: `type`
 Module: `src/navigator/catalog.ts`
-Source: `src/navigator/catalog.ts:70:1`
+Source: `src/navigator/catalog.ts:71:1`
 
 ### Members
 
@@ -5921,13 +5873,13 @@ Source: `src/navigator/catalog.ts:70:1`
 
 Kind: `unknown`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:129:1`
+Source: `src/navigator/planning.ts:130:1`
 
 ## NavigatorRoutePlan
 
 Kind: `type`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:131:1`
+Source: `src/navigator/planning.ts:132:1`
 
 ### Members
 
@@ -5948,7 +5900,7 @@ Source: `src/navigator/planning.ts:131:1`
 
 Kind: `unknown`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:144:1`
+Source: `src/navigator/planning.ts:145:1`
 
 ## NavigatorScreenModule
 
@@ -5967,7 +5919,7 @@ Source: `src/navigator/generation.ts:49:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:189:1`
+Source: `src/navigator.ts:190:1`
 
 ### Members
 
@@ -5979,19 +5931,19 @@ Source: `src/navigator.ts:189:1`
 
 Kind: `unknown`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:146:1`
+Source: `src/navigator/planning.ts:147:1`
 
 ## NavigatorType
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:8:1`
+Source: `src/navigator.ts:9:1`
 
 ## NavigatorValidationContext
 
 Kind: `type`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:148:1`
+Source: `src/navigator/planning.ts:149:1`
 
 ### Members
 
@@ -6004,13 +5956,13 @@ Source: `src/navigator/planning.ts:148:1`
 
 Kind: `unknown`
 Module: `src/navigator/catalog.ts`
-Source: `src/navigator/catalog.ts:16:1`
+Source: `src/navigator/catalog.ts:17:1`
 
 ## NavigatorVerificationStatus
 
 Kind: `unknown`
 Module: `src/navigator/catalog.ts`
-Source: `src/navigator/catalog.ts:30:1`
+Source: `src/navigator/catalog.ts:31:1`
 
 ## normalizeSecretRef
 
@@ -6040,7 +5992,7 @@ Source: `src/secrets.ts:129:1`
 
 Kind: `type`
 Module: `src/data/apis.ts`
-Source: `src/data/apis.ts:35:1`
+Source: `src/data/apis.ts:37:1`
 
 ### Members
 
@@ -6060,7 +6012,7 @@ Source: `src/data/ids.ts:4:1`
 
 Kind: `function`
 Module: `src/appManifest/parseAppManifest.ts`
-Source: `src/appManifest/parseAppManifest.ts:11:1`
+Source: `src/appManifest/parseAppManifest.ts:12:1`
 
 ### Signatures
 
@@ -6072,7 +6024,7 @@ Source: `src/appManifest/parseAppManifest.ts:11:1`
 
 Kind: `function`
 Module: `src/infra/parseInfraManifest.ts`
-Source: `src/infra/parseInfraManifest.ts:6:1`
+Source: `src/infra/parseInfraManifest.ts:7:1`
 
 ### Signatures
 
@@ -6084,13 +6036,13 @@ Source: `src/infra/parseInfraManifest.ts:6:1`
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:321:14`
+Source: `src/auth.ts:322:14`
 
 ## PasswordResetInput
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:229:1`
+Source: `src/auth.ts:230:1`
 
 ### Members
 
@@ -6103,7 +6055,7 @@ Source: `src/auth.ts:229:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:101:1`
+Source: `src/bindings.ts:102:1`
 
 ### Members
 
@@ -6233,7 +6185,7 @@ Source: `src/types/deployRelease.ts:41:1`
 | --- | --- | --- | --- | --- |
 | artifactRevision | property | `string \| null` | yes |  |
 | releaseNotes | property | `readonly ReleaseNote[]` | yes |  |
-| rolloutStatus | property | `"draft" \| "completed" \| "missing" \| "inProgress" \| "halted"` | yes |  |
+| rolloutStatus | property | `"draft" \| "completed" \| "halted" \| "inProgress" \| "missing"` | yes |  |
 | target | property | `"android"` | yes |  |
 | userFraction | property | `string \| undefined` | no |  |
 | version | property | `string \| null` | yes |  |
@@ -6252,7 +6204,7 @@ Source: `src/types/deployRelease.ts:51:1`
 | appVersionState | property | `string \| undefined` | no |  |
 | artifactRevision | property | `string \| null` | yes |  |
 | buildNumber | property | `string \| null` | yes |  |
-| phasedReleaseState | property | `"INACTIVE" \| "ACTIVE" \| "PAUSED" \| "COMPLETE" \| null` | yes |  |
+| phasedReleaseState | property | `"ACTIVE" \| "COMPLETE" \| "INACTIVE" \| "PAUSED" \| null` | yes |  |
 | releaseNotes | property | `readonly ReleaseNote[]` | yes |  |
 | releaseType | property | `string \| undefined` | no |  |
 | reviewState | property | `string \| undefined` | no |  |
@@ -6576,7 +6528,7 @@ Source: `src/metadata.ts:38:1`
 
 Kind: `function`
 Module: `src/auth.ts`
-Source: `src/auth.ts:132:1`
+Source: `src/auth.ts:133:1`
 
 ### Signatures
 
@@ -6588,7 +6540,7 @@ Source: `src/auth.ts:132:1`
 
 Kind: `type`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:13:1`
+Source: `src/navigator/planning.ts:14:1`
 
 ### Members
 
@@ -6602,19 +6554,19 @@ Source: `src/navigator/planning.ts:13:1`
 
 Kind: `unknown`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:19:1`
+Source: `src/navigator/planning.ts:20:1`
 
 ## ResolvedTabsPresentation
 
 Kind: `unknown`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:21:1`
+Source: `src/navigator/planning.ts:22:1`
 
 ## ResponsiveTabsPresentation
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:122:1`
+Source: `src/navigator.ts:123:1`
 
 ### Members
 
@@ -6628,7 +6580,7 @@ Source: `src/navigator.ts:122:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:267:1`
+Source: `src/navigator.ts:268:1`
 
 ### Members
 
@@ -6790,7 +6742,7 @@ The producer and source revision from which portable Rules data was observed.
 | --- | --- | --- | --- | --- |
 | collectedAt | property | `string` | yes |  |
 | producer | property | `{ readonly id: string; readonly version: string; }` | yes |  |
-| source | property | `{ readonly id: string; readonly revision: string \| null; }` | yes |  |
+| source | property | `{ readonly id: string; readonly revision: null \| string; }` | yes |  |
 
 ## RuntimeCallback
 
@@ -6863,7 +6815,7 @@ The exact semantic scope of a fact or rule evaluation.
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:109:1`
+Source: `src/bindings.ts:110:1`
 
 ## ScreenMetadataSpec
 
@@ -6884,14 +6836,14 @@ Source: `src/types.ts:172:1`
 
 Kind: `type`
 Module: `src/requirements.ts`
-Source: `src/requirements.ts:30:1`
+Source: `src/requirements.ts:31:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| capabilities | property | `Readonly<Partial<Record<"notifications" \| "clipboard" \| "barcodeScanner" \| "cameraPreview" \| "ebookReader" \| "mediaPicker" \| "filePicker" \| "location", true>>> \| undefined` | no |  |
-| permissions | property | `Readonly<Partial<Record<"camera" \| "microphone" \| "mediaLibrary" \| "mediaLibraryWrite" \| "locationForeground" \| "locationBackground" \| "notifications" \| "clipboard", true>>> \| undefined` | no |  |
+| capabilities | property | `Readonly<Partial<Record<"barcodeScanner" \| "cameraPreview" \| "ebookReader" \| "mediaPicker" \| "filePicker" \| "location" \| "notifications" \| "clipboard", true>>> \| undefined` | no |  |
+| permissions | property | `Readonly<Partial<Record<"notifications" \| "clipboard" \| "camera" \| "microphone" \| "mediaLibrary" \| "mediaLibraryWrite" \| "locationForeground" \| "locationBackground", true>>> \| undefined` | no |  |
 
 ## ScreenSpec
 
@@ -7104,12 +7056,6 @@ Kind: `unknown`
 Module: `src/secrets.ts`
 Source: `src/secrets.ts:46:1`
 
-## SerializableSet
-
-Kind: `unknown`
-Module: `src/collections.ts`
-Source: `src/collections.ts:13:1`
-
 ## SerializableValue
 
 Kind: `unknown`
@@ -7120,37 +7066,37 @@ Source: `src/serializable.ts:3:1`
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:292:14`
+Source: `src/auth.ts:293:14`
 
 ## SIGN_IN_RESULT_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:356:14`
+Source: `src/auth.ts:357:14`
 
 ## SIGN_OUT_INPUT_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:316:14`
+Source: `src/auth.ts:317:14`
 
 ## SIGN_UP_INPUT_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:304:14`
+Source: `src/auth.ts:305:14`
 
 ## SIGN_UP_RESULT_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:366:14`
+Source: `src/auth.ts:367:14`
 
 ## SignInInput
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:209:1`
+Source: `src/auth.ts:210:1`
 
 ### Members
 
@@ -7166,7 +7112,7 @@ Source: `src/auth.ts:209:1`
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:225:1`
+Source: `src/auth.ts:226:1`
 
 ### Members
 
@@ -7178,7 +7124,7 @@ Source: `src/auth.ts:225:1`
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:217:1`
+Source: `src/auth.ts:218:1`
 
 ### Members
 
@@ -7194,7 +7140,7 @@ Source: `src/auth.ts:217:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:223:1`
+Source: `src/navigator.ts:224:1`
 
 ### Members
 
@@ -7243,7 +7189,7 @@ Source: `src/types.ts:217:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:242:1`
+Source: `src/navigator.ts:243:1`
 
 ### Members
 
@@ -7253,26 +7199,26 @@ Source: `src/navigator.ts:242:1`
 | initialRouteName | property | `string \| undefined` | no |  |
 | inspector | property | `NavigatorScreenReference \| undefined` | no |  |
 | routes | property | `RouteDefinition[]` | yes |  |
-| topColumnForCollapsing | property | `"primary" \| "supplementary" \| "secondary" \| undefined` | no |  |
+| topColumnForCollapsing | property | `"primary" \| "secondary" \| "supplementary" \| undefined` | no |  |
 | type | property | `"split-view"` | yes |  |
 
 ## STACK_IMPLEMENTATIONS
 
 Kind: `value`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:30:14`
+Source: `src/navigator.ts:31:14`
 
 ## STACK_PRESENTATIONS
 
 Kind: `value`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:33:14`
+Source: `src/navigator.ts:34:14`
 
 ## StackHeaderOptions
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:47:1`
+Source: `src/navigator.ts:48:1`
 
 ### Members
 
@@ -7287,43 +7233,43 @@ Source: `src/navigator.ts:47:1`
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:31:1`
+Source: `src/navigator.ts:32:1`
 
 ## StackImplementationConfig
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:72:1`
+Source: `src/navigator.ts:73:1`
 
 ## StackNavigatorNode
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:227:1`
+Source: `src/navigator.ts:228:1`
 
 ## StackPresentation
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:42:1`
+Source: `src/navigator.ts:43:1`
 
 ## StackScreenOptions
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:54:1`
+Source: `src/navigator.ts:55:1`
 
 ## START_OAUTH_AUTHORIZATION_INPUT_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:514:14`
+Source: `src/auth.ts:515:14`
 
 ## StartOAuthAuthorizationInput
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:467:1`
+Source: `src/auth.ts:468:1`
 
 ### Members
 
@@ -7996,7 +7942,7 @@ Source: `src/types/deployStoreListing.ts:93:1`
 | currentRevision | property | `string` | yes |  |
 | desiredRevision | property | `string` | yes |  |
 | diagnostics | property | `readonly StoreListingDiagnostic[]` | yes |  |
-| status | property | `"no-change" \| "changes" \| "blocked"` | yes |  |
+| status | property | `"blocked" \| "changes" \| "no-change"` | yes |  |
 | steps | property | `readonly StoreListingPlanStep[]` | yes |  |
 
 ## StoreListingPlanOperation
@@ -8094,200 +8040,6 @@ Kind: `value`
 Module: `src/structure/generated.ts`
 Source: `src/structure/generated.ts:5:14`
 
-## StructureDescriptor
-
-Kind: `unknown`
-Module: `src/structure/types.ts`
-Source: `src/structure/types.ts:64:1`
-
-## StructureDescriptorDefinition
-
-Kind: `type`
-Module: `src/structure/types.ts`
-Source: `src/structure/types.ts:75:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| descriptor | property | `StructureDescriptor` | yes |  |
-| id | property | `string` | yes |  |
-
-## StructureDescriptorDocument
-
-Kind: `type`
-Module: `src/structure/types.ts`
-Source: `src/structure/types.ts:86:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| descriptors | property | `StructureDescriptorRegistry` | yes |  |
-| packageName | property | `string` | yes |  |
-| packageVersion | property | `string` | yes |  |
-| protocolVersion | property | `1` | yes |  |
-| roots | property | `Readonly<Record<string, string>>` | yes |  |
-
-## StructureDescriptorId
-
-Kind: `unknown`
-Module: `src/structure/types.ts`
-Source: `src/structure/types.ts:3:1`
-
-## StructureDescriptorRegistry
-
-Kind: `unknown`
-Module: `src/structure/types.ts`
-Source: `src/structure/types.ts:80:1`
-
-## StructureEntityRegistryDescriptor
-
-Kind: `type`
-Module: `src/structure/types.ts`
-Source: `src/structure/types.ts:29:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| identityField | property | `string \| undefined` | no |  |
-| key | property | `StructureDescriptor` | yes |  |
-| kind | property | `"entity-registry"` | yes |  |
-| value | property | `StructureDescriptor` | yes |  |
-
-## StructureEnumDescriptor
-
-Kind: `type`
-Module: `src/structure/types.ts`
-Source: `src/structure/types.ts:14:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| kind | property | `"enum"` | yes |  |
-| values | property | `readonly StructureLiteralValue[]` | yes |  |
-
-## StructureLiteralValue
-
-Kind: `unknown`
-Module: `src/structure/types.ts`
-Source: `src/structure/types.ts:7:1`
-
-## StructureObjectDescriptor
-
-Kind: `type`
-Module: `src/structure/types.ts`
-Source: `src/structure/types.ts:24:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| fields | property | `Readonly<Record<string, StructureObjectField>>` | yes |  |
-| kind | property | `"object"` | yes |  |
-
-## StructureObjectField
-
-Kind: `type`
-Module: `src/structure/types.ts`
-Source: `src/structure/types.ts:19:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| optional | property | `boolean \| undefined` | no |  |
-| value | property | `StructureDescriptor` | yes |  |
-
-## StructureOrderedListDescriptor
-
-Kind: `type`
-Module: `src/structure/types.ts`
-Source: `src/structure/types.ts:47:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| item | property | `StructureDescriptor` | yes |  |
-| kind | property | `"ordered-list"` | yes |  |
-
-## StructureReferenceDescriptor
-
-Kind: `type`
-Module: `src/structure/types.ts`
-Source: `src/structure/types.ts:58:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| id | property | `string` | yes |  |
-| kind | property | `"ref"` | yes |  |
-| packageName | property | `string \| undefined` | no |  |
-
-## StructureScalarDescriptor
-
-Kind: `type`
-Module: `src/structure/types.ts`
-Source: `src/structure/types.ts:9:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| kind | property | `"scalar"` | yes |  |
-| type | property | `StructureScalarType` | yes |  |
-
-## StructureScalarType
-
-Kind: `unknown`
-Module: `src/structure/types.ts`
-Source: `src/structure/types.ts:5:1`
-
-## StructureSetDescriptor
-
-Kind: `type`
-Module: `src/structure/types.ts`
-Source: `src/structure/types.ts:42:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| kind | property | `"set"` | yes |  |
-| member | property | `StructureDescriptor` | yes |  |
-
-## StructureUnionDescriptor
-
-Kind: `type`
-Module: `src/structure/types.ts`
-Source: `src/structure/types.ts:52:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| discriminator | property | `string \| undefined` | no |  |
-| kind | property | `"union"` | yes |  |
-| variants | property | `readonly StructureDescriptor[]` | yes |  |
-
-## StructureValueMapDescriptor
-
-Kind: `type`
-Module: `src/structure/types.ts`
-Source: `src/structure/types.ts:36:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| key | property | `StructureDescriptor` | yes |  |
-| kind | property | `"value-map"` | yes |  |
-| value | property | `StructureDescriptor` | yes |  |
-
 ## SvgIconSpec
 
 Kind: `type`
@@ -8308,25 +8060,25 @@ Source: `src/types.ts:147:1`
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:215:1`
+Source: `src/navigator.ts:216:1`
 
 ## TabsNavigatorConfig
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:236:1`
+Source: `src/navigator.ts:237:1`
 
 ## TabsNavigatorNode
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:240:1`
+Source: `src/navigator.ts:241:1`
 
 ## TabsNavigatorPlan
 
 Kind: `type`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:29:1`
+Source: `src/navigator/planning.ts:30:1`
 
 ### Members
 
@@ -8831,7 +8583,7 @@ Source: `src/storage.ts:123:1`
 
 Kind: `function`
 Module: `src/infra/validateInfraAdapterSelection.ts`
-Source: `src/infra/validateInfraAdapterSelection.ts:8:1`
+Source: `src/infra/validateInfraAdapterSelection.ts:9:1`
 
 ### Signatures
 
@@ -8852,23 +8604,17 @@ Source: `src/secrets.ts:146:1`
   - payload: `Readonly<Record<string, string>>`
   - returns: `SecretStoreResult<Readonly<Record<string, string>>>`
 
-## ValueMap
-
-Kind: `unknown`
-Module: `src/collections.ts`
-Source: `src/collections.ts:11:1`
-
 ## VERIFY_OTP_INPUT_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:330:14`
+Source: `src/auth.ts:331:14`
 
 ## VerifyOtpInput
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:234:1`
+Source: `src/auth.ts:235:1`
 
 ### Members
 
@@ -8883,7 +8629,7 @@ Source: `src/auth.ts:234:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:142:1`
+Source: `src/types/deployProvider.ts:143:1`
 
 ### Members
 
@@ -8900,7 +8646,7 @@ Source: `src/types/deployProvider.ts:142:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:160:1`
+Source: `src/types/deployProvider.ts:161:1`
 
 ### Members
 
@@ -8912,7 +8658,7 @@ Source: `src/types/deployProvider.ts:160:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:136:1`
+Source: `src/types/deployProvider.ts:137:1`
 
 ### Members
 
@@ -8926,7 +8672,7 @@ Source: `src/types/deployProvider.ts:136:1`
 
 Kind: `type`
 Module: `src/types/deployProvider.ts`
-Source: `src/types/deployProvider.ts:151:1`
+Source: `src/types/deployProvider.ts:152:1`
 
 ### Members
 

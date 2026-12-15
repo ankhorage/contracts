@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/contracts",
-  "version": "28.7.1",
+  "version": "29.0.0",
   "description": "Serializable app, capability, binding, theme, auth, and secret-store contracts for Ankhorage.",
   "keywords": [
     "adapter",
