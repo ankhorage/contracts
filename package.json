@@ -200,7 +200,7 @@
   },
   "dependencies": {
     "@ankhorage/color-theory": "^0.4.0",
-    "@ankhorage/structure": "^0.2.0",
+    "@ankhorage/structure": "^0.3.0",
     "@ankhorage/utility": "^1.14.0"
   },
   "devDependencies": {
