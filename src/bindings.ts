@@ -7,7 +7,8 @@ export type ComponentInstanceId = string;
 export type ComponentTypeId = string;
 export type BindingValue = SerializableValue;
 export type BindingDataPath = string;
-export type BindingValueTransform = 'length' | 'lowercase' | 'number' | 'trim' | 'uppercase';
+export type BindingValueTransform =
+  'length' | 'lowercase' | 'number' | 'string' | 'trim' | 'uppercase';
 export type BindingLookupKey = boolean | null | number | string;
 
 /** One primitive identity and its recursively resolved closed-lookup result. */

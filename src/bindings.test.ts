@@ -208,6 +208,37 @@ describe('capability binding contracts', () => {
     ).toBe(true);
   });
 
+  it('accepts the string transform alone and in an ordered transform chain', () => {
+    const expression: BindingExpression = {
+      kind: 'transform',
+      value: { capability: 'context.value', path: 'count' },
+      transforms: ['string', 'trim', 'uppercase'],
+    };
+
+    assertSerializable(expression);
+    expect(
+      isComponentDataBindingRegistry({
+        label: { componentId: 'label', props: { value: { value: expression } } },
+      }),
+    ).toBe(true);
+    expect(
+      isComponentDataBindingRegistry({
+        label: {
+          componentId: 'label',
+          props: {
+            value: {
+              value: {
+                kind: 'transform',
+                value: { kind: 'literal', value: 1 },
+                transforms: ['string'],
+              },
+            },
+          },
+        },
+      }),
+    ).toBe(true);
+  });
+
   it('rejects malformed closed lookup mappings', () => {
     const source = { capability: 'context.value', path: 'pane' };
 
