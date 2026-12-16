@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.1.0
+
+### Minor Changes
+
+- c3581da: Add the canonical `string` member to `BindingValueTransform` and accept it in the manifest binding validator.
+
 ## 29.0.0
 
 ### Major Changes
