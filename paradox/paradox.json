@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v29.2.0",
+      "value": "v29.3.0",
       "color": "cb3837"
     },
     {
@@ -415,6 +415,20 @@
         "StartOAuthAuthorizationInput",
         "VERIFY_OTP_INPUT_SCHEMA",
         "VerifyOtpInput"
+      ]
+    },
+    {
+      "path": "src/authorization.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/serializable.ts"
+      ],
+      "exports": [
+        "AuthorizationAttributes",
+        "AuthorizationDecision",
+        "AuthorizationDecisionRequest",
+        "AuthorizationPrincipal",
+        "AuthorizationResource"
       ]
     },
     {
@@ -1097,6 +1111,11 @@
         "AuthOAuthTransportError",
         "AuthOAuthTransportErrorCode",
         "AuthOAuthTransportId",
+        "AuthorizationAttributes",
+        "AuthorizationDecision",
+        "AuthorizationDecisionRequest",
+        "AuthorizationPrincipal",
+        "AuthorizationResource",
         "AuthProfileCreateStrategy",
         "AuthProfileField",
         "AuthProfilePrimaryKeyStrategy",
@@ -7993,6 +8012,205 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "AuthorizationAttributes",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/authorization.ts",
+      "sourceLocation": {
+        "filePath": "src/authorization.ts",
+        "line": 4,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "AuthorizationDecision",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/authorization.ts",
+      "sourceLocation": {
+        "filePath": "src/authorization.ts",
+        "line": 29,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "effect",
+          "kind": "property",
+          "type": "\"allow\" | \"deny\"",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "AuthorizationDecisionRequest",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/authorization.ts",
+      "sourceLocation": {
+        "filePath": "src/authorization.ts",
+        "line": 21,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "AuthorizationPrincipal",
+        "AuthorizationResource",
+        "SerializableValue"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "action",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "context",
+          "kind": "property",
+          "type": "Readonly<Record<string, SerializableValue>> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "principal",
+          "kind": "property",
+          "type": "AuthorizationPrincipal",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "resource",
+          "kind": "property",
+          "type": "AuthorizationResource",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "AuthorizationPrincipal",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/authorization.ts",
+      "sourceLocation": {
+        "filePath": "src/authorization.ts",
+        "line": 7,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "SerializableValue"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "attributes",
+          "kind": "property",
+          "type": "Readonly<Record<string, SerializableValue>> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "roles",
+          "kind": "property",
+          "type": "readonly string[] | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "AuthorizationResource",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/authorization.ts",
+      "sourceLocation": {
+        "filePath": "src/authorization.ts",
+        "line": 14,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "SerializableValue"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "attributes",
+          "kind": "property",
+          "type": "Readonly<Record<string, SerializableValue>> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -39024,6 +39242,11 @@
         "sourcePath": "src/auth.ts"
       },
       {
+        "fromPath": "src/authorization.ts",
+        "toPath": "src/serializable.ts",
+        "sourcePath": "src/authorization.ts"
+      },
+      {
         "fromPath": "src/bindings.ts",
         "toPath": "src/capability.ts",
         "sourcePath": "src/bindings.ts"
@@ -39096,6 +39319,11 @@
       {
         "fromPath": "src/index.ts",
         "toPath": "src/auth.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/authorization.ts",
         "sourcePath": "src/index.ts"
       },
       {
@@ -43488,6 +43716,46 @@
         "fromSymbol": "AuthAdapter",
         "toType": "VerifyOtpInput",
         "sourcePath": "src/auth.ts"
+      },
+      {
+        "fromSymbol": "AuthorizationPrincipal",
+        "toType": "Readonly",
+        "sourcePath": "src/authorization.ts"
+      },
+      {
+        "fromSymbol": "AuthorizationPrincipal",
+        "toType": "SerializableValue",
+        "sourcePath": "src/authorization.ts"
+      },
+      {
+        "fromSymbol": "AuthorizationResource",
+        "toType": "Readonly",
+        "sourcePath": "src/authorization.ts"
+      },
+      {
+        "fromSymbol": "AuthorizationResource",
+        "toType": "SerializableValue",
+        "sourcePath": "src/authorization.ts"
+      },
+      {
+        "fromSymbol": "AuthorizationDecisionRequest",
+        "toType": "AuthorizationPrincipal",
+        "sourcePath": "src/authorization.ts"
+      },
+      {
+        "fromSymbol": "AuthorizationDecisionRequest",
+        "toType": "AuthorizationResource",
+        "sourcePath": "src/authorization.ts"
+      },
+      {
+        "fromSymbol": "AuthorizationDecisionRequest",
+        "toType": "Readonly",
+        "sourcePath": "src/authorization.ts"
+      },
+      {
+        "fromSymbol": "AuthorizationDecisionRequest",
+        "toType": "SerializableValue",
+        "sourcePath": "src/authorization.ts"
       },
       {
         "fromSymbol": "BindingLookupCase",

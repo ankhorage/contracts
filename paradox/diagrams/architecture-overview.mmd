@@ -66,6 +66,9 @@ graph TD
   module_src_auth_ts --> module_src_environments_ts
   module_src_auth_ts --> module_src_secrets_ts
   module_src_auth_ts --> module_src_types_ts
+  module_src_authorization_ts["src/authorization.ts"]
+  package__ankhorage_contracts -.-> module_src_authorization_ts
+  module_src_authorization_ts --> module_src_serializable_ts
   module_src_bindings_ts["src/bindings.ts"]
   package__ankhorage_contracts -.-> module_src_bindings_ts
   module_src_bindings_ts --> module_src_capability_ts

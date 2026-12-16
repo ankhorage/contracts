@@ -4943,6 +4943,205 @@
     "structuredRows": []
   },
   {
+    "name": "AuthorizationAttributes",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/authorization.ts",
+    "sourceLocation": {
+      "filePath": "src/authorization.ts",
+      "line": 4,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "AuthorizationDecision",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/authorization.ts",
+    "sourceLocation": {
+      "filePath": "src/authorization.ts",
+      "line": 29,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "effect",
+        "kind": "property",
+        "type": "\"allow\" | \"deny\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "AuthorizationDecisionRequest",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/authorization.ts",
+    "sourceLocation": {
+      "filePath": "src/authorization.ts",
+      "line": 21,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "AuthorizationPrincipal",
+      "AuthorizationResource",
+      "SerializableValue"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "action",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "context",
+        "kind": "property",
+        "type": "Readonly<Record<string, SerializableValue>> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "principal",
+        "kind": "property",
+        "type": "AuthorizationPrincipal",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "resource",
+        "kind": "property",
+        "type": "AuthorizationResource",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "AuthorizationPrincipal",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/authorization.ts",
+    "sourceLocation": {
+      "filePath": "src/authorization.ts",
+      "line": 7,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SerializableValue"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "attributes",
+        "kind": "property",
+        "type": "Readonly<Record<string, SerializableValue>> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "roles",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "AuthorizationResource",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/authorization.ts",
+    "sourceLocation": {
+      "filePath": "src/authorization.ts",
+      "line": 14,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SerializableValue"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "attributes",
+        "kind": "property",
+        "type": "Readonly<Record<string, SerializableValue>> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "AuthProfileCreateStrategy",
     "title": null,
     "description": null,

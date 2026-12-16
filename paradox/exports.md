@@ -1370,6 +1370,67 @@ Kind: `unknown`
 Module: `src/auth.ts`
 Source: `src/auth.ts:48:1`
 
+## AuthorizationAttributes
+
+Kind: `unknown`
+Module: `src/authorization.ts`
+Source: `src/authorization.ts:4:1`
+
+## AuthorizationDecision
+
+Kind: `type`
+Module: `src/authorization.ts`
+Source: `src/authorization.ts:29:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| effect | property | `"allow" \| "deny"` | yes |  |
+
+## AuthorizationDecisionRequest
+
+Kind: `type`
+Module: `src/authorization.ts`
+Source: `src/authorization.ts:21:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| action | property | `string` | yes |  |
+| context | property | `Readonly<Record<string, SerializableValue>> \| undefined` | no |  |
+| principal | property | `AuthorizationPrincipal` | yes |  |
+| resource | property | `AuthorizationResource` | yes |  |
+
+## AuthorizationPrincipal
+
+Kind: `type`
+Module: `src/authorization.ts`
+Source: `src/authorization.ts:7:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| attributes | property | `Readonly<Record<string, SerializableValue>> \| undefined` | no |  |
+| id | property | `string` | yes |  |
+| roles | property | `readonly string[] \| undefined` | no |  |
+
+## AuthorizationResource
+
+Kind: `type`
+Module: `src/authorization.ts`
+Source: `src/authorization.ts:14:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| attributes | property | `Readonly<Record<string, SerializableValue>> \| undefined` | no |  |
+| id | property | `string` | yes |  |
+| kind | property | `string` | yes |  |
+
 ## AuthProfileCreateStrategy
 
 Kind: `unknown`

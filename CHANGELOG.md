@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.3.0
+
+### Minor Changes
+
+- b6f2138: Add provider-neutral authorization decision contracts.
+
 ## 29.2.0
 
 ### Minor Changes

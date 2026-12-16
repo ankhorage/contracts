@@ -14,6 +14,7 @@ graph LR
   module_src_appManifest_parseAppManifest_ts["src/appManifest/parseAppManifest.ts"]
   module_src_appManifest_screens_ts["src/appManifest/screens.ts"]
   module_src_auth_ts["src/auth.ts"]
+  module_src_authorization_ts["src/authorization.ts"]
   module_src_bindings_ts["src/bindings.ts"]
   module_src_capability_ts["src/capability.ts"]
   module_src_cli_index_ts["src/cli/index.ts"]
@@ -465,6 +466,21 @@ graph LR
   module_src_auth_ts --> export_AuthOAuthTransportErrorCode
   export_AuthOAuthTransportId["AuthOAuthTransportId"]
   module_src_auth_ts --> export_AuthOAuthTransportId
+  export_AuthorizationAttributes["AuthorizationAttributes"]
+  module_src_authorization_ts --> export_AuthorizationAttributes
+  export_AuthorizationDecision["AuthorizationDecision"]
+  module_src_authorization_ts --> export_AuthorizationDecision
+  export_AuthorizationDecisionRequest["AuthorizationDecisionRequest"]
+  module_src_authorization_ts --> export_AuthorizationDecisionRequest
+  export_AuthorizationDecisionRequest -.-> export_AuthorizationPrincipal
+  export_AuthorizationDecisionRequest -.-> export_AuthorizationResource
+  export_AuthorizationDecisionRequest -.-> export_SerializableValue
+  export_AuthorizationPrincipal["AuthorizationPrincipal"]
+  module_src_authorization_ts --> export_AuthorizationPrincipal
+  export_AuthorizationPrincipal -.-> export_SerializableValue
+  export_AuthorizationResource["AuthorizationResource"]
+  module_src_authorization_ts --> export_AuthorizationResource
+  export_AuthorizationResource -.-> export_SerializableValue
   export_AuthProfileCreateStrategy["AuthProfileCreateStrategy"]
   module_src_types_ts --> export_AuthProfileCreateStrategy
   export_AuthProfileField["AuthProfileField"]
