@@ -21,6 +21,7 @@ export * from './secrets.js';
 export * from './serializable.js';
 export * from './state.js';
 export * from './storage.js';
+export * from './storageRead.js';
 export * from './structure/generated.js';
 export * from './theme.js';
 export * from './types.js';
