@@ -66,6 +66,7 @@ graph LR
   module_src_serializable_ts["src/serializable.ts"]
   module_src_state_ts["src/state.ts"]
   module_src_storage_ts["src/storage.ts"]
+  module_src_storageRead_ts["src/storageRead.ts"]
   module_src_structure_generated_ts["src/structure/generated.ts"]
   module_src_theme_ts["src/theme.ts"]
   module_src_types_ts["src/types.ts"]
@@ -2056,6 +2057,12 @@ graph LR
   module_src_storage_ts --> export_STORAGE_PUBLIC_URL_OPERATION_RESULT_SCHEMA
   export_STORAGE_PUBLIC_URL_RESULT_SCHEMA["STORAGE_PUBLIC_URL_RESULT_SCHEMA"]
   module_src_storage_ts --> export_STORAGE_PUBLIC_URL_RESULT_SCHEMA
+  export_STORAGE_READ_INPUT_SCHEMA["STORAGE_READ_INPUT_SCHEMA"]
+  module_src_storageRead_ts --> export_STORAGE_READ_INPUT_SCHEMA
+  export_STORAGE_READ_OPERATION_RESULT_SCHEMA["STORAGE_READ_OPERATION_RESULT_SCHEMA"]
+  module_src_storageRead_ts --> export_STORAGE_READ_OPERATION_RESULT_SCHEMA
+  export_STORAGE_READ_RESULT_SCHEMA["STORAGE_READ_RESULT_SCHEMA"]
+  module_src_storageRead_ts --> export_STORAGE_READ_RESULT_SCHEMA
   export_STORAGE_REMOVE_INPUT_SCHEMA["STORAGE_REMOVE_INPUT_SCHEMA"]
   module_src_storage_ts --> export_STORAGE_REMOVE_INPUT_SCHEMA
   export_STORAGE_RESOLVE_INPUT_SCHEMA["STORAGE_RESOLVE_INPUT_SCHEMA"]
@@ -2111,6 +2118,17 @@ graph LR
   module_src_storage_ts --> export_StoragePublicUrlInput
   export_StoragePublicUrlResult["StoragePublicUrlResult"]
   module_src_storage_ts --> export_StoragePublicUrlResult
+  export_StorageReadAdapter["StorageReadAdapter"]
+  module_src_storageRead_ts --> export_StorageReadAdapter
+  export_StorageReadAdapter -.-> export_StorageReadInput
+  export_StorageReadAdapter -.-> export_StorageReadResult
+  export_StorageReadAdapter -.-> export_StorageResult
+  export_StorageReadErrorCode["StorageReadErrorCode"]
+  module_src_storageRead_ts --> export_StorageReadErrorCode
+  export_StorageReadInput["StorageReadInput"]
+  module_src_storageRead_ts --> export_StorageReadInput
+  export_StorageReadResult["StorageReadResult"]
+  module_src_storageRead_ts --> export_StorageReadResult
   export_StorageRemoveInput["StorageRemoveInput"]
   module_src_storage_ts --> export_StorageRemoveInput
   export_StorageResolveAdapter["StorageResolveAdapter"]

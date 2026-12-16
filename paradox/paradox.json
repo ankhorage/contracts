@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v29.1.0",
+      "value": "v29.2.0",
       "color": "cb3837"
     },
     {
@@ -1639,6 +1639,9 @@
         "STORAGE_PUBLIC_URL_INPUT_SCHEMA",
         "STORAGE_PUBLIC_URL_OPERATION_RESULT_SCHEMA",
         "STORAGE_PUBLIC_URL_RESULT_SCHEMA",
+        "STORAGE_READ_INPUT_SCHEMA",
+        "STORAGE_READ_OPERATION_RESULT_SCHEMA",
+        "STORAGE_READ_RESULT_SCHEMA",
         "STORAGE_REMOVE_INPUT_SCHEMA",
         "STORAGE_RESOLVE_INPUT_SCHEMA",
         "STORAGE_RESOLVE_OPERATION_RESULT_SCHEMA",
@@ -1660,6 +1663,10 @@
         "StorageOkResult",
         "StoragePublicUrlInput",
         "StoragePublicUrlResult",
+        "StorageReadAdapter",
+        "StorageReadErrorCode",
+        "StorageReadInput",
+        "StorageReadResult",
         "StorageRemoveInput",
         "StorageResolveAdapter",
         "StorageResolvedAccess",
@@ -2458,6 +2465,23 @@
         "StorageUploadInput",
         "StorageUploadResult",
         "UrlImageAssetSource"
+      ]
+    },
+    {
+      "path": "src/storageRead.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/data/schemas.ts",
+        "src/storage.ts"
+      ],
+      "exports": [
+        "STORAGE_READ_INPUT_SCHEMA",
+        "STORAGE_READ_OPERATION_RESULT_SCHEMA",
+        "STORAGE_READ_RESULT_SCHEMA",
+        "StorageReadAdapter",
+        "StorageReadErrorCode",
+        "StorageReadInput",
+        "StorageReadResult"
       ]
     },
     {
@@ -29400,6 +29424,72 @@
       "structuredRows": []
     },
     {
+      "name": "STORAGE_READ_INPUT_SCHEMA",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/storageRead.ts",
+      "sourceLocation": {
+        "filePath": "src/storageRead.ts",
+        "line": 57,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "STORAGE_READ_OPERATION_RESULT_SCHEMA",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/storageRead.ts",
+      "sourceLocation": {
+        "filePath": "src/storageRead.ts",
+        "line": 77,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "STORAGE_READ_RESULT_SCHEMA",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/storageRead.ts",
+      "sourceLocation": {
+        "filePath": "src/storageRead.ts",
+        "line": 65,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "STORAGE_REMOVE_INPUT_SCHEMA",
       "title": null,
       "description": null,
@@ -30170,6 +30260,185 @@
           "kind": "property",
           "type": "string",
           "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "StorageReadAdapter",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/storageRead.ts",
+      "sourceLocation": {
+        "filePath": "src/storageRead.ts",
+        "line": 49,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "StorageReadInput",
+        "StorageReadResult",
+        "StorageResult"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "read",
+          "kind": "method",
+          "type": "(input: StorageReadInput) => Promise<StorageResult<StorageReadResult>>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "StorageReadErrorCode",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/storageRead.ts",
+      "sourceLocation": {
+        "filePath": "src/storageRead.ts",
+        "line": 23,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "StorageReadInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/storageRead.ts",
+      "sourceLocation": {
+        "filePath": "src/storageRead.ts",
+        "line": 28,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "bucket",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "maxBytes",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "path",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "storageId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "StorageReadResult",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/storageRead.ts",
+      "sourceLocation": {
+        "filePath": "src/storageRead.ts",
+        "line": 39,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "body",
+          "kind": "property",
+          "type": "Uint8Array<ArrayBufferLike>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "bucket",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "contentType",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "etag",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "path",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "sizeBytes",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "storageId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
           "description": null
         }
       ],
@@ -38931,6 +39200,11 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/storageRead.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/structure/generated.ts",
         "sourcePath": "src/index.ts"
       },
@@ -39088,6 +39362,16 @@
         "fromPath": "src/storage.ts",
         "toPath": "src/data/schemas.ts",
         "sourcePath": "src/storage.ts"
+      },
+      {
+        "fromPath": "src/storageRead.ts",
+        "toPath": "src/data/schemas.ts",
+        "sourcePath": "src/storageRead.ts"
+      },
+      {
+        "fromPath": "src/storageRead.ts",
+        "toPath": "src/storage.ts",
+        "sourcePath": "src/storageRead.ts"
       },
       {
         "fromPath": "src/types.ts",
@@ -46479,6 +46763,31 @@
         "fromSymbol": "MediaStorageAdapter",
         "toType": "StorageUploadResult",
         "sourcePath": "src/storage.ts"
+      },
+      {
+        "fromSymbol": "StorageReadResult",
+        "toType": "ArrayBufferLike",
+        "sourcePath": "src/storageRead.ts"
+      },
+      {
+        "fromSymbol": "StorageReadResult",
+        "toType": "Uint8Array",
+        "sourcePath": "src/storageRead.ts"
+      },
+      {
+        "fromSymbol": "StorageReadAdapter",
+        "toType": "StorageReadInput",
+        "sourcePath": "src/storageRead.ts"
+      },
+      {
+        "fromSymbol": "StorageReadAdapter",
+        "toType": "StorageReadResult",
+        "sourcePath": "src/storageRead.ts"
+      },
+      {
+        "fromSymbol": "StorageReadAdapter",
+        "toType": "StorageResult",
+        "sourcePath": "src/storageRead.ts"
       },
       {
         "fromSymbol": "ThemeTypographyTokenOverrides",

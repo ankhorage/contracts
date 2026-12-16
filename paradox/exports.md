@@ -7477,6 +7477,24 @@ Kind: `value`
 Module: `src/storage.ts`
 Source: `src/storage.ts:230:14`
 
+## STORAGE_READ_INPUT_SCHEMA
+
+Kind: `value`
+Module: `src/storageRead.ts`
+Source: `src/storageRead.ts:57:14`
+
+## STORAGE_READ_OPERATION_RESULT_SCHEMA
+
+Kind: `value`
+Module: `src/storageRead.ts`
+Source: `src/storageRead.ts:77:14`
+
+## STORAGE_READ_RESULT_SCHEMA
+
+Kind: `value`
+Module: `src/storageRead.ts`
+Source: `src/storageRead.ts:65:14`
+
 ## STORAGE_REMOVE_INPUT_SCHEMA
 
 Kind: `value`
@@ -7693,6 +7711,57 @@ Source: `src/storage.ts:53:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | publicUrl | property | `string` | yes |  |
+
+## StorageReadAdapter
+
+Kind: `type`
+Module: `src/storageRead.ts`
+Source: `src/storageRead.ts:49:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| read | method | `(input: StorageReadInput) => Promise<StorageResult<StorageReadResult>>` | yes |  |
+
+## StorageReadErrorCode
+
+Kind: `unknown`
+Module: `src/storageRead.ts`
+Source: `src/storageRead.ts:23:1`
+
+## StorageReadInput
+
+Kind: `type`
+Module: `src/storageRead.ts`
+Source: `src/storageRead.ts:28:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| bucket | property | `string` | yes |  |
+| maxBytes | property | `number \| undefined` | no |  |
+| path | property | `string` | yes |  |
+| storageId | property | `string \| undefined` | no |  |
+
+## StorageReadResult
+
+Kind: `type`
+Module: `src/storageRead.ts`
+Source: `src/storageRead.ts:39:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| body | property | `Uint8Array<ArrayBufferLike>` | yes |  |
+| bucket | property | `string` | yes |  |
+| contentType | property | `string \| undefined` | no |  |
+| etag | property | `string \| undefined` | no |  |
+| path | property | `string` | yes |  |
+| sizeBytes | property | `number` | yes |  |
+| storageId | property | `string \| undefined` | no |  |
 
 ## StorageRemoveInput
 

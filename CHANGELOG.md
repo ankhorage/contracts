@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.2.0
+
+### Minor Changes
+
+- a7cf931: Add a provider-neutral storage byte-read operation at `@ankhorage/contracts/storage-read`: `StorageReadAdapter`, `StorageReadInput`, `StorageReadResult`, `StorageReadErrorCode` and the matching `STORAGE_READ_*` schemas.
+
 ## 29.1.0
 
 ### Minor Changes

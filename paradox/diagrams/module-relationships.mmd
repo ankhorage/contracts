@@ -66,6 +66,7 @@ graph LR
   module_src_serializable_ts["src/serializable.ts"]
   module_src_state_ts["src/state.ts"]
   module_src_storage_ts["src/storage.ts"]
+  module_src_storageRead_ts["src/storageRead.ts"]
   module_src_structure_generated_ts["src/structure/generated.ts"]
   module_src_theme_ts["src/theme.ts"]
   module_src_types_ts["src/types.ts"]
@@ -226,6 +227,8 @@ graph LR
   module_src_runtimeCallbacks_ts --> module_src_types_ts
   module_src_state_ts --> module_src_serializable_ts
   module_src_storage_ts --> module_src_data_schemas_ts
+  module_src_storageRead_ts --> module_src_data_schemas_ts
+  module_src_storageRead_ts --> module_src_storage_ts
   module_src_types_ts --> module_src_auth_ts
   module_src_types_ts --> module_src_bindings_ts
   module_src_types_ts --> module_src_data_index_ts
