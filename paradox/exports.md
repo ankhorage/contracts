@@ -611,7 +611,7 @@ Source: `src/data/apis.ts:23:1`
 
 Kind: `value`
 Module: `src/types.ts`
-Source: `src/types.ts:81:14`
+Source: `src/types.ts:82:14`
 
 ## APP_DEPLOY_TARGET_IDS
 
@@ -654,7 +654,7 @@ Source: `src/requirements.ts:47:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:106:1`
+Source: `src/types.ts:107:1`
 
 ## AppDeployAndroidTargetConfig
 
@@ -750,11 +750,24 @@ Kind: `unknown`
 Module: `src/environments.ts`
 Source: `src/environments.ts:4:1`
 
+## AppLocalStoresManifest
+
+Kind: `type`
+Module: `src/localStores.ts`
+Source: `src/localStores.ts:39:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| consumers | property | `LocalStoreConsumers \| undefined` | no |  |
+| stores | property | `Readonly<Record<string, LocalStoreSpec>>` | yes |  |
+
 ## AppManifest
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:235:1`
+Source: `src/types.ts:236:1`
 
 ### Members
 
@@ -766,6 +779,7 @@ Source: `src/types.ts:235:1`
 | dataSources | property | `DataSourceRegistry \| undefined` | no |  |
 | deploy | property | `AppDeployManifest \| undefined` | no |  |
 | infra | property | `InfraManifest` | yes |  |
+| localStores | property | `AppLocalStoresManifest \| undefined` | no |  |
 | media | property | `MediaManifest \| undefined` | no |  |
 | metadata | property | `{ category: AppCategory; name: string; slug: string; themeId: ThemeId; version: string; created?: string; updated?: string; }` | yes |  |
 | navigator | property | `AppNavigatorManifest` | yes |  |
@@ -806,7 +820,7 @@ Source: `src/requirements.ts:53:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:207:1`
+Source: `src/types.ts:208:1`
 
 ### Members
 
@@ -957,31 +971,31 @@ Source: `src/auth.ts:46:14`
 
 Kind: `value`
 Module: `src/types.ts`
-Source: `src/types.ts:130:14`
+Source: `src/types.ts:131:14`
 
 ## AUTH_PROFILE_FIELDS
 
 Kind: `value`
 Module: `src/types.ts`
-Source: `src/types.ts:117:14`
+Source: `src/types.ts:118:14`
 
 ## AUTH_PROFILE_PRIMARY_KEY_STRATEGIES
 
 Kind: `value`
 Module: `src/types.ts`
-Source: `src/types.ts:127:14`
+Source: `src/types.ts:128:14`
 
 ## AUTH_PROFILE_UPDATE_STRATEGIES
 
 Kind: `value`
 Module: `src/types.ts`
-Source: `src/types.ts:133:14`
+Source: `src/types.ts:134:14`
 
 ## AUTH_SCOPES
 
 Kind: `value`
 Module: `src/types.ts`
-Source: `src/types.ts:108:14`
+Source: `src/types.ts:109:14`
 
 ## AUTH_SESSION_RESULT_SCHEMA
 
@@ -999,7 +1013,7 @@ Source: `src/auth.ts:271:14`
 
 Kind: `value`
 Module: `src/types.ts`
-Source: `src/types.ts:111:14`
+Source: `src/types.ts:112:14`
 
 ## AUTH_SIGN_UP_FIELDS
 
@@ -1011,7 +1025,7 @@ Source: `src/auth.ts:12:14`
 
 Kind: `value`
 Module: `src/types.ts`
-Source: `src/types.ts:114:14`
+Source: `src/types.ts:115:14`
 
 ## AUTH_SUCCESS_SCHEMA
 
@@ -1436,25 +1450,25 @@ Source: `src/authorization.ts:14:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:131:1`
+Source: `src/types.ts:132:1`
 
 ## AuthProfileField
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:125:1`
+Source: `src/types.ts:126:1`
 
 ## AuthProfilePrimaryKeyStrategy
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:128:1`
+Source: `src/types.ts:129:1`
 
 ## AuthProfileSpec
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:199:1`
+Source: `src/types.ts:200:1`
 
 ### Members
 
@@ -1470,7 +1484,7 @@ Source: `src/types.ts:199:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:134:1`
+Source: `src/types.ts:135:1`
 
 ## AuthProviderConfig
 
@@ -1499,7 +1513,7 @@ Source: `src/auth.ts:200:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:109:1`
+Source: `src/types.ts:110:1`
 
 ## AuthSession
 
@@ -1533,13 +1547,13 @@ Source: `src/auth.ts:137:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:112:1`
+Source: `src/types.ts:113:1`
 
 ## AuthSignInSpec
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:189:1`
+Source: `src/types.ts:190:1`
 
 ### Members
 
@@ -1570,13 +1584,13 @@ Source: `src/auth.ts:20:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:115:1`
+Source: `src/types.ts:116:1`
 
 ## AuthSignUpSpec
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:193:1`
+Source: `src/types.ts:194:1`
 
 ### Members
 
@@ -1814,19 +1828,19 @@ Source: `src/bindings.ts:10:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:63:1`
+Source: `src/types.ts:64:1`
 
 ## CollectionItemPressEventDto
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:70:1`
+Source: `src/types.ts:71:1`
 
 ## CollectionItemPressPayload
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:65:1`
+Source: `src/types.ts:66:1`
 
 ### Members
 
@@ -1879,7 +1893,7 @@ Source: `src/bindings.ts:130:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:45:1`
+Source: `src/types.ts:46:1`
 
 ### Members
 
@@ -1893,13 +1907,13 @@ Source: `src/types.ts:45:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:75:1`
+Source: `src/types.ts:76:1`
 
 ## ComponentEventPayloadValue
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:43:1`
+Source: `src/types.ts:44:1`
 
 ## ComponentInstanceId
 
@@ -3639,13 +3653,13 @@ Source: `src/secrets.ts:174:14`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:56:1`
+Source: `src/types.ts:57:1`
 
 ## FormSubmitValues
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:54:1`
+Source: `src/types.ts:55:1`
 
 ## GraphProjection
 
@@ -3758,7 +3772,7 @@ Source: `src/navigator.ts:188:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:153:1`
+Source: `src/types.ts:154:1`
 
 ## ImageAssetSource
 
@@ -4947,7 +4961,7 @@ Validate authored application deployment configuration.
 
 Kind: `function`
 Module: `src/appManifest/isAppManifest.ts`
-Source: `src/appManifest/isAppManifest.ts:24:1`
+Source: `src/appManifest/isAppManifest.ts:25:1`
 
 Return whether an unknown value satisfies the canonical AppManifest shape.
 
@@ -5170,7 +5184,7 @@ Source: `src/auth.ts:47:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:124:1`
+Source: `src/types.ts:125:1`
 
 ## KnownAuthSignUpField
 
@@ -5182,7 +5196,7 @@ Source: `src/auth.ts:19:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:78:1`
+Source: `src/types.ts:79:1`
 
 ## KnownSecretStoreProvider
 
@@ -5190,11 +5204,63 @@ Kind: `unknown`
 Module: `src/secrets.ts`
 Source: `src/secrets.ts:2:1`
 
+## LocalStoreConsumers
+
+Kind: `type`
+Module: `src/localStores.ts`
+Source: `src/localStores.ts:31:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| cache | property | `OrdinaryLocalStoreReference \| undefined` | no |  |
+| protected | property | `Readonly<Record<string, ProtectedLocalStoreReference>> \| undefined` | no |  |
+| settings | property | `OrdinaryLocalStoreReference \| undefined` | no |  |
+| state | property | `OrdinaryLocalStoreReference \| undefined` | no |  |
+
+## LocalStorePlatform
+
+Kind: `unknown`
+Module: `src/localStores.ts`
+Source: `src/localStores.ts:2:1`
+
+## LocalStoreProtection
+
+Kind: `unknown`
+Module: `src/localStores.ts`
+Source: `src/localStores.ts:5:1`
+
+## LocalStoreProviderSelection
+
+Kind: `type`
+Module: `src/localStores.ts`
+Source: `src/localStores.ts:8:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| provider | property | `string` | yes |  |
+
+## LocalStoreSpec
+
+Kind: `type`
+Module: `src/localStores.ts`
+Source: `src/localStores.ts:13:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| protection | property | `LocalStoreProtection` | yes |  |
+| providers | property | `Readonly<Partial<Record<LocalStorePlatform, LocalStoreProviderSelection>>>` | yes |  |
+
 ## ManifestValue
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:41:1`
+Source: `src/types.ts:42:1`
 
 ## MEDIA_ASSET_KINDS
 
@@ -5595,7 +5661,7 @@ Source: `src/types/deployMonetization.ts:60:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:141:1`
+Source: `src/types.ts:142:1`
 
 ### Members
 
@@ -6141,6 +6207,19 @@ Kind: `unknown`
 Module: `src/data/ids.ts`
 Source: `src/data/ids.ts:4:1`
 
+## OrdinaryLocalStoreReference
+
+Kind: `type`
+Module: `src/localStores.ts`
+Source: `src/localStores.ts:19:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| protection | property | `"ordinary"` | yes |  |
+| store | property | `string` | yes |  |
+
 ## parseAppManifest
 
 Kind: `function`
@@ -6198,6 +6277,19 @@ Source: `src/bindings.ts:108:1`
 | error | property | `BindingLifecycleBehavior \| undefined` | no |  |
 | loading | property | `BindingLifecycleBehavior \| undefined` | no |  |
 | value | property | `BindingExpression` | yes |  |
+
+## ProtectedLocalStoreReference
+
+Kind: `type`
+Module: `src/localStores.ts`
+Source: `src/localStores.ts:25:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| protection | property | `"protected"` | yes |  |
+| store | property | `string` | yes |  |
 
 ## ReleaseAdapterContext
 
@@ -6954,7 +7046,7 @@ Source: `src/bindings.ts:116:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:174:1`
+Source: `src/types.ts:175:1`
 
 ### Members
 
@@ -6982,7 +7074,7 @@ Source: `src/requirements.ts:31:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:181:1`
+Source: `src/types.ts:182:1`
 
 ### Members
 
@@ -7288,7 +7380,7 @@ Source: `src/navigator.ts:224:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:216:1`
+Source: `src/types.ts:217:1`
 
 ### Members
 
@@ -7301,13 +7393,13 @@ Source: `src/types.ts:216:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:214:1`
+Source: `src/types.ts:215:1`
 
 ## SplashScreenSpec
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:221:1`
+Source: `src/types.ts:222:1`
 
 ### Members
 
@@ -7543,7 +7635,7 @@ Source: `src/state.ts:11:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:230:1`
+Source: `src/types.ts:231:1`
 
 ### Members
 
@@ -7556,7 +7648,7 @@ Source: `src/types.ts:230:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:227:1`
+Source: `src/types.ts:228:1`
 
 ## STORAGE_ADAPTER_ERROR_SCHEMA
 
@@ -8266,7 +8358,7 @@ Source: `src/structure/generated.ts:5:14`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:147:1`
+Source: `src/types.ts:148:1`
 
 ### Members
 
@@ -8338,7 +8430,7 @@ A tenant, project, and semantic target partitioning one Rules evaluation.
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:28:1`
+Source: `src/types.ts:29:1`
 
 ### Members
 
@@ -8370,13 +8462,13 @@ Source: `src/theme.ts:30:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:26:1`
+Source: `src/types.ts:27:1`
 
 ## ThemeModeConfig
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:21:1`
+Source: `src/types.ts:22:1`
 
 ### Members
 
@@ -8420,7 +8512,7 @@ Source: `src/theme.ts:38:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:39:1`
+Source: `src/types.ts:40:1`
 
 ## ThemeStringTokenOverrides
 
@@ -8754,7 +8846,7 @@ Source: `src/ui.ts:138:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:162:1`
+Source: `src/types.ts:163:1`
 
 ### Members
 
@@ -8773,7 +8865,7 @@ Source: `src/types.ts:162:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:155:1`
+Source: `src/types.ts:156:1`
 
 ### Members
 

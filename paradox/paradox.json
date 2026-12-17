@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v29.7.0",
+      "value": "v29.8.0",
       "color": "cb3837"
     },
     {
@@ -225,6 +225,7 @@
         "src/appManifest/dataSources.ts",
         "src/appManifest/deploy.ts",
         "src/appManifest/isAppStateSpec.ts",
+        "src/appManifest/localStores.ts",
         "src/appManifest/media.ts",
         "src/appManifest/screens.ts",
         "src/appManifest/statusBar.ts",
@@ -254,6 +255,16 @@
       ],
       "exports": [
         "isManifestValue"
+      ]
+    },
+    {
+      "path": "src/appManifest/localStores.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/localStores.ts"
+      ],
+      "exports": [
+        "isAppLocalStoresManifest"
       ]
     },
     {
@@ -1060,6 +1071,7 @@
         "AppDeployTargets",
         "AppDeployWebTargetConfig",
         "AppEnvironmentId",
+        "AppLocalStoresManifest",
         "AppManifest",
         "AppManifestParseResult",
         "AppNavigatorManifest",
@@ -1471,6 +1483,11 @@
         "KnownAuthSignUpField",
         "KnownComponentEventDto",
         "KnownSecretStoreProvider",
+        "LocalStoreConsumers",
+        "LocalStorePlatform",
+        "LocalStoreProtection",
+        "LocalStoreProviderSelection",
+        "LocalStoreSpec",
         "ManifestValue",
         "MEDIA_ASSET_KINDS",
         "MediaAsset",
@@ -1549,11 +1566,13 @@
         "normalizeSecretScope",
         "OpenApiDocumentRef",
         "OperationId",
+        "OrdinaryLocalStoreReference",
         "parseAppManifest",
         "parseInfraManifest",
         "PASSWORD_RESET_INPUT_SCHEMA",
         "PasswordResetInput",
         "PropBinding",
+        "ProtectedLocalStoreReference",
         "ReleaseAdapterContext",
         "ReleaseControlExecutionResult",
         "ReleaseControlRequest",
@@ -2120,6 +2139,21 @@
       ]
     },
     {
+      "path": "src/localStores.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "AppLocalStoresManifest",
+        "LocalStoreConsumers",
+        "LocalStorePlatform",
+        "LocalStoreProtection",
+        "LocalStoreProviderSelection",
+        "LocalStoreSpec",
+        "OrdinaryLocalStoreReference",
+        "ProtectedLocalStoreReference"
+      ]
+    },
+    {
       "path": "src/media.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -2572,6 +2606,7 @@
         "src/data/index.ts",
         "src/deploy.ts",
         "src/infra.ts",
+        "src/localStores.ts",
         "src/media.ts",
         "src/navigator.ts",
         "src/repository.ts",
@@ -5324,7 +5359,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 81,
+        "line": 82,
         "column": 14
       },
       "exportPaths": [
@@ -5459,7 +5494,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 106,
+        "line": 107,
         "column": 1
       },
       "exportPaths": [
@@ -5777,6 +5812,46 @@
       "structuredRows": []
     },
     {
+      "name": "AppLocalStoresManifest",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/localStores.ts",
+      "sourceLocation": {
+        "filePath": "src/localStores.ts",
+        "line": 39,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "LocalStoreConsumers",
+        "LocalStoreSpec"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "consumers",
+          "kind": "property",
+          "type": "LocalStoreConsumers | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "stores",
+          "kind": "property",
+          "type": "Readonly<Record<string, LocalStoreSpec>>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "AppManifest",
       "title": null,
       "description": null,
@@ -5787,7 +5862,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 235,
+        "line": 236,
         "column": 1
       },
       "exportPaths": [
@@ -5796,6 +5871,7 @@
       "relatedSymbols": [
         "AppCategory",
         "AppDeployManifest",
+        "AppLocalStoresManifest",
         "AppNavigatorManifest",
         "AppRequirements",
         "AppSettings",
@@ -5853,6 +5929,13 @@
           "kind": "property",
           "type": "InfraManifest",
           "required": true,
+          "description": null
+        },
+        {
+          "name": "localStores",
+          "kind": "property",
+          "type": "AppLocalStoresManifest | undefined",
+          "required": false,
           "description": null
         },
         {
@@ -6022,7 +6105,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 207,
+        "line": 208,
         "column": 1
       },
       "exportPaths": [
@@ -6551,7 +6634,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 130,
+        "line": 131,
         "column": 14
       },
       "exportPaths": [
@@ -6573,7 +6656,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 117,
+        "line": 118,
         "column": 14
       },
       "exportPaths": [
@@ -6595,7 +6678,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 127,
+        "line": 128,
         "column": 14
       },
       "exportPaths": [
@@ -6617,7 +6700,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 133,
+        "line": 134,
         "column": 14
       },
       "exportPaths": [
@@ -6639,7 +6722,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 108,
+        "line": 109,
         "column": 14
       },
       "exportPaths": [
@@ -6705,7 +6788,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 111,
+        "line": 112,
         "column": 14
       },
       "exportPaths": [
@@ -6749,7 +6832,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 114,
+        "line": 115,
         "column": 14
       },
       "exportPaths": [
@@ -8287,7 +8370,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 131,
+        "line": 132,
         "column": 1
       },
       "exportPaths": [
@@ -8309,7 +8392,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 125,
+        "line": 126,
         "column": 1
       },
       "exportPaths": [
@@ -8331,7 +8414,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 128,
+        "line": 129,
         "column": 1
       },
       "exportPaths": [
@@ -8353,7 +8436,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 199,
+        "line": 200,
         "column": 1
       },
       "exportPaths": [
@@ -8413,7 +8496,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 134,
+        "line": 135,
         "column": 1
       },
       "exportPaths": [
@@ -8526,7 +8609,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 109,
+        "line": 110,
         "column": 1
       },
       "exportPaths": [
@@ -8638,7 +8721,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 112,
+        "line": 113,
         "column": 1
       },
       "exportPaths": [
@@ -8660,7 +8743,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 189,
+        "line": 190,
         "column": 1
       },
       "exportPaths": [
@@ -8751,7 +8834,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 115,
+        "line": 116,
         "column": 1
       },
       "exportPaths": [
@@ -8773,7 +8856,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 193,
+        "line": 194,
         "column": 1
       },
       "exportPaths": [
@@ -9609,7 +9692,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 63,
+        "line": 64,
         "column": 1
       },
       "exportPaths": [
@@ -9631,7 +9714,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 70,
+        "line": 71,
         "column": 1
       },
       "exportPaths": [
@@ -9653,7 +9736,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 65,
+        "line": 66,
         "column": 1
       },
       "exportPaths": [
@@ -9829,7 +9912,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 45,
+        "line": 46,
         "column": 1
       },
       "exportPaths": [
@@ -9873,7 +9956,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 75,
+        "line": 76,
         "column": 1
       },
       "exportPaths": [
@@ -9895,7 +9978,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 43,
+        "line": 44,
         "column": 1
       },
       "exportPaths": [
@@ -16147,7 +16230,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 56,
+        "line": 57,
         "column": 1
       },
       "exportPaths": [
@@ -16169,7 +16252,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 54,
+        "line": 55,
         "column": 1
       },
       "exportPaths": [
@@ -16538,7 +16621,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 153,
+        "line": 154,
         "column": 1
       },
       "exportPaths": [
@@ -20810,7 +20893,7 @@
       "modulePath": "src/appManifest/isAppManifest.ts",
       "sourceLocation": {
         "filePath": "src/appManifest/isAppManifest.ts",
-        "line": 24,
+        "line": 25,
         "column": 1
       },
       "exportPaths": [
@@ -21433,7 +21516,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 124,
+        "line": 125,
         "column": 1
       },
       "exportPaths": [
@@ -21477,7 +21560,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 78,
+        "line": 79,
         "column": 1
       },
       "exportPaths": [
@@ -21511,6 +21594,175 @@
       "structuredRows": []
     },
     {
+      "name": "LocalStoreConsumers",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/localStores.ts",
+      "sourceLocation": {
+        "filePath": "src/localStores.ts",
+        "line": 31,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "OrdinaryLocalStoreReference",
+        "ProtectedLocalStoreReference"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "cache",
+          "kind": "property",
+          "type": "OrdinaryLocalStoreReference | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "protected",
+          "kind": "property",
+          "type": "Readonly<Record<string, ProtectedLocalStoreReference>> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "settings",
+          "kind": "property",
+          "type": "OrdinaryLocalStoreReference | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "state",
+          "kind": "property",
+          "type": "OrdinaryLocalStoreReference | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "LocalStorePlatform",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/localStores.ts",
+      "sourceLocation": {
+        "filePath": "src/localStores.ts",
+        "line": 2,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "LocalStoreProtection",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/localStores.ts",
+      "sourceLocation": {
+        "filePath": "src/localStores.ts",
+        "line": 5,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "LocalStoreProviderSelection",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/localStores.ts",
+      "sourceLocation": {
+        "filePath": "src/localStores.ts",
+        "line": 8,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "provider",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "LocalStoreSpec",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/localStores.ts",
+      "sourceLocation": {
+        "filePath": "src/localStores.ts",
+        "line": 13,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "LocalStorePlatform",
+        "LocalStoreProtection",
+        "LocalStoreProviderSelection"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "protection",
+          "kind": "property",
+          "type": "LocalStoreProtection",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "providers",
+          "kind": "property",
+          "type": "Readonly<Partial<Record<LocalStorePlatform, LocalStoreProviderSelection>>>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "ManifestValue",
       "title": null,
       "description": null,
@@ -21521,7 +21773,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 41,
+        "line": 42,
         "column": 1
       },
       "exportPaths": [
@@ -22917,7 +23169,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 141,
+        "line": 142,
         "column": 1
       },
       "exportPaths": [
@@ -24859,6 +25111,43 @@
       "structuredRows": []
     },
     {
+      "name": "OrdinaryLocalStoreReference",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/localStores.ts",
+      "sourceLocation": {
+        "filePath": "src/localStores.ts",
+        "line": 19,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "protection",
+          "kind": "property",
+          "type": "\"ordinary\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "store",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "parseAppManifest",
       "title": null,
       "description": null,
@@ -25044,6 +25333,43 @@
           "name": "value",
           "kind": "property",
           "type": "BindingExpression",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ProtectedLocalStoreReference",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/localStores.ts",
+      "sourceLocation": {
+        "filePath": "src/localStores.ts",
+        "line": 25,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "protection",
+          "kind": "property",
+          "type": "\"protected\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "store",
+          "kind": "property",
+          "type": "string",
           "required": true,
           "description": null
         }
@@ -27651,7 +27977,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 174,
+        "line": 175,
         "column": 1
       },
       "exportPaths": [
@@ -27739,7 +28065,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 181,
+        "line": 182,
         "column": 1
       },
       "exportPaths": [
@@ -28826,7 +29152,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 216,
+        "line": 217,
         "column": 1
       },
       "exportPaths": [
@@ -28865,7 +29191,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 214,
+        "line": 215,
         "column": 1
       },
       "exportPaths": [
@@ -28887,7 +29213,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 221,
+        "line": 222,
         "column": 1
       },
       "exportPaths": [
@@ -29721,7 +30047,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 230,
+        "line": 231,
         "column": 1
       },
       "exportPaths": [
@@ -29760,7 +30086,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 227,
+        "line": 228,
         "column": 1
       },
       "exportPaths": [
@@ -32331,7 +32657,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 147,
+        "line": 148,
         "column": 1
       },
       "exportPaths": [
@@ -32608,7 +32934,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 28,
+        "line": 29,
         "column": 1
       },
       "exportPaths": [
@@ -32730,7 +33056,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 26,
+        "line": 27,
         "column": 1
       },
       "exportPaths": [
@@ -32752,7 +33078,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 21,
+        "line": 22,
         "column": 1
       },
       "exportPaths": [
@@ -32894,7 +33220,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 39,
+        "line": 40,
         "column": 1
       },
       "exportPaths": [
@@ -34069,7 +34395,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 162,
+        "line": 163,
         "column": 1
       },
       "exportPaths": [
@@ -34150,7 +34476,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 155,
+        "line": 156,
         "column": 1
       },
       "exportPaths": [
@@ -37789,7 +38115,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/isAppManifest.ts",
-        "line": 24,
+        "line": 25,
         "column": 1
       }
     },
@@ -37800,7 +38126,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/isAppManifest.ts",
-        "line": 40,
+        "line": 41,
         "column": 1
       }
     },
@@ -37811,7 +38137,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/isAppManifest.ts",
-        "line": 47,
+        "line": 48,
         "column": 1
       }
     },
@@ -37822,7 +38148,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/isAppManifest.ts",
-        "line": 52,
+        "line": 53,
         "column": 1
       }
     },
@@ -37833,7 +38159,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/isAppManifest.ts",
-        "line": 67,
+        "line": 68,
         "column": 1
       }
     },
@@ -37844,7 +38170,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/isAppManifest.ts",
-        "line": 78,
+        "line": 79,
         "column": 1
       }
     },
@@ -37855,7 +38181,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/isAppManifest.ts",
-        "line": 91,
+        "line": 92,
         "column": 1
       }
     },
@@ -37866,7 +38192,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/isAppManifest.ts",
-        "line": 103,
+        "line": 105,
         "column": 1
       }
     },
@@ -37877,7 +38203,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/isAppManifest.ts",
-        "line": 115,
+        "line": 117,
         "column": 1
       }
     },
@@ -37888,7 +38214,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/isAppManifest.ts",
-        "line": 129,
+        "line": 131,
         "column": 1
       }
     },
@@ -37911,6 +38237,72 @@
       "sourceLocation": {
         "filePath": "src/appManifest/isManifestValue.ts",
         "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasOnlyKeys",
+      "description": "Return whether a value has exactly the allowed keys.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/localStores.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "isProviderSelection",
+      "description": "Validate one provider selection as a bare identifier without executable or secret fields.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/localStores.ts",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "isLocalStoreSpec",
+      "description": "Validate a named store: known protection and at least one platform-specific provider.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/localStores.ts",
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "isConsumerReference",
+      "description": "Validate a reference of the expected protection that targets an existing store of that protection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/localStores.ts",
+        "line": 40,
+        "column": 1
+      }
+    },
+    {
+      "name": "isLocalStoreConsumers",
+      "description": "Validate ordinary and protected consumer references against the declared stores.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/localStores.ts",
+        "line": 52,
+        "column": 1
+      }
+    },
+    {
+      "name": "isAppLocalStoresManifest",
+      "description": "Validate the serializable local store configuration of an AppManifest.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/localStores.ts",
+        "line": 73,
         "column": 1
       }
     },
@@ -40007,6 +40399,11 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/localStores.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/media.ts",
         "sourcePath": "src/index.ts"
       },
@@ -40262,6 +40659,11 @@
       },
       {
         "fromPath": "src/types.ts",
+        "toPath": "src/localStores.ts",
+        "sourcePath": "src/types.ts"
+      },
+      {
+        "fromPath": "src/types.ts",
         "toPath": "src/media.ts",
         "sourcePath": "src/types.ts"
       },
@@ -40412,6 +40814,11 @@
       },
       {
         "fromPath": "src/appManifest/isAppManifest.ts",
+        "toPath": "src/appManifest/localStores.ts",
+        "sourcePath": "src/appManifest/isAppManifest.ts"
+      },
+      {
+        "fromPath": "src/appManifest/isAppManifest.ts",
         "toPath": "src/appManifest/media.ts",
         "sourcePath": "src/appManifest/isAppManifest.ts"
       },
@@ -40434,6 +40841,11 @@
         "fromPath": "src/appManifest/isManifestValue.ts",
         "toPath": "src/serializable.ts",
         "sourcePath": "src/appManifest/isManifestValue.ts"
+      },
+      {
+        "fromPath": "src/appManifest/localStores.ts",
+        "toPath": "src/localStores.ts",
+        "sourcePath": "src/appManifest/localStores.ts"
       },
       {
         "fromPath": "src/appManifest/media.ts",
@@ -41856,6 +42268,12 @@
       },
       {
         "fromSymbol": "isOptionalCapabilities",
+        "toSymbol": "isAppLocalStoresManifest",
+        "callExpression": "isAppLocalStoresManifest",
+        "sourcePath": "src/appManifest/isAppManifest.ts"
+      },
+      {
+        "fromSymbol": "isOptionalCapabilities",
         "toSymbol": "isAppRequirements",
         "callExpression": "isAppRequirements",
         "sourcePath": "src/appManifest/isAppManifest.ts"
@@ -41907,6 +42325,90 @@
         "toSymbol": "isSerializableValue",
         "callExpression": "isSerializableValue",
         "sourcePath": "src/appManifest/isManifestValue.ts"
+      },
+      {
+        "fromSymbol": "isProviderSelection",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/appManifest/localStores.ts"
+      },
+      {
+        "fromSymbol": "isProviderSelection",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/appManifest/localStores.ts"
+      },
+      {
+        "fromSymbol": "isLocalStoreSpec",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/appManifest/localStores.ts"
+      },
+      {
+        "fromSymbol": "isLocalStoreSpec",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/appManifest/localStores.ts"
+      },
+      {
+        "fromSymbol": "src/appManifest/localStores.ts",
+        "toSymbol": "isProviderSelection",
+        "callExpression": "isProviderSelection",
+        "sourcePath": "src/appManifest/localStores.ts"
+      },
+      {
+        "fromSymbol": "isConsumerReference",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/appManifest/localStores.ts"
+      },
+      {
+        "fromSymbol": "isConsumerReference",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/appManifest/localStores.ts"
+      },
+      {
+        "fromSymbol": "isLocalStoreConsumers",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/appManifest/localStores.ts"
+      },
+      {
+        "fromSymbol": "isLocalStoreConsumers",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/appManifest/localStores.ts"
+      },
+      {
+        "fromSymbol": "src/appManifest/localStores.ts",
+        "toSymbol": "isConsumerReference",
+        "callExpression": "isConsumerReference",
+        "sourcePath": "src/appManifest/localStores.ts"
+      },
+      {
+        "fromSymbol": "isAppLocalStoresManifest",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/appManifest/localStores.ts"
+      },
+      {
+        "fromSymbol": "isAppLocalStoresManifest",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/appManifest/localStores.ts"
+      },
+      {
+        "fromSymbol": "src/appManifest/localStores.ts",
+        "toSymbol": "isLocalStoreSpec",
+        "callExpression": "isLocalStoreSpec",
+        "sourcePath": "src/appManifest/localStores.ts"
+      },
+      {
+        "fromSymbol": "isAppLocalStoresManifest",
+        "toSymbol": "isLocalStoreConsumers",
+        "callExpression": "isLocalStoreConsumers",
+        "sourcePath": "src/appManifest/localStores.ts"
       },
       {
         "fromSymbol": "isMediaManifest",
@@ -46927,6 +47429,61 @@
         "sourcePath": "src/types/infraWorkload.ts"
       },
       {
+        "fromSymbol": "LocalStoreSpec",
+        "toType": "LocalStorePlatform",
+        "sourcePath": "src/localStores.ts"
+      },
+      {
+        "fromSymbol": "LocalStoreSpec",
+        "toType": "LocalStoreProtection",
+        "sourcePath": "src/localStores.ts"
+      },
+      {
+        "fromSymbol": "LocalStoreSpec",
+        "toType": "LocalStoreProviderSelection",
+        "sourcePath": "src/localStores.ts"
+      },
+      {
+        "fromSymbol": "LocalStoreSpec",
+        "toType": "Partial",
+        "sourcePath": "src/localStores.ts"
+      },
+      {
+        "fromSymbol": "LocalStoreSpec",
+        "toType": "Readonly",
+        "sourcePath": "src/localStores.ts"
+      },
+      {
+        "fromSymbol": "LocalStoreConsumers",
+        "toType": "OrdinaryLocalStoreReference",
+        "sourcePath": "src/localStores.ts"
+      },
+      {
+        "fromSymbol": "LocalStoreConsumers",
+        "toType": "ProtectedLocalStoreReference",
+        "sourcePath": "src/localStores.ts"
+      },
+      {
+        "fromSymbol": "LocalStoreConsumers",
+        "toType": "Readonly",
+        "sourcePath": "src/localStores.ts"
+      },
+      {
+        "fromSymbol": "AppLocalStoresManifest",
+        "toType": "LocalStoreConsumers",
+        "sourcePath": "src/localStores.ts"
+      },
+      {
+        "fromSymbol": "AppLocalStoresManifest",
+        "toType": "LocalStoreSpec",
+        "sourcePath": "src/localStores.ts"
+      },
+      {
+        "fromSymbol": "AppLocalStoresManifest",
+        "toType": "Readonly",
+        "sourcePath": "src/localStores.ts"
+      },
+      {
         "fromSymbol": "MediaAsset",
         "toType": "MediaAssetMetadata",
         "sourcePath": "src/media.ts"
@@ -48049,6 +48606,11 @@
       {
         "fromSymbol": "AppManifest",
         "toType": "AppDeployManifest",
+        "sourcePath": "src/types.ts"
+      },
+      {
+        "fromSymbol": "AppManifest",
+        "toType": "AppLocalStoresManifest",
         "sourcePath": "src/types.ts"
       },
       {

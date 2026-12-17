@@ -8,6 +8,7 @@ graph LR
   module_src_appManifest_isAppManifest_ts["src/appManifest/isAppManifest.ts"]
   module_src_appManifest_isAppStateSpec_ts["src/appManifest/isAppStateSpec.ts"]
   module_src_appManifest_isManifestValue_ts["src/appManifest/isManifestValue.ts"]
+  module_src_appManifest_localStores_ts["src/appManifest/localStores.ts"]
   module_src_appManifest_media_ts["src/appManifest/media.ts"]
   module_src_appManifest_navigator_ts["src/appManifest/navigator.ts"]
   module_src_appManifest_navigatorOptions_ts["src/appManifest/navigatorOptions.ts"]
@@ -53,6 +54,7 @@ graph LR
   module_src_infra_parseInfraManifest_ts["src/infra/parseInfraManifest.ts"]
   module_src_infra_validateInfraAdapterSelection_ts["src/infra/validateInfraAdapterSelection.ts"]
   module_src_infraCatalog_ts["src/infraCatalog.ts"]
+  module_src_localStores_ts["src/localStores.ts"]
   module_src_media_ts["src/media.ts"]
   module_src_metadata_ts["src/metadata.ts"]
   module_src_navigator_ts["src/navigator.ts"]
@@ -100,6 +102,7 @@ graph LR
   module_src_appManifest_isAppManifest_ts --> module_src_appManifest_dataSources_ts
   module_src_appManifest_isAppManifest_ts --> module_src_appManifest_deploy_ts
   module_src_appManifest_isAppManifest_ts --> module_src_appManifest_isAppStateSpec_ts
+  module_src_appManifest_isAppManifest_ts --> module_src_appManifest_localStores_ts
   module_src_appManifest_isAppManifest_ts --> module_src_appManifest_media_ts
   module_src_appManifest_isAppManifest_ts --> module_src_appManifest_screens_ts
   module_src_appManifest_isAppManifest_ts --> module_src_appManifest_statusBar_ts
@@ -108,6 +111,7 @@ graph LR
   module_src_appManifest_isAppManifest_ts --> module_src_types_ts
   module_src_appManifest_isAppStateSpec_ts --> module_src_state_ts
   module_src_appManifest_isManifestValue_ts --> module_src_serializable_ts
+  module_src_appManifest_localStores_ts --> module_src_localStores_ts
   module_src_appManifest_media_ts --> module_src_media_ts
   module_src_appManifest_navigator_ts --> module_src_appManifest_navigatorOptions_ts
   module_src_appManifest_navigator_ts --> module_src_icon_ts
@@ -242,6 +246,7 @@ graph LR
   module_src_types_ts --> module_src_data_index_ts
   module_src_types_ts --> module_src_deploy_ts
   module_src_types_ts --> module_src_infra_ts
+  module_src_types_ts --> module_src_localStores_ts
   module_src_types_ts --> module_src_media_ts
   module_src_types_ts --> module_src_navigator_ts
   module_src_types_ts --> module_src_repository_ts

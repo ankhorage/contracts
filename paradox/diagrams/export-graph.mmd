@@ -8,6 +8,7 @@ graph LR
   module_src_appManifest_isAppManifest_ts["src/appManifest/isAppManifest.ts"]
   module_src_appManifest_isAppStateSpec_ts["src/appManifest/isAppStateSpec.ts"]
   module_src_appManifest_isManifestValue_ts["src/appManifest/isManifestValue.ts"]
+  module_src_appManifest_localStores_ts["src/appManifest/localStores.ts"]
   module_src_appManifest_media_ts["src/appManifest/media.ts"]
   module_src_appManifest_navigator_ts["src/appManifest/navigator.ts"]
   module_src_appManifest_navigatorOptions_ts["src/appManifest/navigatorOptions.ts"]
@@ -53,6 +54,7 @@ graph LR
   module_src_infra_parseInfraManifest_ts["src/infra/parseInfraManifest.ts"]
   module_src_infra_validateInfraAdapterSelection_ts["src/infra/validateInfraAdapterSelection.ts"]
   module_src_infraCatalog_ts["src/infraCatalog.ts"]
+  module_src_localStores_ts["src/localStores.ts"]
   module_src_media_ts["src/media.ts"]
   module_src_metadata_ts["src/metadata.ts"]
   module_src_navigator_ts["src/navigator.ts"]
@@ -284,10 +286,15 @@ graph LR
   export_AppDeployWebTargetConfig -.-> export_AppDeployProviderSelection
   export_AppEnvironmentId["AppEnvironmentId"]
   module_src_environments_ts --> export_AppEnvironmentId
+  export_AppLocalStoresManifest["AppLocalStoresManifest"]
+  module_src_localStores_ts --> export_AppLocalStoresManifest
+  export_AppLocalStoresManifest -.-> export_LocalStoreConsumers
+  export_AppLocalStoresManifest -.-> export_LocalStoreSpec
   export_AppManifest["AppManifest"]
   module_src_types_ts --> export_AppManifest
   export_AppManifest -.-> export_AppCategory
   export_AppManifest -.-> export_AppDeployManifest
+  export_AppManifest -.-> export_AppLocalStoresManifest
   export_AppManifest -.-> export_AppNavigatorManifest
   export_AppManifest -.-> export_AppRequirements
   export_AppManifest -.-> export_AppSettings
@@ -1471,6 +1478,21 @@ graph LR
   module_src_types_ts --> export_KnownComponentEventDto
   export_KnownSecretStoreProvider["KnownSecretStoreProvider"]
   module_src_secrets_ts --> export_KnownSecretStoreProvider
+  export_LocalStoreConsumers["LocalStoreConsumers"]
+  module_src_localStores_ts --> export_LocalStoreConsumers
+  export_LocalStoreConsumers -.-> export_OrdinaryLocalStoreReference
+  export_LocalStoreConsumers -.-> export_ProtectedLocalStoreReference
+  export_LocalStorePlatform["LocalStorePlatform"]
+  module_src_localStores_ts --> export_LocalStorePlatform
+  export_LocalStoreProtection["LocalStoreProtection"]
+  module_src_localStores_ts --> export_LocalStoreProtection
+  export_LocalStoreProviderSelection["LocalStoreProviderSelection"]
+  module_src_localStores_ts --> export_LocalStoreProviderSelection
+  export_LocalStoreSpec["LocalStoreSpec"]
+  module_src_localStores_ts --> export_LocalStoreSpec
+  export_LocalStoreSpec -.-> export_LocalStorePlatform
+  export_LocalStoreSpec -.-> export_LocalStoreProtection
+  export_LocalStoreSpec -.-> export_LocalStoreProviderSelection
   export_ManifestValue["ManifestValue"]
   module_src_types_ts --> export_ManifestValue
   export_MEDIA_ASSET_KINDS["MEDIA_ASSET_KINDS"]
@@ -1719,6 +1741,8 @@ graph LR
   module_src_data_apis_ts --> export_OpenApiDocumentRef
   export_OperationId["OperationId"]
   module_src_data_ids_ts --> export_OperationId
+  export_OrdinaryLocalStoreReference["OrdinaryLocalStoreReference"]
+  module_src_localStores_ts --> export_OrdinaryLocalStoreReference
   export_parseAppManifest["parseAppManifest"]
   module_src_appManifest_parseAppManifest_ts --> export_parseAppManifest
   export_parseAppManifest -.-> export_AppManifestParseResult
@@ -1735,6 +1759,8 @@ graph LR
   module_src_bindings_ts --> export_PropBinding
   export_PropBinding -.-> export_BindingExpression
   export_PropBinding -.-> export_BindingLifecycleBehavior
+  export_ProtectedLocalStoreReference["ProtectedLocalStoreReference"]
+  module_src_localStores_ts --> export_ProtectedLocalStoreReference
   export_ReleaseAdapterContext["ReleaseAdapterContext"]
   module_src_types_deployRelease_ts --> export_ReleaseAdapterContext
   export_ReleaseAdapterContext -.-> export_DeploymentCredentialReference

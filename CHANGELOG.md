@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.8.0
+
+### Minor Changes
+
+- 6d4027e: Add serializable `AppManifest.localStores` configuration for named local stores, platform-specific provider selection, and explicit ordinary or protected consumer references. Manifests without `localStores` are unchanged.
+
 ## 29.7.0
 
 ### Minor Changes
