@@ -7,6 +7,7 @@ import type {
   InfraDatabaseSpec,
   InfraEnvironmentSpec,
   InfraGraphDatabaseSpec,
+  InfraMailSpec,
   InfraObjectStorageSpec,
   InfraS3PersistenceTarget,
   InfraScheduledDatabaseBackupSpec,
@@ -52,6 +53,7 @@ function isEnvironmentShape(value: unknown): value is InfraEnvironmentSpec {
         provider: (provider) => provider === 'supabase-vault',
         schema: infraFields.optionalText,
       }),
+    mail: (mail) => mail === undefined || isMail(mail),
     networking: (networking) =>
       networking === undefined ||
       isInfraShape(networking, {
@@ -67,6 +69,39 @@ function isEnvironmentShape(value: unknown): value is InfraEnvironmentSpec {
       }),
     workloads: (workloads) => workloads === undefined || isWorkloads(workloads),
   } satisfies InfraShape<InfraEnvironmentSpec>);
+}
+
+/*** Validate the declarative mail transport selection; credentials are references, never values. */
+function isMail(value: unknown): value is InfraMailSpec {
+  if (!isRecord(value)) return false;
+  if (value.transport === 'capture') {
+    return isInfraShape(value, { transport: (transport) => transport === 'capture' });
+  }
+  return isInfraShape(value, {
+    transport: (transport) => transport === 'smtp',
+    host: isMailHost,
+    port: infraFields.port,
+    encryption: (encryption) => encryption === 'implicit-tls' || encryption === 'starttls',
+    sender: (sender) =>
+      isInfraShape(sender, { address: isMailAddress, name: infraFields.optionalText }),
+    credentials: (credentials) =>
+      isInfraShape(credentials, { username: isMailCredential, password: isMailCredential }),
+  });
+}
+
+/*** A mail credential is exactly one existing control-plane or managed secret reference. */
+function isMailCredential(value: unknown): boolean {
+  return isInfraCredentialRef(value) || isInfraSecretReference(value);
+}
+
+/*** SMTP hosts are bare hostnames without scheme, userinfo, port, path or whitespace. */
+function isMailHost(value: unknown): boolean {
+  return isNonEmptyString(value) && /^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$/u.test(value);
+}
+
+/*** Sender addresses are a single plain mailbox without display-name or header syntax. */
+function isMailAddress(value: unknown): boolean {
+  return isNonEmptyString(value) && /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/u.test(value);
 }
 
 /*** Validate one provider-neutral graph endpoint and its server-side credential reference. */
