@@ -112,6 +112,44 @@ describe('declarative database sources', () => {
   });
 });
 
+describe('database operation target consistency', () => {
+  it('rejects targets naming inherited properties instead of declared collections', () => {
+    const operations = ['select'];
+
+    for (const collection of ['toString', 'constructor', '__proto__', 'hasOwnProperty']) {
+      expect(
+        isDataSourceRegistry(withTarget({ dataSourceId: 'primary', collection, operations })),
+      ).toBe(false);
+    }
+  });
+
+  it('rejects targets whose schema contradicts the declared collection schema', () => {
+    const operations = ['select'];
+    const base = { dataSourceId: 'primary', collection: 'items', operations };
+    const registry = (collectionSchema: string | undefined, targetSchema: string | undefined) => {
+      const source = createSource();
+      const operation = source.endpoints.items?.operations.list;
+      return {
+        primary: {
+          ...source,
+          collections: { items: { ...source.collections?.items, schema: collectionSchema } },
+          endpoints: {
+            items: {
+              ...source.endpoints.items,
+              operations: { list: { ...operation, database: { ...base, schema: targetSchema } } },
+            },
+          },
+        },
+      };
+    };
+
+    expect(isDataSourceRegistry(registry('public', 'private'))).toBe(false);
+    expect(isDataSourceRegistry(registry('public', 'public'))).toBe(true);
+    expect(isDataSourceRegistry(registry('public', undefined))).toBe(true);
+    expect(isDataSourceRegistry(registry(undefined, 'public'))).toBe(true);
+  });
+});
+
 describe('named UI slots', () => {
   const action: UiNode = { id: 'action', type: 'Button' };
 

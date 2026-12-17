@@ -53,7 +53,7 @@ function isDatabaseDataSource(value: unknown): value is Record<string, unknown> 
   );
 }
 
-/*** Require operation targets to name the owning source and, when declared, one of its collections. */
+/*** Require operation targets to name the owning source and, when declared, one of its own collections with a consistent schema. */
 function hasConsistentOperationTargets(source: Record<string, unknown>): boolean {
   const collections = isRecord(source.collections) ? source.collections : undefined;
   const endpoints = isRecord(source.endpoints) ? Object.values(source.endpoints) : [];
@@ -67,8 +67,24 @@ function hasConsistentOperationTargets(source: Record<string, unknown>): boolean
       if (!isRecord(target)) return true;
       return (
         target.dataSourceId === source.id &&
-        (collections === undefined ||
-          (typeof target.collection === 'string' && target.collection in collections))
+        (collections === undefined || isDeclaredCollectionTarget(collections, target))
       );
     });
+}
+
+/*** Require a target to name an own registry entry whose declared schema does not contradict the target schema. */
+function isDeclaredCollectionTarget(
+  collections: Record<string, unknown>,
+  target: Record<string, unknown>,
+): boolean {
+  // Own-property lookup: inherited properties such as `toString` are not declared collections.
+  if (typeof target.collection !== 'string' || !Object.hasOwn(collections, target.collection)) {
+    return false;
+  }
+  const collection = collections[target.collection];
+  const declaredSchema = isRecord(collection) ? collection.schema : undefined;
+
+  return (
+    target.schema === undefined || declaredSchema === undefined || target.schema === declaredSchema
+  );
 }
