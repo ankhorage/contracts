@@ -2660,7 +2660,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 225,
+      "line": 235,
       "column": 1
     },
     "exportPaths": [
@@ -2680,6 +2680,7 @@
       "RepositoryManifest",
       "ScreenSpec",
       "SplashScreenSpec",
+      "StatusBarSpec",
       "ThemeId",
       "ThemeRegistry"
     ],
@@ -2791,6 +2792,13 @@
         "description": null
       },
       {
+        "name": "statusBar",
+        "kind": "property",
+        "type": "StatusBarSpec | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "themes",
         "kind": "property",
         "type": "ThemeRegistry",
@@ -2887,7 +2895,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 205,
+      "line": 207,
       "column": 1
     },
     "exportPaths": [
@@ -5218,7 +5226,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 197,
+      "line": 199,
       "column": 1
     },
     "exportPaths": [
@@ -5525,7 +5533,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 187,
+      "line": 189,
       "column": 1
     },
     "exportPaths": [
@@ -5638,7 +5646,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 191,
+      "line": 193,
       "column": 1
     },
     "exportPaths": [
@@ -17675,7 +17683,7 @@
     "modulePath": "src/appManifest/isAppManifest.ts",
     "sourceLocation": {
       "filePath": "src/appManifest/isAppManifest.ts",
-      "line": 23,
+      "line": 24,
       "column": 1
     },
     "exportPaths": [
@@ -24613,6 +24621,7 @@
     "relatedSymbols": [
       "BindingInvocation",
       "ScreenRequirements",
+      "StatusBarSpec",
       "UiNode"
     ],
     "signatures": [],
@@ -24657,6 +24666,13 @@
         "kind": "property",
         "type": "UiNode",
         "required": true,
+        "description": null
+      },
+      {
+        "name": "statusBar",
+        "kind": "property",
+        "type": "StatusBarSpec | undefined",
+        "required": false,
         "description": null
       },
       {
@@ -25683,7 +25699,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 214,
+      "line": 216,
       "column": 1
     },
     "exportPaths": [
@@ -25722,7 +25738,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 212,
+      "line": 214,
       "column": 1
     },
     "exportPaths": [
@@ -25744,7 +25760,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 219,
+      "line": 221,
       "column": 1
     },
     "exportPaths": [
@@ -26557,6 +26573,67 @@
     "sourceLocation": {
       "filePath": "src/state.ts",
       "line": 11,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "StatusBarSpec",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types.ts",
+    "sourceLocation": {
+      "filePath": "src/types.ts",
+      "line": 230,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "StatusBarStyle"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "hidden",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "style",
+        "kind": "property",
+        "type": "StatusBarStyle | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "StatusBarStyle",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types.ts",
+    "sourceLocation": {
+      "filePath": "src/types.ts",
+      "line": 227,
       "column": 1
     },
     "exportPaths": [

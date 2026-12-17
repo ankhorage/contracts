@@ -13,6 +13,7 @@ graph LR
   module_src_appManifest_navigatorOptions_ts["src/appManifest/navigatorOptions.ts"]
   module_src_appManifest_parseAppManifest_ts["src/appManifest/parseAppManifest.ts"]
   module_src_appManifest_screens_ts["src/appManifest/screens.ts"]
+  module_src_appManifest_statusBar_ts["src/appManifest/statusBar.ts"]
   module_src_auth_ts["src/auth.ts"]
   module_src_authorization_ts["src/authorization.ts"]
   module_src_bindings_ts["src/bindings.ts"]
@@ -101,6 +102,7 @@ graph LR
   module_src_appManifest_isAppManifest_ts --> module_src_appManifest_isAppStateSpec_ts
   module_src_appManifest_isAppManifest_ts --> module_src_appManifest_media_ts
   module_src_appManifest_isAppManifest_ts --> module_src_appManifest_screens_ts
+  module_src_appManifest_isAppManifest_ts --> module_src_appManifest_statusBar_ts
   module_src_appManifest_isAppManifest_ts --> module_src_infra_isInfraManifest_ts
   module_src_appManifest_isAppManifest_ts --> module_src_requirements_ts
   module_src_appManifest_isAppManifest_ts --> module_src_types_ts
@@ -115,6 +117,7 @@ graph LR
   module_src_appManifest_parseAppManifest_ts --> module_src_appManifest_isAppManifest_ts
   module_src_appManifest_parseAppManifest_ts --> module_src_types_appManifest_ts
   module_src_appManifest_screens_ts --> module_src_appManifest_bindings_ts
+  module_src_appManifest_screens_ts --> module_src_appManifest_statusBar_ts
   module_src_appManifest_screens_ts --> module_src_media_ts
   module_src_appManifest_screens_ts --> module_src_requirements_ts
   module_src_appManifest_screens_ts --> module_src_types_ts

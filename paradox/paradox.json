@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v29.6.1",
+      "value": "v29.7.0",
       "color": "cb3837"
     },
     {
@@ -168,7 +168,9 @@
         "parseAppManifest",
         "SplashScreenModeSpec",
         "SplashScreenResizeMode",
-        "SplashScreenSpec"
+        "SplashScreenSpec",
+        "StatusBarSpec",
+        "StatusBarStyle"
       ]
     },
     {
@@ -225,6 +227,7 @@
         "src/appManifest/isAppStateSpec.ts",
         "src/appManifest/media.ts",
         "src/appManifest/screens.ts",
+        "src/appManifest/statusBar.ts",
         "src/infra/isInfraManifest.ts",
         "src/requirements.ts",
         "src/types.ts"
@@ -306,6 +309,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/appManifest/bindings.ts",
+        "src/appManifest/statusBar.ts",
         "src/media.ts",
         "src/requirements.ts",
         "src/types.ts"
@@ -316,6 +320,14 @@
         "isScreenRegistry",
         "isSplashScreenSpec",
         "isThemeRegistry"
+      ]
+    },
+    {
+      "path": "src/appManifest/statusBar.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "isStatusBarSpec"
       ]
     },
     {
@@ -1661,6 +1673,8 @@
         "StateSuccess",
         "StateUpdate",
         "StateValue",
+        "StatusBarSpec",
+        "StatusBarStyle",
         "STORAGE_ADAPTER_ERROR_SCHEMA",
         "STORAGE_ASSET_REFERENCE_SCHEMA",
         "STORAGE_BYTES_SCHEMA",
@@ -2606,6 +2620,8 @@
         "SplashScreenModeSpec",
         "SplashScreenResizeMode",
         "SplashScreenSpec",
+        "StatusBarSpec",
+        "StatusBarStyle",
         "SvgIconSpec",
         "ThemeConfig",
         "ThemeId",
@@ -5771,7 +5787,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 225,
+        "line": 235,
         "column": 1
       },
       "exportPaths": [
@@ -5791,6 +5807,7 @@
         "RepositoryManifest",
         "ScreenSpec",
         "SplashScreenSpec",
+        "StatusBarSpec",
         "ThemeId",
         "ThemeRegistry"
       ],
@@ -5902,6 +5919,13 @@
           "description": null
         },
         {
+          "name": "statusBar",
+          "kind": "property",
+          "type": "StatusBarSpec | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "themes",
           "kind": "property",
           "type": "ThemeRegistry",
@@ -5998,7 +6022,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 205,
+        "line": 207,
         "column": 1
       },
       "exportPaths": [
@@ -8329,7 +8353,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 197,
+        "line": 199,
         "column": 1
       },
       "exportPaths": [
@@ -8636,7 +8660,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 187,
+        "line": 189,
         "column": 1
       },
       "exportPaths": [
@@ -8749,7 +8773,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 191,
+        "line": 193,
         "column": 1
       },
       "exportPaths": [
@@ -20786,7 +20810,7 @@
       "modulePath": "src/appManifest/isAppManifest.ts",
       "sourceLocation": {
         "filePath": "src/appManifest/isAppManifest.ts",
-        "line": 23,
+        "line": 24,
         "column": 1
       },
       "exportPaths": [
@@ -27724,6 +27748,7 @@
       "relatedSymbols": [
         "BindingInvocation",
         "ScreenRequirements",
+        "StatusBarSpec",
         "UiNode"
       ],
       "signatures": [],
@@ -27768,6 +27793,13 @@
           "kind": "property",
           "type": "UiNode",
           "required": true,
+          "description": null
+        },
+        {
+          "name": "statusBar",
+          "kind": "property",
+          "type": "StatusBarSpec | undefined",
+          "required": false,
           "description": null
         },
         {
@@ -28794,7 +28826,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 214,
+        "line": 216,
         "column": 1
       },
       "exportPaths": [
@@ -28833,7 +28865,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 212,
+        "line": 214,
         "column": 1
       },
       "exportPaths": [
@@ -28855,7 +28887,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 219,
+        "line": 221,
         "column": 1
       },
       "exportPaths": [
@@ -29668,6 +29700,67 @@
       "sourceLocation": {
         "filePath": "src/state.ts",
         "line": 11,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "StatusBarSpec",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types.ts",
+      "sourceLocation": {
+        "filePath": "src/types.ts",
+        "line": 230,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "StatusBarStyle"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "hidden",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "style",
+          "kind": "property",
+          "type": "StatusBarStyle | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "StatusBarStyle",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types.ts",
+      "sourceLocation": {
+        "filePath": "src/types.ts",
+        "line": 227,
         "column": 1
       },
       "exportPaths": [
@@ -37696,7 +37789,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/isAppManifest.ts",
-        "line": 23,
+        "line": 24,
         "column": 1
       }
     },
@@ -37707,7 +37800,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/isAppManifest.ts",
-        "line": 39,
+        "line": 40,
         "column": 1
       }
     },
@@ -37718,7 +37811,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/isAppManifest.ts",
-        "line": 46,
+        "line": 47,
         "column": 1
       }
     },
@@ -37729,7 +37822,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/isAppManifest.ts",
-        "line": 51,
+        "line": 52,
         "column": 1
       }
     },
@@ -37740,7 +37833,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/isAppManifest.ts",
-        "line": 66,
+        "line": 67,
         "column": 1
       }
     },
@@ -37751,7 +37844,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/isAppManifest.ts",
-        "line": 77,
+        "line": 78,
         "column": 1
       }
     },
@@ -37762,7 +37855,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/isAppManifest.ts",
-        "line": 89,
+        "line": 91,
         "column": 1
       }
     },
@@ -37773,7 +37866,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/isAppManifest.ts",
-        "line": 101,
+        "line": 103,
         "column": 1
       }
     },
@@ -37784,7 +37877,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/isAppManifest.ts",
-        "line": 113,
+        "line": 115,
         "column": 1
       }
     },
@@ -37795,7 +37888,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/isAppManifest.ts",
-        "line": 127,
+        "line": 129,
         "column": 1
       }
     },
@@ -38334,7 +38427,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/screens.ts",
-        "line": 21,
+        "line": 22,
         "column": 1
       }
     },
@@ -38345,7 +38438,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/screens.ts",
-        "line": 36,
+        "line": 37,
         "column": 1
       }
     },
@@ -38356,7 +38449,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/screens.ts",
-        "line": 47,
+        "line": 48,
         "column": 1
       }
     },
@@ -38367,7 +38460,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/screens.ts",
-        "line": 57,
+        "line": 58,
         "column": 1
       }
     },
@@ -38378,7 +38471,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/screens.ts",
-        "line": 68,
+        "line": 69,
         "column": 1
       }
     },
@@ -38389,7 +38482,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/screens.ts",
-        "line": 77,
+        "line": 78,
         "column": 1
       }
     },
@@ -38400,7 +38493,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/screens.ts",
-        "line": 87,
+        "line": 88,
         "column": 1
       }
     },
@@ -38411,7 +38504,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/screens.ts",
-        "line": 103,
+        "line": 104,
         "column": 1
       }
     },
@@ -38422,7 +38515,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/screens.ts",
-        "line": 113,
+        "line": 114,
         "column": 1
       }
     },
@@ -38433,7 +38526,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/screens.ts",
-        "line": 124,
+        "line": 125,
         "column": 1
       }
     },
@@ -38444,7 +38537,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/screens.ts",
-        "line": 140,
+        "line": 142,
         "column": 1
       }
     },
@@ -38455,7 +38548,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/screens.ts",
-        "line": 153,
+        "line": 155,
         "column": 1
       }
     },
@@ -38466,7 +38559,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/screens.ts",
-        "line": 162,
+        "line": 164,
+        "column": 1
+      }
+    },
+    {
+      "name": "isStatusBarSpec",
+      "description": "Validate portable application and screen-level status bar configuration.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/statusBar.ts",
+        "line": 6,
         "column": 1
       }
     },
@@ -40317,6 +40421,11 @@
         "sourcePath": "src/appManifest/isAppManifest.ts"
       },
       {
+        "fromPath": "src/appManifest/isAppManifest.ts",
+        "toPath": "src/appManifest/statusBar.ts",
+        "sourcePath": "src/appManifest/isAppManifest.ts"
+      },
+      {
         "fromPath": "src/appManifest/isAppStateSpec.ts",
         "toPath": "src/state.ts",
         "sourcePath": "src/appManifest/isAppStateSpec.ts"
@@ -40384,6 +40493,11 @@
       {
         "fromPath": "src/appManifest/screens.ts",
         "toPath": "src/appManifest/bindings.ts",
+        "sourcePath": "src/appManifest/screens.ts"
+      },
+      {
+        "fromPath": "src/appManifest/screens.ts",
+        "toPath": "src/appManifest/statusBar.ts",
         "sourcePath": "src/appManifest/screens.ts"
       },
       {
@@ -41718,6 +41832,12 @@
       },
       {
         "fromSymbol": "isPresentation",
+        "toSymbol": "isStatusBarSpec",
+        "callExpression": "isStatusBarSpec",
+        "sourcePath": "src/appManifest/isAppManifest.ts"
+      },
+      {
+        "fromSymbol": "isPresentation",
         "toSymbol": "isMediaManifest",
         "callExpression": "isMediaManifest",
         "sourcePath": "src/appManifest/isAppManifest.ts"
@@ -42648,6 +42768,12 @@
       },
       {
         "fromSymbol": "isScreenSpec",
+        "toSymbol": "isStatusBarSpec",
+        "callExpression": "isStatusBarSpec",
+        "sourcePath": "src/appManifest/screens.ts"
+      },
+      {
+        "fromSymbol": "isScreenSpec",
         "toSymbol": "isUiNode",
         "callExpression": "isUiNode",
         "sourcePath": "src/appManifest/screens.ts"
@@ -42687,6 +42813,12 @@
         "toSymbol": "isSerializableSet",
         "callExpression": "isSerializableSet",
         "sourcePath": "src/appManifest/screens.ts"
+      },
+      {
+        "fromSymbol": "isStatusBarSpec",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/appManifest/statusBar.ts"
       },
       {
         "fromSymbol": "isDataEndpointRegistry",
@@ -44232,6 +44364,11 @@
       {
         "fromSymbol": "SplashScreenSpec",
         "toType": "SplashScreenResizeMode",
+        "sourcePath": "src/types.ts"
+      },
+      {
+        "fromSymbol": "StatusBarSpec",
+        "toType": "StatusBarStyle",
         "sourcePath": "src/types.ts"
       },
       {
@@ -47886,6 +48023,11 @@
       },
       {
         "fromSymbol": "ScreenSpec",
+        "toType": "StatusBarSpec",
+        "sourcePath": "src/types.ts"
+      },
+      {
+        "fromSymbol": "ScreenSpec",
         "toType": "UiNode",
         "sourcePath": "src/types.ts"
       },
@@ -47967,6 +48109,11 @@
       {
         "fromSymbol": "AppManifest",
         "toType": "SplashScreenSpec",
+        "sourcePath": "src/types.ts"
+      },
+      {
+        "fromSymbol": "AppManifest",
+        "toType": "StatusBarSpec",
         "sourcePath": "src/types.ts"
       },
       {

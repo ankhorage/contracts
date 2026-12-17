@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.7.0
+
+### Minor Changes
+
+- 3428996: Add portable app-level status bar defaults and screen-level overrides to the app manifest.
+
 ## 29.6.1
 
 ### Patch Changes

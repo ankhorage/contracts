@@ -28,6 +28,7 @@ graph TD
   module_src_appManifest_isAppManifest_ts --> module_src_appManifest_isAppStateSpec_ts
   module_src_appManifest_isAppManifest_ts --> module_src_appManifest_media_ts
   module_src_appManifest_isAppManifest_ts --> module_src_appManifest_screens_ts
+  module_src_appManifest_isAppManifest_ts --> module_src_appManifest_statusBar_ts
   module_src_appManifest_isAppManifest_ts --> module_src_infra_isInfraManifest_ts
   module_src_appManifest_isAppManifest_ts --> module_src_requirements_ts
   module_src_appManifest_isAppManifest_ts --> module_src_types_ts
@@ -56,9 +57,12 @@ graph TD
   module_src_appManifest_screens_ts["src/appManifest/screens.ts"]
   package__ankhorage_contracts -.-> module_src_appManifest_screens_ts
   module_src_appManifest_screens_ts --> module_src_appManifest_bindings_ts
+  module_src_appManifest_screens_ts --> module_src_appManifest_statusBar_ts
   module_src_appManifest_screens_ts --> module_src_media_ts
   module_src_appManifest_screens_ts --> module_src_requirements_ts
   module_src_appManifest_screens_ts --> module_src_types_ts
+  module_src_appManifest_statusBar_ts["src/appManifest/statusBar.ts"]
+  package__ankhorage_contracts -.-> module_src_appManifest_statusBar_ts
   module_src_auth_ts["src/auth.ts"]
   package__ankhorage_contracts -.-> module_src_auth_ts
   module_src_auth_ts --> module_src_data_schemas_ts

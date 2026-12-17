@@ -13,6 +13,7 @@ graph LR
   module_src_appManifest_navigatorOptions_ts["src/appManifest/navigatorOptions.ts"]
   module_src_appManifest_parseAppManifest_ts["src/appManifest/parseAppManifest.ts"]
   module_src_appManifest_screens_ts["src/appManifest/screens.ts"]
+  module_src_appManifest_statusBar_ts["src/appManifest/statusBar.ts"]
   module_src_auth_ts["src/auth.ts"]
   module_src_authorization_ts["src/authorization.ts"]
   module_src_bindings_ts["src/bindings.ts"]
@@ -298,6 +299,7 @@ graph LR
   export_AppManifest -.-> export_RepositoryManifest
   export_AppManifest -.-> export_ScreenSpec
   export_AppManifest -.-> export_SplashScreenSpec
+  export_AppManifest -.-> export_StatusBarSpec
   export_AppManifest -.-> export_ThemeId
   export_AppManifest -.-> export_ThemeRegistry
   export_AppManifestParseResult["AppManifestParseResult"]
@@ -1922,6 +1924,7 @@ graph LR
   module_src_types_ts --> export_ScreenSpec
   export_ScreenSpec -.-> export_BindingInvocation
   export_ScreenSpec -.-> export_ScreenRequirements
+  export_ScreenSpec -.-> export_StatusBarSpec
   export_ScreenSpec -.-> export_UiNode
   export_SECRET_STORE_ERROR_CODES["SECRET_STORE_ERROR_CODES"]
   module_src_secrets_ts --> export_SECRET_STORE_ERROR_CODES
@@ -2069,6 +2072,11 @@ graph LR
   module_src_state_ts --> export_StateUpdate
   export_StateValue["StateValue"]
   module_src_state_ts --> export_StateValue
+  export_StatusBarSpec["StatusBarSpec"]
+  module_src_types_ts --> export_StatusBarSpec
+  export_StatusBarSpec -.-> export_StatusBarStyle
+  export_StatusBarStyle["StatusBarStyle"]
+  module_src_types_ts --> export_StatusBarStyle
   export_STORAGE_ADAPTER_ERROR_SCHEMA["STORAGE_ADAPTER_ERROR_SCHEMA"]
   module_src_storage_ts --> export_STORAGE_ADAPTER_ERROR_SCHEMA
   export_STORAGE_ASSET_REFERENCE_SCHEMA["STORAGE_ASSET_REFERENCE_SCHEMA"]

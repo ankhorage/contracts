@@ -754,7 +754,7 @@ Source: `src/environments.ts:4:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:225:1`
+Source: `src/types.ts:235:1`
 
 ### Members
 
@@ -775,6 +775,7 @@ Source: `src/types.ts:225:1`
 | settings | property | `AppSettings` | yes |  |
 | splashScreen | property | `SplashScreenSpec \| undefined` | no |  |
 | state | property | `AppStateSpec \| undefined` | no |  |
+| statusBar | property | `StatusBarSpec \| undefined` | no |  |
 | themes | property | `ThemeRegistry` | yes |  |
 
 ## AppManifestParseResult
@@ -805,7 +806,7 @@ Source: `src/requirements.ts:53:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:205:1`
+Source: `src/types.ts:207:1`
 
 ### Members
 
@@ -1453,7 +1454,7 @@ Source: `src/types.ts:128:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:197:1`
+Source: `src/types.ts:199:1`
 
 ### Members
 
@@ -1538,7 +1539,7 @@ Source: `src/types.ts:112:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:187:1`
+Source: `src/types.ts:189:1`
 
 ### Members
 
@@ -1575,7 +1576,7 @@ Source: `src/types.ts:115:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:191:1`
+Source: `src/types.ts:193:1`
 
 ### Members
 
@@ -4946,7 +4947,7 @@ Validate authored application deployment configuration.
 
 Kind: `function`
 Module: `src/appManifest/isAppManifest.ts`
-Source: `src/appManifest/isAppManifest.ts:23:1`
+Source: `src/appManifest/isAppManifest.ts:24:1`
 
 Return whether an unknown value satisfies the canonical AppManifest shape.
 
@@ -6993,6 +6994,7 @@ Source: `src/types.ts:181:1`
 | name | property | `string` | yes |  |
 | requires | property | `ScreenRequirements \| undefined` | no |  |
 | root | property | `UiNode` | yes |  |
+| statusBar | property | `StatusBarSpec \| undefined` | no |  |
 | title | property | `string \| undefined` | no |  |
 
 ## SECRET_STORE_ERROR_CODES
@@ -7286,7 +7288,7 @@ Source: `src/navigator.ts:224:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:214:1`
+Source: `src/types.ts:216:1`
 
 ### Members
 
@@ -7299,13 +7301,13 @@ Source: `src/types.ts:214:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:212:1`
+Source: `src/types.ts:214:1`
 
 ## SplashScreenSpec
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:219:1`
+Source: `src/types.ts:221:1`
 
 ### Members
 
@@ -7536,6 +7538,25 @@ Source: `src/state.ts:22:1`
 Kind: `unknown`
 Module: `src/state.ts`
 Source: `src/state.ts:11:1`
+
+## StatusBarSpec
+
+Kind: `type`
+Module: `src/types.ts`
+Source: `src/types.ts:230:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| hidden | property | `boolean \| undefined` | no |  |
+| style | property | `StatusBarStyle \| undefined` | no |  |
+
+## StatusBarStyle
+
+Kind: `unknown`
+Module: `src/types.ts`
+Source: `src/types.ts:227:1`
 
 ## STORAGE_ADAPTER_ERROR_SCHEMA
 
