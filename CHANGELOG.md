@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.6.1
+
+### Patch Changes
+
+- 3caacc8: Update dependencies: `@ankhorage/paradox`, `@ankhorage/structure`.
+
 ## 29.6.0
 
 ### Minor Changes
