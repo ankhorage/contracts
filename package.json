@@ -112,6 +112,10 @@
       "types": "./dist/website.d.ts",
       "default": "./dist/website.js"
     },
+    "./local-stores": {
+      "types": "./dist/localStores.d.ts",
+      "default": "./dist/localStores.js"
+    },
     "./media": {
       "types": "./dist/media.d.ts",
       "default": "./dist/media.js"
