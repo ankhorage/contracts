@@ -11,6 +11,7 @@ export * from './deployProvider.js';
 export * from './environments.js';
 export * from './flow.js';
 export * from './infra.js';
+export * from './localStores.js';
 export * from './media.js';
 export * from './metadata.js';
 export * from './navigator.js';

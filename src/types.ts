@@ -10,6 +10,7 @@ import type {
 import type { DataSourceRegistry } from './data/index.js';
 import type { AppDeployManifest } from './deploy.js';
 import type { InfraManifest } from './infra.js';
+import type { AppLocalStoresManifest } from './localStores.js';
 import type { MediaAssetReference, MediaManifest } from './media.js';
 import type { AppNavigatorManifest } from './navigator.js';
 import type { RepositoryManifest } from './repository.js';
@@ -253,6 +254,8 @@ export interface AppManifest {
   dataSources?: DataSourceRegistry;
   /** App distribution desired state, separate from environment-specific infrastructure. */
   deploy?: AppDeployManifest;
+  /** Named local stores and explicit consumer references; absent means no persistence change. */
+  localStores?: AppLocalStoresManifest;
   /** Studio-managed authoring media. Runtime/user uploads are intentionally separate. */
   media?: MediaManifest;
   repository?: RepositoryManifest;

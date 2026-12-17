@@ -10,6 +10,7 @@ import { APP_MANIFEST_KEY_POLICY } from './constants.js';
 import { isDataSourceRegistry } from './dataSources.js';
 import { isAppDeployManifest } from './deploy.js';
 import { isAppStateSpec } from './isAppStateSpec.js';
+import { isAppLocalStoresManifest } from './localStores.js';
 import { isMediaManifest } from './media.js';
 import {
   isAppNavigatorManifest,
@@ -92,6 +93,7 @@ function isOptionalCapabilities(value: Record<string, unknown>): boolean {
   return (
     (value.deploy === undefined || isAppDeployManifest(value.deploy)) &&
     (value.state === undefined || isAppStateSpec(value.state)) &&
+    (value.localStores === undefined || isAppLocalStoresManifest(value.localStores)) &&
     (value.requires === undefined || isAppRequirements(value.requires)) &&
     (value.dataSources === undefined || isDataSourceRegistry(value.dataSources)) &&
     (value.dataBindings === undefined || isComponentDataBindingRegistry(value.dataBindings)) &&
