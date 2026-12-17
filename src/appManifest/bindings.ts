@@ -126,26 +126,21 @@ function isBindingFilterExpression(value: Record<string, unknown>): boolean {
     value.kind === 'filter' &&
     isBindingExpression(value.source) &&
     Array.isArray(value.rules) &&
-    value.rules.every(isBindingArrayFilterRule)
+    value.rules.every(isBindingArrayFilterRule) &&
+    (value.existence === undefined ||
+      (Array.isArray(value.existence) && value.existence.every(isBindingArrayExistenceRule)))
   );
 }
 
-/*** Validate one record path, its condition operator, operator-specific value and optional enablement condition. */
-function isBindingArrayFilterRule(value: unknown): boolean {
+/*** Validate one record path, a strict existence operator and an optional enablement condition. */
+function isBindingArrayExistenceRule(value: unknown): boolean {
   return (
     isRecord(value) &&
     isNonEmptyString(value.path) &&
-    isBindingConditionOperator(value.operator ?? 'eq') &&
-    isBindingArrayFilterRuleValue(value.operator, value.value) &&
+    (value.operator === 'exists' || value.operator === 'notExists') &&
+    value.value === undefined &&
     (value.when === undefined || isBindingCondition(value.when))
   );
-}
-
-/*** Validate that existence operators carry no value and comparison operators carry one. */
-function isBindingArrayFilterRuleValue(operator: unknown, value: unknown): boolean {
-  return operator === 'exists' || operator === 'notExists'
-    ? value === undefined
-    : isBindingExpression(value);
 }
 
 /*** Validate a non-empty string. */
@@ -153,21 +148,40 @@ function isNonEmptyString(value: unknown): boolean {
   return typeof value === 'string' && value.length > 0;
 }
 
-/*** Validate one item-relative path or a non-empty list of alternative paths. */
-function isBindingProjectionPath(value: unknown): boolean {
-  return Array.isArray(value)
-    ? value.length > 0 && value.every(isNonEmptyString)
-    : isNonEmptyString(value);
+/*** Validate one record path, expected binding value and optional global enablement condition. */
+function isBindingArrayFilterRule(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    typeof value.path === 'string' &&
+    value.path.length > 0 &&
+    isBindingExpression(value.value) &&
+    (value.when === undefined || isBindingCondition(value.when))
+  );
 }
 
-/*** Validate an array source and the non-empty item-relative paths, or ordered alternatives, projected into each result record. */
+/*** Validate an array source and the non-empty item-relative paths projected into each result record. */
 function isBindingProjectExpression(value: Record<string, unknown>): boolean {
   return (
     value.kind === 'project' &&
     isBindingExpression(value.source) &&
     isRecord(value.fields) &&
     Object.keys(value.fields).length > 0 &&
-    Object.values(value.fields).every(isBindingProjectionPath)
+    Object.values(value.fields).every(isNonEmptyString) &&
+    (value.fallbacks === undefined || isBindingProjectionFallbacks(value.fallbacks, value.fields))
+  );
+}
+
+/*** Validate ordered alternative paths that each belong to a projected field. */
+function isBindingProjectionFallbacks(value: unknown, fields: Record<string, unknown>): boolean {
+  return (
+    isRecord(value) &&
+    Object.entries(value).every(
+      ([name, paths]) =>
+        Object.hasOwn(fields, name) &&
+        Array.isArray(paths) &&
+        paths.length > 0 &&
+        paths.every(isNonEmptyString),
+    )
   );
 }
 
@@ -258,9 +272,9 @@ function isBindingCondition(value: unknown): boolean {
   );
 }
 
-/*** Validate one condition operator name. */
+/*** Validate one condition operator name without coercing non-string values. */
 function isBindingConditionOperator(value: unknown): boolean {
-  return ['eq', 'exists', 'neq', 'notExists'].includes(String(value));
+  return typeof value === 'string' && ['eq', 'exists', 'neq', 'notExists'].includes(value);
 }
 
 /*** Validate a lifecycle state and its optional bound display expression. */

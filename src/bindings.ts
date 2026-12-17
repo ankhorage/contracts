@@ -17,17 +17,17 @@ export interface BindingLookupCase {
   readonly value: BindingExpression;
 }
 
-/** One or more item-relative paths; the first path that exists on a record supplies the value. */
-export type BindingProjectionPath = BindingDataPath | readonly BindingDataPath[];
-
-/**
- * One rule applied to a serializable record in a filtered binding array. The operator reuses the
- * condition operators and defaults to `eq`; `exists` and `notExists` take no value.
- */
+/** One equality rule applied to a serializable record in a filtered binding array. */
 export interface BindingArrayFilterRule {
   readonly path: BindingDataPath;
-  readonly operator?: BindingConditionOperator;
-  readonly value?: BindingExpression;
+  readonly value: BindingExpression;
+  readonly when?: BindingCondition;
+}
+
+/** One existence rule applied to a serializable record in a filtered binding array. */
+export interface BindingArrayExistenceRule {
+  readonly operator: 'exists' | 'notExists';
+  readonly path: BindingDataPath;
   readonly when?: BindingCondition;
 }
 
@@ -73,17 +73,21 @@ export type BindingExpression =
       readonly kind: 'fallback';
       readonly value: BindingExpression;
     }
-  | { readonly fields: ValueMap<string, BindingExpression>; readonly kind: 'object' }
   | {
-      readonly fields: ValueMap<string, BindingProjectionPath>;
+      readonly fields: ValueMap<string, BindingDataPath>;
       readonly kind: 'project';
       readonly source: BindingExpression;
+      /** Ordered alternative paths per field, tried after the field's primary path; first existing wins. */
+      readonly fallbacks?: ValueMap<string, readonly BindingDataPath[]>;
     }
+  | { readonly fields: ValueMap<string, BindingExpression>; readonly kind: 'object' }
   | { readonly items: readonly BindingExpression[]; readonly kind: 'array' }
   | {
       readonly kind: 'filter';
       readonly rules: readonly BindingArrayFilterRule[];
       readonly source: BindingExpression;
+      /** Existence rules combined with `rules`; a record must satisfy all of them. */
+      readonly existence?: readonly BindingArrayExistenceRule[];
     }
   | { readonly kind: 'literal'; readonly value: BindingValue }
   | {

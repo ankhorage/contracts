@@ -6,6 +6,7 @@ import {
 } from './appManifest/bindings';
 
 import type {
+  BindingArrayFilterRule,
   BindingExpression,
   BindingInvocation,
   ComponentDataBindingRegistry,
@@ -182,41 +183,78 @@ describe('capability binding contracts', () => {
     ).toBe(true);
   });
 
-  it('filters array entries by path existence with the condition operators', () => {
+  it('filters array entries by path existence while keeping equality rules unchanged', () => {
+    // Existing consumers build equality rules with a required `value`; they must stay assignable.
+    const legacyRule: BindingArrayFilterRule = {
+      path: 'kind',
+      value: { kind: 'literal', value: 'company' },
+    };
     const expression: BindingExpression = {
       kind: 'filter',
       source: { capability: 'api.items.list', result: 'items' },
-      rules: [
+      rules: [legacyRule],
+      existence: [
         { operator: 'exists', path: 'uid' },
         { operator: 'notExists', path: 'archivedAt' },
-        { operator: 'neq', path: 'kind', value: { kind: 'literal', value: 'draft' } },
       ],
     };
-    const registry = (rule: unknown) => ({
+    const registry = (existence: unknown) => ({
       table: {
         componentId: 'table',
         props: {
           rows: {
-            value: { kind: 'filter', source: { capability: 'api.items.list' }, rules: [rule] },
+            value: {
+              kind: 'filter',
+              source: { capability: 'api.items.list' },
+              rules: [],
+              existence,
+            },
           },
         },
       },
     });
 
     assertSerializable(expression);
+    expect(legacyRule.value).toEqual({ kind: 'literal', value: 'company' });
     expect(
       isComponentDataBindingRegistry({
         table: { componentId: 'table', props: { rows: { value: expression } } },
       }),
     ).toBe(true);
-    expect(
-      isComponentDataBindingRegistry(
-        registry({ operator: 'exists', path: 'uid', value: { kind: 'literal', value: 1 } }),
-      ),
-    ).toBe(false);
-    expect(isComponentDataBindingRegistry(registry({ operator: 'neq', path: 'uid' }))).toBe(false);
-    expect(isComponentDataBindingRegistry(registry({ path: 'uid' }))).toBe(false);
-    expect(isComponentDataBindingRegistry(registry({ operator: 'gt', path: 'uid' }))).toBe(false);
+    for (const rule of [
+      { operator: 'gt', path: 'uid' },
+      { operator: null, path: 'uid' },
+      { operator: ['exists'], path: 'uid' },
+      { operator: 'eq', path: 'uid' },
+      { path: 'uid' },
+      { operator: 'exists', path: '' },
+      { operator: 'exists', path: 'uid', value: { kind: 'literal', value: 1 } },
+    ]) {
+      expect(isComponentDataBindingRegistry(registry([rule]))).toBe(false);
+    }
+    expect(isComponentDataBindingRegistry(registry({ operator: 'exists', path: 'uid' }))).toBe(
+      false,
+    );
+  });
+
+  it('rejects non-string condition operators', () => {
+    const condition = (operator: unknown) => ({
+      table: {
+        componentId: 'table',
+        events: {
+          press: [
+            {
+              target: { capability: 'navigator.navigate' },
+              when: { operator, source: { kind: 'literal', value: 1 } },
+            },
+          ],
+        },
+      },
+    });
+
+    expect(isComponentDataBindingRegistry(condition('exists'))).toBe(true);
+    expect(isComponentDataBindingRegistry(condition(['exists']))).toBe(false);
+    expect(isComponentDataBindingRegistry(condition(null))).toBe(false);
   });
 
   it('uses a serializable closed lookup expression with a fallback', () => {
