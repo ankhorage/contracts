@@ -1,0 +1,59 @@
+/*** Source-authored layout, background origin, and color-scheme evidence for one observed node.
+ * Computed CSS and rects describe the capture; this describes what the author declared.
+ */
+export interface WebsiteAuthoredStyle {
+  readonly background: WebsiteBackgroundOrigin;
+  readonly colorScheme: WebsiteColorSchemeEvidence;
+  readonly layout: WebsiteAuthoredLayout;
+}
+
+/*** A declaration exactly as authored, or unknown when no authored declaration was observed.
+ * Never fill authored values from computed or measured capture pixels.
+ */
+export type WebsiteAuthoredValue =
+  | {
+      /** Media or container condition the declaration applies under; null when unconditional. */
+      readonly condition: null | string;
+      readonly status: 'authored';
+      /** The author's literal value, such as `50%`, `1fr 2fr`, `clamp(1rem, 4vw, 3rem)`, or `cover`. */
+      readonly value: string;
+    }
+  | { readonly status: 'unknown' };
+
+/*** Authored responsive sizing, flex, grid, and image-fit declarations of one node. */
+export interface WebsiteAuthoredLayout {
+  readonly aspectRatio: WebsiteAuthoredValue;
+  readonly flexBasis: WebsiteAuthoredValue;
+  readonly flexGrow: WebsiteAuthoredValue;
+  readonly flexShrink: WebsiteAuthoredValue;
+  readonly gap: WebsiteAuthoredValue;
+  readonly gridTemplateColumns: WebsiteAuthoredValue;
+  readonly height: WebsiteAuthoredValue;
+  readonly maxWidth: WebsiteAuthoredValue;
+  readonly minWidth: WebsiteAuthoredValue;
+  readonly objectFit: WebsiteAuthoredValue;
+  readonly objectPosition: WebsiteAuthoredValue;
+  readonly width: WebsiteAuthoredValue;
+}
+
+/*** Where a node's background color comes from. Equal computed colors on different nodes never
+ * prove a shared origin; each node states its own origin.
+ */
+export type WebsiteBackgroundOrigin =
+  /** The author declared a literal color on this node. */
+  | { readonly kind: 'explicit'; readonly value: string }
+  /** The author declared no background, or `transparent`; nothing is painted by this node. */
+  /** The color derives from a theme reference such as a custom property or color-scheme-dependent value. */
+  | { readonly kind: 'theme'; readonly reference: string }
+  | { readonly kind: 'transparent' }
+  | { readonly kind: 'unknown' };
+
+/*** Observable light/dark scheme evidence; unobserved parts stay null or unknown. */
+export interface WebsiteColorSchemeEvidence {
+  /** The authored `color-scheme` declaration. */
+  readonly declared: WebsiteAuthoredValue;
+  /** The prefers-color-scheme the browser emulated for this observation. */
+  readonly emulated: 'dark' | 'light' | 'unknown';
+  /** Schemes the source has prefers-color-scheme rules for; null when the source was not inspected. */
+  readonly variants: null | readonly ('dark' | 'light')[];
+}

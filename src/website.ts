@@ -1,9 +1,17 @@
 import type { MediaAssetReference } from './media.js';
 import type { SerializableValue } from './serializable.js';
 import type { UiNode } from './types.js';
+import type { WebsiteAuthoredStyle } from './websiteAuthoredStyle.js';
 import type { WebsiteSiteChromeRecognition } from './websiteSiteChrome.js';
 import type { WebsiteSkipLinkRecognition } from './websiteSkipLink.js';
 
+export type {
+  WebsiteAuthoredLayout,
+  WebsiteAuthoredStyle,
+  WebsiteAuthoredValue,
+  WebsiteBackgroundOrigin,
+  WebsiteColorSchemeEvidence,
+} from './websiteAuthoredStyle.js';
 export type {
   WebsiteSiteChromeCandidate,
   WebsiteSiteChromeMembership,
@@ -132,6 +140,8 @@ export interface WebsiteNodeObservation {
   readonly stateId: string;
   readonly viewportId: string;
   readonly animationEvidence?: WebsiteAnimationEvidence;
+  /** Source-authored declarations; omission means authored evidence was not collected. */
+  readonly authored?: WebsiteAuthoredStyle;
   readonly semanticAttributes?: Readonly<
     Partial<Record<WebsiteSemanticAttributeName, WebsiteSemanticAttributeValue>>
   >;
