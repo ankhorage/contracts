@@ -314,6 +314,36 @@ describe('capability binding contracts', () => {
     ).toBe(true);
   });
 
+  it('composes a string from recursive parts without accepting incomplete compositions', () => {
+    const expression: BindingExpression = {
+      kind: 'string',
+      parts: [
+        { kind: 'literal', value: 'tel:' },
+        {
+          kind: 'fallback',
+          value: { capability: 'context.contact', path: 'phone' },
+          fallback: { kind: 'literal', value: null },
+        },
+      ],
+    };
+    const registry = (parts: unknown) => ({
+      action: {
+        componentId: 'action',
+        props: { href: { value: { kind: 'string', parts } } },
+      },
+    });
+
+    assertSerializable(expression);
+    expect(isComponentDataBindingRegistry(registry(expression.parts))).toBe(true);
+    expect(isComponentDataBindingRegistry(registry([]))).toBe(false);
+    expect(isComponentDataBindingRegistry(registry([{ kind: 'literal', value: 'tel:' }]))).toBe(
+      false,
+    );
+    expect(
+      isComponentDataBindingRegistry(registry([{ kind: 'literal', value: 'tel:' }, null])),
+    ).toBe(false);
+  });
+
   it('rejects malformed closed lookup mappings', () => {
     const source = { capability: 'context.value', path: 'pane' };
 
