@@ -16,6 +16,8 @@ const DATA_SCHEMA_TYPES = new Set([
   'string',
 ]);
 const OPERATION_INTENTS = new Set(['action', 'create', 'delete', 'read', 'update']);
+const DB_CRUD_OPERATIONS = new Set(['delete', 'findById', 'insert', 'select', 'update']);
+const DB_FIELD_TYPES = new Set(['boolean', 'datetime', 'json', 'number', 'text', 'uuid']);
 const PARAMETER_LOCATIONS = new Set(['body', 'cookie', 'header', 'path', 'query']);
 
 /*** Validate every endpoint in the data endpoint registry. */
@@ -103,8 +105,68 @@ function isDataOperationDetails(value: Record<string, unknown>): boolean {
     (value.request === undefined || isDataOperationRequest(value.request)) &&
     (value.response === undefined || isDataOperationResponse(value.response)) &&
     (value.pagination === undefined || isRecord(value.pagination)) &&
+    (value.database === undefined || isDataOperationDatabaseTarget(value.database)) &&
     (value.credential === undefined || isCredentialRef(value.credential)) &&
     (value.metadata === undefined || isSerializableValue(value.metadata))
+  );
+}
+
+/*** Validate the data source, collection and unique non-empty CRUD allow-list of a database target. */
+function isDataOperationDatabaseTarget(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    typeof value.dataSourceId === 'string' &&
+    typeof value.collection === 'string' &&
+    value.collection.length > 0 &&
+    isOptionalString(value.schema) &&
+    Array.isArray(value.operations) &&
+    value.operations.length > 0 &&
+    value.operations.every(
+      (operation) => typeof operation === 'string' && DB_CRUD_OPERATIONS.has(operation),
+    ) &&
+    new Set(value.operations).size === value.operations.length
+  );
+}
+
+/*** Validate a registry of collection definitions keyed by collection name. */
+export function isDataSourceCollectionRegistry(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    Object.entries(value).every(
+      ([name, collection]) => isDbCollectionDefinition(collection) && collection.name === name,
+    )
+  );
+}
+
+/*** Validate a collection definition, its unique fields and its primary-key field. */
+function isDbCollectionDefinition(value: unknown): value is { readonly name: string } {
+  return (
+    isRecord(value) &&
+    typeof value.name === 'string' &&
+    value.name.length > 0 &&
+    isOptionalString(value.schema) &&
+    Array.isArray(value.fields) &&
+    value.fields.every(isDbFieldDefinition) &&
+    new Set(value.fields.map((field: { readonly name: string }) => field.name)).size ===
+      value.fields.length &&
+    (value.primaryKey === undefined ||
+      value.fields.some((field: { readonly name: string }) => field.name === value.primaryKey))
+  );
+}
+
+/*** Validate a field name, supported type and optional default and constraint flags. */
+function isDbFieldDefinition(value: unknown): value is { readonly name: string } {
+  return (
+    isRecord(value) &&
+    typeof value.name === 'string' &&
+    value.name.length > 0 &&
+    typeof value.type === 'string' &&
+    DB_FIELD_TYPES.has(value.type) &&
+    (value.required === undefined || typeof value.required === 'boolean') &&
+    (value.unique === undefined || typeof value.unique === 'boolean') &&
+    (value.defaultValue === undefined ||
+      value.defaultValue === null ||
+      ['boolean', 'number', 'string'].includes(typeof value.defaultValue))
   );
 }
 

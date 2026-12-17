@@ -1,6 +1,8 @@
 import type { EntityRegistry } from '@ankhorage/structure';
 
-import type { EndpointId, OperationId } from './ids.js';
+import type { DbCrudOperation } from '../db.js';
+
+import type { DataSourceId, EndpointId, OperationId } from './ids.js';
 import type { CredentialRef } from './refs.js';
 import type { DataSchemaSlot } from './schemas.js';
 import type { DataContractValue } from './values.js';
@@ -42,11 +44,26 @@ export interface DataOperationPagination {
   readonly pageSizeParameter?: string;
 }
 
+/**
+ * Declares the data source, collection and CRUD operations a database operation may use.
+ *
+ * `schema` is optional. When both this target and the declared collection state a schema they must
+ * be equal. When only one states it, that value is the effective schema; when neither does, the
+ * schema is unspecified and left to the consuming adapter.
+ */
+export interface DataOperationDatabaseTarget {
+  readonly collection: string;
+  readonly dataSourceId: DataSourceId;
+  readonly operations: readonly DbCrudOperation[];
+  readonly schema?: string;
+}
+
 export interface DataOperationConfig {
   readonly id: OperationId;
   readonly intent: DataOperationIntent;
   readonly protocol: DataOperationProtocol;
   readonly credential?: CredentialRef;
+  readonly database?: DataOperationDatabaseTarget;
   readonly description?: string;
   readonly endpointId?: EndpointId;
   readonly metadata?: DataContractValue;

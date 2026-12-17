@@ -166,6 +166,8 @@ export interface UiNode {
   children?: UiNode[];
   props?: Record<string, unknown>;
   repeat?: UiNodeRepeatSpec;
+  /** Named slots such as an app bar's actions; `children` remains the default slot. */
+  slots?: Record<string, UiNode[]>;
   style?: Record<string, number | string>;
 }
 

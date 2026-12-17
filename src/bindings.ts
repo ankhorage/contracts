@@ -66,6 +66,11 @@ export type BindingExpression =
       readonly kind: 'fallback';
       readonly value: BindingExpression;
     }
+  | {
+      readonly fields: ValueMap<string, BindingDataPath>;
+      readonly kind: 'project';
+      readonly source: BindingExpression;
+    }
   | { readonly fields: ValueMap<string, BindingExpression>; readonly kind: 'object' }
   | { readonly items: readonly BindingExpression[]; readonly kind: 'array' }
   | {
