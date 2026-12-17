@@ -6,6 +6,7 @@ import {
   isCredentialRef,
   isDataEndpointRegistry,
   isDataSchemaRegistry,
+  isDataSourceCollectionRegistry,
 } from '../data/dataValidation.js';
 
 import { isManifestValue } from './isManifestValue.js';
@@ -19,6 +20,7 @@ const DATABASE_SOURCE_KEYS = [
   'adapter',
   'endpoints',
   'schemas',
+  'collections',
   'metadata',
 ] as const;
 
@@ -45,6 +47,28 @@ function isDatabaseDataSource(value: unknown): value is Record<string, unknown> 
     isAdapterRef(value.adapter) &&
     isDataEndpointRegistry(value.endpoints) &&
     (value.schemas === undefined || isDataSchemaRegistry(value.schemas)) &&
+    (value.collections === undefined || isDataSourceCollectionRegistry(value.collections)) &&
+    hasConsistentOperationTargets(value) &&
     (value.metadata === undefined || isManifestValue(value.metadata))
   );
+}
+
+/*** Require operation targets to name the owning source and, when declared, one of its collections. */
+function hasConsistentOperationTargets(source: Record<string, unknown>): boolean {
+  const collections = isRecord(source.collections) ? source.collections : undefined;
+  const endpoints = isRecord(source.endpoints) ? Object.values(source.endpoints) : [];
+
+  return endpoints
+    .flatMap((endpoint) =>
+      isRecord(endpoint) && isRecord(endpoint.operations) ? Object.values(endpoint.operations) : [],
+    )
+    .every((operation) => {
+      const target = isRecord(operation) ? operation.database : undefined;
+      if (!isRecord(target)) return true;
+      return (
+        target.dataSourceId === source.id &&
+        (collections === undefined ||
+          (typeof target.collection === 'string' && target.collection in collections))
+      );
+    });
 }

@@ -98,6 +98,9 @@ export interface DbAdapter {
   transaction?<TResult>(run: (adapter: DbAdapter) => Promise<TResult>): Promise<DbResult<TResult>>;
 }
 
+/** The adapter operations a declaration may allow; mirrors the `DbAdapter` method names. */
+export type DbCrudOperation = 'delete' | 'findById' | 'insert' | 'select' | 'update';
+
 export type DbChangeKind = 'delete' | 'insert' | 'update';
 
 export interface DbChangeEvent<TRecord extends object = DbRecord> {

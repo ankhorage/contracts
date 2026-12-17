@@ -93,8 +93,19 @@ function isUiNode(value: unknown): boolean {
     (value.props === undefined || isRecord(value.props)) &&
     (value.style === undefined || isRecord(value.style)) &&
     (value.repeat === undefined || isUiNodeRepeatSpec(value.repeat)) &&
+    (value.slots === undefined || isUiNodeSlots(value.slots)) &&
     (value.children === undefined ||
       (Array.isArray(value.children) && value.children.every(isUiNode)))
+  );
+}
+
+/*** Validate named slots as non-empty names mapped to ordered component nodes. */
+function isUiNodeSlots(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    Object.entries(value).every(
+      ([name, nodes]) => name.length > 0 && Array.isArray(nodes) && nodes.every(isUiNode),
+    )
   );
 }
 

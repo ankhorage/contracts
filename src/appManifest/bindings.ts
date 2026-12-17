@@ -91,7 +91,7 @@ function isBindingCapabilityReference(value: unknown): value is Record<string, u
   );
 }
 
-/*** Validate array, filter, fallback, literal, lookup, object, state and transform expression forms. */
+/*** Validate array, filter, fallback, literal, lookup, object, project, state and transform expression forms. */
 function isBindingExpressionNode(value: unknown): boolean {
   if (!isRecord(value)) return false;
 
@@ -102,6 +102,7 @@ function isBindingExpressionNode(value: unknown): boolean {
     isBindingLiteralExpression,
     isBindingLookupExpression,
     isBindingObjectExpression,
+    isBindingProjectExpression,
     isBindingStateExpression,
     isBindingTransformExpression,
   ].some((isExpression) => isExpression(value));
@@ -137,6 +138,17 @@ function isBindingArrayFilterRule(value: unknown): boolean {
     value.path.length > 0 &&
     isBindingExpression(value.value) &&
     (value.when === undefined || isBindingCondition(value.when))
+  );
+}
+
+/*** Validate an array source and the non-empty item-relative paths projected into each result record. */
+function isBindingProjectExpression(value: Record<string, unknown>): boolean {
+  return (
+    value.kind === 'project' &&
+    isBindingExpression(value.source) &&
+    isRecord(value.fields) &&
+    Object.keys(value.fields).length > 0 &&
+    Object.values(value.fields).every((path) => typeof path === 'string' && path.length > 0)
   );
 }
 
