@@ -178,6 +178,39 @@ export interface DbAdminAdapterCapabilities {
   readonly schemaGeneration: boolean;
 }
 
+/** A single reason an existing collection cannot satisfy a requested definition. */
+export interface DbCollectionConflict {
+  readonly message: string;
+  readonly field?: string;
+}
+
+/**
+ * Outcome of idempotent collection provisioning.
+ *
+ * - `created`: the collection did not exist and now exists in the database.
+ * - `compatible`: an existing collection already satisfies the definition; nothing was changed.
+ * - `incompatible`: an existing collection cannot satisfy the definition without a destructive
+ *   change; nothing was changed.
+ * - `failed`: provisioning could not be completed for another reason, for example connectivity or
+ *   missing permissions.
+ */
+export type DbEnsureCollectionResult =
+  | {
+      readonly conflicts: readonly DbCollectionConflict[];
+      readonly error: DbAdapterError;
+      readonly ok: false;
+      readonly status: 'incompatible';
+    }
+  | {
+      readonly error: DbAdapterError;
+      readonly ok: false;
+      readonly status: 'failed';
+    }
+  | {
+      readonly ok: true;
+      readonly status: 'compatible' | 'created';
+    };
+
 export interface DbAdminAdapter {
   readonly capabilities: DbAdminAdapterCapabilities;
 
@@ -185,4 +218,11 @@ export interface DbAdminAdapter {
   deleteCollection(input: DbCollectionReference): Promise<DbAdminResult>;
   generateCreateCollectionSql(input: DbCollectionDefinition): DbAdminResult;
   generateDeleteCollectionSql(input: DbCollectionReference): DbAdminResult;
+
+  /**
+   * Optional idempotent provisioning. An `ok` result means the database holds a collection
+   * satisfying the definition; generated but unexecuted SQL never qualifies. Implementations must
+   * not drop, rename, retype, or narrow existing structures and report such needs as `incompatible`.
+   */
+  ensureCollection?(input: DbCollectionDefinition): Promise<DbEnsureCollectionResult>;
 }
