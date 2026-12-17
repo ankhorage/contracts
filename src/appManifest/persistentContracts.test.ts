@@ -188,6 +188,20 @@ describe('array projection binding', () => {
     expect(isBindingExpression(expression)).toBe(true);
   });
 
+  it('projects a field from the first existing of several alternative paths', () => {
+    const expression: BindingExpression = {
+      kind: 'project',
+      source: { capability: 'api.items.list', result: 'items' },
+      fields: { label: ['name.en', 'name.de'], value: 'id' },
+    };
+
+    expect(JSON.parse(JSON.stringify(expression))).toEqual(expression);
+    expect(isBindingExpression(expression)).toBe(true);
+    expect(isBindingExpression({ ...expression, fields: { label: [] } })).toBe(false);
+    expect(isBindingExpression({ ...expression, fields: { label: ['name.en', ''] } })).toBe(false);
+    expect(isBindingExpression({ ...expression, fields: { label: ['name.en', 1] } })).toBe(false);
+  });
+
   it('rejects projections without usable field paths or a valid source', () => {
     const source = { capability: 'api.items.list' };
 

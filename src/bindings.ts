@@ -17,10 +17,17 @@ export interface BindingLookupCase {
   readonly value: BindingExpression;
 }
 
-/** One equality rule applied to a serializable record in a filtered binding array. */
+/** One or more item-relative paths; the first path that exists on a record supplies the value. */
+export type BindingProjectionPath = BindingDataPath | readonly BindingDataPath[];
+
+/**
+ * One rule applied to a serializable record in a filtered binding array. The operator reuses the
+ * condition operators and defaults to `eq`; `exists` and `notExists` take no value.
+ */
 export interface BindingArrayFilterRule {
   readonly path: BindingDataPath;
-  readonly value: BindingExpression;
+  readonly operator?: BindingConditionOperator;
+  readonly value?: BindingExpression;
   readonly when?: BindingCondition;
 }
 
@@ -66,12 +73,12 @@ export type BindingExpression =
       readonly kind: 'fallback';
       readonly value: BindingExpression;
     }
+  | { readonly fields: ValueMap<string, BindingExpression>; readonly kind: 'object' }
   | {
-      readonly fields: ValueMap<string, BindingDataPath>;
+      readonly fields: ValueMap<string, BindingProjectionPath>;
       readonly kind: 'project';
       readonly source: BindingExpression;
     }
-  | { readonly fields: ValueMap<string, BindingExpression>; readonly kind: 'object' }
   | { readonly items: readonly BindingExpression[]; readonly kind: 'array' }
   | {
       readonly kind: 'filter';
