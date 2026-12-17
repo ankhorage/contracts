@@ -264,12 +264,37 @@ export interface InfraNetworkingSpec {
   readonly tls?: InfraNetworkingTlsSpec;
 }
 
+/** Credential material for SMTP is referenced only; resolved values stay at the execution boundary. */
+export type InfraMailCredentialRef = InfraControlPlaneCredentialRef | InfraSecretReference;
+
+/** Local capture keeps outgoing mail inspectable without delivering it to real recipients. */
+export interface InfraMailCaptureSpec {
+  readonly transport: 'capture';
+}
+
+/** Provider-neutral SMTP relay selection with sender identity and referenced credentials. */
+export interface InfraMailSmtpSpec {
+  readonly credentials: {
+    readonly password: InfraMailCredentialRef;
+    readonly username: InfraMailCredentialRef;
+  };
+  readonly encryption: 'implicit-tls' | 'starttls';
+  readonly host: string;
+  readonly port: number;
+  readonly sender: { readonly address: string; readonly name?: string };
+  readonly transport: 'smtp';
+}
+
+/** Declarative mail transport selection; adapters project it without owning a separate contract. */
+export type InfraMailSpec = InfraMailCaptureSpec | InfraMailSmtpSpec;
+
 export interface InfraEnvironmentSpec {
   readonly deployment: InfraDeploymentSpec;
   readonly auth?: InfraAuthSpec;
   readonly authz?: InfraAuthzSpec;
   readonly database?: InfraDatabaseSpec;
   readonly graphDatabase?: InfraGraphDatabaseSpec;
+  readonly mail?: InfraMailSpec;
   readonly networking?: InfraNetworkingSpec;
   readonly objectStorage?: InfraObjectStorageSpec;
   readonly secretStore?: InfraSecretStoreSpec;

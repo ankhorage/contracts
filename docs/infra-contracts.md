@@ -103,6 +103,16 @@ Auth routing, sign-in/sign-up, OAuth references and profile intent remain availa
 `InfraAuthSpec`. They are not Navigator flows. Application runtime `supabase-auth`, `supabase-db`
 and `supabase-storage` adapters continue to consume the provisioned platform.
 
+## Mail transport
+
+`InfraEnvironmentSpec.mail` declares how an environment delivers transactional mail such as auth
+verification. `{ transport: 'capture' }` selects inspectable local capture without delivering to real
+recipients. `{ transport: 'smtp', host, port, encryption, sender, credentials }` selects an SMTP
+relay; `credentials.username` and `credentials.password` are each an existing
+`InfraControlPlaneCredentialRef` or `InfraSecretReference`, never plaintext. The selection is
+adapter-neutral: adapters project it into their own runtime and own no separate mail option contract.
+Omission means no mail transport is declared.
+
 ## Validation and discovery
 
 `parseInfraManifest(unknown)` returns `InfraResult<InfraManifest>`. Validation is side-effect free
