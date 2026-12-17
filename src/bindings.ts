@@ -44,6 +44,12 @@ export interface BindingStateExpression {
   readonly path: BindingExpression;
 }
 
+/** A string composed from recursive expressions; it resolves as missing when any part is null or undefined. */
+export interface BindingStringExpression {
+  readonly kind: 'string';
+  readonly parts: readonly BindingExpression[];
+}
+
 /** A portable trailing-edge schedule for one invocation and its dependent event actions. */
 export interface BindingInvocationSchedule {
   readonly delayMs: number;
@@ -62,6 +68,7 @@ export interface BindingInvocation {
 export type BindingExpression =
   | BindingCapabilityReference
   | BindingStateExpression
+  | BindingStringExpression
   | {
       readonly cases: readonly BindingLookupCase[];
       readonly fallback: BindingExpression;

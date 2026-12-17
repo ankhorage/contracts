@@ -91,7 +91,7 @@ function isBindingCapabilityReference(value: unknown): value is Record<string, u
   );
 }
 
-/*** Validate array, filter, fallback, literal, lookup, object, project, state and transform expression forms. */
+/*** Validate array, filter, fallback, literal, lookup, object, project, state, string and transform expression forms. */
 function isBindingExpressionNode(value: unknown): boolean {
   if (!isRecord(value)) return false;
 
@@ -104,6 +104,7 @@ function isBindingExpressionNode(value: unknown): boolean {
     isBindingObjectExpression,
     isBindingProjectExpression,
     isBindingStateExpression,
+    isBindingStringExpression,
     isBindingTransformExpression,
   ].some((isExpression) => isExpression(value));
 }
@@ -111,6 +112,16 @@ function isBindingExpressionNode(value: unknown): boolean {
 /*** Validate a state read whose path is resolved from the same recursive expression vocabulary. */
 function isBindingStateExpression(value: Record<string, unknown>): boolean {
   return value.kind === 'state' && isBindingExpression(value.path);
+}
+
+/*** Validate a string composition with multiple recursive parts. */
+function isBindingStringExpression(value: Record<string, unknown>): boolean {
+  return (
+    value.kind === 'string' &&
+    Array.isArray(value.parts) &&
+    value.parts.length >= 2 &&
+    value.parts.every(isBindingExpression)
+  );
 }
 
 /*** Validate an ordered sequence of recursively resolved binding expressions. */
