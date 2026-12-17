@@ -44,7 +44,13 @@ export interface DataOperationPagination {
   readonly pageSizeParameter?: string;
 }
 
-/** Declares the data source, collection and CRUD operations a database operation may use. */
+/**
+ * Declares the data source, collection and CRUD operations a database operation may use.
+ *
+ * `schema` is optional. When both this target and the declared collection state a schema they must
+ * be equal. When only one states it, that value is the effective schema; when neither does, the
+ * schema is unspecified and left to the consuming adapter.
+ */
 export interface DataOperationDatabaseTarget {
   readonly collection: string;
   readonly dataSourceId: DataSourceId;
