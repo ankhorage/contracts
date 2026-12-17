@@ -3974,7 +3974,7 @@ Source: `src/types/infraLifecycle.ts:23:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:267:1`
+Source: `src/types/infraManifest.ts:291:1`
 
 ### Members
 
@@ -3985,6 +3985,7 @@ Source: `src/types/infraManifest.ts:267:1`
 | database | property | `InfraDatabaseSpec \| undefined` | no |  |
 | deployment | property | `InfraDeploymentSpec` | yes |  |
 | graphDatabase | property | `InfraGraphDatabaseSpec \| undefined` | no |  |
+| mail | property | `InfraMailSpec \| undefined` | no |  |
 | networking | property | `InfraNetworkingSpec \| undefined` | no |  |
 | objectStorage | property | `InfraObjectStorageSpec \| undefined` | no |  |
 | secretStore | property | `({ readonly provider: "supabase-vault"; } & { readonly schema?: string; }) \| undefined` | no |  |
@@ -4074,11 +4075,52 @@ Source: `src/types/infraLifecycle.ts:90:1`
 | schemaVersion | property | `1` | yes |  |
 | targets | property | `readonly InfraComputeTarget[]` | yes |  |
 
+## InfraMailCaptureSpec
+
+Kind: `type`
+Module: `src/types/infraManifest.ts`
+Source: `src/types/infraManifest.ts:271:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| transport | property | `"capture"` | yes |  |
+
+## InfraMailCredentialRef
+
+Kind: `unknown`
+Module: `src/types/infraManifest.ts`
+Source: `src/types/infraManifest.ts:268:1`
+
+## InfraMailSmtpSpec
+
+Kind: `type`
+Module: `src/types/infraManifest.ts`
+Source: `src/types/infraManifest.ts:276:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| credentials | property | `{ readonly password: InfraMailCredentialRef; readonly username: InfraMailCredentialRef; }` | yes |  |
+| encryption | property | `"implicit-tls" \| "starttls"` | yes |  |
+| host | property | `string` | yes |  |
+| port | property | `number` | yes |  |
+| sender | property | `{ readonly address: string; readonly name?: string; }` | yes |  |
+| transport | property | `"smtp"` | yes |  |
+
+## InfraMailSpec
+
+Kind: `unknown`
+Module: `src/types/infraManifest.ts`
+Source: `src/types/infraManifest.ts:289:1`
+
 ## InfraManifest
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:287:1`
+Source: `src/types/infraManifest.ts:312:1`
 
 ### Members
 
@@ -4092,19 +4134,19 @@ Source: `src/types/infraManifest.ts:287:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:279:1`
+Source: `src/types/infraManifest.ts:304:1`
 
 ## InfraModuleRegistry
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:285:1`
+Source: `src/types/infraManifest.ts:310:1`
 
 ## InfraModuleSpec
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:281:1`
+Source: `src/types/infraManifest.ts:306:1`
 
 ### Members
 
@@ -4973,7 +5015,7 @@ Validate provider-specific config and the exact same compatibility map used by T
 
 Kind: `function`
 Module: `src/infra/isInfraEnvironmentSpec.ts`
-Source: `src/infra/isInfraEnvironmentSpec.ts:24:1`
+Source: `src/infra/isInfraEnvironmentSpec.ts:25:1`
 
 Validate sibling capabilities and their required relationships within one environment.
 

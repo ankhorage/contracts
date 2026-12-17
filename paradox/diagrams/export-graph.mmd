@@ -1161,6 +1161,7 @@ graph LR
   export_InfraEnvironmentSpec -.-> export_InfraDatabaseSpec
   export_InfraEnvironmentSpec -.-> export_InfraDeploymentSpec
   export_InfraEnvironmentSpec -.-> export_InfraGraphDatabaseSpec
+  export_InfraEnvironmentSpec -.-> export_InfraMailSpec
   export_InfraEnvironmentSpec -.-> export_InfraNetworkingSpec
   export_InfraEnvironmentSpec -.-> export_InfraObjectStorageSpec
   export_InfraEnvironmentSpec -.-> export_InfraWorkloadRegistry
@@ -1188,6 +1189,15 @@ graph LR
   export_InfraLedger -.-> export_InfraOutput
   export_InfraLedger -.-> export_InfraOwnedResource
   export_InfraLedger -.-> export_InfraResourceIdentity
+  export_InfraMailCaptureSpec["InfraMailCaptureSpec"]
+  module_src_types_infraManifest_ts --> export_InfraMailCaptureSpec
+  export_InfraMailCredentialRef["InfraMailCredentialRef"]
+  module_src_types_infraManifest_ts --> export_InfraMailCredentialRef
+  export_InfraMailSmtpSpec["InfraMailSmtpSpec"]
+  module_src_types_infraManifest_ts --> export_InfraMailSmtpSpec
+  export_InfraMailSmtpSpec -.-> export_InfraMailCredentialRef
+  export_InfraMailSpec["InfraMailSpec"]
+  module_src_types_infraManifest_ts --> export_InfraMailSpec
   export_InfraManifest["InfraManifest"]
   module_src_types_infraManifest_ts --> export_InfraManifest
   export_InfraManifest -.-> export_ApiDefinitionRegistry

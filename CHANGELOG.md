@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.5.0
+
+### Minor Changes
+
+- 8f19e7c: Add the provider-neutral `InfraEnvironmentSpec.mail` transport selection (`capture` or `smtp`) to `@ankhorage/contracts/infra`. SMTP credentials are expressed only through existing control-plane and secret-store references.
+
 ## 29.4.0
 
 ### Minor Changes

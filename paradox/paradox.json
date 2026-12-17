@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v29.4.0",
+      "value": "v29.5.0",
       "color": "cb3837"
     },
     {
@@ -1355,6 +1355,10 @@
         "InfraGraphDatabaseConnectionSpec",
         "InfraGraphDatabaseSpec",
         "InfraLedger",
+        "InfraMailCaptureSpec",
+        "InfraMailCredentialRef",
+        "InfraMailSmtpSpec",
+        "InfraMailSpec",
         "InfraManifest",
         "InfraModuleId",
         "InfraModuleRegistry",
@@ -1848,6 +1852,10 @@
         "InfraGraphDatabaseConnectionSpec",
         "InfraGraphDatabaseSpec",
         "InfraLedger",
+        "InfraMailCaptureSpec",
+        "InfraMailCredentialRef",
+        "InfraMailSmtpSpec",
+        "InfraMailSpec",
         "InfraManifest",
         "InfraModuleId",
         "InfraModuleRegistry",
@@ -2862,6 +2870,10 @@
         "InfraGraphDatabaseConfigMap",
         "InfraGraphDatabaseConnectionSpec",
         "InfraGraphDatabaseSpec",
+        "InfraMailCaptureSpec",
+        "InfraMailCredentialRef",
+        "InfraMailSmtpSpec",
+        "InfraMailSpec",
         "InfraManifest",
         "InfraModuleId",
         "InfraModuleRegistry",
@@ -17240,7 +17252,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 267,
+        "line": 291,
         "column": 1
       },
       "exportPaths": [
@@ -17251,6 +17263,7 @@
         "InfraDatabaseSpec",
         "InfraDeploymentSpec",
         "InfraGraphDatabaseSpec",
+        "InfraMailSpec",
         "InfraNetworkingSpec",
         "InfraObjectStorageSpec",
         "InfraWorkloadRegistry"
@@ -17289,6 +17302,13 @@
           "name": "graphDatabase",
           "kind": "property",
           "type": "InfraGraphDatabaseSpec | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mail",
+          "kind": "property",
+          "type": "InfraMailSpec | undefined",
           "required": false,
           "description": null
         },
@@ -17639,6 +17659,147 @@
       "structuredRows": []
     },
     {
+      "name": "InfraMailCaptureSpec",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/infraManifest.ts",
+      "sourceLocation": {
+        "filePath": "src/types/infraManifest.ts",
+        "line": 271,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "transport",
+          "kind": "property",
+          "type": "\"capture\"",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "InfraMailCredentialRef",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/infraManifest.ts",
+      "sourceLocation": {
+        "filePath": "src/types/infraManifest.ts",
+        "line": 268,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "InfraMailSmtpSpec",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/infraManifest.ts",
+      "sourceLocation": {
+        "filePath": "src/types/infraManifest.ts",
+        "line": 276,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "InfraMailCredentialRef"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "credentials",
+          "kind": "property",
+          "type": "{ readonly password: InfraMailCredentialRef; readonly username: InfraMailCredentialRef; }",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "encryption",
+          "kind": "property",
+          "type": "\"implicit-tls\" | \"starttls\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "host",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "port",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "sender",
+          "kind": "property",
+          "type": "{ readonly address: string; readonly name?: string; }",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "transport",
+          "kind": "property",
+          "type": "\"smtp\"",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "InfraMailSpec",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/infraManifest.ts",
+      "sourceLocation": {
+        "filePath": "src/types/infraManifest.ts",
+        "line": 289,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "InfraManifest",
       "title": null,
       "description": null,
@@ -17649,7 +17810,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 287,
+        "line": 312,
         "column": 1
       },
       "exportPaths": [
@@ -17697,7 +17858,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 279,
+        "line": 304,
         "column": 1
       },
       "exportPaths": [
@@ -17719,7 +17880,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 285,
+        "line": 310,
         "column": 1
       },
       "exportPaths": [
@@ -17741,7 +17902,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 281,
+        "line": 306,
         "column": 1
       },
       "exportPaths": [
@@ -20753,7 +20914,7 @@
       "modulePath": "src/infra/isInfraEnvironmentSpec.ts",
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 24,
+        "line": 25,
         "column": 1
       },
       "exportPaths": [
@@ -38691,7 +38852,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 24,
+        "line": 25,
         "column": 1
       }
     },
@@ -38702,7 +38863,51 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 35,
+        "line": 36,
+        "column": 1
+      }
+    },
+    {
+      "name": "isMail",
+      "description": "Validate the declarative mail transport selection; credentials are references, never values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/infra/isInfraEnvironmentSpec.ts",
+        "line": 75,
+        "column": 1
+      }
+    },
+    {
+      "name": "isMailCredential",
+      "description": "A mail credential is exactly one existing control-plane or managed secret reference.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/infra/isInfraEnvironmentSpec.ts",
+        "line": 93,
+        "column": 1
+      }
+    },
+    {
+      "name": "isMailHost",
+      "description": "SMTP hosts are bare hostnames without scheme, userinfo, port, path or whitespace.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/infra/isInfraEnvironmentSpec.ts",
+        "line": 98,
+        "column": 1
+      }
+    },
+    {
+      "name": "isMailAddress",
+      "description": "Sender addresses are a single plain mailbox without display-name or header syntax.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/infra/isInfraEnvironmentSpec.ts",
+        "line": 103,
         "column": 1
       }
     },
@@ -38713,7 +38918,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 73,
+        "line": 108,
         "column": 1
       }
     },
@@ -38724,7 +38929,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 93,
+        "line": 128,
         "column": 1
       }
     },
@@ -38735,7 +38940,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 117,
+        "line": 152,
         "column": 1
       }
     },
@@ -38746,7 +38951,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 142,
+        "line": 177,
         "column": 1
       }
     },
@@ -38757,7 +38962,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 153,
+        "line": 188,
         "column": 1
       }
     },
@@ -38768,7 +38973,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 162,
+        "line": 197,
         "column": 1
       }
     },
@@ -38779,7 +38984,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 176,
+        "line": 211,
         "column": 1
       }
     },
@@ -38790,7 +38995,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 187,
+        "line": 222,
         "column": 1
       }
     },
@@ -38801,7 +39006,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 199,
+        "line": 234,
         "column": 1
       }
     },
@@ -38812,7 +39017,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 229,
+        "line": 264,
         "column": 1
       }
     },
@@ -38823,7 +39028,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 239,
+        "line": 274,
         "column": 1
       }
     },
@@ -38834,7 +39039,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 249,
+        "line": 284,
         "column": 1
       }
     },
@@ -38845,7 +39050,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 274,
+        "line": 309,
         "column": 1
       }
     },
@@ -43071,6 +43276,12 @@
         "sourcePath": "src/infra/isInfraEnvironmentSpec.ts"
       },
       {
+        "fromSymbol": "mail",
+        "toSymbol": "isMail",
+        "callExpression": "isMail",
+        "sourcePath": "src/infra/isInfraEnvironmentSpec.ts"
+      },
+      {
         "fromSymbol": "networking",
         "toSymbol": "isInfraShape",
         "callExpression": "isInfraShape",
@@ -43092,6 +43303,54 @@
         "fromSymbol": "workloads",
         "toSymbol": "isWorkloads",
         "callExpression": "isWorkloads",
+        "sourcePath": "src/infra/isInfraEnvironmentSpec.ts"
+      },
+      {
+        "fromSymbol": "isMail",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/infra/isInfraEnvironmentSpec.ts"
+      },
+      {
+        "fromSymbol": "isMail",
+        "toSymbol": "isInfraShape",
+        "callExpression": "isInfraShape",
+        "sourcePath": "src/infra/isInfraEnvironmentSpec.ts"
+      },
+      {
+        "fromSymbol": "sender",
+        "toSymbol": "isInfraShape",
+        "callExpression": "isInfraShape",
+        "sourcePath": "src/infra/isInfraEnvironmentSpec.ts"
+      },
+      {
+        "fromSymbol": "credentials",
+        "toSymbol": "isInfraShape",
+        "callExpression": "isInfraShape",
+        "sourcePath": "src/infra/isInfraEnvironmentSpec.ts"
+      },
+      {
+        "fromSymbol": "isMailCredential",
+        "toSymbol": "isInfraCredentialRef",
+        "callExpression": "isInfraCredentialRef",
+        "sourcePath": "src/infra/isInfraEnvironmentSpec.ts"
+      },
+      {
+        "fromSymbol": "isMailCredential",
+        "toSymbol": "isInfraSecretReference",
+        "callExpression": "isInfraSecretReference",
+        "sourcePath": "src/infra/isInfraEnvironmentSpec.ts"
+      },
+      {
+        "fromSymbol": "isMailHost",
+        "toSymbol": "isNonEmptyString",
+        "callExpression": "isNonEmptyString",
+        "sourcePath": "src/infra/isInfraEnvironmentSpec.ts"
+      },
+      {
+        "fromSymbol": "isMailAddress",
+        "toSymbol": "isNonEmptyString",
+        "callExpression": "isNonEmptyString",
         "sourcePath": "src/infra/isInfraEnvironmentSpec.ts"
       },
       {
@@ -46034,6 +46293,11 @@
         "sourcePath": "src/types/infraManifest.ts"
       },
       {
+        "fromSymbol": "InfraMailSmtpSpec",
+        "toType": "InfraMailCredentialRef",
+        "sourcePath": "src/types/infraManifest.ts"
+      },
+      {
         "fromSymbol": "InfraEnvironmentSpec",
         "toType": "ABAC",
         "sourcePath": "src/types/infraManifest.ts"
@@ -46056,6 +46320,11 @@
       {
         "fromSymbol": "InfraEnvironmentSpec",
         "toType": "InfraGraphDatabaseSpec",
+        "sourcePath": "src/types/infraManifest.ts"
+      },
+      {
+        "fromSymbol": "InfraEnvironmentSpec",
+        "toType": "InfraMailSpec",
         "sourcePath": "src/types/infraManifest.ts"
       },
       {
