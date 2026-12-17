@@ -1,0 +1,96 @@
+import { expect, it } from 'bun:test';
+
+import type {
+  WebsiteAuthoredStyle,
+  WebsiteAuthoredValue,
+  WebsiteNodeObservation,
+} from './website.js';
+
+const unknown: WebsiteAuthoredValue = { status: 'unknown' };
+const authored = (value: string, condition: null | string = null): WebsiteAuthoredValue => ({
+  condition,
+  status: 'authored',
+  value,
+});
+
+const columnAuthored: WebsiteAuthoredStyle = {
+  background: { kind: 'theme', reference: 'var(--surface)' },
+  colorScheme: {
+    declared: authored('light dark'),
+    emulated: 'dark',
+    variants: ['dark', 'light'],
+  },
+  layout: {
+    aspectRatio: authored('16 / 9'),
+    flexBasis: authored('calc(50% - 1rem)', '(min-width: 48rem)'),
+    flexGrow: authored('1'),
+    flexShrink: unknown,
+    gap: authored('clamp(1rem, 4vw, 3rem)'),
+    gridTemplateColumns: authored('1fr 2fr'),
+    height: unknown,
+    maxWidth: unknown,
+    minWidth: unknown,
+    objectFit: authored('cover'),
+    objectPosition: unknown,
+    width: authored('50%'),
+  },
+};
+
+const observationWith = (authoredStyle?: WebsiteAuthoredStyle): WebsiteNodeObservation => ({
+  availability: { missing: null, status: 'available' },
+  css: null,
+  provenance: {
+    capturedAt: '2026-12-17T00:00:00.000Z',
+    method: 'browser',
+    sourceUrl: 'https://example.test/',
+  },
+  rect: { height: 100, width: 1280, x: 0, y: 0 },
+  stateId: 'default',
+  viewportId: 'desktop',
+  ...(authoredStyle ? { authored: authoredStyle } : {}),
+});
+
+it('round-trips authored responsive values without capture pixels', () => {
+  const restored = JSON.parse(
+    JSON.stringify(observationWith(columnAuthored)),
+  ) as WebsiteNodeObservation;
+  expect(restored.authored).toEqual(columnAuthored);
+  expect(restored.authored?.layout.width).toEqual(authored('50%'));
+  expect(restored.rect?.width).toBe(1280);
+  expect(JSON.stringify(restored.authored)).not.toContain('1280');
+});
+
+it('keeps unobserved authored values unknown and omission distinct', () => {
+  const restored = JSON.parse(
+    JSON.stringify(observationWith(columnAuthored)),
+  ) as WebsiteNodeObservation;
+  expect(restored.authored?.layout.height).toEqual({ status: 'unknown' });
+  expect(observationWith().authored).toBeUndefined();
+});
+
+it('records background origin per node, not per computed color', () => {
+  const origins: readonly WebsiteAuthoredStyle['background'][] = [
+    { kind: 'explicit', value: '#ffffff' },
+    { kind: 'theme', reference: 'var(--surface)' },
+    { kind: 'transparent' },
+    { kind: 'unknown' },
+  ];
+  const restored = JSON.parse(JSON.stringify(origins)) as typeof origins;
+  expect(restored.map((origin) => origin.kind)).toEqual([
+    'explicit',
+    'theme',
+    'transparent',
+    'unknown',
+  ]);
+  expect(restored[2]).not.toHaveProperty('value');
+  expect(restored[3]).not.toHaveProperty('reference');
+});
+
+it('keeps unobserved color-scheme evidence null or unknown', () => {
+  const evidence: WebsiteAuthoredStyle['colorScheme'] = {
+    declared: unknown,
+    emulated: 'unknown',
+    variants: null,
+  };
+  expect(JSON.parse(JSON.stringify(evidence))).toEqual(evidence);
+});
