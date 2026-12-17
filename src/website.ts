@@ -2,6 +2,7 @@ import type { MediaAssetReference } from './media.js';
 import type { SerializableValue } from './serializable.js';
 import type { UiNode } from './types.js';
 import type { WebsiteSiteChromeRecognition } from './websiteSiteChrome.js';
+import type { WebsiteSkipLinkRecognition } from './websiteSkipLink.js';
 
 export type {
   WebsiteSiteChromeCandidate,
@@ -12,6 +13,7 @@ export type {
   WebsiteSiteChromeSubtree,
   WebsiteSiteChromeViewportObservation,
 } from './websiteSiteChrome.js';
+export type { WebsiteSkipLinkEvidence, WebsiteSkipLinkRecognition } from './websiteSkipLink.js';
 
 /*** A versioned, portable capture of the observable state of one website. */
 export interface WebsiteObservationDocument {
@@ -312,6 +314,13 @@ export interface WebsitePageRecognition {
   readonly path: string;
   readonly root: UiNode;
   readonly url: string;
+  /**
+   * Producer-verified skip links, a page-local accessibility navigation that is distinct from global
+   * header and footer ownership in `siteChrome`. Rules Design produces this evidence and WordPress
+   * consumes it. A same-document link absent from this list is ordinary page content, and omission
+   * means the producer did not evaluate skip links.
+   */
+  readonly skipLinks?: readonly WebsiteSkipLinkRecognition[];
 }
 
 /*** A source-linked canonical UiNode mapping; component shape remains owned by UiNode. */
