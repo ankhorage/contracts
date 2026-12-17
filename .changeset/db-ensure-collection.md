@@ -2,4 +2,4 @@
 '@ankhorage/contracts': minor
 ---
 
-Add the optional `ensureCollection` capability and `DbEnsureCollectionResult` to `DbAdminAdapter` so consumers can provision collections idempotently and distinguish created, compatible, incompatible, and failed outcomes.
+Add the optional serializable `provisioning` outcome (`created`, `compatible`, `incompatible`, `failed`) to `DbAdminResult` so `createCollection` can report idempotent provisioning without a new call signature. Generated SQL never carries a provisioning outcome.

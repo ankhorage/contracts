@@ -162,14 +162,61 @@ export interface DbCollectionReference {
   readonly schema?: string;
 }
 
+/** A single reason an existing collection cannot satisfy a requested definition. */
+export interface DbCollectionConflict {
+  readonly message: string;
+  readonly field?: string;
+}
+
+/**
+ * Verified outcome of provisioning a collection definition against a live database.
+ *
+ * - `created`: the collection did not exist and now exists.
+ * - `compatible`: an existing collection already satisfies the definition; nothing was changed.
+ * - `incompatible`: an existing collection cannot satisfy the definition without a destructive
+ *   change; nothing was changed.
+ * - `failed`: provisioning could not be completed for another reason, for example connectivity or
+ *   missing permissions.
+ *
+ * `created` and `compatible` accompany `ok: true`; `incompatible` and `failed` accompany
+ * `ok: false`.
+ */
+export type DbCollectionProvisioning =
+  | {
+      readonly conflicts: readonly DbCollectionConflict[];
+      readonly status: 'incompatible';
+    }
+  | {
+      readonly status: 'compatible' | 'created';
+    }
+  | {
+      readonly status: 'failed';
+    };
+
+/**
+ * Result of an administrative collection operation.
+ *
+ * `provisioning` is only meaningful on a result of `createCollection` that executed against the
+ * database. It is absent on generated SQL (`executed: false`) and on results from implementations
+ * that do not verify existing collections; absence means the outcome is unverified, never that the
+ * collection was provisioned or is compatible.
+ */
 export type DbAdminResult =
   | {
       readonly error: DbAdapterError;
       readonly ok: false;
+      readonly provisioning?: Extract<
+        DbCollectionProvisioning,
+        { status: 'failed' | 'incompatible' }
+      >;
     }
   | {
       readonly executed: boolean;
       readonly ok: true;
+      readonly provisioning?: Extract<
+        DbCollectionProvisioning,
+        { status: 'compatible' | 'created' }
+      >;
       readonly sql?: string;
     };
 
@@ -178,39 +225,6 @@ export interface DbAdminAdapterCapabilities {
   readonly schemaGeneration: boolean;
 }
 
-/** A single reason an existing collection cannot satisfy a requested definition. */
-export interface DbCollectionConflict {
-  readonly message: string;
-  readonly field?: string;
-}
-
-/**
- * Outcome of idempotent collection provisioning.
- *
- * - `created`: the collection did not exist and now exists in the database.
- * - `compatible`: an existing collection already satisfies the definition; nothing was changed.
- * - `incompatible`: an existing collection cannot satisfy the definition without a destructive
- *   change; nothing was changed.
- * - `failed`: provisioning could not be completed for another reason, for example connectivity or
- *   missing permissions.
- */
-export type DbEnsureCollectionResult =
-  | {
-      readonly conflicts: readonly DbCollectionConflict[];
-      readonly error: DbAdapterError;
-      readonly ok: false;
-      readonly status: 'incompatible';
-    }
-  | {
-      readonly error: DbAdapterError;
-      readonly ok: false;
-      readonly status: 'failed';
-    }
-  | {
-      readonly ok: true;
-      readonly status: 'compatible' | 'created';
-    };
-
 export interface DbAdminAdapter {
   readonly capabilities: DbAdminAdapterCapabilities;
 
@@ -218,11 +232,4 @@ export interface DbAdminAdapter {
   deleteCollection(input: DbCollectionReference): Promise<DbAdminResult>;
   generateCreateCollectionSql(input: DbCollectionDefinition): DbAdminResult;
   generateDeleteCollectionSql(input: DbCollectionReference): DbAdminResult;
-
-  /**
-   * Optional idempotent provisioning. An `ok` result means the database holds a collection
-   * satisfying the definition; generated but unexecuted SQL never qualifies. Implementations must
-   * not drop, rename, retype, or narrow existing structures and report such needs as `incompatible`.
-   */
-  ensureCollection?(input: DbCollectionDefinition): Promise<DbEnsureCollectionResult>;
 }
