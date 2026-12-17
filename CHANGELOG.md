@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.11.0
+
+### Minor Changes
+
+- 217e64b: Add optional source-authored layout, background-origin, and color-scheme evidence to website node observations.
+
 ## 29.10.0
 
 ### Minor Changes
