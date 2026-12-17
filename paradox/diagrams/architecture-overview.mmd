@@ -368,7 +368,11 @@ graph TD
   module_src_website_ts --> module_src_serializable_ts
   module_src_website_ts --> module_src_types_ts
   module_src_website_ts --> module_src_websiteSiteChrome_ts
+  module_src_website_ts --> module_src_websiteSkipLink_ts
   module_src_websiteSiteChrome_ts["src/websiteSiteChrome.ts"]
   package__ankhorage_contracts -.-> module_src_websiteSiteChrome_ts
   module_src_websiteSiteChrome_ts --> module_src_types_ts
   module_src_websiteSiteChrome_ts --> module_src_website_ts
+  module_src_websiteSkipLink_ts["src/websiteSkipLink.ts"]
+  package__ankhorage_contracts -.-> module_src_websiteSkipLink_ts
+  module_src_websiteSkipLink_ts --> module_src_types_ts

@@ -88,6 +88,7 @@ graph LR
   module_src_ui_ts["src/ui.ts"]
   module_src_website_ts["src/website.ts"]
   module_src_websiteSiteChrome_ts["src/websiteSiteChrome.ts"]
+  module_src_websiteSkipLink_ts["src/websiteSkipLink.ts"]
   export_AdapterId["AdapterId"]
   module_src_data_ids_ts --> export_AdapterId
   export_AdapterKind["AdapterKind"]
@@ -2465,6 +2466,7 @@ graph LR
   module_src_website_ts --> export_WebsitePageRecognition
   export_WebsitePageRecognition -.-> export_UiNode
   export_WebsitePageRecognition -.-> export_WebsiteRecognizedNode
+  export_WebsitePageRecognition -.-> export_WebsiteSkipLinkRecognition
   export_WebsitePseudoElementBoxSize["WebsitePseudoElementBoxSize"]
   module_src_website_ts --> export_WebsitePseudoElementBoxSize
   export_WebsitePseudoElementBoxSize -.-> export_WebsiteAnimationProperty
@@ -2531,6 +2533,11 @@ graph LR
   export_WebsiteSiteChromeViewportObservation -.-> export_WebsiteBoundingRect
   export_WebsiteSiteChromeViewportObservation -.-> export_WebsiteSemanticAttributeName
   export_WebsiteSiteChromeViewportObservation -.-> export_WebsiteSemanticAttributeValue
+  export_WebsiteSkipLinkEvidence["WebsiteSkipLinkEvidence"]
+  module_src_websiteSkipLink_ts --> export_WebsiteSkipLinkEvidence
+  export_WebsiteSkipLinkRecognition["WebsiteSkipLinkRecognition"]
+  module_src_websiteSkipLink_ts --> export_WebsiteSkipLinkRecognition
+  export_WebsiteSkipLinkRecognition -.-> export_WebsiteSkipLinkEvidence
   export_WebsiteSource["WebsiteSource"]
   module_src_website_ts --> export_WebsiteSource
   export_WebsiteState["WebsiteState"]

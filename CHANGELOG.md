@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.4.0
+
+### Minor Changes
+
+- e5f2a79: Add `WebsitePageRecognition.skipLinks` with `WebsiteSkipLinkRecognition` so Rules Design can publish producer-verified, source-linked skip-link evidence for WordPress, kept separate from global `siteChrome` ownership.
+
 ## 29.3.0
 
 ### Minor Changes
