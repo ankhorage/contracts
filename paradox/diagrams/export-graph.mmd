@@ -642,6 +642,7 @@ graph LR
   export_DatabaseDataSourceConfig -.-> export_DatabaseAdapterRef
   export_DatabaseDataSourceConfig -.-> export_DataEndpointRegistry
   export_DatabaseDataSourceConfig -.-> export_DataSchema
+  export_DatabaseDataSourceConfig -.-> export_DbCollectionDefinition
   export_DatabaseDataSourceConfig -.-> export_SerializableValue
   export_DataContractValue["DataContractValue"]
   module_src_data_values_ts --> export_DataContractValue
@@ -662,6 +663,7 @@ graph LR
   export_DataOperationConfig["DataOperationConfig"]
   module_src_data_operations_ts --> export_DataOperationConfig
   export_DataOperationConfig -.-> export_CredentialRef
+  export_DataOperationConfig -.-> export_DataOperationDatabaseTarget
   export_DataOperationConfig -.-> export_DataOperationIntent
   export_DataOperationConfig -.-> export_DataOperationMethod
   export_DataOperationConfig -.-> export_DataOperationPagination
@@ -669,6 +671,9 @@ graph LR
   export_DataOperationConfig -.-> export_DataOperationRequest
   export_DataOperationConfig -.-> export_DataOperationResponse
   export_DataOperationConfig -.-> export_SerializableValue
+  export_DataOperationDatabaseTarget["DataOperationDatabaseTarget"]
+  module_src_data_operations_ts --> export_DataOperationDatabaseTarget
+  export_DataOperationDatabaseTarget -.-> export_DbCrudOperation
   export_DataOperationIntent["DataOperationIntent"]
   module_src_data_operations_ts --> export_DataOperationIntent
   export_DataOperationMethod["DataOperationMethod"]
@@ -716,6 +721,8 @@ graph LR
   module_src_data_schemas_ts --> export_DataSchemaSlot
   export_DataSchemaSlot -.-> export_DataSchema
   export_DataSchemaSlot -.-> export_DataSchemaRef
+  export_DataSourceCollectionRegistry["DataSourceCollectionRegistry"]
+  module_src_data_sources_ts --> export_DataSourceCollectionRegistry
   export_DataSourceConfig["DataSourceConfig"]
   module_src_data_sources_ts --> export_DataSourceConfig
   export_DataSourceDiagnostic["DataSourceDiagnostic"]
@@ -768,6 +775,8 @@ graph LR
   module_src_db_ts --> export_DbCollectionReference
   export_DbCollectionSubscriptionInput["DbCollectionSubscriptionInput"]
   module_src_db_ts --> export_DbCollectionSubscriptionInput
+  export_DbCrudOperation["DbCrudOperation"]
+  module_src_db_ts --> export_DbCrudOperation
   export_DbDeleteInput["DbDeleteInput"]
   module_src_db_ts --> export_DbDeleteInput
   export_DbDeleteInput -.-> export_DbFilter

@@ -115,6 +115,7 @@ graph TD
   module_src_data_operations_ts --> module_src_data_refs_ts
   module_src_data_operations_ts --> module_src_data_schemas_ts
   module_src_data_operations_ts --> module_src_data_values_ts
+  module_src_data_operations_ts --> module_src_db_ts
   module_src_data_refs_ts["src/data/refs.ts"]
   package__ankhorage_contracts -.-> module_src_data_refs_ts
   module_src_data_refs_ts --> module_src_data_ids_ts
@@ -130,6 +131,7 @@ graph TD
   module_src_data_sources_ts --> module_src_data_refs_ts
   module_src_data_sources_ts --> module_src_data_schemas_ts
   module_src_data_sources_ts --> module_src_data_values_ts
+  module_src_data_sources_ts --> module_src_db_ts
   module_src_data_values_ts["src/data/values.ts"]
   package__ankhorage_contracts -.-> module_src_data_values_ts
   module_src_data_values_ts --> module_src_serializable_ts

@@ -2660,7 +2660,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 223,
+      "line": 225,
       "column": 1
     },
     "exportPaths": [
@@ -2887,7 +2887,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 203,
+      "line": 205,
       "column": 1
     },
     "exportPaths": [
@@ -5218,7 +5218,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 195,
+      "line": 197,
       "column": 1
     },
     "exportPaths": [
@@ -5525,7 +5525,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 185,
+      "line": 187,
       "column": 1
     },
     "exportPaths": [
@@ -5638,7 +5638,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 189,
+      "line": 191,
       "column": 1
     },
     "exportPaths": [
@@ -6012,7 +6012,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 88,
+      "line": 93,
       "column": 1
     },
     "exportPaths": [
@@ -6059,7 +6059,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 85,
+      "line": 90,
       "column": 1
     },
     "exportPaths": [
@@ -6125,7 +6125,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 84,
+      "line": 89,
       "column": 1
     },
     "exportPaths": [
@@ -6147,7 +6147,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 83,
+      "line": 88,
       "column": 1
     },
     "exportPaths": [
@@ -6260,7 +6260,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 95,
+      "line": 100,
       "column": 1
     },
     "exportPaths": [
@@ -6307,7 +6307,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 101,
+      "line": 106,
       "column": 1
     },
     "exportPaths": [
@@ -6618,7 +6618,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 118,
+      "line": 123,
       "column": 1
     },
     "exportPaths": [
@@ -6672,7 +6672,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 125,
+      "line": 130,
       "column": 1
     },
     "exportPaths": [
@@ -7286,7 +7286,7 @@
     "modulePath": "src/data/sources.ts",
     "sourceLocation": {
       "filePath": "src/data/sources.ts",
-      "line": 11,
+      "line": 15,
       "column": 1
     },
     "exportPaths": [
@@ -7297,6 +7297,7 @@
       "DatabaseAdapterRef",
       "DataEndpointRegistry",
       "DataSchema",
+      "DbCollectionDefinition",
       "SerializableValue"
     ],
     "signatures": [],
@@ -7306,6 +7307,13 @@
         "kind": "property",
         "type": "DatabaseAdapterRef",
         "required": true,
+        "description": null
+      },
+      {
+        "name": "collections",
+        "kind": "property",
+        "type": "Readonly<Record<string, DbCollectionDefinition>> | undefined",
+        "required": false,
         "description": null
       },
       {
@@ -7579,7 +7587,7 @@
     "modulePath": "src/data/operations.ts",
     "sourceLocation": {
       "filePath": "src/data/operations.ts",
-      "line": 45,
+      "line": 61,
       "column": 1
     },
     "exportPaths": [
@@ -7587,6 +7595,7 @@
     ],
     "relatedSymbols": [
       "CredentialRef",
+      "DataOperationDatabaseTarget",
       "DataOperationIntent",
       "DataOperationMethod",
       "DataOperationPagination",
@@ -7601,6 +7610,13 @@
         "name": "credential",
         "kind": "property",
         "type": "CredentialRef | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "database",
+        "kind": "property",
+        "type": "DataOperationDatabaseTarget | undefined",
         "required": false,
         "description": null
       },
@@ -7692,29 +7708,60 @@
     "structuredRows": []
   },
   {
-    "name": "DataOperationIntent",
+    "name": "DataOperationDatabaseTarget",
     "title": null,
     "description": null,
     "isReadme": false,
     "see": [],
     "security": [],
-    "kind": "unknown",
+    "kind": "type",
     "modulePath": "src/data/operations.ts",
     "sourceLocation": {
       "filePath": "src/data/operations.ts",
-      "line": 8,
+      "line": 54,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
-    "relatedSymbols": [],
+    "relatedSymbols": [
+      "DbCrudOperation"
+    ],
     "signatures": [],
-    "members": [],
+    "members": [
+      {
+        "name": "collection",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "dataSourceId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "operations",
+        "kind": "property",
+        "type": "readonly DbCrudOperation[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "schema",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
     "structuredRows": []
   },
   {
-    "name": "DataOperationMethod",
+    "name": "DataOperationIntent",
     "title": null,
     "description": null,
     "isReadme": false,
@@ -7736,6 +7783,28 @@
     "structuredRows": []
   },
   {
+    "name": "DataOperationMethod",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/data/operations.ts",
+    "sourceLocation": {
+      "filePath": "src/data/operations.ts",
+      "line": 12,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "DataOperationPagination",
     "title": null,
     "description": null,
@@ -7746,7 +7815,7 @@
     "modulePath": "src/data/operations.ts",
     "sourceLocation": {
       "filePath": "src/data/operations.ts",
-      "line": 36,
+      "line": 38,
       "column": 1
     },
     "exportPaths": [
@@ -7811,7 +7880,7 @@
     "modulePath": "src/data/operations.ts",
     "sourceLocation": {
       "filePath": "src/data/operations.ts",
-      "line": 17,
+      "line": 19,
       "column": 1
     },
     "exportPaths": [
@@ -7888,7 +7957,7 @@
     "modulePath": "src/data/operations.ts",
     "sourceLocation": {
       "filePath": "src/data/operations.ts",
-      "line": 15,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -7910,7 +7979,7 @@
     "modulePath": "src/data/operations.ts",
     "sourceLocation": {
       "filePath": "src/data/operations.ts",
-      "line": 13,
+      "line": 15,
       "column": 1
     },
     "exportPaths": [
@@ -7932,7 +8001,7 @@
     "modulePath": "src/data/operations.ts",
     "sourceLocation": {
       "filePath": "src/data/operations.ts",
-      "line": 61,
+      "line": 78,
       "column": 1
     },
     "exportPaths": [
@@ -7954,7 +8023,7 @@
     "modulePath": "src/data/operations.ts",
     "sourceLocation": {
       "filePath": "src/data/operations.ts",
-      "line": 25,
+      "line": 27,
       "column": 1
     },
     "exportPaths": [
@@ -8009,7 +8078,7 @@
     "modulePath": "src/data/operations.ts",
     "sourceLocation": {
       "filePath": "src/data/operations.ts",
-      "line": 30,
+      "line": 32,
       "column": 1
     },
     "exportPaths": [
@@ -8374,6 +8443,28 @@
     "structuredRows": []
   },
   {
+    "name": "DataSourceCollectionRegistry",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/data/sources.ts",
+    "sourceLocation": {
+      "filePath": "src/data/sources.ts",
+      "line": 11,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "DataSourceConfig",
     "title": null,
     "description": null,
@@ -8384,7 +8475,7 @@
     "modulePath": "src/data/sources.ts",
     "sourceLocation": {
       "filePath": "src/data/sources.ts",
-      "line": 23,
+      "line": 28,
       "column": 1
     },
     "exportPaths": [
@@ -8539,7 +8630,7 @@
     "modulePath": "src/data/sources.ts",
     "sourceLocation": {
       "filePath": "src/data/sources.ts",
-      "line": 9,
+      "line": 13,
       "column": 1
     },
     "exportPaths": [
@@ -8561,7 +8652,7 @@
     "modulePath": "src/data/sources.ts",
     "sourceLocation": {
       "filePath": "src/data/sources.ts",
-      "line": 24,
+      "line": 29,
       "column": 1
     },
     "exportPaths": [
@@ -8752,7 +8843,7 @@
     "modulePath": "src/db.ts",
     "sourceLocation": {
       "filePath": "src/db.ts",
-      "line": 178,
+      "line": 181,
       "column": 1
     },
     "exportPaths": [
@@ -8815,7 +8906,7 @@
     "modulePath": "src/db.ts",
     "sourceLocation": {
       "filePath": "src/db.ts",
-      "line": 173,
+      "line": 176,
       "column": 1
     },
     "exportPaths": [
@@ -8852,7 +8943,7 @@
     "modulePath": "src/db.ts",
     "sourceLocation": {
       "filePath": "src/db.ts",
-      "line": 162,
+      "line": 165,
       "column": 1
     },
     "exportPaths": [
@@ -8874,7 +8965,7 @@
     "modulePath": "src/db.ts",
     "sourceLocation": {
       "filePath": "src/db.ts",
-      "line": 103,
+      "line": 106,
       "column": 1
     },
     "exportPaths": [
@@ -8941,7 +9032,7 @@
     "modulePath": "src/db.ts",
     "sourceLocation": {
       "filePath": "src/db.ts",
-      "line": 101,
+      "line": 104,
       "column": 1
     },
     "exportPaths": [
@@ -8963,7 +9054,7 @@
     "modulePath": "src/db.ts",
     "sourceLocation": {
       "filePath": "src/db.ts",
-      "line": 112,
+      "line": 115,
       "column": 1
     },
     "exportPaths": [
@@ -8985,7 +9076,7 @@
     "modulePath": "src/db.ts",
     "sourceLocation": {
       "filePath": "src/db.ts",
-      "line": 150,
+      "line": 153,
       "column": 1
     },
     "exportPaths": [
@@ -9038,7 +9129,7 @@
     "modulePath": "src/db.ts",
     "sourceLocation": {
       "filePath": "src/db.ts",
-      "line": 157,
+      "line": 160,
       "column": 1
     },
     "exportPaths": [
@@ -9075,7 +9166,29 @@
     "modulePath": "src/db.ts",
     "sourceLocation": {
       "filePath": "src/db.ts",
-      "line": 120,
+      "line": 123,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "DbCrudOperation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/db.ts",
+    "sourceLocation": {
+      "filePath": "src/db.ts",
+      "line": 102,
       "column": 1
     },
     "exportPaths": [
@@ -9143,7 +9256,7 @@
     "modulePath": "src/db.ts",
     "sourceLocation": {
       "filePath": "src/db.ts",
-      "line": 142,
+      "line": 145,
       "column": 1
     },
     "exportPaths": [
@@ -9203,7 +9316,7 @@
     "modulePath": "src/db.ts",
     "sourceLocation": {
       "filePath": "src/db.ts",
-      "line": 140,
+      "line": 143,
       "column": 1
     },
     "exportPaths": [
@@ -9432,7 +9545,7 @@
     "modulePath": "src/db.ts",
     "sourceLocation": {
       "filePath": "src/db.ts",
-      "line": 127,
+      "line": 130,
       "column": 1
     },
     "exportPaths": [
@@ -9490,7 +9603,7 @@
     "modulePath": "src/db.ts",
     "sourceLocation": {
       "filePath": "src/db.ts",
-      "line": 122,
+      "line": 125,
       "column": 1
     },
     "exportPaths": [
@@ -9693,7 +9806,7 @@
     "modulePath": "src/db.ts",
     "sourceLocation": {
       "filePath": "src/db.ts",
-      "line": 116,
+      "line": 119,
       "column": 1
     },
     "exportPaths": [
@@ -11142,7 +11255,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 113,
+      "line": 118,
       "column": 1
     },
     "exportPaths": [
@@ -17634,7 +17747,7 @@
     "modulePath": "src/data/dataValidation.ts",
     "sourceLocation": {
       "filePath": "src/data/dataValidation.ts",
-      "line": 159,
+      "line": 221,
       "column": 1
     },
     "exportPaths": [
@@ -17670,7 +17783,7 @@
     "modulePath": "src/data/dataValidation.ts",
     "sourceLocation": {
       "filePath": "src/data/dataValidation.ts",
-      "line": 150,
+      "line": 212,
       "column": 1
     },
     "exportPaths": [
@@ -21759,7 +21872,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 103,
+      "line": 108,
       "column": 1
     },
     "exportPaths": [
@@ -24381,7 +24494,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 111,
+      "line": 116,
       "column": 1
     },
     "exportPaths": [
@@ -24403,7 +24516,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 172,
+      "line": 174,
       "column": 1
     },
     "exportPaths": [
@@ -24491,7 +24604,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 179,
+      "line": 181,
       "column": 1
     },
     "exportPaths": [
@@ -25570,7 +25683,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 212,
+      "line": 214,
       "column": 1
     },
     "exportPaths": [
@@ -25609,7 +25722,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 210,
+      "line": 212,
       "column": 1
     },
     "exportPaths": [
@@ -25631,7 +25744,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 217,
+      "line": 219,
       "column": 1
     },
     "exportPaths": [
@@ -30795,6 +30908,13 @@
         "name": "repeat",
         "kind": "property",
         "type": "UiNodeRepeatSpec | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "slots",
+        "kind": "property",
+        "type": "Record<string, UiNode[]> | undefined",
         "required": false,
         "description": null
       },

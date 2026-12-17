@@ -754,7 +754,7 @@ Source: `src/environments.ts:4:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:223:1`
+Source: `src/types.ts:225:1`
 
 ### Members
 
@@ -805,7 +805,7 @@ Source: `src/requirements.ts:53:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:203:1`
+Source: `src/types.ts:205:1`
 
 ### Members
 
@@ -1453,7 +1453,7 @@ Source: `src/types.ts:128:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:195:1`
+Source: `src/types.ts:197:1`
 
 ### Members
 
@@ -1538,7 +1538,7 @@ Source: `src/types.ts:112:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:185:1`
+Source: `src/types.ts:187:1`
 
 ### Members
 
@@ -1575,7 +1575,7 @@ Source: `src/types.ts:115:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:189:1`
+Source: `src/types.ts:191:1`
 
 ### Members
 
@@ -1677,7 +1677,7 @@ Source: `src/bindings.ts:28:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:88:1`
+Source: `src/bindings.ts:93:1`
 
 ### Members
 
@@ -1691,7 +1691,7 @@ Source: `src/bindings.ts:88:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:85:1`
+Source: `src/bindings.ts:90:1`
 
 ## BindingDataPath
 
@@ -1709,13 +1709,13 @@ Source: `src/bindings.ts:55:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:84:1`
+Source: `src/bindings.ts:89:1`
 
 ## BindingInputValue
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:83:1`
+Source: `src/bindings.ts:88:1`
 
 ## BindingInvocation
 
@@ -1749,7 +1749,7 @@ Source: `src/bindings.ts:41:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:95:1`
+Source: `src/bindings.ts:100:1`
 
 ### Members
 
@@ -1763,7 +1763,7 @@ Source: `src/bindings.ts:95:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:101:1`
+Source: `src/bindings.ts:106:1`
 
 ## BindingLookupCase
 
@@ -1857,7 +1857,7 @@ Source: `src/auth.ts:506:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:118:1`
+Source: `src/bindings.ts:123:1`
 
 ### Members
 
@@ -1872,7 +1872,7 @@ Source: `src/bindings.ts:118:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:125:1`
+Source: `src/bindings.ts:130:1`
 
 ## ComponentEventDto
 
@@ -2042,13 +2042,14 @@ Source: `src/data/refs.ts:23:1`
 
 Kind: `type`
 Module: `src/data/sources.ts`
-Source: `src/data/sources.ts:11:1`
+Source: `src/data/sources.ts:15:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | adapter | property | `DatabaseAdapterRef` | yes |  |
+| collections | property | `Readonly<Record<string, DbCollectionDefinition>> \| undefined` | no |  |
 | credential | property | `CredentialRef \| undefined` | no |  |
 | description | property | `string \| undefined` | no |  |
 | endpoints | property | `DataEndpointRegistry` | yes |  |
@@ -2112,13 +2113,14 @@ Source: `src/data/endpoints.ts:22:1`
 
 Kind: `type`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:45:1`
+Source: `src/data/operations.ts:61:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | credential | property | `CredentialRef \| undefined` | no |  |
+| database | property | `DataOperationDatabaseTarget \| undefined` | no |  |
 | description | property | `string \| undefined` | no |  |
 | endpointId | property | `string \| undefined` | no |  |
 | id | property | `string` | yes |  |
@@ -2132,23 +2134,38 @@ Source: `src/data/operations.ts:45:1`
 | request | property | `DataOperationRequest \| undefined` | no |  |
 | response | property | `DataOperationResponse \| undefined` | no |  |
 
-## DataOperationIntent
+## DataOperationDatabaseTarget
 
-Kind: `unknown`
+Kind: `type`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:8:1`
+Source: `src/data/operations.ts:54:1`
 
-## DataOperationMethod
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| collection | property | `string` | yes |  |
+| dataSourceId | property | `string` | yes |  |
+| operations | property | `readonly DbCrudOperation[]` | yes |  |
+| schema | property | `string \| undefined` | no |  |
+
+## DataOperationIntent
 
 Kind: `unknown`
 Module: `src/data/operations.ts`
 Source: `src/data/operations.ts:10:1`
 
+## DataOperationMethod
+
+Kind: `unknown`
+Module: `src/data/operations.ts`
+Source: `src/data/operations.ts:12:1`
+
 ## DataOperationPagination
 
 Kind: `type`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:36:1`
+Source: `src/data/operations.ts:38:1`
 
 ### Members
 
@@ -2165,7 +2182,7 @@ Source: `src/data/operations.ts:36:1`
 
 Kind: `type`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:17:1`
+Source: `src/data/operations.ts:19:1`
 
 ### Members
 
@@ -2183,25 +2200,25 @@ Source: `src/data/operations.ts:17:1`
 
 Kind: `unknown`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:15:1`
+Source: `src/data/operations.ts:17:1`
 
 ## DataOperationProtocol
 
 Kind: `unknown`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:13:1`
+Source: `src/data/operations.ts:15:1`
 
 ## DataOperationRegistry
 
 Kind: `unknown`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:61:1`
+Source: `src/data/operations.ts:78:1`
 
 ## DataOperationRequest
 
 Kind: `type`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:25:1`
+Source: `src/data/operations.ts:27:1`
 
 ### Members
 
@@ -2216,7 +2233,7 @@ Source: `src/data/operations.ts:25:1`
 
 Kind: `type`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:30:1`
+Source: `src/data/operations.ts:32:1`
 
 ### Members
 
@@ -2311,11 +2328,17 @@ Source: `src/data/schemas.ts:39:1`
 | schema | property | `DataSchema \| undefined` | no |  |
 | schemaRef | property | `DataSchemaRef \| undefined` | no |  |
 
+## DataSourceCollectionRegistry
+
+Kind: `unknown`
+Module: `src/data/sources.ts`
+Source: `src/data/sources.ts:11:1`
+
 ## DataSourceConfig
 
 Kind: `unknown`
 Module: `src/data/sources.ts`
-Source: `src/data/sources.ts:23:1`
+Source: `src/data/sources.ts:28:1`
 
 ## DataSourceDiagnostic
 
@@ -2353,13 +2376,13 @@ Source: `src/data/ids.ts:2:1`
 
 Kind: `unknown`
 Module: `src/data/sources.ts`
-Source: `src/data/sources.ts:9:1`
+Source: `src/data/sources.ts:13:1`
 
 ## DataSourceRegistry
 
 Kind: `unknown`
 Module: `src/data/sources.ts`
-Source: `src/data/sources.ts:24:1`
+Source: `src/data/sources.ts:29:1`
 
 ## DbAdapter
 
@@ -2411,7 +2434,7 @@ Source: `src/db.ts:3:1`
 
 Kind: `type`
 Module: `src/db.ts`
-Source: `src/db.ts:178:1`
+Source: `src/db.ts:181:1`
 
 ### Members
 
@@ -2427,7 +2450,7 @@ Source: `src/db.ts:178:1`
 
 Kind: `type`
 Module: `src/db.ts`
-Source: `src/db.ts:173:1`
+Source: `src/db.ts:176:1`
 
 ### Members
 
@@ -2440,13 +2463,13 @@ Source: `src/db.ts:173:1`
 
 Kind: `unknown`
 Module: `src/db.ts`
-Source: `src/db.ts:162:1`
+Source: `src/db.ts:165:1`
 
 ## DbChangeEvent
 
 Kind: `type`
 Module: `src/db.ts`
-Source: `src/db.ts:103:1`
+Source: `src/db.ts:106:1`
 
 ### Members
 
@@ -2463,19 +2486,19 @@ Source: `src/db.ts:103:1`
 
 Kind: `unknown`
 Module: `src/db.ts`
-Source: `src/db.ts:101:1`
+Source: `src/db.ts:104:1`
 
 ## DbChangeListener
 
 Kind: `unknown`
 Module: `src/db.ts`
-Source: `src/db.ts:112:1`
+Source: `src/db.ts:115:1`
 
 ## DbCollectionDefinition
 
 Kind: `type`
 Module: `src/db.ts`
-Source: `src/db.ts:150:1`
+Source: `src/db.ts:153:1`
 
 ### Members
 
@@ -2490,7 +2513,7 @@ Source: `src/db.ts:150:1`
 
 Kind: `type`
 Module: `src/db.ts`
-Source: `src/db.ts:157:1`
+Source: `src/db.ts:160:1`
 
 ### Members
 
@@ -2503,7 +2526,13 @@ Source: `src/db.ts:157:1`
 
 Kind: `unknown`
 Module: `src/db.ts`
-Source: `src/db.ts:120:1`
+Source: `src/db.ts:123:1`
+
+## DbCrudOperation
+
+Kind: `unknown`
+Module: `src/db.ts`
+Source: `src/db.ts:102:1`
 
 ## DbDeleteInput
 
@@ -2523,7 +2552,7 @@ Source: `src/db.ts:73:1`
 
 Kind: `type`
 Module: `src/db.ts`
-Source: `src/db.ts:142:1`
+Source: `src/db.ts:145:1`
 
 ### Members
 
@@ -2539,7 +2568,7 @@ Source: `src/db.ts:142:1`
 
 Kind: `unknown`
 Module: `src/db.ts`
-Source: `src/db.ts:140:1`
+Source: `src/db.ts:143:1`
 
 ## DbFilter
 
@@ -2608,7 +2637,7 @@ Source: `src/db.ts:32:1`
 
 Kind: `type`
 Module: `src/db.ts`
-Source: `src/db.ts:127:1`
+Source: `src/db.ts:130:1`
 
 ### Members
 
@@ -2626,7 +2655,7 @@ Source: `src/db.ts:1:1`
 
 Kind: `type`
 Module: `src/db.ts`
-Source: `src/db.ts:122:1`
+Source: `src/db.ts:125:1`
 
 ### Members
 
@@ -2683,7 +2712,7 @@ Source: `src/db.ts:25:1`
 
 Kind: `type`
 Module: `src/db.ts`
-Source: `src/db.ts:116:1`
+Source: `src/db.ts:119:1`
 
 ### Members
 
@@ -3089,7 +3118,7 @@ Source: `src/data/ids.ts:3:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:113:1`
+Source: `src/bindings.ts:118:1`
 
 ### Members
 
@@ -4945,7 +4974,7 @@ Validate the complete serialized `AppManifest.navigator` slice.
 
 Kind: `function`
 Module: `src/data/dataValidation.ts`
-Source: `src/data/dataValidation.ts:159:1`
+Source: `src/data/dataValidation.ts:221:1`
 
 Validate supported schema types, constraints and compositions.
 
@@ -4959,7 +4988,7 @@ Validate supported schema types, constraints and compositions.
 
 Kind: `function`
 Module: `src/data/dataValidation.ts`
-Source: `src/data/dataValidation.ts:150:1`
+Source: `src/data/dataValidation.ts:212:1`
 
 Validate an inline schema or named schema-reference slot.
 
@@ -6158,7 +6187,7 @@ Source: `src/auth.ts:230:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:103:1`
+Source: `src/bindings.ts:108:1`
 
 ### Members
 
@@ -6918,13 +6947,13 @@ The exact semantic scope of a fact or rule evaluation.
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:111:1`
+Source: `src/bindings.ts:116:1`
 
 ## ScreenMetadataSpec
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:172:1`
+Source: `src/types.ts:174:1`
 
 ### Members
 
@@ -6952,7 +6981,7 @@ Source: `src/requirements.ts:31:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:179:1`
+Source: `src/types.ts:181:1`
 
 ### Members
 
@@ -7257,7 +7286,7 @@ Source: `src/navigator.ts:224:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:212:1`
+Source: `src/types.ts:214:1`
 
 ### Members
 
@@ -7270,13 +7299,13 @@ Source: `src/types.ts:212:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:210:1`
+Source: `src/types.ts:212:1`
 
 ## SplashScreenSpec
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:217:1`
+Source: `src/types.ts:219:1`
 
 ### Members
 
@@ -8715,6 +8744,7 @@ Source: `src/types.ts:162:1`
 | id | property | `string` | yes |  |
 | props | property | `Record<string, unknown> \| undefined` | no |  |
 | repeat | property | `UiNodeRepeatSpec \| undefined` | no |  |
+| slots | property | `Record<string, UiNode[]> \| undefined` | no |  |
 | style | property | `Record<string, string \| number> \| undefined` | no |  |
 | type | property | `string` | yes |  |
 

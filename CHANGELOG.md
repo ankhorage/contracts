@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.6.0
+
+### Minor Changes
+
+- 0355c89: Add declarative persistence contracts: database operation targets, data source collections, named UI node slots, and a generic array `project` binding expression.
+
 ## 29.5.0
 
 ### Minor Changes
