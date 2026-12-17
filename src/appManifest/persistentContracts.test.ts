@@ -188,6 +188,31 @@ describe('array projection binding', () => {
     expect(isBindingExpression(expression)).toBe(true);
   });
 
+  it('projects a field from ordered alternative paths without changing field types', () => {
+    const source = { capability: 'api.items.list', result: 'items' };
+    // Existing consumers pass a plain string map; it must stay assignable to `fields`.
+    const legacyFields: Readonly<Record<string, string>> = { label: 'name.en', value: 'id' };
+    const expression: BindingExpression = {
+      kind: 'project',
+      source,
+      fields: legacyFields,
+      fallbacks: { label: ['name.de', 'name.fr'] },
+    };
+
+    expect(JSON.parse(JSON.stringify(expression))).toEqual(expression);
+    expect(isBindingExpression(expression)).toBe(true);
+    for (const fallbacks of [
+      { label: [] },
+      { label: ['name.de', ''] },
+      { label: ['name.de', 1] },
+      { label: 'name.de' },
+      { unknown: ['name.de'] },
+    ]) {
+      expect(isBindingExpression({ ...expression, fallbacks })).toBe(false);
+    }
+    expect(isBindingExpression({ ...expression, fallbacks: [] })).toBe(false);
+  });
+
   it('rejects projections without usable field paths or a valid source', () => {
     const source = { capability: 'api.items.list' };
 

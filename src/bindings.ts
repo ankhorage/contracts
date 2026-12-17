@@ -24,6 +24,13 @@ export interface BindingArrayFilterRule {
   readonly when?: BindingCondition;
 }
 
+/** One existence rule applied to a serializable record in a filtered binding array. */
+export interface BindingArrayExistenceRule {
+  readonly operator: 'exists' | 'notExists';
+  readonly path: BindingDataPath;
+  readonly when?: BindingCondition;
+}
+
 /** A portable reference to a readable capability value or a cached invocation result. */
 export interface BindingCapabilityReference {
   readonly capability: Capability['id'];
@@ -70,6 +77,8 @@ export type BindingExpression =
       readonly fields: ValueMap<string, BindingDataPath>;
       readonly kind: 'project';
       readonly source: BindingExpression;
+      /** Ordered alternative paths per field, tried after the field's primary path; first existing wins. */
+      readonly fallbacks?: ValueMap<string, readonly BindingDataPath[]>;
     }
   | { readonly fields: ValueMap<string, BindingExpression>; readonly kind: 'object' }
   | { readonly items: readonly BindingExpression[]; readonly kind: 'array' }
@@ -77,6 +86,8 @@ export type BindingExpression =
       readonly kind: 'filter';
       readonly rules: readonly BindingArrayFilterRule[];
       readonly source: BindingExpression;
+      /** Existence rules combined with `rules`; a record must satisfy all of them. */
+      readonly existence?: readonly BindingArrayExistenceRule[];
     }
   | { readonly kind: 'literal'; readonly value: BindingValue }
   | {
