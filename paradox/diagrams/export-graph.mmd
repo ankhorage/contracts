@@ -541,6 +541,9 @@ graph LR
   module_src_types_rules_ts --> export_AvailableRuleEvidence
   export_AvailableRuleEvidence -.-> export_RulesProvenance
   export_AvailableRuleEvidence -.-> export_SerializableValue
+  export_BindingArrayExistenceRule["BindingArrayExistenceRule"]
+  module_src_bindings_ts --> export_BindingArrayExistenceRule
+  export_BindingArrayExistenceRule -.-> export_BindingCondition
   export_BindingArrayFilterRule["BindingArrayFilterRule"]
   module_src_bindings_ts --> export_BindingArrayFilterRule
   export_BindingArrayFilterRule -.-> export_BindingCondition
@@ -777,9 +780,13 @@ graph LR
   module_src_db_ts --> export_DbChangeKind
   export_DbChangeListener["DbChangeListener"]
   module_src_db_ts --> export_DbChangeListener
+  export_DbCollectionConflict["DbCollectionConflict"]
+  module_src_db_ts --> export_DbCollectionConflict
   export_DbCollectionDefinition["DbCollectionDefinition"]
   module_src_db_ts --> export_DbCollectionDefinition
   export_DbCollectionDefinition -.-> export_DbFieldDefinition
+  export_DbCollectionProvisioning["DbCollectionProvisioning"]
+  module_src_db_ts --> export_DbCollectionProvisioning
   export_DbCollectionReference["DbCollectionReference"]
   module_src_db_ts --> export_DbCollectionReference
   export_DbCollectionSubscriptionInput["DbCollectionSubscriptionInput"]

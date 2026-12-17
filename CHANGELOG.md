@@ -1,5 +1,12 @@
 # @ankhorage/contracts
 
+## 29.9.0
+
+### Minor Changes
+
+- 36e7d1e: Add optional `existence` rules (`exists`, `notExists`) to binding `filter` expressions and optional ordered `fallbacks` paths to binding `project` expressions, without changing existing binding types. Condition operators that are not strings are now rejected.
+- 6470779: Add the optional serializable `provisioning` outcome (`created`, `compatible`, `incompatible`, `failed`) to `DbAdminResult` so `createCollection` can report idempotent provisioning without a new call signature. Generated SQL never carries a provisioning outcome.
+
 ## 29.8.0
 
 ### Minor Changes
