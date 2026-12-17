@@ -29,6 +29,7 @@ function createManifest(): Record<string, unknown> {
       backgroundColor: '#ffffff',
       dark: { backgroundColor: '#000000' },
     },
+    statusBar: { hidden: false, style: 'auto' },
     media: {
       assets: {
         hero: {
@@ -125,6 +126,7 @@ function createManifest(): Record<string, unknown> {
           permissions: { camera: true },
           capabilities: { barcodeScanner: true, ebookReader: true },
         },
+        statusBar: { style: 'light' },
       },
     },
     dataSources: {
@@ -180,6 +182,25 @@ describe('AppManifest runtime parsing', () => {
     const manifest = createManifest();
     const splashScreen = manifest.splashScreen as Record<string, unknown>;
     splashScreen.image = './assets/splash.png';
+
+    expect(isAppManifest(manifest)).toBe(false);
+  });
+
+  it('accepts app defaults and screen overrides for the portable status bar', () => {
+    const manifest = createManifest();
+
+    expect(isAppManifest(manifest)).toBe(true);
+  });
+
+  it('rejects invalid app or screen status bar configuration', () => {
+    const manifest = createManifest();
+    manifest.statusBar = { style: 'system' };
+
+    expect(isAppManifest(manifest)).toBe(false);
+
+    manifest.statusBar = { hidden: false };
+    const screens = manifest.screens as Record<string, Record<string, unknown>>;
+    screens.home.statusBar = { hidden: 'false' };
 
     expect(isAppManifest(manifest)).toBe(false);
   });

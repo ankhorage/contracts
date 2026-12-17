@@ -16,5 +16,6 @@ export const APP_MANIFEST_KEY_POLICY = {
   settings: 'required',
   splashScreen: 'optional',
   state: 'optional',
+  statusBar: 'optional',
   themes: 'required',
 } as const satisfies Record<keyof AppManifest, 'optional' | 'required'>;
