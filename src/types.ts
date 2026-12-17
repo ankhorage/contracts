@@ -182,6 +182,8 @@ export interface ScreenSpec extends ScreenMetadataSpec {
   root: UiNode;
   dataLoaders?: readonly ScreenDataLoaderDefinition[];
   requires?: ScreenRequirements;
+  /** Overrides the app-wide status bar defaults while this screen is active. */
+  statusBar?: StatusBarSpec;
 }
 
 export interface AuthSignInSpec {
@@ -222,6 +224,14 @@ export interface SplashScreenSpec extends SplashScreenModeSpec {
   readonly resizeMode?: SplashScreenResizeMode;
 }
 
+export type StatusBarStyle = 'auto' | 'dark' | 'light';
+
+/** Portable application defaults or screen-level overrides for the host status bar. */
+export interface StatusBarSpec {
+  readonly hidden?: boolean;
+  readonly style?: StatusBarStyle;
+}
+
 export interface AppManifest {
   activeThemeId: ThemeId;
   infra: InfraManifest;
@@ -251,4 +261,6 @@ export interface AppManifest {
   splashScreen?: SplashScreenSpec;
   /** Application runtime state is not provisioned by Infra. */
   state?: AppStateSpec;
+  /** App-wide status bar defaults; individual screens may override either field. */
+  statusBar?: StatusBarSpec;
 }

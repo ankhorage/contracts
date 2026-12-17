@@ -8,6 +8,7 @@ import { ANKHORAGE_CAPABILITY_NAMES, ANKHORAGE_PERMISSION_NAMES } from '../requi
 import { APP_CATEGORIES, type ThemeRegistry } from '../types.js';
 
 import { isBindingExpression, isScreenDataLoaderDefinition } from './bindings.js';
+import { isStatusBarSpec } from './statusBar.js';
 
 export { isAppNavigatorManifest } from './navigator.js';
 
@@ -132,6 +133,7 @@ function isScreenSpec(value: unknown): boolean {
       (Array.isArray(value.dataLoaders) &&
         value.dataLoaders.every(isScreenDataLoaderDefinition))) &&
     (value.requires === undefined || isScreenRequirements(value.requires)) &&
+    (value.statusBar === undefined || isStatusBarSpec(value.statusBar)) &&
     isUiNode(value.root)
   );
 }

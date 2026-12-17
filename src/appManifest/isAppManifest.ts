@@ -18,6 +18,7 @@ import {
   isSplashScreenSpec,
   isThemeRegistry,
 } from './screens.js';
+import { isStatusBarSpec } from './statusBar.js';
 
 /*** Return whether an unknown value satisfies the canonical AppManifest shape. */
 export function isAppManifest(value: unknown): value is AppManifest {
@@ -81,6 +82,7 @@ function isPresentation(value: Record<string, unknown>): boolean {
     Object.hasOwn(value.themes, value.activeThemeId) &&
     isActiveThemeMode(value.activeThemeMode) &&
     (value.splashScreen === undefined || isSplashScreenSpec(value.splashScreen)) &&
+    (value.statusBar === undefined || isStatusBarSpec(value.statusBar)) &&
     (value.media === undefined || isMediaManifest(value.media))
   );
 }
