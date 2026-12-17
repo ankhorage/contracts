@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v29.9.0",
+      "value": "v29.10.0",
       "color": "cb3837"
     },
     {
@@ -478,6 +478,7 @@
         "BindingLookupCase",
         "BindingLookupKey",
         "BindingStateExpression",
+        "BindingStringExpression",
         "BindingValue",
         "BindingValueTransform",
         "ComponentDataBinding",
@@ -1186,6 +1187,7 @@
         "BindingLookupCase",
         "BindingLookupKey",
         "BindingStateExpression",
+        "BindingStringExpression",
         "BindingValue",
         "BindingValueTransform",
         "ButtonPressEventDto",
@@ -9282,7 +9284,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 104,
+        "line": 111,
         "column": 1
       },
       "exportPaths": [
@@ -9329,7 +9331,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 101,
+        "line": 108,
         "column": 1
       },
       "exportPaths": [
@@ -9373,7 +9375,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 62,
+        "line": 68,
         "column": 1
       },
       "exportPaths": [
@@ -9395,7 +9397,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 100,
+        "line": 107,
         "column": 1
       },
       "exportPaths": [
@@ -9417,7 +9419,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 99,
+        "line": 106,
         "column": 1
       },
       "exportPaths": [
@@ -9439,7 +9441,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 54,
+        "line": 60,
         "column": 1
       },
       "exportPaths": [
@@ -9493,7 +9495,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 48,
+        "line": 54,
         "column": 1
       },
       "exportPaths": [
@@ -9530,7 +9532,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 111,
+        "line": 118,
         "column": 1
       },
       "exportPaths": [
@@ -9577,7 +9579,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 117,
+        "line": 124,
         "column": 1
       },
       "exportPaths": [
@@ -9683,6 +9685,45 @@
           "name": "path",
           "kind": "property",
           "type": "BindingExpression",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "BindingStringExpression",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/bindings.ts",
+      "sourceLocation": {
+        "filePath": "src/bindings.ts",
+        "line": 48,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "BindingExpression"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "\"string\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "parts",
+          "kind": "property",
+          "type": "readonly BindingExpression[]",
           "required": true,
           "description": null
         }
@@ -9888,7 +9929,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 134,
+        "line": 141,
         "column": 1
       },
       "exportPaths": [
@@ -9942,7 +9983,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 141,
+        "line": 148,
         "column": 1
       },
       "exportPaths": [
@@ -14584,7 +14625,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 129,
+        "line": 136,
         "column": 1
       },
       "exportPaths": [
@@ -25407,7 +25448,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 119,
+        "line": 126,
         "column": 1
       },
       "exportPaths": [
@@ -28066,7 +28107,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 127,
+        "line": 134,
         "column": 1
       },
       "exportPaths": [
@@ -37880,7 +37921,7 @@
     },
     {
       "name": "isBindingExpressionNode",
-      "description": "Validate array, filter, fallback, literal, lookup, object, project, state and transform expression forms.",
+      "description": "Validate array, filter, fallback, literal, lookup, object, project, state, string and transform expression forms.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -37896,7 +37937,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 112,
+        "line": 113,
+        "column": 1
+      }
+    },
+    {
+      "name": "isBindingStringExpression",
+      "description": "Validate a string composition with multiple recursive parts.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/bindings.ts",
+        "line": 118,
         "column": 1
       }
     },
@@ -37907,7 +37959,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 117,
+        "line": 128,
         "column": 1
       }
     },
@@ -37918,7 +37970,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 124,
+        "line": 135,
         "column": 1
       }
     },
@@ -37929,7 +37981,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 136,
+        "line": 147,
         "column": 1
       }
     },
@@ -37940,7 +37992,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 147,
+        "line": 158,
         "column": 1
       }
     },
@@ -37951,7 +38003,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 152,
+        "line": 163,
         "column": 1
       }
     },
@@ -37962,7 +38014,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 163,
+        "line": 174,
         "column": 1
       }
     },
@@ -37973,7 +38025,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 175,
+        "line": 186,
         "column": 1
       }
     },
@@ -37984,7 +38036,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 189,
+        "line": 200,
         "column": 1
       }
     },
@@ -37995,7 +38047,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 198,
+        "line": 209,
         "column": 1
       }
     },
@@ -38006,7 +38058,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 203,
+        "line": 214,
         "column": 1
       }
     },
@@ -38017,7 +38069,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 213,
+        "line": 224,
         "column": 1
       }
     },
@@ -38028,7 +38080,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 218,
+        "line": 229,
         "column": 1
       }
     },
@@ -38039,7 +38091,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 227,
+        "line": 238,
         "column": 1
       }
     },
@@ -38050,7 +38102,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 237,
+        "line": 248,
         "column": 1
       }
     },
@@ -38061,7 +38113,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 251,
+        "line": 262,
         "column": 1
       }
     },
@@ -38072,7 +38124,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 261,
+        "line": 272,
         "column": 1
       }
     },
@@ -38083,7 +38135,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 266,
+        "line": 277,
         "column": 1
       }
     },
@@ -38094,7 +38146,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 276,
+        "line": 287,
         "column": 1
       }
     },
@@ -38105,7 +38157,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 281,
+        "line": 292,
         "column": 1
       }
     },
@@ -38116,7 +38168,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 292,
+        "line": 303,
         "column": 1
       }
     },
@@ -38127,7 +38179,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 297,
+        "line": 308,
         "column": 1
       }
     },
@@ -45326,6 +45378,11 @@
       },
       {
         "fromSymbol": "BindingStateExpression",
+        "toType": "BindingExpression",
+        "sourcePath": "src/bindings.ts"
+      },
+      {
+        "fromSymbol": "BindingStringExpression",
         "toType": "BindingExpression",
         "sourcePath": "src/bindings.ts"
       },

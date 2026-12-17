@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.10.0
+
+### Minor Changes
+
+- bbec498: Add recursive string binding compositions that resolve missing operands without stringifying them.
+
 ## 29.9.0
 
 ### Minor Changes

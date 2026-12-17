@@ -1706,7 +1706,7 @@ Source: `src/bindings.ts:35:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:104:1`
+Source: `src/bindings.ts:111:1`
 
 ### Members
 
@@ -1720,7 +1720,7 @@ Source: `src/bindings.ts:104:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:101:1`
+Source: `src/bindings.ts:108:1`
 
 ## BindingDataPath
 
@@ -1732,25 +1732,25 @@ Source: `src/bindings.ts:9:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:62:1`
+Source: `src/bindings.ts:68:1`
 
 ## BindingInputMap
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:100:1`
+Source: `src/bindings.ts:107:1`
 
 ## BindingInputValue
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:99:1`
+Source: `src/bindings.ts:106:1`
 
 ## BindingInvocation
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:54:1`
+Source: `src/bindings.ts:60:1`
 
 ### Members
 
@@ -1765,7 +1765,7 @@ Source: `src/bindings.ts:54:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:48:1`
+Source: `src/bindings.ts:54:1`
 
 ### Members
 
@@ -1778,7 +1778,7 @@ Source: `src/bindings.ts:48:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:111:1`
+Source: `src/bindings.ts:118:1`
 
 ### Members
 
@@ -1792,7 +1792,7 @@ Source: `src/bindings.ts:111:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:117:1`
+Source: `src/bindings.ts:124:1`
 
 ## BindingLookupCase
 
@@ -1825,6 +1825,19 @@ Source: `src/bindings.ts:42:1`
 | --- | --- | --- | --- | --- |
 | kind | property | `"state"` | yes |  |
 | path | property | `BindingExpression` | yes |  |
+
+## BindingStringExpression
+
+Kind: `type`
+Module: `src/bindings.ts`
+Source: `src/bindings.ts:48:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| kind | property | `"string"` | yes |  |
+| parts | property | `readonly BindingExpression[]` | yes |  |
 
 ## BindingValue
 
@@ -1886,7 +1899,7 @@ Source: `src/auth.ts:506:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:134:1`
+Source: `src/bindings.ts:141:1`
 
 ### Members
 
@@ -1901,7 +1914,7 @@ Source: `src/bindings.ts:134:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:141:1`
+Source: `src/bindings.ts:148:1`
 
 ## ComponentEventDto
 
@@ -3166,7 +3179,7 @@ Source: `src/data/ids.ts:3:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:129:1`
+Source: `src/bindings.ts:136:1`
 
 ### Members
 
@@ -6300,7 +6313,7 @@ Source: `src/auth.ts:230:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:119:1`
+Source: `src/bindings.ts:126:1`
 
 ### Members
 
@@ -7073,7 +7086,7 @@ The exact semantic scope of a fact or rule evaluation.
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:127:1`
+Source: `src/bindings.ts:134:1`
 
 ## ScreenMetadataSpec
 

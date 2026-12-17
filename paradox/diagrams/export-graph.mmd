@@ -585,6 +585,9 @@ graph LR
   export_BindingStateExpression["BindingStateExpression"]
   module_src_bindings_ts --> export_BindingStateExpression
   export_BindingStateExpression -.-> export_BindingExpression
+  export_BindingStringExpression["BindingStringExpression"]
+  module_src_bindings_ts --> export_BindingStringExpression
+  export_BindingStringExpression -.-> export_BindingExpression
   export_BindingValue["BindingValue"]
   module_src_bindings_ts --> export_BindingValue
   export_BindingValueTransform["BindingValueTransform"]
