@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.12.0
+
+### Minor Changes
+
+- 1f24683: Add optional `resolved` evidence to authored website values so a `var()` reference keeps its authored literal and states the substituted value, its conditions, or unknown.
+
 ## 29.11.0
 
 ### Minor Changes
