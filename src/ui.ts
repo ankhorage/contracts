@@ -12,6 +12,7 @@ export type UiComponentPropType =
   | 'imageAsset'
   | 'media'
   | 'number'
+  | 'object'
   | 'radius'
   | 'shadow'
   | 'spacing'
