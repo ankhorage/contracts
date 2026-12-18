@@ -2484,11 +2484,15 @@ graph LR
   export_WebsiteAnimationTarget -.-> export_WebsiteAnimationProperty
   export_WebsiteAsset["WebsiteAsset"]
   module_src_website_ts --> export_WebsiteAsset
+  export_WebsiteAuthoredDivider["WebsiteAuthoredDivider"]
+  module_src_websiteAuthoredStyle_ts --> export_WebsiteAuthoredDivider
+  export_WebsiteAuthoredDivider -.-> export_WebsiteAuthoredValue
   export_WebsiteAuthoredLayout["WebsiteAuthoredLayout"]
   module_src_websiteAuthoredStyle_ts --> export_WebsiteAuthoredLayout
   export_WebsiteAuthoredLayout -.-> export_WebsiteAuthoredValue
   export_WebsiteAuthoredStyle["WebsiteAuthoredStyle"]
   module_src_websiteAuthoredStyle_ts --> export_WebsiteAuthoredStyle
+  export_WebsiteAuthoredStyle -.-> export_WebsiteAuthoredDivider
   export_WebsiteAuthoredStyle -.-> export_WebsiteAuthoredLayout
   export_WebsiteAuthoredStyle -.-> export_WebsiteBackgroundOrigin
   export_WebsiteAuthoredStyle -.-> export_WebsiteColorSchemeEvidence

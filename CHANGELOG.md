@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.15.0
+
+### Minor Changes
+
+- a9fe00c: Retain authored theme-background, flex-layout, and divider evidence in website observations.
+
 ## 29.14.0
 
 ### Minor Changes
