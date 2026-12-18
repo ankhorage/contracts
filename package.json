@@ -112,6 +112,10 @@
       "types": "./dist/website.d.ts",
       "default": "./dist/website.js"
     },
+    "./device-authentication": {
+      "types": "./dist/deviceAuthentication.d.ts",
+      "default": "./dist/deviceAuthentication.js"
+    },
     "./local-stores": {
       "types": "./dist/localStores.d.ts",
       "default": "./dist/localStores.js"

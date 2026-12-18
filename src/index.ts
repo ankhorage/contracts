@@ -8,6 +8,7 @@ export * from './data/index.js';
 export * from './db.js';
 export * from './deploy.js';
 export * from './deployProvider.js';
+export * from './deviceAuthentication.js';
 export * from './environments.js';
 export * from './flow.js';
 export * from './infra.js';
