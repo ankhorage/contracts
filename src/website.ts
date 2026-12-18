@@ -6,6 +6,7 @@ import type { WebsiteSiteChromeRecognition } from './websiteSiteChrome.js';
 import type { WebsiteSkipLinkRecognition } from './websiteSkipLink.js';
 
 export type {
+  WebsiteAuthoredDivider,
   WebsiteAuthoredLayout,
   WebsiteAuthoredStyle,
   WebsiteAuthoredValue,

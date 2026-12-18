@@ -4,6 +4,7 @@
 export interface WebsiteAuthoredStyle {
   readonly background: WebsiteBackgroundOrigin;
   readonly colorScheme: WebsiteColorSchemeEvidence;
+  readonly divider: WebsiteAuthoredDivider;
   readonly layout: WebsiteAuthoredLayout;
 }
 
@@ -38,13 +39,17 @@ export type WebsiteResolvedAuthoredValue =
 
 /*** Authored responsive sizing, flex, grid, and image-fit declarations of one node. */
 export interface WebsiteAuthoredLayout {
+  readonly alignItems: WebsiteAuthoredValue;
   readonly aspectRatio: WebsiteAuthoredValue;
   readonly flexBasis: WebsiteAuthoredValue;
+  readonly flexDirection: WebsiteAuthoredValue;
   readonly flexGrow: WebsiteAuthoredValue;
   readonly flexShrink: WebsiteAuthoredValue;
+  readonly flexWrap: WebsiteAuthoredValue;
   readonly gap: WebsiteAuthoredValue;
   readonly gridTemplateColumns: WebsiteAuthoredValue;
   readonly height: WebsiteAuthoredValue;
+  readonly justifyContent: WebsiteAuthoredValue;
   readonly maxWidth: WebsiteAuthoredValue;
   readonly minWidth: WebsiteAuthoredValue;
   readonly objectFit: WebsiteAuthoredValue;
@@ -52,15 +57,26 @@ export interface WebsiteAuthoredLayout {
   readonly width: WebsiteAuthoredValue;
 }
 
+/*** Source-authored border facts that can render a divider without classifying the node as one. */
+export interface WebsiteAuthoredDivider {
+  readonly color: WebsiteAuthoredValue;
+  readonly style: WebsiteAuthoredValue;
+  readonly width: WebsiteAuthoredValue;
+}
+
 /*** Where a node's background color comes from. Equal computed colors on different nodes never
  * prove a shared origin; each node states its own origin.
  */
 export type WebsiteBackgroundOrigin =
+  /** A theme-dependent declaration with its source reference and any proven custom-property value. */
+  | {
+      readonly declaration: WebsiteAuthoredValue;
+      readonly kind: 'theme';
+      readonly reference: string;
+    }
   /** The author declared a literal color on this node. */
   | { readonly kind: 'explicit'; readonly value: string }
   /** The author declared no background, or `transparent`; nothing is painted by this node. */
-  /** The color derives from a theme reference such as a custom property or color-scheme-dependent value. */
-  | { readonly kind: 'theme'; readonly reference: string }
   | { readonly kind: 'transparent' }
   | { readonly kind: 'unknown' };
 

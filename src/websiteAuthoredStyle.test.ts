@@ -14,17 +14,30 @@ const authored = (value: string, condition: null | string = null): WebsiteAuthor
 });
 
 const columnAuthored: WebsiteAuthoredStyle = {
-  background: { kind: 'theme', reference: 'var(--surface)' },
+  background: {
+    declaration: {
+      condition: null,
+      resolved: { condition: null, status: 'resolved', value: '#ffffff' },
+      status: 'authored',
+      value: 'var(--surface)',
+    },
+    kind: 'theme',
+    reference: '--surface',
+  },
   colorScheme: {
     declared: authored('light dark'),
     emulated: 'dark',
     variants: ['dark', 'light'],
   },
+  divider: { color: unknown, style: unknown, width: unknown },
   layout: {
+    alignItems: authored('center'),
     aspectRatio: authored('16 / 9'),
     flexBasis: authored('calc(50% - 1rem)', '(min-width: 48rem)'),
+    flexDirection: authored('column'),
     flexGrow: authored('1'),
     flexShrink: unknown,
+    flexWrap: authored('wrap'),
     gap: authored('clamp(1rem, 4vw, 3rem)'),
     gridTemplateColumns: authored('1fr 2fr'),
     height: unknown,
@@ -32,6 +45,7 @@ const columnAuthored: WebsiteAuthoredStyle = {
     minWidth: unknown,
     objectFit: authored('cover'),
     objectPosition: unknown,
+    justifyContent: authored('space-between'),
     width: authored('50%'),
   },
 };
@@ -71,7 +85,7 @@ it('keeps unobserved authored values unknown and omission distinct', () => {
 it('records background origin per node, not per computed color', () => {
   const origins: readonly WebsiteAuthoredStyle['background'][] = [
     { kind: 'explicit', value: '#ffffff' },
-    { kind: 'theme', reference: 'var(--surface)' },
+    columnAuthored.background,
     { kind: 'transparent' },
     { kind: 'unknown' },
   ];
