@@ -113,6 +113,26 @@ describe('ui component metadata contracts', () => {
     expect(meta.props.columns?.itemSchema?.map((item) => item.key)).toEqual(['id', 'label']);
   });
 
+  it('serializes component metadata with an object prop and a serializable object default', () => {
+    const meta: UiComponentMeta = {
+      name: 'Chart',
+      category: 'component',
+      directManifestNode: true,
+      allowedChildren: [],
+      props: {
+        options: {
+          type: 'object',
+          category: 'Data',
+          label: 'Options',
+          default: { legend: { visible: true }, series: [1, 2, null] },
+        },
+      },
+    };
+
+    assertSerializable(meta);
+    expect(meta.props.options?.type).toBe('object');
+  });
+
   it('serializes bindable prop and event metadata on component metadata', () => {
     const meta: UiComponentMeta = {
       name: 'Button',
