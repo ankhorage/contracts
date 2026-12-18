@@ -17,6 +17,22 @@ export type WebsiteAuthoredValue =
       readonly status: 'authored';
       /** The author's literal value, such as `50%`, `1fr 2fr`, `clamp(1rem, 4vw, 3rem)`, or `cover`. */
       readonly value: string;
+      /** Present only when `value` references custom properties through `var()`. */
+      readonly resolved?: WebsiteResolvedAuthoredValue;
+    }
+  | { readonly status: 'unknown' };
+
+/*** The authored value after substituting the custom properties its `var()` references name.
+ * Units stay as authored, so percentages remain percentages. `unknown` means the substitution could
+ * not be proven from the observed source; never guess it from computed or measured capture pixels.
+ */
+export type WebsiteResolvedAuthoredValue =
+  | {
+      /** Every condition the substituted custom properties and the declaration depend on; null when none. */
+      readonly condition: null | string;
+      readonly status: 'resolved';
+      /** The substituted value, such as `50%` for `var(--width)`. */
+      readonly value: string;
     }
   | { readonly status: 'unknown' };
 
