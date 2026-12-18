@@ -2,7 +2,7 @@
 import type { StructureDescriptorDocument } from '@ankhorage/structure';
 
 export const STRUCTURE_DESCRIPTOR_COMPILER_VERSION = '6.0.3';
-export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:3e72139eab106bb57afc959b51fa3f1a14e5231f1d532c418fff253ef0ccd076';
+export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:e5fac9b7f88816f9cf77942f76bde0e0c2fa94406427fffce3fb3516d53bc07a';
 
 export const STRUCTURE_DESCRIPTOR = {
   "protocolVersion": 1,
@@ -263,6 +263,7 @@ export const STRUCTURE_DESCRIPTOR = {
               "member": {
                 "kind": "enum",
                 "values": [
+                  "biometrics",
                   "camera",
                   "clipboard",
                   "locationBackground",

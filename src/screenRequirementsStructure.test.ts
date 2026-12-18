@@ -32,6 +32,7 @@ test('publishes ScreenRequirements set semantics from the generated owner docume
           member: {
             kind: 'enum',
             values: [
+              'biometrics',
               'camera',
               'clipboard',
               'locationBackground',

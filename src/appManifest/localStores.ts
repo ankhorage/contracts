@@ -3,6 +3,8 @@ import { isRecord } from '@ankhorage/utility/object';
 import type { AppLocalStoresManifest } from '../localStores.js';
 
 const LOCAL_STORE_ID_PATTERN = /^[a-z][a-z0-9-]*$/;
+// Protected consumer keys are camelCase identifiers such as the canonical `authSession`.
+const PROTECTED_CONSUMER_KEY_PATTERN = /^[a-z][a-zA-Z0-9-]*$/;
 const PROVIDER_ID_PATTERN = /^(@[a-z0-9-]+\/)?[a-z0-9][a-z0-9-]*$/;
 const PLATFORMS = new Set<string>(['android', 'ios', 'web']);
 const ORDINARY_CONSUMERS = ['cache', 'settings', 'state'] as const;
@@ -64,7 +66,8 @@ function isLocalStoreConsumers(value: unknown, stores: Record<string, unknown>):
       (isRecord(protectedRefs) &&
         Object.entries(protectedRefs).every(
           ([id, reference]) =>
-            LOCAL_STORE_ID_PATTERN.test(id) && isConsumerReference(reference, 'protected', stores),
+            PROTECTED_CONSUMER_KEY_PATTERN.test(id) &&
+            isConsumerReference(reference, 'protected', stores),
         )))
   );
 }

@@ -9,6 +9,7 @@ import { isComponentDataBindingRegistry } from './bindings.js';
 import { APP_MANIFEST_KEY_POLICY } from './constants.js';
 import { isDataSourceRegistry } from './dataSources.js';
 import { isAppDeployManifest } from './deploy.js';
+import { isDeviceAuthenticationPolicy } from './deviceAuthentication.js';
 import { isAppStateSpec } from './isAppStateSpec.js';
 import { isAppLocalStoresManifest } from './localStores.js';
 import { isMediaManifest } from './media.js';
@@ -30,6 +31,7 @@ export function isAppManifest(value: unknown): value is AppManifest {
     isManifestMetadata(value.metadata) &&
     isPresentation(value) &&
     isOptionalCapabilities(value) &&
+    isOptionalDeviceAuthentication(value) &&
     isInfraManifest(value.infra) &&
     isAppNavigatorManifest(value.navigator) &&
     isScreenRegistry(value.screens) &&
@@ -133,5 +135,13 @@ function hasUniqueCapabilityRequirements(
 ): boolean {
   return (
     new Set(requirements.map((requirement) => requirement.capability)).size === requirements.length
+  );
+}
+
+/*** Validate the optional device authentication policy against the declared local stores. */
+function isOptionalDeviceAuthentication(value: Record<string, unknown>): boolean {
+  return (
+    value.deviceAuthentication === undefined ||
+    isDeviceAuthenticationPolicy(value.deviceAuthentication, value.localStores)
   );
 }

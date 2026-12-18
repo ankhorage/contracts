@@ -6,6 +6,7 @@ export const APP_MANIFEST_KEY_POLICY = {
   dataBindings: 'optional',
   dataSources: 'optional',
   deploy: 'optional',
+  deviceAuthentication: 'optional',
   infra: 'required',
   localStores: 'optional',
   media: 'optional',

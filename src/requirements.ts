@@ -11,6 +11,7 @@ export const ANKHORAGE_PERMISSION_NAMES = [
   'locationBackground',
   'notifications',
   'clipboard',
+  'biometrics',
 ] as const;
 
 export type AnkhoragePermissionName = (typeof ANKHORAGE_PERMISSION_NAMES)[number];
