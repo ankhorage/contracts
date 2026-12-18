@@ -5,6 +5,7 @@ graph LR
   module_src_appManifest_constants_ts["src/appManifest/constants.ts"]
   module_src_appManifest_dataSources_ts["src/appManifest/dataSources.ts"]
   module_src_appManifest_deploy_ts["src/appManifest/deploy.ts"]
+  module_src_appManifest_deviceAuthentication_ts["src/appManifest/deviceAuthentication.ts"]
   module_src_appManifest_isAppManifest_ts["src/appManifest/isAppManifest.ts"]
   module_src_appManifest_isAppStateSpec_ts["src/appManifest/isAppStateSpec.ts"]
   module_src_appManifest_isManifestValue_ts["src/appManifest/isManifestValue.ts"]
@@ -35,6 +36,7 @@ graph LR
   module_src_db_ts["src/db.ts"]
   module_src_deploy_ts["src/deploy.ts"]
   module_src_deployProvider_ts["src/deployProvider.ts"]
+  module_src_deviceAuthentication_ts["src/deviceAuthentication.ts"]
   module_src_environments_ts["src/environments.ts"]
   module_src_flow_ts["src/flow.ts"]
   module_src_icon_ts["src/icon.ts"]
@@ -291,6 +293,8 @@ graph LR
   module_src_localStores_ts --> export_AppLocalStoresManifest
   export_AppLocalStoresManifest -.-> export_LocalStoreConsumers
   export_AppLocalStoresManifest -.-> export_LocalStoreSpec
+  export_AppLockPolicy["AppLockPolicy"]
+  module_src_deviceAuthentication_ts --> export_AppLockPolicy
   export_AppManifest["AppManifest"]
   module_src_types_ts --> export_AppManifest
   export_AppManifest -.-> export_AppCategory
@@ -302,6 +306,7 @@ graph LR
   export_AppManifest -.-> export_AppStateSpec
   export_AppManifest -.-> export_ComponentDataBindingRegistry
   export_AppManifest -.-> export_DataSourceRegistry
+  export_AppManifest -.-> export_DeviceAuthenticationPolicy
   export_AppManifest -.-> export_InfraManifest
   export_AppManifest -.-> export_MediaManifest
   export_AppManifest -.-> export_RepositoryManifest
@@ -936,6 +941,12 @@ graph LR
   export_DeploymentStoreListingAdapter -.-> export_StoreListingSyncRequest
   export_DeploymentStoreListingAdapter -.-> export_StoreListingTarget
   export_DeploymentStoreListingAdapter -.-> export_StoreListingTargetState
+  export_DeviceAuthenticationPolicy["DeviceAuthenticationPolicy"]
+  module_src_deviceAuthentication_ts --> export_DeviceAuthenticationPolicy
+  export_DeviceAuthenticationPolicy -.-> export_AppLockPolicy
+  export_DeviceAuthenticationPolicy -.-> export_DeviceBiometricSecurityLevel
+  export_DeviceBiometricSecurityLevel["DeviceBiometricSecurityLevel"]
+  module_src_deviceAuthentication_ts --> export_DeviceBiometricSecurityLevel
   export_DRAWER_POSITIONS["DRAWER_POSITIONS"]
   module_src_navigator_ts --> export_DRAWER_POSITIONS
   export_DRAWER_TYPES["DRAWER_TYPES"]

@@ -5,6 +5,7 @@ graph LR
   module_src_appManifest_constants_ts["src/appManifest/constants.ts"]
   module_src_appManifest_dataSources_ts["src/appManifest/dataSources.ts"]
   module_src_appManifest_deploy_ts["src/appManifest/deploy.ts"]
+  module_src_appManifest_deviceAuthentication_ts["src/appManifest/deviceAuthentication.ts"]
   module_src_appManifest_isAppManifest_ts["src/appManifest/isAppManifest.ts"]
   module_src_appManifest_isAppStateSpec_ts["src/appManifest/isAppStateSpec.ts"]
   module_src_appManifest_isManifestValue_ts["src/appManifest/isManifestValue.ts"]
@@ -35,6 +36,7 @@ graph LR
   module_src_db_ts["src/db.ts"]
   module_src_deploy_ts["src/deploy.ts"]
   module_src_deployProvider_ts["src/deployProvider.ts"]
+  module_src_deviceAuthentication_ts["src/deviceAuthentication.ts"]
   module_src_environments_ts["src/environments.ts"]
   module_src_flow_ts["src/flow.ts"]
   module_src_icon_ts["src/icon.ts"]
@@ -98,10 +100,12 @@ graph LR
   module_src_appManifest_dataSources_ts --> module_src_appManifest_isManifestValue_ts
   module_src_appManifest_dataSources_ts --> module_src_data_dataValidation_ts
   module_src_appManifest_deploy_ts --> module_src_deploy_ts
+  module_src_appManifest_deviceAuthentication_ts --> module_src_appManifest_localStores_ts
   module_src_appManifest_isAppManifest_ts --> module_src_appManifest_bindings_ts
   module_src_appManifest_isAppManifest_ts --> module_src_appManifest_constants_ts
   module_src_appManifest_isAppManifest_ts --> module_src_appManifest_dataSources_ts
   module_src_appManifest_isAppManifest_ts --> module_src_appManifest_deploy_ts
+  module_src_appManifest_isAppManifest_ts --> module_src_appManifest_deviceAuthentication_ts
   module_src_appManifest_isAppManifest_ts --> module_src_appManifest_isAppStateSpec_ts
   module_src_appManifest_isAppManifest_ts --> module_src_appManifest_localStores_ts
   module_src_appManifest_isAppManifest_ts --> module_src_appManifest_media_ts
@@ -246,6 +250,7 @@ graph LR
   module_src_types_ts --> module_src_bindings_ts
   module_src_types_ts --> module_src_data_index_ts
   module_src_types_ts --> module_src_deploy_ts
+  module_src_types_ts --> module_src_deviceAuthentication_ts
   module_src_types_ts --> module_src_infra_ts
   module_src_types_ts --> module_src_localStores_ts
   module_src_types_ts --> module_src_media_ts

@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.14.0
+
+### Minor Changes
+
+- 3db309e: Add the canonical `biometrics` permission and the optional declarative `AppManifest.deviceAuthentication` policy with deterministic validation, reusing protected `localStores` references (`authSession`) for protected-session persistence.
+
 ## 29.13.0
 
 ### Minor Changes
