@@ -8598,7 +8598,7 @@ Source: `src/theme.ts:17:1`
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:127:1`
+Source: `src/ui.ts:128:1`
 
 ### Members
 
@@ -8612,7 +8612,7 @@ Source: `src/ui.ts:127:1`
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:122:1`
+Source: `src/ui.ts:123:1`
 
 ### Members
 
@@ -8625,7 +8625,7 @@ Source: `src/ui.ts:122:1`
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:113:1`
+Source: `src/ui.ts:114:1`
 
 ### Members
 
@@ -8642,7 +8642,7 @@ Source: `src/ui.ts:113:1`
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:97:1`
+Source: `src/ui.ts:98:1`
 
 ### Members
 
@@ -8658,7 +8658,7 @@ Source: `src/ui.ts:97:1`
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:105:1`
+Source: `src/ui.ts:106:1`
 
 ### Members
 
@@ -8674,13 +8674,13 @@ Source: `src/ui.ts:105:1`
 
 Kind: `unknown`
 Module: `src/ui.ts`
-Source: `src/ui.ts:86:1`
+Source: `src/ui.ts:87:1`
 
 ## UiComponentBindingMeta
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:133:1`
+Source: `src/ui.ts:134:1`
 
 ### Members
 
@@ -8693,7 +8693,7 @@ Source: `src/ui.ts:133:1`
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:52:1`
+Source: `src/ui.ts:53:1`
 
 ### Members
 
@@ -8707,7 +8707,7 @@ Source: `src/ui.ts:52:1`
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:47:1`
+Source: `src/ui.ts:48:1`
 
 ### Members
 
@@ -8726,7 +8726,7 @@ Source: `src/ui.ts:4:1`
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:79:1`
+Source: `src/ui.ts:80:1`
 
 ### Members
 
@@ -8741,7 +8741,7 @@ Source: `src/ui.ts:79:1`
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:72:1`
+Source: `src/ui.ts:73:1`
 
 ### Members
 
@@ -8756,19 +8756,19 @@ Source: `src/ui.ts:72:1`
 
 Kind: `unknown`
 Module: `src/ui.ts`
-Source: `src/ui.ts:69:1`
+Source: `src/ui.ts:70:1`
 
 ## UiComponentEventPayloadKind
 
 Kind: `unknown`
 Module: `src/ui.ts`
-Source: `src/ui.ts:67:1`
+Source: `src/ui.ts:68:1`
 
 ## UiComponentI18nFieldMeta
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:58:1`
+Source: `src/ui.ts:59:1`
 
 ### Members
 
@@ -8781,7 +8781,7 @@ Source: `src/ui.ts:58:1`
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:63:1`
+Source: `src/ui.ts:64:1`
 
 ### Members
 
@@ -8793,7 +8793,7 @@ Source: `src/ui.ts:63:1`
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:143:1`
+Source: `src/ui.ts:144:1`
 
 ### Members
 
@@ -8816,13 +8816,13 @@ Source: `src/ui.ts:143:1`
 
 Kind: `unknown`
 Module: `src/ui.ts`
-Source: `src/ui.ts:158:1`
+Source: `src/ui.ts:159:1`
 
 ## UiComponentPackageManifest
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:160:1`
+Source: `src/ui.ts:161:1`
 
 ### Members
 
@@ -8836,7 +8836,7 @@ Source: `src/ui.ts:160:1`
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:32:1`
+Source: `src/ui.ts:33:1`
 
 ### Members
 
@@ -8849,7 +8849,7 @@ Source: `src/ui.ts:32:1`
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:37:1`
+Source: `src/ui.ts:38:1`
 
 ### Members
 
@@ -8873,13 +8873,13 @@ Source: `src/ui.ts:6:1`
 
 Kind: `unknown`
 Module: `src/ui.ts`
-Source: `src/ui.ts:22:1`
+Source: `src/ui.ts:23:1`
 
 ## UiComponentSlotMeta
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:138:1`
+Source: `src/ui.ts:139:1`
 
 ### Members
 

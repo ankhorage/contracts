@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.13.0
+
+### Minor Changes
+
+- 001dd19: Add `'object'` to `UiComponentPropType` so published ZORA component metadata is compatible with the canonical UI contract.
+
 ## 29.12.0
 
 ### Minor Changes
