@@ -11,6 +11,7 @@ export type {
   WebsiteAuthoredValue,
   WebsiteBackgroundOrigin,
   WebsiteColorSchemeEvidence,
+  WebsiteResolvedAuthoredValue,
 } from './websiteAuthoredStyle.js';
 export type {
   WebsiteSiteChromeCandidate,

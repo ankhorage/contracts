@@ -94,3 +94,22 @@ it('keeps unobserved color-scheme evidence null or unknown', () => {
   };
   expect(JSON.parse(JSON.stringify(evidence))).toEqual(evidence);
 });
+
+it('keeps the authored literal and a separately conditioned resolved value, or unknown', () => {
+  const column: WebsiteAuthoredValue = {
+    condition: null,
+    resolved: { condition: '@media (min-width: 48rem)', status: 'resolved', value: '50%' },
+    status: 'authored',
+    value: 'var(--width)',
+  };
+  const unresolved: WebsiteAuthoredValue = {
+    condition: null,
+    resolved: { status: 'unknown' },
+    status: 'authored',
+    value: 'var(--missing)',
+  };
+  const restored = JSON.parse(JSON.stringify([column, unresolved])) as WebsiteAuthoredValue[];
+  expect(restored).toEqual([column, unresolved]);
+  expect(restored[0]).toMatchObject({ value: 'var(--width)', resolved: { value: '50%' } });
+  expect(restored[1]).toMatchObject({ resolved: { status: 'unknown' } });
+});
