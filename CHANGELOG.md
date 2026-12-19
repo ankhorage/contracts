@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.16.0
+
+### Minor Changes
+
+- db32fb5: Retain source-authored divider border evidence for individual physical sides.
+
 ## 29.15.0
 
 ### Minor Changes
