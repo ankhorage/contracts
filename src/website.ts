@@ -6,8 +6,14 @@ import type {
   WebsiteRecognizedFontGlyph,
 } from './websiteFontGlyph.js';
 import type { WebsiteDesignToken, WebsiteRecognizedMedia } from './websiteRecognition.js';
+import type { WebsiteAsset, WebsiteLink, WebsiteMediaReference } from './websiteResource.js';
 import type { WebsiteSiteChromeRecognition } from './websiteSiteChrome.js';
 import type { WebsiteSkipLinkRecognition } from './websiteSkipLink.js';
+import type {
+  WebsiteBoundingRect,
+  WebsiteComputedCss,
+  WebsiteObservationProvenance,
+} from './websiteVisual.js';
 
 export type {
   WebsiteAuthoredDivider,
@@ -25,6 +31,7 @@ export type {
   WebsiteRecognizedFontGlyphObservation,
 } from './websiteFontGlyph.js';
 export type { WebsiteDesignToken, WebsiteRecognizedMedia } from './websiteRecognition.js';
+export type { WebsiteAsset, WebsiteLink, WebsiteMediaReference } from './websiteResource.js';
 export type {
   WebsiteSiteChromeCandidate,
   WebsiteSiteChromeMembership,
@@ -35,6 +42,12 @@ export type {
   WebsiteSiteChromeViewportObservation,
 } from './websiteSiteChrome.js';
 export type { WebsiteSkipLinkEvidence, WebsiteSkipLinkRecognition } from './websiteSkipLink.js';
+export type {
+  WebsiteBoundingRect,
+  WebsiteBoxEdges,
+  WebsiteComputedCss,
+  WebsiteObservationProvenance,
+} from './websiteVisual.js';
 
 /*** A versioned, portable capture of the observable state of one website. */
 export interface WebsiteObservationDocument {
@@ -128,22 +141,6 @@ export interface WebsiteTextRun {
   readonly domChildIndex?: number;
 }
 
-/*** A source-linked hyperlink observed on a DOM node. */
-export interface WebsiteLink {
-  readonly label: null | string;
-  readonly sourceRef: string;
-  readonly url: string;
-}
-
-/*** An image, video, audio, or embedded media reference observed on a DOM node. */
-export interface WebsiteMediaReference {
-  readonly alt: null | string;
-  readonly assetId: null | string;
-  readonly kind: 'audio' | 'document' | 'embed' | 'image' | 'video';
-  readonly sourceRef: string;
-  readonly url: string;
-}
-
 /*** One viewport/state-specific visual observation of a DOM node. */
 export interface WebsiteNodeObservation {
   readonly availability: WebsiteAvailability;
@@ -221,99 +218,6 @@ export interface WebsitePseudoElementObservation {
 export interface WebsitePseudoElementBoxSize {
   readonly height: WebsiteAnimationProperty;
   readonly width: WebsiteAnimationProperty;
-}
-
-/*** A bounding rectangle measured in CSS pixels. */
-export interface WebsiteBoundingRect {
-  readonly height: number;
-  readonly width: number;
-  readonly x: number;
-  readonly y: number;
-}
-
-/*** Computed visual CSS values needed to describe, not assess, a rendered website. */
-export interface WebsiteComputedCss {
-  readonly alignContent: string;
-  readonly alignItems: string;
-  readonly alignSelf: string;
-  readonly backgroundColor: string;
-  readonly backgroundImage: string;
-  readonly backgroundPosition: string;
-  readonly backgroundRepeat: string;
-  readonly backgroundSize: string;
-  readonly borderColor: string;
-  readonly borderRadius: string;
-  readonly borderWidth: string;
-  readonly boxShadow: string;
-  readonly color: string;
-  readonly display: string;
-  readonly flexBasis: string;
-  readonly flexDirection: string;
-  readonly flexGrow: string;
-  readonly flexShrink: string;
-  readonly flexWrap: string;
-  readonly fontFamily: string;
-  readonly fontSize: string;
-  readonly fontStyle: string;
-  readonly fontWeight: string;
-  readonly gap: string;
-  readonly gridAutoColumns: string;
-  readonly gridAutoFlow: string;
-  readonly gridAutoRows: string;
-  readonly gridColumn: string;
-  readonly gridColumnEnd: string;
-  readonly gridColumnStart: string;
-  readonly gridRow: string;
-  readonly gridRowEnd: string;
-  readonly gridRowStart: string;
-  readonly gridTemplateColumns: string;
-  readonly gridTemplateRows: string;
-  readonly justifyContent: string;
-  readonly justifyItems: string;
-  readonly justifySelf: string;
-  readonly letterSpacing: string;
-  readonly lineHeight: string;
-  readonly margin: WebsiteBoxEdges;
-  readonly opacity: string;
-  readonly order: string;
-  readonly overflow: string;
-  readonly overflowX: string;
-  readonly overflowY: string;
-  readonly padding: WebsiteBoxEdges;
-  readonly placeContent: string;
-  readonly placeItems: string;
-  readonly placeSelf: string;
-  readonly position: string;
-  readonly textAlign: string;
-  readonly textDecoration: string;
-  readonly visibility: string;
-  readonly animation?: string;
-  readonly transform?: string;
-  readonly transition?: string;
-}
-
-/*** The four computed edges of a CSS box value. */
-export interface WebsiteBoxEdges {
-  readonly bottom: string;
-  readonly left: string;
-  readonly right: string;
-  readonly top: string;
-}
-
-/*** How an observation was obtained from the source page. */
-export interface WebsiteObservationProvenance {
-  readonly capturedAt: string;
-  readonly method: 'browser' | 'html' | 'network';
-  readonly sourceUrl: string;
-}
-
-/*** A reusable media asset discovered during the crawl. */
-export interface WebsiteAsset {
-  readonly contentType: null | string;
-  readonly id: string;
-  readonly kind: WebsiteMediaReference['kind'];
-  readonly sourceRefs: readonly string[];
-  readonly url: string;
 }
 
 /*** A versioned canonical component recognition derived from website observations. */
