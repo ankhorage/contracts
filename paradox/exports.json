@@ -32078,7 +32078,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 178,
+      "line": 175,
       "column": 1
     },
     "exportPaths": [
@@ -32133,7 +32133,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 193,
+      "line": 190,
       "column": 1
     },
     "exportPaths": [
@@ -32172,7 +32172,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 186,
+      "line": 183,
       "column": 1
     },
     "exportPaths": [
@@ -32218,7 +32218,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 298,
+      "line": 295,
       "column": 1
     },
     "exportPaths": [
@@ -32266,6 +32266,52 @@
     "structuredRows": []
   },
   {
+    "name": "WebsiteAuthoredBorder",
+    "title": null,
+    "description": "Source-authored border facts for one physical side of a divider.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/websiteAuthoredStyle.ts",
+    "sourceLocation": {
+      "filePath": "src/websiteAuthoredStyle.ts",
+      "line": 75,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "WebsiteAuthoredValue"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "color",
+        "kind": "property",
+        "type": "WebsiteAuthoredValue",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "style",
+        "kind": "property",
+        "type": "WebsiteAuthoredValue",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "width",
+        "kind": "property",
+        "type": "WebsiteAuthoredValue",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "WebsiteAuthoredDivider",
     "title": null,
     "description": "Source-authored border facts that can render a divider without classifying the node as one.",
@@ -32283,6 +32329,7 @@
       "src/index.ts"
     ],
     "relatedSymbols": [
+      "WebsiteAuthoredBorder",
       "WebsiteAuthoredValue"
     ],
     "signatures": [],
@@ -32292,6 +32339,13 @@
         "kind": "property",
         "type": "WebsiteAuthoredValue",
         "required": true,
+        "description": null
+      },
+      {
+        "name": "sides",
+        "kind": "property",
+        "type": "{ readonly bottom?: WebsiteAuthoredBorder; readonly left?: WebsiteAuthoredBorder; readonly right?: WebsiteAuthoredBorder; readonly top?: WebsiteAuthoredBorder; } | undefined",
+        "required": false,
         "description": null
       },
       {
@@ -32537,7 +32591,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 166,
+      "line": 163,
       "column": 1
     },
     "exportPaths": [
@@ -32576,7 +32630,7 @@
     "modulePath": "src/websiteAuthoredStyle.ts",
     "sourceLocation": {
       "filePath": "src/websiteAuthoredStyle.ts",
-      "line": 70,
+      "line": 84,
       "column": 1
     },
     "exportPaths": [
@@ -32598,7 +32652,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 214,
+      "line": 211,
       "column": 1
     },
     "exportPaths": [
@@ -32649,7 +32703,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 283,
+      "line": 280,
       "column": 1
     },
     "exportPaths": [
@@ -32700,7 +32754,7 @@
     "modulePath": "src/websiteAuthoredStyle.ts",
     "sourceLocation": {
       "filePath": "src/websiteAuthoredStyle.ts",
-      "line": 84,
+      "line": 98,
       "column": 1
     },
     "exportPaths": [
@@ -32746,7 +32800,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 222,
+      "line": 219,
       "column": 1
     },
     "exportPaths": [
@@ -33170,7 +33224,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 370,
+      "line": 367,
       "column": 1
     },
     "exportPaths": [
@@ -33230,7 +33284,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 99,
+      "line": 97,
       "column": 1
     },
     "exportPaths": [
@@ -33281,7 +33335,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 121,
+      "line": 119,
       "column": 1
     },
     "exportPaths": [
@@ -33325,7 +33379,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 128,
+      "line": 126,
       "column": 1
     },
     "exportPaths": [
@@ -33383,7 +33437,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 172,
+      "line": 169,
       "column": 1
     },
     "exportPaths": [
@@ -33420,7 +33474,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 65,
+      "line": 63,
       "column": 1
     },
     "exportPaths": [
@@ -33471,7 +33525,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 137,
+      "line": 135,
       "column": 1
     },
     "exportPaths": [
@@ -33566,7 +33620,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 29,
+      "line": 27,
       "column": 1
     },
     "exportPaths": [
@@ -33635,7 +33689,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 291,
+      "line": 288,
       "column": 1
     },
     "exportPaths": [
@@ -33679,7 +33733,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 87,
+      "line": 85,
       "column": 1
     },
     "exportPaths": [
@@ -33764,7 +33818,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 53,
+      "line": 51,
       "column": 1
     },
     "exportPaths": [
@@ -33849,7 +33903,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 323,
+      "line": 320,
       "column": 1
     },
     "exportPaths": [
@@ -33918,7 +33972,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 208,
+      "line": 205,
       "column": 1
     },
     "exportPaths": [
@@ -33957,7 +34011,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 199,
+      "line": 196,
       "column": 1
     },
     "exportPaths": [
@@ -34020,7 +34074,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 307,
+      "line": 304,
       "column": 1
     },
     "exportPaths": [
@@ -34128,7 +34182,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 379,
+      "line": 376,
       "column": 1
     },
     "exportPaths": [
@@ -34181,7 +34235,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 339,
+      "line": 336,
       "column": 1
     },
     "exportPaths": [
@@ -34264,7 +34318,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 351,
+      "line": 348,
       "column": 1
     },
     "exportPaths": [
@@ -34332,7 +34386,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 358,
+      "line": 355,
       "column": 1
     },
     "exportPaths": [
@@ -34371,7 +34425,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 153,
+      "line": 150,
       "column": 1
     },
     "exportPaths": [
@@ -34393,7 +34447,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 163,
+      "line": 160,
       "column": 1
     },
     "exportPaths": [
@@ -34415,7 +34469,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 47,
+      "line": 45,
       "column": 1
     },
     "exportPaths": [
@@ -34904,7 +34958,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 39,
+      "line": 37,
       "column": 1
     },
     "exportPaths": [
@@ -34955,7 +35009,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 81,
+      "line": 79,
       "column": 1
     },
     "exportPaths": [
@@ -34992,7 +35046,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 111,
+      "line": 109,
       "column": 1
     },
     "exportPaths": [
@@ -35050,7 +35104,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 364,
+      "line": 361,
       "column": 1
     },
     "exportPaths": [
@@ -35087,7 +35141,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 73,
+      "line": 71,
       "column": 1
     },
     "exportPaths": [
