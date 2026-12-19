@@ -15,8 +15,8 @@ import type {
   WebsiteObservationProvenance,
 } from './websiteVisual.js';
 
+export type { WebsiteAuthoredBorder, WebsiteAuthoredDivider } from './websiteAuthoredStyle.js';
 export type {
-  WebsiteAuthoredDivider,
   WebsiteAuthoredLayout,
   WebsiteAuthoredStyle,
   WebsiteAuthoredValue,
@@ -158,7 +158,6 @@ export interface WebsiteNodeObservation {
     Partial<Record<WebsiteSemanticAttributeName, WebsiteSemanticAttributeValue>>
   >;
 }
-
 /*** A safe semantic attribute that may differ for one DOM node across observed states. */
 export type WebsiteSemanticAttributeName =
   | 'aria-label'
