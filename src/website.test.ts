@@ -247,6 +247,7 @@ it('retains a true zero semantic value', () => {
 it('accepts schema-v1 observations without semantic attribute evidence', () => {
   expect('semanticAttributes' in schemaV1ObservationWithoutSemanticAttributes).toBeFalse();
   expect(schemaV1ObservationWithoutSemanticAttributes.semanticAttributes).toBeUndefined();
+  expect(schemaV1ObservationWithoutSemanticAttributes.glyphs).toBeUndefined();
 });
 
 it('retains state-paired pseudo-element dimensions without fabricating a DOM rectangle', () => {

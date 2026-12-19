@@ -1,7 +1,11 @@
-import type { MediaAssetReference } from './media.js';
 import type { SerializableValue } from './serializable.js';
 import type { UiNode } from './types.js';
 import type { WebsiteAuthoredStyle } from './websiteAuthoredStyle.js';
+import type {
+  WebsiteFontGlyphObservation,
+  WebsiteRecognizedFontGlyph,
+} from './websiteFontGlyph.js';
+import type { WebsiteDesignToken, WebsiteRecognizedMedia } from './websiteRecognition.js';
 import type { WebsiteSiteChromeRecognition } from './websiteSiteChrome.js';
 import type { WebsiteSkipLinkRecognition } from './websiteSkipLink.js';
 
@@ -14,6 +18,13 @@ export type {
   WebsiteColorSchemeEvidence,
   WebsiteResolvedAuthoredValue,
 } from './websiteAuthoredStyle.js';
+export type {
+  WebsiteFontGlyphObservation,
+  WebsiteFontGlyphSource,
+  WebsiteRecognizedFontGlyph,
+  WebsiteRecognizedFontGlyphObservation,
+} from './websiteFontGlyph.js';
+export type { WebsiteDesignToken, WebsiteRecognizedMedia } from './websiteRecognition.js';
 export type {
   WebsiteSiteChromeCandidate,
   WebsiteSiteChromeMembership,
@@ -144,6 +155,8 @@ export interface WebsiteNodeObservation {
   readonly animationEvidence?: WebsiteAnimationEvidence;
   /** Source-authored declarations; omission means authored evidence was not collected. */
   readonly authored?: WebsiteAuthoredStyle;
+  /** Visible font glyphs; omission means glyph evidence was not collected. */
+  readonly glyphs?: readonly WebsiteFontGlyphObservation[];
   readonly semanticAttributes?: Readonly<
     Partial<Record<WebsiteSemanticAttributeName, WebsiteSemanticAttributeValue>>
   >;
@@ -315,6 +328,8 @@ export interface WebsiteRecognitionDocument {
   readonly schemaVersion: 1;
   readonly site: WebsiteSite;
   readonly source: WebsiteSource;
+  /** Recognized font glyphs; omission means the recognizer did not evaluate glyph evidence. */
+  readonly glyphs?: readonly WebsiteRecognizedFontGlyph[];
   /** Page-observed site-chrome candidates; omission means the recognizer did not evaluate chrome. */
   readonly siteChrome?: WebsiteSiteChromeRecognition;
 }
@@ -363,22 +378,5 @@ export interface WebsiteResponsiveVariant {
 /*** A visible source node that could not be mapped without silently discarding it. */
 export interface WebsiteUnresolvedNode {
   readonly reason: string;
-  readonly sourceRefs: readonly string[];
-}
-
-/*** A normalized design token with its exact source values retained. */
-export interface WebsiteDesignToken {
-  readonly id: string;
-  readonly kind: 'color' | 'radius' | 'shadow' | 'spacing' | 'typography';
-  readonly originalValues: readonly SerializableValue[];
-  readonly sourceRefs: readonly string[];
-  readonly value: SerializableValue;
-}
-
-/*** A recognized portable media reference, optionally compatible with an app media asset. */
-export interface WebsiteRecognizedMedia {
-  readonly asset: MediaAssetReference | null;
-  readonly id: string;
-  readonly originalUrl: string;
   readonly sourceRefs: readonly string[];
 }
