@@ -9085,7 +9085,7 @@ Source: `src/types/deployProvider.ts:152:1`
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:175:1`
+Source: `src/website.ts:187:1`
 
 State-specific browser evidence for an animation-capable target without inventing unobserved CSS.
 
@@ -9102,7 +9102,7 @@ State-specific browser evidence for an animation-capable target without inventin
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:190:1`
+Source: `src/website.ts:202:1`
 
 One animation-related computed property with explicit missing-source semantics.
 
@@ -9117,7 +9117,7 @@ One animation-related computed property with explicit missing-source semantics.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:183:1`
+Source: `src/website.ts:195:1`
 
 Computed animation properties of the observed DOM target.
 
@@ -9132,8 +9132,8 @@ Computed animation properties of the observed DOM target.
 ## WebsiteAsset
 
 Kind: `type`
-Module: `src/website.ts`
-Source: `src/website.ts:295:1`
+Module: `src/websiteResource.ts`
+Source: `src/websiteResource.ts:18:1`
 
 A reusable media asset discovered during the crawl.
 
@@ -9240,7 +9240,7 @@ Never fill authored values from computed or measured capture pixels.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:163:1`
+Source: `src/website.ts:175:1`
 
 Whether a source value was available without fabricating a replacement.
 
@@ -9263,8 +9263,8 @@ prove a shared origin; each node states its own origin.
 ## WebsiteBoundingRect
 
 Kind: `type`
-Module: `src/website.ts`
-Source: `src/website.ts:211:1`
+Module: `src/websiteVisual.ts`
+Source: `src/websiteVisual.ts:2:1`
 
 A bounding rectangle measured in CSS pixels.
 
@@ -9280,8 +9280,8 @@ A bounding rectangle measured in CSS pixels.
 ## WebsiteBoxEdges
 
 Kind: `type`
-Module: `src/website.ts`
-Source: `src/website.ts:280:1`
+Module: `src/websiteVisual.ts`
+Source: `src/websiteVisual.ts:71:1`
 
 The four computed edges of a CSS box value.
 
@@ -9313,8 +9313,8 @@ Observable light/dark scheme evidence; unobserved parts stay null or unknown.
 ## WebsiteComputedCss
 
 Kind: `type`
-Module: `src/website.ts`
-Source: `src/website.ts:219:1`
+Module: `src/websiteVisual.ts`
+Source: `src/websiteVisual.ts:10:1`
 
 Computed visual CSS values needed to describe, not assess, a rendered website.
 
@@ -9383,8 +9383,8 @@ Computed visual CSS values needed to describe, not assess, a rendered website.
 ## WebsiteDesignToken
 
 Kind: `type`
-Module: `src/website.ts`
-Source: `src/website.ts:367:1`
+Module: `src/websiteRecognition.ts`
+Source: `src/websiteRecognition.ts:5:1`
 
 A normalized design token with its exact source values retained.
 
@@ -9402,7 +9402,7 @@ A normalized design token with its exact source values retained.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:97:1`
+Source: `src/website.ts:123:1`
 
 A portable DOM identity with safe semantic attributes only.
 
@@ -9415,11 +9415,43 @@ A portable DOM identity with safe semantic attributes only.
 | domChildIndex | property | `number \| undefined` | no |  |
 | tagName | property | `string` | yes |  |
 
+## WebsiteFontGlyphObservation
+
+Kind: `type`
+Module: `src/websiteFontGlyph.ts`
+Source: `src/websiteFontGlyph.ts:5:1`
+
+A visible glyph with its computed typography and the source node or pseudo-element that rendered it.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| color | property | `string` | yes |  |
+| fontFamily | property | `string` | yes |  |
+| fontSize | property | `string` | yes |  |
+| fontSource | property | `WebsiteFontGlyphSource` | yes |  |
+| fontStyle | property | `string` | yes |  |
+| fontWeight | property | `string` | yes |  |
+| glyph | property | `string` | yes |  |
+| pseudo | property | `"::after" \| "::before" \| null` | yes |  |
+| sourceRef | property | `string` | yes |  |
+
+## WebsiteFontGlyphSource
+
+Kind: `unknown`
+Module: `src/websiteFontGlyph.ts`
+Source: `src/websiteFontGlyph.ts:21:1`
+
+The source association for a visible glyph. A font media reference is present only after its
+family, weight, and style mapping has been verified. `absent` records that no source association
+was observed, while `unresolved` preserves why an expected association could not be established.
+
 ## WebsiteLink
 
 Kind: `type`
-Module: `src/website.ts`
-Source: `src/website.ts:119:1`
+Module: `src/websiteResource.ts`
+Source: `src/websiteResource.ts:2:1`
 
 A source-linked hyperlink observed on a DOM node.
 
@@ -9434,8 +9466,8 @@ A source-linked hyperlink observed on a DOM node.
 ## WebsiteMediaReference
 
 Kind: `type`
-Module: `src/website.ts`
-Source: `src/website.ts:126:1`
+Module: `src/websiteResource.ts`
+Source: `src/websiteResource.ts:9:1`
 
 An image, video, audio, or embedded media reference observed on a DOM node.
 
@@ -9453,7 +9485,7 @@ An image, video, audio, or embedded media reference observed on a DOM node.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:169:1`
+Source: `src/website.ts:181:1`
 
 The explicit reason a website source value could not be observed.
 
@@ -9468,7 +9500,7 @@ The explicit reason a website source value could not be observed.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:63:1`
+Source: `src/website.ts:89:1`
 
 One ordered, source-linked navigation target observed on a page.
 
@@ -9485,7 +9517,7 @@ One ordered, source-linked navigation target observed on a page.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:135:1`
+Source: `src/website.ts:145:1`
 
 One viewport/state-specific visual observation of a DOM node.
 
@@ -9497,6 +9529,7 @@ One viewport/state-specific visual observation of a DOM node.
 | authored | property | `WebsiteAuthoredStyle \| undefined` | no |  |
 | availability | property | `WebsiteAvailability` | yes |  |
 | css | property | `WebsiteComputedCss \| null` | yes |  |
+| glyphs | property | `readonly WebsiteFontGlyphObservation[] \| undefined` | no |  |
 | provenance | property | `WebsiteObservationProvenance` | yes |  |
 | rect | property | `WebsiteBoundingRect \| null` | yes |  |
 | semanticAttributes | property | `Readonly<Partial<Record<WebsiteSemanticAttributeName, WebsiteSemanticAttributeValue>>> \| undefined` | no |  |
@@ -9507,7 +9540,7 @@ One viewport/state-specific visual observation of a DOM node.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:27:1`
+Source: `src/website.ts:53:1`
 
 A versioned, portable capture of the observable state of one website.
 
@@ -9525,8 +9558,8 @@ A versioned, portable capture of the observable state of one website.
 ## WebsiteObservationProvenance
 
 Kind: `type`
-Module: `src/website.ts`
-Source: `src/website.ts:288:1`
+Module: `src/websiteVisual.ts`
+Source: `src/websiteVisual.ts:79:1`
 
 How an observation was obtained from the source page.
 
@@ -9542,7 +9575,7 @@ How an observation was obtained from the source page.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:85:1`
+Source: `src/website.ts:111:1`
 
 A stable DOM node and every source-linked observation collected for it.
 
@@ -9563,7 +9596,7 @@ A stable DOM node and every source-linked observation collected for it.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:51:1`
+Source: `src/website.ts:77:1`
 
 One observed page, including its ordered navigation and captured render states.
 
@@ -9584,7 +9617,7 @@ One observed page, including its ordered navigation and captured render states.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:320:1`
+Source: `src/website.ts:241:1`
 
 A recognized page with its canonical UiNode tree and retained source mapping.
 
@@ -9603,7 +9636,7 @@ A recognized page with its canonical UiNode tree and retained source mapping.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:205:1`
+Source: `src/website.ts:217:1`
 
 Computed pseudo-element dimensions retained as CSS evidence rather than a fabricated DOM rectangle.
 
@@ -9618,7 +9651,7 @@ Computed pseudo-element dimensions retained as CSS evidence rather than a fabric
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:196:1`
+Source: `src/website.ts:208:1`
 
 A CSS-generated pseudo-element observed as evidence, never represented as a fabricated DOM child.
 
@@ -9636,7 +9669,7 @@ A CSS-generated pseudo-element observed as evidence, never represented as a fabr
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:304:1`
+Source: `src/website.ts:223:1`
 
 A versioned canonical component recognition derived from website observations.
 
@@ -9646,6 +9679,7 @@ A versioned canonical component recognition derived from website observations.
 | --- | --- | --- | --- | --- |
 | designTokens | property | `readonly WebsiteDesignToken[]` | yes |  |
 | documentId | property | `string` | yes |  |
+| glyphs | property | `readonly WebsiteRecognizedFontGlyph[] \| undefined` | no |  |
 | media | property | `readonly WebsiteRecognizedMedia[]` | yes |  |
 | navigation | property | `readonly WebsiteNavigationItem[]` | yes |  |
 | observedDocumentId | property | `string` | yes |  |
@@ -9656,11 +9690,52 @@ A versioned canonical component recognition derived from website observations.
 | siteChrome | property | `WebsiteSiteChromeRecognition \| undefined` | no |  |
 | source | property | `WebsiteSource` | yes |  |
 
+## WebsiteRecognizedFontGlyph
+
+Kind: `type`
+Module: `src/websiteFontGlyph.ts`
+Source: `src/websiteFontGlyph.ts:29:1`
+
+A recognized visible glyph linked to its verified canonical font media asset. It remains a glyph,
+not a substitute SVG or image.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| font | property | `MediaAssetReference` | yes |  |
+| glyph | property | `string` | yes |  |
+| id | property | `string` | yes |  |
+| observations | property | `readonly WebsiteRecognizedFontGlyphObservation[]` | yes |  |
+| sourceRefs | property | `readonly string[]` | yes |  |
+
+## WebsiteRecognizedFontGlyphObservation
+
+Kind: `type`
+Module: `src/websiteFontGlyph.ts`
+Source: `src/websiteFontGlyph.ts:38:1`
+
+One source-linked glyph observation retained by recognition without converting the glyph into image media.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| color | property | `string` | yes |  |
+| fontFamily | property | `string` | yes |  |
+| fontSize | property | `string` | yes |  |
+| fontStyle | property | `string` | yes |  |
+| fontWeight | property | `string` | yes |  |
+| pseudo | property | `"::after" \| "::before" \| null` | yes |  |
+| sourceRef | property | `string` | yes |  |
+| stateId | property | `string` | yes |  |
+| viewportId | property | `string` | yes |  |
+
 ## WebsiteRecognizedMedia
 
 Kind: `type`
-Module: `src/website.ts`
-Source: `src/website.ts:376:1`
+Module: `src/websiteRecognition.ts`
+Source: `src/websiteRecognition.ts:14:1`
 
 A recognized portable media reference, optionally compatible with an app media asset.
 
@@ -9677,7 +9752,7 @@ A recognized portable media reference, optionally compatible with an app media a
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:336:1`
+Source: `src/website.ts:257:1`
 
 A source-linked canonical UiNode mapping; component shape remains owned by UiNode.
 
@@ -9698,7 +9773,7 @@ A source-linked canonical UiNode mapping; component shape remains owned by UiNod
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:348:1`
+Source: `src/website.ts:269:1`
 
 A normalized UiNode property and the exact serializable values observed before normalization.
 
@@ -9724,7 +9799,7 @@ not be proven from the observed source; never guess it from computed or measured
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:355:1`
+Source: `src/website.ts:276:1`
 
 A viewport-specific UiNode property override retained by the recognition.
 
@@ -9739,7 +9814,7 @@ A viewport-specific UiNode property override retained by the recognition.
 
 Kind: `unknown`
 Module: `src/website.ts`
-Source: `src/website.ts:150:1`
+Source: `src/website.ts:162:1`
 
 A safe semantic attribute that may differ for one DOM node across observed states.
 
@@ -9747,7 +9822,7 @@ A safe semantic attribute that may differ for one DOM node across observed state
 
 Kind: `unknown`
 Module: `src/website.ts`
-Source: `src/website.ts:160:1`
+Source: `src/website.ts:172:1`
 
 An explicitly observed semantic value; omission means absent and null remains a real value.
 
@@ -9755,7 +9830,7 @@ An explicitly observed semantic value; omission means absent and null remains a 
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:45:1`
+Source: `src/website.ts:71:1`
 
 A site identity and its canonical entry URL.
 
@@ -9914,7 +9989,7 @@ Page-local accessibility navigation that a producer verified as a skip link.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:37:1`
+Source: `src/website.ts:63:1`
 
 The scraper identity and immutable crawl revision that produced a website document.
 
@@ -9931,7 +10006,7 @@ The scraper identity and immutable crawl revision that produced a website docume
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:79:1`
+Source: `src/website.ts:105:1`
 
 A named rendered state, such as default, hover, or expanded.
 
@@ -9946,7 +10021,7 @@ A named rendered state, such as default, hover, or expanded.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:109:1`
+Source: `src/website.ts:135:1`
 
 A text run retained separately from its DOM node so inline styled spans are not lost.
 When DOM child positions are observed, retain separate direct text nodes and their whitespace.
@@ -9966,7 +10041,7 @@ Omitted positions mean mixed-content ordering is unavailable; offsets alone do n
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:361:1`
+Source: `src/website.ts:282:1`
 
 A visible source node that could not be mapped without silently discarding it.
 
@@ -9981,7 +10056,7 @@ A visible source node that could not be mapped without silently discarding it.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:71:1`
+Source: `src/website.ts:97:1`
 
 A rendered viewport used while observing responsive website state.
 

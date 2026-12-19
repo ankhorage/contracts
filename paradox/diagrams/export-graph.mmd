@@ -93,8 +93,12 @@ graph LR
   module_src_ui_ts["src/ui.ts"]
   module_src_website_ts["src/website.ts"]
   module_src_websiteAuthoredStyle_ts["src/websiteAuthoredStyle.ts"]
+  module_src_websiteFontGlyph_ts["src/websiteFontGlyph.ts"]
+  module_src_websiteRecognition_ts["src/websiteRecognition.ts"]
+  module_src_websiteResource_ts["src/websiteResource.ts"]
   module_src_websiteSiteChrome_ts["src/websiteSiteChrome.ts"]
   module_src_websiteSkipLink_ts["src/websiteSkipLink.ts"]
+  module_src_websiteVisual_ts["src/websiteVisual.ts"]
   export_AdapterId["AdapterId"]
   module_src_data_ids_ts --> export_AdapterId
   export_AdapterKind["AdapterKind"]
@@ -2483,7 +2487,7 @@ graph LR
   module_src_website_ts --> export_WebsiteAnimationTarget
   export_WebsiteAnimationTarget -.-> export_WebsiteAnimationProperty
   export_WebsiteAsset["WebsiteAsset"]
-  module_src_website_ts --> export_WebsiteAsset
+  module_src_websiteResource_ts --> export_WebsiteAsset
   export_WebsiteAuthoredBorder["WebsiteAuthoredBorder"]
   module_src_websiteAuthoredStyle_ts --> export_WebsiteAuthoredBorder
   export_WebsiteAuthoredBorder -.-> export_WebsiteAuthoredValue
@@ -2508,24 +2512,29 @@ graph LR
   export_WebsiteBackgroundOrigin["WebsiteBackgroundOrigin"]
   module_src_websiteAuthoredStyle_ts --> export_WebsiteBackgroundOrigin
   export_WebsiteBoundingRect["WebsiteBoundingRect"]
-  module_src_website_ts --> export_WebsiteBoundingRect
+  module_src_websiteVisual_ts --> export_WebsiteBoundingRect
   export_WebsiteBoxEdges["WebsiteBoxEdges"]
-  module_src_website_ts --> export_WebsiteBoxEdges
+  module_src_websiteVisual_ts --> export_WebsiteBoxEdges
   export_WebsiteColorSchemeEvidence["WebsiteColorSchemeEvidence"]
   module_src_websiteAuthoredStyle_ts --> export_WebsiteColorSchemeEvidence
   export_WebsiteColorSchemeEvidence -.-> export_WebsiteAuthoredValue
   export_WebsiteComputedCss["WebsiteComputedCss"]
-  module_src_website_ts --> export_WebsiteComputedCss
+  module_src_websiteVisual_ts --> export_WebsiteComputedCss
   export_WebsiteComputedCss -.-> export_WebsiteBoxEdges
   export_WebsiteDesignToken["WebsiteDesignToken"]
-  module_src_website_ts --> export_WebsiteDesignToken
+  module_src_websiteRecognition_ts --> export_WebsiteDesignToken
   export_WebsiteDesignToken -.-> export_SerializableValue
   export_WebsiteDomNode["WebsiteDomNode"]
   module_src_website_ts --> export_WebsiteDomNode
+  export_WebsiteFontGlyphObservation["WebsiteFontGlyphObservation"]
+  module_src_websiteFontGlyph_ts --> export_WebsiteFontGlyphObservation
+  export_WebsiteFontGlyphObservation -.-> export_WebsiteFontGlyphSource
+  export_WebsiteFontGlyphSource["WebsiteFontGlyphSource"]
+  module_src_websiteFontGlyph_ts --> export_WebsiteFontGlyphSource
   export_WebsiteLink["WebsiteLink"]
-  module_src_website_ts --> export_WebsiteLink
+  module_src_websiteResource_ts --> export_WebsiteLink
   export_WebsiteMediaReference["WebsiteMediaReference"]
-  module_src_website_ts --> export_WebsiteMediaReference
+  module_src_websiteResource_ts --> export_WebsiteMediaReference
   export_WebsiteMissingValue["WebsiteMissingValue"]
   module_src_website_ts --> export_WebsiteMissingValue
   export_WebsiteNavigationItem["WebsiteNavigationItem"]
@@ -2537,6 +2546,7 @@ graph LR
   export_WebsiteNodeObservation -.-> export_WebsiteAvailability
   export_WebsiteNodeObservation -.-> export_WebsiteBoundingRect
   export_WebsiteNodeObservation -.-> export_WebsiteComputedCss
+  export_WebsiteNodeObservation -.-> export_WebsiteFontGlyphObservation
   export_WebsiteNodeObservation -.-> export_WebsiteObservationProvenance
   export_WebsiteNodeObservation -.-> export_WebsiteSemanticAttributeName
   export_WebsiteNodeObservation -.-> export_WebsiteSemanticAttributeValue
@@ -2546,7 +2556,7 @@ graph LR
   export_WebsiteObservationDocument -.-> export_WebsiteSite
   export_WebsiteObservationDocument -.-> export_WebsiteSource
   export_WebsiteObservationProvenance["WebsiteObservationProvenance"]
-  module_src_website_ts --> export_WebsiteObservationProvenance
+  module_src_websiteVisual_ts --> export_WebsiteObservationProvenance
   export_WebsiteObservedNode["WebsiteObservedNode"]
   module_src_website_ts --> export_WebsiteObservedNode
   export_WebsiteObservedNode -.-> export_WebsiteDomNode
@@ -2580,12 +2590,19 @@ graph LR
   export_WebsiteRecognitionDocument -.-> export_WebsiteDesignToken
   export_WebsiteRecognitionDocument -.-> export_WebsiteNavigationItem
   export_WebsiteRecognitionDocument -.-> export_WebsitePageRecognition
+  export_WebsiteRecognitionDocument -.-> export_WebsiteRecognizedFontGlyph
   export_WebsiteRecognitionDocument -.-> export_WebsiteRecognizedMedia
   export_WebsiteRecognitionDocument -.-> export_WebsiteSite
   export_WebsiteRecognitionDocument -.-> export_WebsiteSiteChromeRecognition
   export_WebsiteRecognitionDocument -.-> export_WebsiteSource
+  export_WebsiteRecognizedFontGlyph["WebsiteRecognizedFontGlyph"]
+  module_src_websiteFontGlyph_ts --> export_WebsiteRecognizedFontGlyph
+  export_WebsiteRecognizedFontGlyph -.-> export_MediaAssetReference
+  export_WebsiteRecognizedFontGlyph -.-> export_WebsiteRecognizedFontGlyphObservation
+  export_WebsiteRecognizedFontGlyphObservation["WebsiteRecognizedFontGlyphObservation"]
+  module_src_websiteFontGlyph_ts --> export_WebsiteRecognizedFontGlyphObservation
   export_WebsiteRecognizedMedia["WebsiteRecognizedMedia"]
-  module_src_website_ts --> export_WebsiteRecognizedMedia
+  module_src_websiteRecognition_ts --> export_WebsiteRecognizedMedia
   export_WebsiteRecognizedMedia -.-> export_MediaAssetReference
   export_WebsiteRecognizedNode["WebsiteRecognizedNode"]
   module_src_website_ts --> export_WebsiteRecognizedNode

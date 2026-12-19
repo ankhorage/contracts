@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.17.0
+
+### Minor Changes
+
+- 9c2bcca: Add source-linked website font glyph observations and recognition contracts.
+
 ## 29.16.0
 
 ### Minor Changes

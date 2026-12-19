@@ -32078,7 +32078,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 175,
+      "line": 187,
       "column": 1
     },
     "exportPaths": [
@@ -32133,7 +32133,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 190,
+      "line": 202,
       "column": 1
     },
     "exportPaths": [
@@ -32172,7 +32172,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 183,
+      "line": 195,
       "column": 1
     },
     "exportPaths": [
@@ -32215,10 +32215,10 @@
     "see": [],
     "security": [],
     "kind": "type",
-    "modulePath": "src/website.ts",
+    "modulePath": "src/websiteResource.ts",
     "sourceLocation": {
-      "filePath": "src/website.ts",
-      "line": 295,
+      "filePath": "src/websiteResource.ts",
+      "line": 18,
       "column": 1
     },
     "exportPaths": [
@@ -32591,7 +32591,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 163,
+      "line": 175,
       "column": 1
     },
     "exportPaths": [
@@ -32649,10 +32649,10 @@
     "see": [],
     "security": [],
     "kind": "type",
-    "modulePath": "src/website.ts",
+    "modulePath": "src/websiteVisual.ts",
     "sourceLocation": {
-      "filePath": "src/website.ts",
-      "line": 211,
+      "filePath": "src/websiteVisual.ts",
+      "line": 2,
       "column": 1
     },
     "exportPaths": [
@@ -32700,10 +32700,10 @@
     "see": [],
     "security": [],
     "kind": "type",
-    "modulePath": "src/website.ts",
+    "modulePath": "src/websiteVisual.ts",
     "sourceLocation": {
-      "filePath": "src/website.ts",
-      "line": 280,
+      "filePath": "src/websiteVisual.ts",
+      "line": 71,
       "column": 1
     },
     "exportPaths": [
@@ -32797,10 +32797,10 @@
     "see": [],
     "security": [],
     "kind": "type",
-    "modulePath": "src/website.ts",
+    "modulePath": "src/websiteVisual.ts",
     "sourceLocation": {
-      "filePath": "src/website.ts",
-      "line": 219,
+      "filePath": "src/websiteVisual.ts",
+      "line": 10,
       "column": 1
     },
     "exportPaths": [
@@ -33221,10 +33221,10 @@
     "see": [],
     "security": [],
     "kind": "type",
-    "modulePath": "src/website.ts",
+    "modulePath": "src/websiteRecognition.ts",
     "sourceLocation": {
-      "filePath": "src/website.ts",
-      "line": 367,
+      "filePath": "src/websiteRecognition.ts",
+      "line": 5,
       "column": 1
     },
     "exportPaths": [
@@ -33284,7 +33284,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 97,
+      "line": 123,
       "column": 1
     },
     "exportPaths": [
@@ -33325,6 +33325,116 @@
     "structuredRows": []
   },
   {
+    "name": "WebsiteFontGlyphObservation",
+    "title": null,
+    "description": "A visible glyph with its computed typography and the source node or pseudo-element that rendered it.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/websiteFontGlyph.ts",
+    "sourceLocation": {
+      "filePath": "src/websiteFontGlyph.ts",
+      "line": 5,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "WebsiteFontGlyphSource"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "color",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "fontFamily",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "fontSize",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "fontSource",
+        "kind": "property",
+        "type": "WebsiteFontGlyphSource",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "fontStyle",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "fontWeight",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "glyph",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "pseudo",
+        "kind": "property",
+        "type": "\"::after\" | \"::before\" | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "sourceRef",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "WebsiteFontGlyphSource",
+    "title": null,
+    "description": "The source association for a visible glyph. A font media reference is present only after its\nfamily, weight, and style mapping has been verified. `absent` records that no source association\nwas observed, while `unresolved` preserves why an expected association could not be established.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/websiteFontGlyph.ts",
+    "sourceLocation": {
+      "filePath": "src/websiteFontGlyph.ts",
+      "line": 21,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "WebsiteLink",
     "title": null,
     "description": "A source-linked hyperlink observed on a DOM node.",
@@ -33332,10 +33442,10 @@
     "see": [],
     "security": [],
     "kind": "type",
-    "modulePath": "src/website.ts",
+    "modulePath": "src/websiteResource.ts",
     "sourceLocation": {
-      "filePath": "src/website.ts",
-      "line": 119,
+      "filePath": "src/websiteResource.ts",
+      "line": 2,
       "column": 1
     },
     "exportPaths": [
@@ -33376,10 +33486,10 @@
     "see": [],
     "security": [],
     "kind": "type",
-    "modulePath": "src/website.ts",
+    "modulePath": "src/websiteResource.ts",
     "sourceLocation": {
-      "filePath": "src/website.ts",
-      "line": 126,
+      "filePath": "src/websiteResource.ts",
+      "line": 9,
       "column": 1
     },
     "exportPaths": [
@@ -33437,7 +33547,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 169,
+      "line": 181,
       "column": 1
     },
     "exportPaths": [
@@ -33474,7 +33584,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 63,
+      "line": 89,
       "column": 1
     },
     "exportPaths": [
@@ -33525,7 +33635,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 135,
+      "line": 145,
       "column": 1
     },
     "exportPaths": [
@@ -33537,6 +33647,7 @@
       "WebsiteAvailability",
       "WebsiteBoundingRect",
       "WebsiteComputedCss",
+      "WebsiteFontGlyphObservation",
       "WebsiteObservationProvenance",
       "WebsiteSemanticAttributeName",
       "WebsiteSemanticAttributeValue"
@@ -33569,6 +33680,13 @@
         "kind": "property",
         "type": "WebsiteComputedCss | null",
         "required": true,
+        "description": null
+      },
+      {
+        "name": "glyphs",
+        "kind": "property",
+        "type": "readonly WebsiteFontGlyphObservation[] | undefined",
+        "required": false,
         "description": null
       },
       {
@@ -33620,7 +33738,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 27,
+      "line": 53,
       "column": 1
     },
     "exportPaths": [
@@ -33686,10 +33804,10 @@
     "see": [],
     "security": [],
     "kind": "type",
-    "modulePath": "src/website.ts",
+    "modulePath": "src/websiteVisual.ts",
     "sourceLocation": {
-      "filePath": "src/website.ts",
-      "line": 288,
+      "filePath": "src/websiteVisual.ts",
+      "line": 79,
       "column": 1
     },
     "exportPaths": [
@@ -33733,7 +33851,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 85,
+      "line": 111,
       "column": 1
     },
     "exportPaths": [
@@ -33818,7 +33936,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 51,
+      "line": 77,
       "column": 1
     },
     "exportPaths": [
@@ -33903,7 +34021,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 320,
+      "line": 241,
       "column": 1
     },
     "exportPaths": [
@@ -33972,7 +34090,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 205,
+      "line": 217,
       "column": 1
     },
     "exportPaths": [
@@ -34011,7 +34129,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 196,
+      "line": 208,
       "column": 1
     },
     "exportPaths": [
@@ -34074,7 +34192,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 304,
+      "line": 223,
       "column": 1
     },
     "exportPaths": [
@@ -34084,6 +34202,7 @@
       "WebsiteDesignToken",
       "WebsiteNavigationItem",
       "WebsitePageRecognition",
+      "WebsiteRecognizedFontGlyph",
       "WebsiteRecognizedMedia",
       "WebsiteSite",
       "WebsiteSiteChromeRecognition",
@@ -34103,6 +34222,13 @@
         "kind": "property",
         "type": "string",
         "required": true,
+        "description": null
+      },
+      {
+        "name": "glyphs",
+        "kind": "property",
+        "type": "readonly WebsiteRecognizedFontGlyph[] | undefined",
+        "required": false,
         "description": null
       },
       {
@@ -34172,6 +34298,153 @@
     "structuredRows": []
   },
   {
+    "name": "WebsiteRecognizedFontGlyph",
+    "title": null,
+    "description": "A recognized visible glyph linked to its verified canonical font media asset. It remains a glyph,\nnot a substitute SVG or image.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/websiteFontGlyph.ts",
+    "sourceLocation": {
+      "filePath": "src/websiteFontGlyph.ts",
+      "line": 29,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "MediaAssetReference",
+      "WebsiteRecognizedFontGlyphObservation"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "font",
+        "kind": "property",
+        "type": "MediaAssetReference",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "glyph",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "observations",
+        "kind": "property",
+        "type": "readonly WebsiteRecognizedFontGlyphObservation[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "sourceRefs",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "WebsiteRecognizedFontGlyphObservation",
+    "title": null,
+    "description": "One source-linked glyph observation retained by recognition without converting the glyph into image media.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/websiteFontGlyph.ts",
+    "sourceLocation": {
+      "filePath": "src/websiteFontGlyph.ts",
+      "line": 38,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "color",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "fontFamily",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "fontSize",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "fontStyle",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "fontWeight",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "pseudo",
+        "kind": "property",
+        "type": "\"::after\" | \"::before\" | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "sourceRef",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "stateId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "viewportId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "WebsiteRecognizedMedia",
     "title": null,
     "description": "A recognized portable media reference, optionally compatible with an app media asset.",
@@ -34179,10 +34452,10 @@
     "see": [],
     "security": [],
     "kind": "type",
-    "modulePath": "src/website.ts",
+    "modulePath": "src/websiteRecognition.ts",
     "sourceLocation": {
-      "filePath": "src/website.ts",
-      "line": 376,
+      "filePath": "src/websiteRecognition.ts",
+      "line": 14,
       "column": 1
     },
     "exportPaths": [
@@ -34235,7 +34508,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 336,
+      "line": 257,
       "column": 1
     },
     "exportPaths": [
@@ -34318,7 +34591,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 348,
+      "line": 269,
       "column": 1
     },
     "exportPaths": [
@@ -34386,7 +34659,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 355,
+      "line": 276,
       "column": 1
     },
     "exportPaths": [
@@ -34425,7 +34698,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 150,
+      "line": 162,
       "column": 1
     },
     "exportPaths": [
@@ -34447,7 +34720,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 160,
+      "line": 172,
       "column": 1
     },
     "exportPaths": [
@@ -34469,7 +34742,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 45,
+      "line": 71,
       "column": 1
     },
     "exportPaths": [
@@ -34958,7 +35231,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 37,
+      "line": 63,
       "column": 1
     },
     "exportPaths": [
@@ -35009,7 +35282,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 79,
+      "line": 105,
       "column": 1
     },
     "exportPaths": [
@@ -35046,7 +35319,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 109,
+      "line": 135,
       "column": 1
     },
     "exportPaths": [
@@ -35104,7 +35377,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 361,
+      "line": 282,
       "column": 1
     },
     "exportPaths": [
@@ -35141,7 +35414,7 @@
     "modulePath": "src/website.ts",
     "sourceLocation": {
       "filePath": "src/website.ts",
-      "line": 71,
+      "line": 97,
       "column": 1
     },
     "exportPaths": [
