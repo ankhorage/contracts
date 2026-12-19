@@ -1,6 +1,7 @@
 import { expect, it } from 'bun:test';
 
 import type {
+  WebsiteAuthoredDivider,
   WebsiteAuthoredStyle,
   WebsiteAuthoredValue,
   WebsiteNodeObservation,
@@ -126,4 +127,34 @@ it('keeps the authored literal and a separately conditioned resolved value, or u
   expect(restored).toEqual([column, unresolved]);
   expect(restored[0]).toMatchObject({ value: 'var(--width)', resolved: { value: '50%' } });
   expect(restored[1]).toMatchObject({ resolved: { status: 'unknown' } });
+});
+
+it('retains resolved authored divider borders for their physical sides', () => {
+  const divider: WebsiteAuthoredDivider = {
+    color: unknown,
+    sides: {
+      top: {
+        color: {
+          condition: '@media (min-width: 48rem)',
+          resolved: { condition: null, status: 'resolved', value: 'rgb(217, 51, 58)' },
+          status: 'authored',
+          value: 'var(--divider-color)',
+        },
+        style: authored('solid'),
+        width: authored('2px'),
+      },
+    },
+    style: unknown,
+    width: unknown,
+  };
+  const restored = JSON.parse(JSON.stringify(divider)) as WebsiteAuthoredDivider;
+
+  expect(restored).toEqual(divider);
+  expect(restored.sides?.top).toMatchObject({
+    color: { condition: '@media (min-width: 48rem)', resolved: { value: 'rgb(217, 51, 58)' } },
+    style: { value: 'solid' },
+    width: { value: '2px' },
+  });
+  expect(restored.sides).not.toHaveProperty('bottom');
+  expect(columnAuthored.divider.sides).toBeUndefined();
 });

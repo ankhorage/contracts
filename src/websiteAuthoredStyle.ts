@@ -62,6 +62,20 @@ export interface WebsiteAuthoredDivider {
   readonly color: WebsiteAuthoredValue;
   readonly style: WebsiteAuthoredValue;
   readonly width: WebsiteAuthoredValue;
+  /** Present when the source retained authored evidence for one or more physical border sides. */
+  readonly sides?: {
+    readonly bottom?: WebsiteAuthoredBorder;
+    readonly left?: WebsiteAuthoredBorder;
+    readonly right?: WebsiteAuthoredBorder;
+    readonly top?: WebsiteAuthoredBorder;
+  };
+}
+
+/*** Source-authored border facts for one physical side of a divider. */
+export interface WebsiteAuthoredBorder {
+  readonly color: WebsiteAuthoredValue;
+  readonly style: WebsiteAuthoredValue;
+  readonly width: WebsiteAuthoredValue;
 }
 
 /*** Where a node's background color comes from. Equal computed colors on different nodes never

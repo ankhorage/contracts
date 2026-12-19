@@ -4,9 +4,8 @@ import type { UiNode } from './types.js';
 import type { WebsiteAuthoredStyle } from './websiteAuthoredStyle.js';
 import type { WebsiteSiteChromeRecognition } from './websiteSiteChrome.js';
 import type { WebsiteSkipLinkRecognition } from './websiteSkipLink.js';
-
+export type { WebsiteAuthoredBorder, WebsiteAuthoredDivider } from './websiteAuthoredStyle.js';
 export type {
-  WebsiteAuthoredDivider,
   WebsiteAuthoredLayout,
   WebsiteAuthoredStyle,
   WebsiteAuthoredValue,
@@ -24,7 +23,6 @@ export type {
   WebsiteSiteChromeViewportObservation,
 } from './websiteSiteChrome.js';
 export type { WebsiteSkipLinkEvidence, WebsiteSkipLinkRecognition } from './websiteSkipLink.js';
-
 /*** A versioned, portable capture of the observable state of one website. */
 export interface WebsiteObservationDocument {
   readonly collectedAt: string;
@@ -148,7 +146,6 @@ export interface WebsiteNodeObservation {
     Partial<Record<WebsiteSemanticAttributeName, WebsiteSemanticAttributeValue>>
   >;
 }
-
 /*** A safe semantic attribute that may differ for one DOM node across observed states. */
 export type WebsiteSemanticAttributeName =
   | 'aria-label'
