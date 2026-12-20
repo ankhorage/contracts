@@ -87,6 +87,8 @@ export interface WebsitePageObservation {
 
 /*** One ordered, source-linked navigation target observed on a page. */
 export interface WebsiteNavigationItem {
+  /** Computed foreground color observed while this source-linked item represents the current page. */
+  readonly currentPageColor?: string;
   readonly id: string;
   readonly label: string;
   readonly sourceRef: string;
