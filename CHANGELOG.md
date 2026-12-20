@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.20.0
+
+### Minor Changes
+
+- 95259e0: Add responsive primary navigation visibility and selected-item route proxies.
+
 ## 29.19.1
 
 ### Patch Changes

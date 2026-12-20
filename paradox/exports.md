@@ -816,7 +816,7 @@ Source: `src/types/appManifest.ts:3:1`
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:313:1`
+Source: `src/navigator.ts:330:1`
 
 ## AppRequirements
 
@@ -5087,7 +5087,7 @@ Return whether an unknown value satisfies the canonical AppManifest shape.
 
 Kind: `function`
 Module: `src/appManifest/navigator.ts`
-Source: `src/appManifest/navigator.ts:17:1`
+Source: `src/appManifest/navigator.ts:22:1`
 
 Validate the complete serialized `AppManifest.navigator` slice.
 
@@ -5977,7 +5977,7 @@ Source: `src/navigator/catalog.ts:77:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:291:1`
+Source: `src/navigator.ts:308:1`
 
 ### Members
 
@@ -6131,7 +6131,7 @@ Source: `src/navigator/planning.ts:121:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:296:1`
+Source: `src/navigator.ts:313:1`
 
 ### Members
 
@@ -6144,7 +6144,7 @@ Source: `src/navigator.ts:296:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:301:1`
+Source: `src/navigator.ts:318:1`
 
 ### Members
 
@@ -6899,6 +6899,20 @@ Kind: `unknown`
 Module: `src/navigator/planning.ts`
 Source: `src/navigator/planning.ts:22:1`
 
+## ResponsivePrimaryNavigationVisibility
+
+Kind: `type`
+Module: `src/navigator.ts`
+Source: `src/navigator.ts:294:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| compact | property | `boolean \| undefined` | no |  |
+| expanded | property | `boolean \| undefined` | no |  |
+| medium | property | `boolean \| undefined` | no |  |
+
 ## ResponsiveTabsPresentation
 
 Kind: `type`
@@ -6930,9 +6944,23 @@ Source: `src/navigator.ts:268:1`
 | name | property | `string` | yes |  |
 | navigator | property | `NavigatorNode \| undefined` | no |  |
 | path | property | `string \| undefined` | no |  |
+| primaryNavigation | property | `RoutePrimaryNavigation \| undefined` | no |  |
 | screenId | property | `string \| undefined` | no |  |
 | showInPrimaryNavigation | property | `boolean \| undefined` | no |  |
 | stackOptions | property | `StackScreenOptions \| undefined` | no |  |
+
+## RoutePrimaryNavigation
+
+Kind: `type`
+Module: `src/navigator.ts`
+Source: `src/navigator.ts:301:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| activeRouteName | property | `string \| undefined` | no |  |
+| visibility | property | `ResponsivePrimaryNavigationVisibility \| undefined` | no |  |
 
 ## RuleEvidence
 

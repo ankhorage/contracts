@@ -1919,13 +1919,19 @@ graph LR
   module_src_navigator_planning_ts --> export_ResolvedTabsImplementation
   export_ResolvedTabsPresentation["ResolvedTabsPresentation"]
   module_src_navigator_planning_ts --> export_ResolvedTabsPresentation
+  export_ResponsivePrimaryNavigationVisibility["ResponsivePrimaryNavigationVisibility"]
+  module_src_navigator_ts --> export_ResponsivePrimaryNavigationVisibility
   export_ResponsiveTabsPresentation["ResponsiveTabsPresentation"]
   module_src_navigator_ts --> export_ResponsiveTabsPresentation
   export_RouteDefinition["RouteDefinition"]
   module_src_navigator_ts --> export_RouteDefinition
   export_RouteDefinition -.-> export_IconSpec
   export_RouteDefinition -.-> export_NavigatorNode
+  export_RouteDefinition -.-> export_RoutePrimaryNavigation
   export_RouteDefinition -.-> export_StackScreenOptions
+  export_RoutePrimaryNavigation["RoutePrimaryNavigation"]
+  module_src_navigator_ts --> export_RoutePrimaryNavigation
+  export_RoutePrimaryNavigation -.-> export_ResponsivePrimaryNavigationVisibility
   export_RuleEvidence["RuleEvidence"]
   module_src_types_rules_ts --> export_RuleEvidence
   export_RuleFinding["RuleFinding"]

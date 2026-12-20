@@ -2934,7 +2934,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 313,
+      "line": 330,
       "column": 1
     },
     "exportPaths": [
@@ -18144,7 +18144,7 @@
     "modulePath": "src/appManifest/navigator.ts",
     "sourceLocation": {
       "filePath": "src/appManifest/navigator.ts",
-      "line": 17,
+      "line": 22,
       "column": 1
     },
     "exportPaths": [
@@ -21105,7 +21105,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 291,
+      "line": 308,
       "column": 1
     },
     "exportPaths": [
@@ -21684,7 +21684,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 296,
+      "line": 313,
       "column": 1
     },
     "exportPaths": [
@@ -21724,7 +21724,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 301,
+      "line": 318,
       "column": 1
     },
     "exportPaths": [
@@ -24359,6 +24359,50 @@
     "structuredRows": []
   },
   {
+    "name": "ResponsivePrimaryNavigationVisibility",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/navigator.ts",
+    "sourceLocation": {
+      "filePath": "src/navigator.ts",
+      "line": 294,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "compact",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "expanded",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "medium",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "ResponsiveTabsPresentation",
     "title": null,
     "description": null,
@@ -24422,6 +24466,7 @@
     "relatedSymbols": [
       "IconSpec",
       "NavigatorNode",
+      "RoutePrimaryNavigation",
       "StackScreenOptions"
     ],
     "signatures": [],
@@ -24476,6 +24521,13 @@
         "description": null
       },
       {
+        "name": "primaryNavigation",
+        "kind": "property",
+        "type": "RoutePrimaryNavigation | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "screenId",
         "kind": "property",
         "type": "string | undefined",
@@ -24493,6 +24545,45 @@
         "name": "stackOptions",
         "kind": "property",
         "type": "StackScreenOptions | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "RoutePrimaryNavigation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/navigator.ts",
+    "sourceLocation": {
+      "filePath": "src/navigator.ts",
+      "line": 301,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ResponsivePrimaryNavigationVisibility"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "activeRouteName",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "visibility",
+        "kind": "property",
+        "type": "ResponsivePrimaryNavigationVisibility | undefined",
         "required": false,
         "description": null
       }

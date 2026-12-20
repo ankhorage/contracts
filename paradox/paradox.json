@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v29.19.1",
+      "value": "v29.20.0",
       "color": "cb3837"
     },
     {
@@ -1650,8 +1650,10 @@
         "ResolvedHeadlessTabsPresentation",
         "ResolvedTabsImplementation",
         "ResolvedTabsPresentation",
+        "ResponsivePrimaryNavigationVisibility",
         "ResponsiveTabsPresentation",
         "RouteDefinition",
+        "RoutePrimaryNavigation",
         "RuleEvidence",
         "RuleFinding",
         "RuleFindingSeverity",
@@ -2320,8 +2322,10 @@
         "ResolvedHeadlessTabsPresentation",
         "ResolvedTabsImplementation",
         "ResolvedTabsPresentation",
+        "ResponsivePrimaryNavigationVisibility",
         "ResponsiveTabsPresentation",
         "RouteDefinition",
+        "RoutePrimaryNavigation",
         "SlotNavigatorNode",
         "SplitViewNavigatorNode",
         "STACK_IMPLEMENTATIONS",
@@ -6223,7 +6227,7 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 313,
+        "line": 330,
         "column": 1
       },
       "exportPaths": [
@@ -21433,7 +21437,7 @@
       "modulePath": "src/appManifest/navigator.ts",
       "sourceLocation": {
         "filePath": "src/appManifest/navigator.ts",
-        "line": 17,
+        "line": 22,
         "column": 1
       },
       "exportPaths": [
@@ -24394,7 +24398,7 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 291,
+        "line": 308,
         "column": 1
       },
       "exportPaths": [
@@ -24973,7 +24977,7 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 296,
+        "line": 313,
         "column": 1
       },
       "exportPaths": [
@@ -25013,7 +25017,7 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 301,
+        "line": 318,
         "column": 1
       },
       "exportPaths": [
@@ -27648,6 +27652,50 @@
       "structuredRows": []
     },
     {
+      "name": "ResponsivePrimaryNavigationVisibility",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/navigator.ts",
+      "sourceLocation": {
+        "filePath": "src/navigator.ts",
+        "line": 294,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "compact",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "expanded",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "medium",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "ResponsiveTabsPresentation",
       "title": null,
       "description": null,
@@ -27711,6 +27759,7 @@
       "relatedSymbols": [
         "IconSpec",
         "NavigatorNode",
+        "RoutePrimaryNavigation",
         "StackScreenOptions"
       ],
       "signatures": [],
@@ -27765,6 +27814,13 @@
           "description": null
         },
         {
+          "name": "primaryNavigation",
+          "kind": "property",
+          "type": "RoutePrimaryNavigation | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "screenId",
           "kind": "property",
           "type": "string | undefined",
@@ -27782,6 +27838,45 @@
           "name": "stackOptions",
           "kind": "property",
           "type": "StackScreenOptions | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "RoutePrimaryNavigation",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/navigator.ts",
+      "sourceLocation": {
+        "filePath": "src/navigator.ts",
+        "line": 301,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ResponsivePrimaryNavigationVisibility"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "activeRouteName",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "visibility",
+          "kind": "property",
+          "type": "ResponsivePrimaryNavigationVisibility | undefined",
           "required": false,
           "description": null
         }
@@ -39756,7 +39851,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/navigator.ts",
-        "line": 17,
+        "line": 22,
         "column": 1
       }
     },
@@ -39767,7 +39862,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/navigator.ts",
-        "line": 30,
+        "line": 35,
         "column": 1
       }
     },
@@ -39778,7 +39873,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/navigator.ts",
-        "line": 64,
+        "line": 70,
         "column": 1
       }
     },
@@ -39789,7 +39884,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/navigator.ts",
-        "line": 69,
+        "line": 75,
         "column": 1
       }
     },
@@ -39800,7 +39895,51 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/navigator.ts",
-        "line": 74,
+        "line": 80,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRoutePrimaryNavigation",
+      "description": "Validate serializable responsive visibility and an optional sibling selected-item proxy.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/navigator.ts",
+        "line": 96,
+        "column": 1
+      }
+    },
+    {
+      "name": "isResponsivePrimaryNavigationVisibility",
+      "description": "Validate explicit visibility flags without inferring presentation behavior.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/navigator.ts",
+        "line": 106,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasValidPrimaryNavigationReferences",
+      "description": "Ensure each selected-item proxy resolves to one visible sibling for every hidden size.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/navigator.ts",
+        "line": 117,
+        "column": 1
+      }
+    },
+    {
+      "name": "isPrimaryNavigationVisibleAtSize",
+      "description": "Resolve one route's primary-navigation visibility using global visibility as the base policy.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/navigator.ts",
+        "line": 148,
         "column": 1
       }
     },
@@ -39811,7 +39950,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/navigator.ts",
-        "line": 89,
+        "line": 163,
         "column": 1
       }
     },
@@ -39822,7 +39961,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/navigator.ts",
-        "line": 107,
+        "line": 181,
         "column": 1
       }
     },
@@ -39833,7 +39972,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/navigator.ts",
-        "line": 117,
+        "line": 191,
         "column": 1
       }
     },
@@ -39844,7 +39983,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/navigator.ts",
-        "line": 122,
+        "line": 196,
         "column": 1
       }
     },
@@ -39855,7 +39994,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/navigator.ts",
-        "line": 147,
+        "line": 221,
         "column": 1
       }
     },
@@ -39866,7 +40005,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/navigator.ts",
-        "line": 159,
+        "line": 233,
         "column": 1
       }
     },
@@ -39877,7 +40016,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/navigator.ts",
-        "line": 164,
+        "line": 238,
         "column": 1
       }
     },
@@ -39888,7 +40027,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/navigator.ts",
-        "line": 175,
+        "line": 249,
         "column": 1
       }
     },
@@ -44171,6 +44310,12 @@
       },
       {
         "fromSymbol": "isNavigatorNode",
+        "toSymbol": "hasValidPrimaryNavigationReferences",
+        "callExpression": "hasValidPrimaryNavigationReferences",
+        "sourcePath": "src/appManifest/navigator.ts"
+      },
+      {
+        "fromSymbol": "isNavigatorNode",
         "toSymbol": "isStackImplementationConfig",
         "callExpression": "isStackImplementationConfig",
         "sourcePath": "src/appManifest/navigator.ts"
@@ -44213,6 +44358,12 @@
       },
       {
         "fromSymbol": "isRouteDefinition",
+        "toSymbol": "isRoutePrimaryNavigation",
+        "callExpression": "isRoutePrimaryNavigation",
+        "sourcePath": "src/appManifest/navigator.ts"
+      },
+      {
+        "fromSymbol": "isRouteDefinition",
         "toSymbol": "isStringArray",
         "callExpression": "isStringArray",
         "sourcePath": "src/appManifest/navigator.ts"
@@ -44227,6 +44378,66 @@
         "fromSymbol": "isRouteDefinition",
         "toSymbol": "isNavigatorNode",
         "callExpression": "isNavigatorNode",
+        "sourcePath": "src/appManifest/navigator.ts"
+      },
+      {
+        "fromSymbol": "isRoutePrimaryNavigation",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/appManifest/navigator.ts"
+      },
+      {
+        "fromSymbol": "isRoutePrimaryNavigation",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/appManifest/navigator.ts"
+      },
+      {
+        "fromSymbol": "isRoutePrimaryNavigation",
+        "toSymbol": "isOptionalString",
+        "callExpression": "isOptionalString",
+        "sourcePath": "src/appManifest/navigator.ts"
+      },
+      {
+        "fromSymbol": "isRoutePrimaryNavigation",
+        "toSymbol": "isResponsivePrimaryNavigationVisibility",
+        "callExpression": "isResponsivePrimaryNavigationVisibility",
+        "sourcePath": "src/appManifest/navigator.ts"
+      },
+      {
+        "fromSymbol": "isResponsivePrimaryNavigationVisibility",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/appManifest/navigator.ts"
+      },
+      {
+        "fromSymbol": "isResponsivePrimaryNavigationVisibility",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/appManifest/navigator.ts"
+      },
+      {
+        "fromSymbol": "src/appManifest/navigator.ts",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/appManifest/navigator.ts"
+      },
+      {
+        "fromSymbol": "src/appManifest/navigator.ts",
+        "toSymbol": "isRoutePrimaryNavigation",
+        "callExpression": "isRoutePrimaryNavigation",
+        "sourcePath": "src/appManifest/navigator.ts"
+      },
+      {
+        "fromSymbol": "src/appManifest/navigator.ts",
+        "toSymbol": "isPrimaryNavigationVisibleAtSize",
+        "callExpression": "isPrimaryNavigationVisibleAtSize",
+        "sourcePath": "src/appManifest/navigator.ts"
+      },
+      {
+        "fromSymbol": "isPrimaryNavigationVisibleAtSize",
+        "toSymbol": "isRoutePrimaryNavigation",
+        "callExpression": "isRoutePrimaryNavigation",
         "sourcePath": "src/appManifest/navigator.ts"
       },
       {
@@ -49326,7 +49537,17 @@
       },
       {
         "fromSymbol": "RouteDefinition",
+        "toType": "RoutePrimaryNavigation",
+        "sourcePath": "src/navigator.ts"
+      },
+      {
+        "fromSymbol": "RouteDefinition",
         "toType": "StackScreenOptions",
+        "sourcePath": "src/navigator.ts"
+      },
+      {
+        "fromSymbol": "RoutePrimaryNavigation",
+        "toType": "ResponsivePrimaryNavigationVisibility",
         "sourcePath": "src/navigator.ts"
       },
       {
