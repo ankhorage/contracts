@@ -1,9 +1,14 @@
 import type { SerializableValue } from './serializable.js';
 
-/** Legend currently implements in-memory state only; unsupported persistence cannot be selected. */
+/** Explicit ordinary state paths selected for persistence through the AppManifest local state store. */
+export interface AppStatePersistence {
+  readonly paths: readonly string[];
+}
+
+/** Legend provider selection remains separate from the serializable local-store persistence selection. */
 export interface AppStateSpec {
   readonly provider: 'legend';
-  readonly persistence?: false;
+  readonly persistence?: AppStatePersistence | false;
 }
 
 export type StatePrimitive = boolean | null | number | string;

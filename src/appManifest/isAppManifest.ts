@@ -94,7 +94,7 @@ function isPresentation(value: Record<string, unknown>): boolean {
 function isOptionalCapabilities(value: Record<string, unknown>): boolean {
   return (
     (value.deploy === undefined || isAppDeployManifest(value.deploy)) &&
-    (value.state === undefined || isAppStateSpec(value.state)) &&
+    (value.state === undefined || isAppStateSpec(value.state, value.localStores)) &&
     (value.localStores === undefined || isAppLocalStoresManifest(value.localStores)) &&
     (value.requires === undefined || isAppRequirements(value.requires)) &&
     (value.dataSources === undefined || isDataSourceRegistry(value.dataSources)) &&
