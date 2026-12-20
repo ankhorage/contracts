@@ -3008,7 +3008,7 @@
     "structuredRows": []
   },
   {
-    "name": "AppStateSpec",
+    "name": "AppStatePersistence",
     "title": null,
     "description": null,
     "isReadme": false,
@@ -3028,9 +3028,41 @@
     "signatures": [],
     "members": [
       {
+        "name": "paths",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "AppStateSpec",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/state.ts",
+    "sourceLocation": {
+      "filePath": "src/state.ts",
+      "line": 9,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "AppStatePersistence"
+    ],
+    "signatures": [],
+    "members": [
+      {
         "name": "persistence",
         "kind": "property",
-        "type": "false | undefined",
+        "type": "false | AppStatePersistence | undefined",
         "required": false,
         "description": null
       },
@@ -26806,7 +26838,7 @@
     "modulePath": "src/state.ts",
     "sourceLocation": {
       "filePath": "src/state.ts",
-      "line": 65,
+      "line": 70,
       "column": 1
     },
     "exportPaths": [
@@ -26880,7 +26912,7 @@
     "modulePath": "src/state.ts",
     "sourceLocation": {
       "filePath": "src/state.ts",
-      "line": 24,
+      "line": 29,
       "column": 1
     },
     "exportPaths": [
@@ -26924,7 +26956,7 @@
     "modulePath": "src/state.ts",
     "sourceLocation": {
       "filePath": "src/state.ts",
-      "line": 30,
+      "line": 35,
       "column": 1
     },
     "exportPaths": [
@@ -26968,7 +27000,7 @@
     "modulePath": "src/state.ts",
     "sourceLocation": {
       "filePath": "src/state.ts",
-      "line": 16,
+      "line": 21,
       "column": 1
     },
     "exportPaths": [
@@ -27007,7 +27039,7 @@
     "modulePath": "src/state.ts",
     "sourceLocation": {
       "filePath": "src/state.ts",
-      "line": 57,
+      "line": 62,
       "column": 1
     },
     "exportPaths": [
@@ -27029,7 +27061,7 @@
     "modulePath": "src/state.ts",
     "sourceLocation": {
       "filePath": "src/state.ts",
-      "line": 13,
+      "line": 18,
       "column": 1
     },
     "exportPaths": [
@@ -27051,7 +27083,7 @@
     "modulePath": "src/state.ts",
     "sourceLocation": {
       "filePath": "src/state.ts",
-      "line": 9,
+      "line": 14,
       "column": 1
     },
     "exportPaths": [
@@ -27073,7 +27105,7 @@
     "modulePath": "src/state.ts",
     "sourceLocation": {
       "filePath": "src/state.ts",
-      "line": 45,
+      "line": 50,
       "column": 1
     },
     "exportPaths": [
@@ -27095,7 +27127,7 @@
     "modulePath": "src/state.ts",
     "sourceLocation": {
       "filePath": "src/state.ts",
-      "line": 52,
+      "line": 57,
       "column": 1
     },
     "exportPaths": [
@@ -27134,7 +27166,7 @@
     "modulePath": "src/state.ts",
     "sourceLocation": {
       "filePath": "src/state.ts",
-      "line": 61,
+      "line": 66,
       "column": 1
     },
     "exportPaths": [
@@ -27164,7 +27196,7 @@
     "modulePath": "src/state.ts",
     "sourceLocation": {
       "filePath": "src/state.ts",
-      "line": 36,
+      "line": 41,
       "column": 1
     },
     "exportPaths": [
@@ -27186,7 +27218,7 @@
     "modulePath": "src/state.ts",
     "sourceLocation": {
       "filePath": "src/state.ts",
-      "line": 22,
+      "line": 27,
       "column": 1
     },
     "exportPaths": [
@@ -27208,7 +27240,7 @@
     "modulePath": "src/state.ts",
     "sourceLocation": {
       "filePath": "src/state.ts",
-      "line": 11,
+      "line": 16,
       "column": 1
     },
     "exportPaths": [

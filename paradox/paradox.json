@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v29.18.1",
+      "value": "v29.19.0",
       "color": "cb3837"
     },
     {
@@ -252,6 +252,7 @@
       "path": "src/appManifest/isAppStateSpec.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/appManifest/localStores.ts",
         "src/state.ts"
       ],
       "exports": [
@@ -1104,6 +1105,7 @@
         "AppNavigatorManifest",
         "AppRequirements",
         "AppSettings",
+        "AppStatePersistence",
         "AppStateSpec",
         "AUTH_ADAPTER_ERROR_SCHEMA",
         "AUTH_EMPTY_INPUT_SCHEMA",
@@ -2529,6 +2531,7 @@
         "src/serializable.ts"
       ],
       "exports": [
+        "AppStatePersistence",
         "AppStateSpec",
         "StateAdapter",
         "StateAdapterCapabilities",
@@ -6294,7 +6297,7 @@
       "structuredRows": []
     },
     {
-      "name": "AppStateSpec",
+      "name": "AppStatePersistence",
       "title": null,
       "description": null,
       "isReadme": false,
@@ -6314,9 +6317,41 @@
       "signatures": [],
       "members": [
         {
+          "name": "paths",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "AppStateSpec",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/state.ts",
+      "sourceLocation": {
+        "filePath": "src/state.ts",
+        "line": 9,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "AppStatePersistence"
+      ],
+      "signatures": [],
+      "members": [
+        {
           "name": "persistence",
           "kind": "property",
-          "type": "false | undefined",
+          "type": "false | AppStatePersistence | undefined",
           "required": false,
           "description": null
         },
@@ -30092,7 +30127,7 @@
       "modulePath": "src/state.ts",
       "sourceLocation": {
         "filePath": "src/state.ts",
-        "line": 65,
+        "line": 70,
         "column": 1
       },
       "exportPaths": [
@@ -30166,7 +30201,7 @@
       "modulePath": "src/state.ts",
       "sourceLocation": {
         "filePath": "src/state.ts",
-        "line": 24,
+        "line": 29,
         "column": 1
       },
       "exportPaths": [
@@ -30210,7 +30245,7 @@
       "modulePath": "src/state.ts",
       "sourceLocation": {
         "filePath": "src/state.ts",
-        "line": 30,
+        "line": 35,
         "column": 1
       },
       "exportPaths": [
@@ -30254,7 +30289,7 @@
       "modulePath": "src/state.ts",
       "sourceLocation": {
         "filePath": "src/state.ts",
-        "line": 16,
+        "line": 21,
         "column": 1
       },
       "exportPaths": [
@@ -30293,7 +30328,7 @@
       "modulePath": "src/state.ts",
       "sourceLocation": {
         "filePath": "src/state.ts",
-        "line": 57,
+        "line": 62,
         "column": 1
       },
       "exportPaths": [
@@ -30315,7 +30350,7 @@
       "modulePath": "src/state.ts",
       "sourceLocation": {
         "filePath": "src/state.ts",
-        "line": 13,
+        "line": 18,
         "column": 1
       },
       "exportPaths": [
@@ -30337,7 +30372,7 @@
       "modulePath": "src/state.ts",
       "sourceLocation": {
         "filePath": "src/state.ts",
-        "line": 9,
+        "line": 14,
         "column": 1
       },
       "exportPaths": [
@@ -30359,7 +30394,7 @@
       "modulePath": "src/state.ts",
       "sourceLocation": {
         "filePath": "src/state.ts",
-        "line": 45,
+        "line": 50,
         "column": 1
       },
       "exportPaths": [
@@ -30381,7 +30416,7 @@
       "modulePath": "src/state.ts",
       "sourceLocation": {
         "filePath": "src/state.ts",
-        "line": 52,
+        "line": 57,
         "column": 1
       },
       "exportPaths": [
@@ -30420,7 +30455,7 @@
       "modulePath": "src/state.ts",
       "sourceLocation": {
         "filePath": "src/state.ts",
-        "line": 61,
+        "line": 66,
         "column": 1
       },
       "exportPaths": [
@@ -30450,7 +30485,7 @@
       "modulePath": "src/state.ts",
       "sourceLocation": {
         "filePath": "src/state.ts",
-        "line": 36,
+        "line": 41,
         "column": 1
       },
       "exportPaths": [
@@ -30472,7 +30507,7 @@
       "modulePath": "src/state.ts",
       "sourceLocation": {
         "filePath": "src/state.ts",
-        "line": 22,
+        "line": 27,
         "column": 1
       },
       "exportPaths": [
@@ -30494,7 +30529,7 @@
       "modulePath": "src/state.ts",
       "sourceLocation": {
         "filePath": "src/state.ts",
-        "line": 11,
+        "line": 16,
         "column": 1
       },
       "exportPaths": [
@@ -39484,13 +39519,68 @@
       }
     },
     {
-      "name": "isAppStateSpec",
-      "description": "Application state cannot claim persistence unsupported by the selected Legend adapter.",
+      "name": "isCanonicalStatePath",
+      "description": "Return whether a state path has non-blank, unpadded dot-separated segments.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/isAppStateSpec.ts",
-        "line": 6,
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "overlapsStatePath",
+      "description": "Return whether one selected path is the same as or an ancestor of another selected path.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/isAppStateSpec.ts",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasOverlappingStatePaths",
+      "description": "Return whether canonical state paths select the same value or both a value and its descendant.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/isAppStateSpec.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "isAppStatePersistence",
+      "description": "Validate portable persistence selection without accepting implicit whole-state persistence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/isAppStateSpec.ts",
+        "line": 31,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasOrdinaryStateStore",
+      "description": "Return whether local stores configure a valid ordinary state-store consumer reference.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/isAppStateSpec.ts",
+        "line": 43,
+        "column": 1
+      }
+    },
+    {
+      "name": "isAppStateSpec",
+      "description": "Validate Legend state selection and require an ordinary local store for selected persistence paths.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/isAppStateSpec.ts",
+        "line": 48,
         "column": 1
       }
     },
@@ -42207,6 +42297,11 @@
         "sourcePath": "src/appManifest/isAppStateSpec.ts"
       },
       {
+        "fromPath": "src/appManifest/isAppStateSpec.ts",
+        "toPath": "src/appManifest/localStores.ts",
+        "sourcePath": "src/appManifest/isAppStateSpec.ts"
+      },
+      {
         "fromPath": "src/appManifest/isManifestValue.ts",
         "toPath": "src/serializable.ts",
         "sourcePath": "src/appManifest/isManifestValue.ts"
@@ -43769,9 +43864,45 @@
         "sourcePath": "src/appManifest/isAppManifest.ts"
       },
       {
+        "fromSymbol": "src/appManifest/isAppStateSpec.ts",
+        "toSymbol": "overlapsStatePath",
+        "callExpression": "overlapsStatePath",
+        "sourcePath": "src/appManifest/isAppStateSpec.ts"
+      },
+      {
+        "fromSymbol": "isAppStatePersistence",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/appManifest/isAppStateSpec.ts"
+      },
+      {
+        "fromSymbol": "isAppStatePersistence",
+        "toSymbol": "hasOverlappingStatePaths",
+        "callExpression": "hasOverlappingStatePaths",
+        "sourcePath": "src/appManifest/isAppStateSpec.ts"
+      },
+      {
+        "fromSymbol": "hasOrdinaryStateStore",
+        "toSymbol": "isAppLocalStoresManifest",
+        "callExpression": "isAppLocalStoresManifest",
+        "sourcePath": "src/appManifest/isAppStateSpec.ts"
+      },
+      {
         "fromSymbol": "isAppStateSpec",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
+        "sourcePath": "src/appManifest/isAppStateSpec.ts"
+      },
+      {
+        "fromSymbol": "isAppStateSpec",
+        "toSymbol": "isAppStatePersistence",
+        "callExpression": "isAppStatePersistence",
+        "sourcePath": "src/appManifest/isAppStateSpec.ts"
+      },
+      {
+        "fromSymbol": "isAppStateSpec",
+        "toSymbol": "hasOrdinaryStateStore",
+        "callExpression": "hasOrdinaryStateStore",
         "sourcePath": "src/appManifest/isAppStateSpec.ts"
       },
       {
@@ -49777,6 +49908,11 @@
         "fromSymbol": "SecretStoreAdapter",
         "toType": "SecretStoreResult",
         "sourcePath": "src/secrets.ts"
+      },
+      {
+        "fromSymbol": "AppStateSpec",
+        "toType": "AppStatePersistence",
+        "sourcePath": "src/state.ts"
       },
       {
         "fromSymbol": "StateAppendUpdate",

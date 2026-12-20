@@ -328,8 +328,11 @@ graph LR
   export_AppRequirements -.-> export_AppCapabilityRequirement
   export_AppSettings["AppSettings"]
   module_src_types_ts --> export_AppSettings
+  export_AppStatePersistence["AppStatePersistence"]
+  module_src_state_ts --> export_AppStatePersistence
   export_AppStateSpec["AppStateSpec"]
   module_src_state_ts --> export_AppStateSpec
+  export_AppStateSpec -.-> export_AppStatePersistence
   export_AUTH_ADAPTER_ERROR_SCHEMA["AUTH_ADAPTER_ERROR_SCHEMA"]
   module_src_auth_ts --> export_AUTH_ADAPTER_ERROR_SCHEMA
   export_AUTH_EMPTY_INPUT_SCHEMA["AUTH_EMPTY_INPUT_SCHEMA"]

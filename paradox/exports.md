@@ -842,7 +842,7 @@ Source: `src/types.ts:209:1`
 | --- | --- | --- | --- | --- |
 | localization | property | `{ defaultLocale: string; locales: string[]; }` | yes |  |
 
-## AppStateSpec
+## AppStatePersistence
 
 Kind: `type`
 Module: `src/state.ts`
@@ -852,7 +852,19 @@ Source: `src/state.ts:4:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| persistence | property | `false \| undefined` | no |  |
+| paths | property | `readonly string[]` | yes |  |
+
+## AppStateSpec
+
+Kind: `type`
+Module: `src/state.ts`
+Source: `src/state.ts:9:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| persistence | property | `false \| AppStatePersistence \| undefined` | no |  |
 | provider | property | `"legend"` | yes |  |
 
 ## AUTH_ADAPTER_ERROR_SCHEMA
@@ -7610,7 +7622,7 @@ Source: `src/auth.ts:488:1`
 
 Kind: `type`
 Module: `src/state.ts`
-Source: `src/state.ts:65:1`
+Source: `src/state.ts:70:1`
 
 ### Members
 
@@ -7627,7 +7639,7 @@ Source: `src/state.ts:65:1`
 
 Kind: `type`
 Module: `src/state.ts`
-Source: `src/state.ts:24:1`
+Source: `src/state.ts:29:1`
 
 ### Members
 
@@ -7641,7 +7653,7 @@ Source: `src/state.ts:24:1`
 
 Kind: `type`
 Module: `src/state.ts`
-Source: `src/state.ts:30:1`
+Source: `src/state.ts:35:1`
 
 ### Members
 
@@ -7655,7 +7667,7 @@ Source: `src/state.ts:30:1`
 
 Kind: `type`
 Module: `src/state.ts`
-Source: `src/state.ts:16:1`
+Source: `src/state.ts:21:1`
 
 ### Members
 
@@ -7668,31 +7680,31 @@ Source: `src/state.ts:16:1`
 
 Kind: `unknown`
 Module: `src/state.ts`
-Source: `src/state.ts:57:1`
+Source: `src/state.ts:62:1`
 
 ## StatePath
 
 Kind: `unknown`
 Module: `src/state.ts`
-Source: `src/state.ts:13:1`
+Source: `src/state.ts:18:1`
 
 ## StatePrimitive
 
 Kind: `unknown`
 Module: `src/state.ts`
-Source: `src/state.ts:9:1`
+Source: `src/state.ts:14:1`
 
 ## StateResult
 
 Kind: `unknown`
 Module: `src/state.ts`
-Source: `src/state.ts:45:1`
+Source: `src/state.ts:50:1`
 
 ## StateSnapshot
 
 Kind: `type`
 Module: `src/state.ts`
-Source: `src/state.ts:52:1`
+Source: `src/state.ts:57:1`
 
 ### Members
 
@@ -7705,7 +7717,7 @@ Source: `src/state.ts:52:1`
 
 Kind: `type`
 Module: `src/state.ts`
-Source: `src/state.ts:61:1`
+Source: `src/state.ts:66:1`
 
 ### Members
 
@@ -7717,19 +7729,19 @@ Source: `src/state.ts:61:1`
 
 Kind: `unknown`
 Module: `src/state.ts`
-Source: `src/state.ts:36:1`
+Source: `src/state.ts:41:1`
 
 ## StateUpdate
 
 Kind: `unknown`
 Module: `src/state.ts`
-Source: `src/state.ts:22:1`
+Source: `src/state.ts:27:1`
 
 ## StateValue
 
 Kind: `unknown`
 Module: `src/state.ts`
-Source: `src/state.ts:11:1`
+Source: `src/state.ts:16:1`
 
 ## StatusBarSpec
 

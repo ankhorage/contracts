@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.19.0
+
+### Minor Changes
+
+- f6feb85: Allow AppManifest state configuration to persist explicitly selected ordinary state paths through its configured local state store.
+
 ## 29.18.1
 
 ### Patch Changes
