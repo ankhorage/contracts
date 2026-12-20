@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v29.20.0",
+      "value": "v29.21.0",
       "color": "cb3837"
     },
     {
@@ -1673,6 +1673,7 @@
         "Scope",
         "ScreenDataLoaderDefinition",
         "ScreenMetadataSpec",
+        "ScreenRegistry",
         "ScreenRequirements",
         "ScreenSpec",
         "SECRET_STORE_ERROR_CODES",
@@ -1694,6 +1695,7 @@
         "SecretStoreProvider",
         "SecretStoreResult",
         "SerializableValue",
+        "SerializableValueMap",
         "SIGN_IN_INPUT_SCHEMA",
         "SIGN_IN_RESULT_SCHEMA",
         "SIGN_OUT_INPUT_SCHEMA",
@@ -2525,7 +2527,8 @@
       "dependencies": [],
       "exports": [
         "isSerializableValue",
-        "SerializableValue"
+        "SerializableValue",
+        "SerializableValueMap"
       ]
     },
     {
@@ -2704,6 +2707,7 @@
         "ManifestValue",
         "NamedIconSpec",
         "ScreenMetadataSpec",
+        "ScreenRegistry",
         "ScreenSpec",
         "SplashScreenModeSpec",
         "SplashScreenResizeMode",
@@ -6030,7 +6034,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 237,
+        "line": 239,
         "column": 1
       },
       "exportPaths": [
@@ -6050,7 +6054,7 @@
         "InfraManifest",
         "MediaManifest",
         "RepositoryManifest",
-        "ScreenSpec",
+        "ScreenRegistry",
         "SplashScreenSpec",
         "StatusBarSpec",
         "ThemeId",
@@ -6152,7 +6156,7 @@
         {
           "name": "screens",
           "kind": "property",
-          "type": "EntityRegistry<string, ScreenSpec, \"id\">",
+          "type": "ScreenRegistry",
           "required": true,
           "description": null
         },
@@ -6281,7 +6285,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 209,
+        "line": 211,
         "column": 1
       },
       "exportPaths": [
@@ -8644,7 +8648,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 201,
+        "line": 203,
         "column": 1
       },
       "exportPaths": [
@@ -8951,7 +8955,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 191,
+        "line": 193,
         "column": 1
       },
       "exportPaths": [
@@ -9064,7 +9068,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 195,
+        "line": 197,
         "column": 1
       },
       "exportPaths": [
@@ -21797,7 +21801,7 @@
       "modulePath": "src/serializable.ts",
       "sourceLocation": {
         "filePath": "src/serializable.ts",
-        "line": 14,
+        "line": 12,
         "column": 1
       },
       "exportPaths": [
@@ -28617,6 +28621,28 @@
       "structuredRows": []
     },
     {
+      "name": "ScreenRegistry",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types.ts",
+      "sourceLocation": {
+        "filePath": "src/types.ts",
+        "line": 191,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "ScreenRequirements",
       "title": null,
       "description": null,
@@ -29423,7 +29449,29 @@
       "modulePath": "src/serializable.ts",
       "sourceLocation": {
         "filePath": "src/serializable.ts",
-        "line": 3,
+        "line": 8,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "SerializableValueMap",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/serializable.ts",
+      "sourceLocation": {
+        "filePath": "src/serializable.ts",
+        "line": 4,
         "column": 1
       },
       "exportPaths": [
@@ -29751,7 +29799,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 218,
+        "line": 220,
         "column": 1
       },
       "exportPaths": [
@@ -29790,7 +29838,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 216,
+        "line": 218,
         "column": 1
       },
       "exportPaths": [
@@ -29812,7 +29860,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 223,
+        "line": 225,
         "column": 1
       },
       "exportPaths": [
@@ -30646,7 +30694,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 232,
+        "line": 234,
         "column": 1
       },
       "exportPaths": [
@@ -30685,7 +30733,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 229,
+        "line": 231,
         "column": 1
       },
       "exportPaths": [
@@ -41578,7 +41626,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/serializable.ts",
-        "line": 14,
+        "line": 12,
         "column": 1
       }
     }
@@ -50557,11 +50605,6 @@
       },
       {
         "fromSymbol": "AppManifest",
-        "toType": "EntityRegistry",
-        "sourcePath": "src/types.ts"
-      },
-      {
-        "fromSymbol": "AppManifest",
         "toType": "InfraManifest",
         "sourcePath": "src/types.ts"
       },
@@ -50577,7 +50620,7 @@
       },
       {
         "fromSymbol": "AppManifest",
-        "toType": "ScreenSpec",
+        "toType": "ScreenRegistry",
         "sourcePath": "src/types.ts"
       },
       {

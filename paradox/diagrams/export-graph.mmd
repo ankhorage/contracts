@@ -314,7 +314,7 @@ graph LR
   export_AppManifest -.-> export_InfraManifest
   export_AppManifest -.-> export_MediaManifest
   export_AppManifest -.-> export_RepositoryManifest
-  export_AppManifest -.-> export_ScreenSpec
+  export_AppManifest -.-> export_ScreenRegistry
   export_AppManifest -.-> export_SplashScreenSpec
   export_AppManifest -.-> export_StatusBarSpec
   export_AppManifest -.-> export_ThemeId
@@ -1982,6 +1982,8 @@ graph LR
   module_src_bindings_ts --> export_ScreenDataLoaderDefinition
   export_ScreenMetadataSpec["ScreenMetadataSpec"]
   module_src_types_ts --> export_ScreenMetadataSpec
+  export_ScreenRegistry["ScreenRegistry"]
+  module_src_types_ts --> export_ScreenRegistry
   export_ScreenRequirements["ScreenRequirements"]
   module_src_requirements_ts --> export_ScreenRequirements
   export_ScreenSpec["ScreenSpec"]
@@ -2044,6 +2046,8 @@ graph LR
   module_src_secrets_ts --> export_SecretStoreResult
   export_SerializableValue["SerializableValue"]
   module_src_serializable_ts --> export_SerializableValue
+  export_SerializableValueMap["SerializableValueMap"]
+  module_src_serializable_ts --> export_SerializableValueMap
   export_SIGN_IN_INPUT_SCHEMA["SIGN_IN_INPUT_SCHEMA"]
   module_src_auth_ts --> export_SIGN_IN_INPUT_SCHEMA
   export_SIGN_IN_RESULT_SCHEMA["SIGN_IN_RESULT_SCHEMA"]

@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.21.0
+
+### Minor Changes
+
+- d6ac916: Publish canonical Structure descriptor roots for manifest authoring.
+
 ## 29.20.0
 
 ### Minor Changes

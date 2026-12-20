@@ -780,7 +780,7 @@ Source: `src/deviceAuthentication.ts:5:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:237:1`
+Source: `src/types.ts:239:1`
 
 ### Members
 
@@ -799,7 +799,7 @@ Source: `src/types.ts:237:1`
 | navigator | property | `AppNavigatorManifest` | yes |  |
 | repository | property | `RepositoryManifest \| undefined` | no |  |
 | requires | property | `AppRequirements \| undefined` | no |  |
-| screens | property | `EntityRegistry<string, ScreenSpec, "id">` | yes |  |
+| screens | property | `ScreenRegistry` | yes |  |
 | settings | property | `AppSettings` | yes |  |
 | splashScreen | property | `SplashScreenSpec \| undefined` | no |  |
 | state | property | `AppStateSpec \| undefined` | no |  |
@@ -834,7 +834,7 @@ Source: `src/requirements.ts:54:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:209:1`
+Source: `src/types.ts:211:1`
 
 ### Members
 
@@ -1494,7 +1494,7 @@ Source: `src/types.ts:130:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:201:1`
+Source: `src/types.ts:203:1`
 
 ### Members
 
@@ -1579,7 +1579,7 @@ Source: `src/types.ts:114:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:191:1`
+Source: `src/types.ts:193:1`
 
 ### Members
 
@@ -1616,7 +1616,7 @@ Source: `src/types.ts:117:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:195:1`
+Source: `src/types.ts:197:1`
 
 ### Members
 
@@ -5227,7 +5227,7 @@ Validate an authored media reference with exactly one enumerable key and a non-e
 
 Kind: `function`
 Module: `src/serializable.ts`
-Source: `src/serializable.ts:14:1`
+Source: `src/serializable.ts:12:1`
 
 Validate recursively serializable manifest/config values without accepting functions or host objects.
 
@@ -7197,6 +7197,12 @@ Source: `src/types.ts:176:1`
 | name | property | `string` | yes |  |
 | title | property | `string \| undefined` | no |  |
 
+## ScreenRegistry
+
+Kind: `unknown`
+Module: `src/types.ts`
+Source: `src/types.ts:191:1`
+
 ## ScreenRequirements
 
 Kind: `type`
@@ -7426,7 +7432,13 @@ Source: `src/secrets.ts:46:1`
 
 Kind: `unknown`
 Module: `src/serializable.ts`
-Source: `src/serializable.ts:3:1`
+Source: `src/serializable.ts:8:1`
+
+## SerializableValueMap
+
+Kind: `type`
+Module: `src/serializable.ts`
+Source: `src/serializable.ts:4:1`
 
 ## SIGN_IN_INPUT_SCHEMA
 
@@ -7520,7 +7532,7 @@ Source: `src/navigator.ts:224:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:218:1`
+Source: `src/types.ts:220:1`
 
 ### Members
 
@@ -7533,13 +7545,13 @@ Source: `src/types.ts:218:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:216:1`
+Source: `src/types.ts:218:1`
 
 ## SplashScreenSpec
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:223:1`
+Source: `src/types.ts:225:1`
 
 ### Members
 
@@ -7775,7 +7787,7 @@ Source: `src/state.ts:16:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:232:1`
+Source: `src/types.ts:234:1`
 
 ### Members
 
@@ -7788,7 +7800,7 @@ Source: `src/types.ts:232:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:229:1`
+Source: `src/types.ts:231:1`
 
 ## STORAGE_ADAPTER_ERROR_SCHEMA
 
