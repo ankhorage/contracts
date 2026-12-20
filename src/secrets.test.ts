@@ -87,8 +87,9 @@ describe('secret-store contracts', () => {
     };
 
     expect(infra.environments.local.secretStore?.provider).toBe('supabase-vault');
-    expect(infra.environments.local.auth?.oauth?.providers[0]?.credentialsRef).toBe(
-      'auth/oauth/google',
-    );
+    const { auth } = infra.environments.local;
+    expect(auth?.provider).toBe('supabase');
+    if (auth?.provider !== 'supabase') throw new Error('Expected Supabase authentication.');
+    expect(auth.oauth?.providers[0]?.credentialsRef).toBe('auth/oauth/google');
   });
 });

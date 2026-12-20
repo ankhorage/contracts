@@ -1,6 +1,6 @@
 import type { EntityRegistry, SerializableSet, ValueMap } from '@ankhorage/structure';
 
-import type { AuthFlowConfig, AuthOAuthConfig } from '../auth.js';
+import type { AuthFlowConfig, AuthOAuthConfig, CognitoUserPoolConfig } from '../auth.js';
 import type { ApiDefinitionRegistry, DataContractValue } from '../data/index.js';
 import type { AppEnvironmentId } from '../environments.js';
 import type { INFRA_ADAPTER_CATALOG, INFRA_RUNTIME_COMPATIBILITY } from '../infraCatalog.js';
@@ -198,6 +198,14 @@ export interface InfraObjectStorageConfigMap {
   };
 }
 export interface InfraAuthConfigMap {
+  /** Existing User Pool client selection; this does not represent an Infra adapter or lifecycle. */
+  readonly cognito: CognitoUserPoolConfig & {
+    readonly flow?: AuthFlowConfig;
+    readonly profile?: AuthProfileSpec;
+    readonly scope?: AuthScope;
+    readonly signIn?: AuthSignInSpec;
+    readonly signUp?: AuthSignUpSpec;
+  };
   readonly neon: {
     readonly flow?: AuthFlowConfig;
     readonly oauth?: AuthOAuthConfig;
@@ -238,9 +246,12 @@ export type InfraObjectStorageSpec = {
     readonly provider: P;
   } & InfraObjectStorageConfigMap[P];
 }[InfraProviderFor<'objectStorage'>];
-export type InfraAuthSpec = {
+type ProvisionedInfraAuthSpec = {
   [P in InfraProviderFor<'auth'>]: { readonly provider: P } & InfraAuthConfigMap[P];
 }[InfraProviderFor<'auth'>];
+/** Existing Cognito selection is application configuration, not an Infra provisioning adapter. */
+export type InfraAuthSpec =
+  ProvisionedInfraAuthSpec | ({ readonly provider: 'cognito' } & InfraAuthConfigMap['cognito']);
 export type InfraAuthzSpec = {
   [P in InfraProviderFor<'authz'>]: { readonly provider: P } & InfraAuthzConfigMap[P];
 }[InfraProviderFor<'authz'>];

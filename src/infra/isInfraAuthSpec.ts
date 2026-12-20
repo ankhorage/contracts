@@ -1,6 +1,6 @@
 import { isStringArray } from '@ankhorage/utility/array';
-import { isRecordOf } from '@ankhorage/utility/object';
-import { isOptionalString } from '@ankhorage/utility/string';
+import { isRecord, isRecordOf } from '@ankhorage/utility/object';
+import { isNonEmptyString, isOptionalString } from '@ankhorage/utility/string';
 
 import { AUTH_OAUTH_PROVIDER_IDS } from '../auth.js';
 import { isIconSpec } from '../icon.js';
@@ -13,27 +13,79 @@ import {
   AUTH_SIGN_UP_POLICIES,
 } from '../types.js';
 import type { InfraAuthSpec } from '../types/infraManifest.js';
-import type { InfraShape } from '../types/infraValidation.js';
 
 import { isInfraShape } from './isInfraShape.js';
 
 /*** Preserve application auth configuration while rejecting nested authorization and unknown providers. */
 export function isInfraAuthSpec(value: unknown): value is InfraAuthSpec {
-  return isInfraShape(value, {
-    provider: (provider) => provider === 'supabase' || provider === 'neon',
-    scope: (scope) => scope === undefined || AUTH_SCOPES.some((item) => item === scope),
-    flow: (flow) => flow === undefined || isAuthFlow(flow),
-    signIn: (signIn) =>
+  return isCognitoAuthSpec(value) || isProvisionedAuthSpec(value);
+}
+
+/*** Validate the existing User Pool selection without treating Cognito as provisioned Infra. */
+function isCognitoAuthSpec(
+  value: unknown,
+): value is Extract<InfraAuthSpec, { provider: 'cognito' }> {
+  return (
+    isInfraShape(value, {
+      provider: (provider) => provider === 'cognito',
+      clientId: isNonEmptyString,
+      region: isNonEmptyString,
+      userPoolId: isNonEmptyString,
+      hostedDomain: (domain) => domain === undefined || isNonEmptyString(domain),
+      redirectUris: (uris) =>
+        uris === undefined || (isStringArray(uris) && uris.every(isNonEmptyString)),
+      providers: (providers) =>
+        providers === undefined ||
+        (isRecord(providers) && Object.values(providers).every(isNonEmptyString)),
+      scopes: (scopes) =>
+        scopes === undefined || (isStringArray(scopes) && scopes.every(isNonEmptyString)),
+      ...getAuthConfigurationFields(),
+    }) && hasCompleteCognitoOAuthConfig(value)
+  );
+}
+
+/*** Require the hosted-domain and redirect URI pair whenever Cognito OAuth metadata is selected. */
+function hasCompleteCognitoOAuthConfig(value: unknown): boolean {
+  if (!isRecord(value)) return false;
+  const hasOAuth =
+    value.hostedDomain !== undefined ||
+    value.redirectUris !== undefined ||
+    value.providers !== undefined ||
+    value.scopes !== undefined;
+  return (
+    !hasOAuth ||
+    (isNonEmptyString(value.hostedDomain) &&
+      Array.isArray(value.redirectUris) &&
+      value.redirectUris.length > 0)
+  );
+}
+
+/*** Return the shared, provider-neutral authentication configuration field validators. */
+function getAuthConfigurationFields() {
+  return {
+    scope: (scope: unknown) => scope === undefined || AUTH_SCOPES.some((item) => item === scope),
+    flow: (flow: unknown) => flow === undefined || isAuthFlow(flow),
+    signIn: (signIn: unknown) =>
       signIn === undefined ||
       isInfraShape(signIn, {
         identifiers: (ids) =>
           Array.isArray(ids) &&
           ids.every((id) => AUTH_SIGN_IN_IDENTIFIERS.some((item) => item === id)),
       }),
-    signUp: (signUp) => signUp === undefined || isAuthSignUp(signUp),
+    signUp: (signUp: unknown) => signUp === undefined || isAuthSignUp(signUp),
+    profile: (profile: unknown) => profile === undefined || isAuthProfile(profile),
+  };
+}
+
+/*** Preserve provisioned application auth configuration and reject unknown providers. */
+function isProvisionedAuthSpec(
+  value: unknown,
+): value is Exclude<InfraAuthSpec, { provider: 'cognito' }> {
+  return isInfraShape(value, {
+    provider: (provider) => provider === 'supabase' || provider === 'neon',
+    ...getAuthConfigurationFields(),
     oauth: (oauth) => oauth === undefined || isAuthOAuth(oauth),
-    profile: (profile) => profile === undefined || isAuthProfile(profile),
-  } satisfies InfraShape<InfraAuthSpec>);
+  });
 }
 
 /*** Auth routing intent stays separate from provider-runtime callbacks and Navigator topology. */

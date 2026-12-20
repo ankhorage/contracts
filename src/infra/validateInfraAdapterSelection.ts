@@ -16,7 +16,7 @@ export function validateInfraAdapterSelection(
     environment.database?.provider,
     environment.graphDatabase?.provider,
     environment.objectStorage?.provider,
-    environment.auth?.provider,
+    environment.auth?.provider === 'cognito' ? undefined : environment.auth?.provider,
     environment.authz?.provider,
     environment.secretStore?.provider,
   ]);

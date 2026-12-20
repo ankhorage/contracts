@@ -160,6 +160,26 @@ export interface AuthOAuthConfig {
   providers: AuthOAuthProviderConfig[];
 }
 
+/**
+ * Public client configuration for an existing Cognito User Pool.
+ *
+ * This declaration deliberately excludes AWS credentials, app-client secrets, tokens, device
+ * keys, and store instances. Runtime packages compose those concerns from their own boundaries.
+ */
+export interface CognitoUserPoolConfig {
+  readonly clientId: string;
+  readonly region: string;
+  readonly userPoolId: string;
+  /** Present only when hosted OAuth is configured for the User Pool client. */
+  readonly hostedDomain?: string;
+  /** Present only when hosted OAuth is configured for the User Pool client. */
+  readonly providers?: Readonly<Record<string, string>>;
+  /** Present only when hosted OAuth is configured for the User Pool client. */
+  readonly redirectUris?: readonly string[];
+  /** Present only when hosted OAuth is configured for the User Pool client. */
+  readonly scopes?: readonly string[];
+}
+
 export interface AuthProviderConfig {
   provider: string;
   signIn: AuthSignInConfig;
