@@ -3055,7 +3055,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 283,
+      "line": 303,
       "column": 14
     },
     "exportPaths": [
@@ -3077,7 +3077,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 511,
+      "line": 531,
       "column": 14
     },
     "exportPaths": [
@@ -3099,7 +3099,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 348,
+      "line": 368,
       "column": 14
     },
     "exportPaths": [
@@ -3143,7 +3143,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 248,
+      "line": 268,
       "column": 14
     },
     "exportPaths": [
@@ -3165,7 +3165,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 394,
+      "line": 414,
       "column": 14
     },
     "exportPaths": [
@@ -3187,7 +3187,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 526,
+      "line": 546,
       "column": 14
     },
     "exportPaths": [
@@ -3209,7 +3209,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 571,
+      "line": 591,
       "column": 14
     },
     "exportPaths": [
@@ -3231,7 +3231,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 450,
+      "line": 470,
       "column": 14
     },
     "exportPaths": [
@@ -3253,7 +3253,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 614,
+      "line": 634,
       "column": 14
     },
     "exportPaths": [
@@ -3275,7 +3275,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 417,
+      "line": 437,
       "column": 14
     },
     "exportPaths": [
@@ -3297,7 +3297,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 537,
+      "line": 557,
       "column": 14
     },
     "exportPaths": [
@@ -3319,7 +3319,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 407,
+      "line": 427,
       "column": 14
     },
     "exportPaths": [
@@ -3429,7 +3429,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 550,
+      "line": 570,
       "column": 14
     },
     "exportPaths": [
@@ -3451,7 +3451,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 443,
+      "line": 463,
       "column": 14
     },
     "exportPaths": [
@@ -3473,7 +3473,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 456,
+      "line": 476,
       "column": 14
     },
     "exportPaths": [
@@ -3627,7 +3627,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 384,
+      "line": 404,
       "column": 14
     },
     "exportPaths": [
@@ -3649,7 +3649,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 271,
+      "line": 291,
       "column": 14
     },
     "exportPaths": [
@@ -3737,7 +3737,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 342,
+      "line": 362,
       "column": 14
     },
     "exportPaths": [
@@ -3759,7 +3759,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 257,
+      "line": 277,
       "column": 14
     },
     "exportPaths": [
@@ -3781,7 +3781,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 380,
+      "line": 400,
       "column": 14
     },
     "exportPaths": [
@@ -3803,7 +3803,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 687,
+      "line": 707,
       "column": 1
     },
     "exportPaths": [
@@ -3900,7 +3900,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 679,
+      "line": 699,
       "column": 1
     },
     "exportPaths": [
@@ -3958,7 +3958,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 194,
+      "line": 214,
       "column": 1
     },
     "exportPaths": [
@@ -4133,7 +4133,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 672,
+      "line": 692,
       "column": 1
     },
     "exportPaths": [
@@ -4183,7 +4183,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 475,
+      "line": 495,
       "column": 1
     },
     "exportPaths": [
@@ -4236,7 +4236,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 492,
+      "line": 512,
       "column": 1
     },
     "exportPaths": [
@@ -4258,7 +4258,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 454,
+      "line": 474,
       "column": 1
     },
     "exportPaths": [
@@ -4280,7 +4280,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 667,
+      "line": 687,
       "column": 1
     },
     "exportPaths": [
@@ -4312,7 +4312,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 648,
+      "line": 668,
       "column": 1
     },
     "exportPaths": [
@@ -4380,7 +4380,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 436,
+      "line": 456,
       "column": 1
     },
     "exportPaths": [
@@ -4447,7 +4447,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 434,
+      "line": 454,
       "column": 1
     },
     "exportPaths": [
@@ -4469,7 +4469,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 415,
+      "line": 435,
       "column": 1
     },
     "exportPaths": [
@@ -4922,7 +4922,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 482,
+      "line": 502,
       "column": 1
     },
     "exportPaths": [
@@ -4944,7 +4944,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 447,
+      "line": 467,
       "column": 1
     },
     "exportPaths": [
@@ -4966,7 +4966,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 462,
+      "line": 482,
       "column": 1
     },
     "exportPaths": [
@@ -5010,7 +5010,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 460,
+      "line": 480,
       "column": 1
     },
     "exportPaths": [
@@ -5401,7 +5401,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 163,
+      "line": 183,
       "column": 1
     },
     "exportPaths": [
@@ -5470,7 +5470,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 200,
+      "line": 220,
       "column": 1
     },
     "exportPaths": [
@@ -5514,7 +5514,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 186,
+      "line": 206,
       "column": 1
     },
     "exportPaths": [
@@ -5785,7 +5785,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 176,
+      "line": 196,
       "column": 1
     },
     "exportPaths": [
@@ -6672,6 +6672,78 @@
     "structuredRows": []
   },
   {
+    "name": "CognitoUserPoolConfig",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/auth.ts",
+    "sourceLocation": {
+      "filePath": "src/auth.ts",
+      "line": 169,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "clientId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "hostedDomain",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "providers",
+        "kind": "property",
+        "type": "Readonly<Record<string, string>> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "redirectUris",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "region",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "scopes",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "userPoolId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "CollectionItemPressEventDto",
     "title": null,
     "description": null,
@@ -6743,7 +6815,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 605,
+      "line": 625,
       "column": 14
     },
     "exportPaths": [
@@ -6765,7 +6837,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 506,
+      "line": 526,
       "column": 1
     },
     "exportPaths": [
@@ -13912,10 +13984,18 @@
       "AuthProfileSpec",
       "AuthScope",
       "AuthSignInSpec",
-      "AuthSignUpSpec"
+      "AuthSignUpSpec",
+      "CognitoUserPoolConfig"
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "cognito",
+        "kind": "property",
+        "type": "CognitoUserPoolConfig & { readonly flow?: AuthFlowConfig; readonly profile?: AuthProfileSpec; readonly scope?: AuthScope; readonly signIn?: AuthSignInSpec; readonly signUp?: AuthSignUpSpec; }",
+        "required": true,
+        "description": null
+      },
       {
         "name": "neon",
         "kind": "property",
@@ -13944,7 +14024,7 @@
     "modulePath": "src/types/infraManifest.ts",
     "sourceLocation": {
       "filePath": "src/types/infraManifest.ts",
-      "line": 241,
+      "line": 253,
       "column": 1
     },
     "exportPaths": [
@@ -13966,7 +14046,7 @@
     "modulePath": "src/types/infraManifest.ts",
     "sourceLocation": {
       "filePath": "src/types/infraManifest.ts",
-      "line": 218,
+      "line": 226,
       "column": 1
     },
     "exportPaths": [
@@ -13996,7 +14076,7 @@
     "modulePath": "src/types/infraManifest.ts",
     "sourceLocation": {
       "filePath": "src/types/infraManifest.ts",
-      "line": 244,
+      "line": 255,
       "column": 1
     },
     "exportPaths": [
@@ -14428,7 +14508,7 @@
     "modulePath": "src/types/infraManifest.ts",
     "sourceLocation": {
       "filePath": "src/types/infraManifest.ts",
-      "line": 228,
+      "line": 236,
       "column": 1
     },
     "exportPaths": [
@@ -14586,7 +14666,7 @@
     "modulePath": "src/types/infraManifest.ts",
     "sourceLocation": {
       "filePath": "src/types/infraManifest.ts",
-      "line": 291,
+      "line": 302,
       "column": 1
     },
     "exportPaths": [
@@ -14904,7 +14984,7 @@
     "modulePath": "src/types/infraManifest.ts",
     "sourceLocation": {
       "filePath": "src/types/infraManifest.ts",
-      "line": 231,
+      "line": 239,
       "column": 1
     },
     "exportPaths": [
@@ -15003,7 +15083,7 @@
     "modulePath": "src/types/infraManifest.ts",
     "sourceLocation": {
       "filePath": "src/types/infraManifest.ts",
-      "line": 271,
+      "line": 282,
       "column": 1
     },
     "exportPaths": [
@@ -15033,7 +15113,7 @@
     "modulePath": "src/types/infraManifest.ts",
     "sourceLocation": {
       "filePath": "src/types/infraManifest.ts",
-      "line": 268,
+      "line": 279,
       "column": 1
     },
     "exportPaths": [
@@ -15055,7 +15135,7 @@
     "modulePath": "src/types/infraManifest.ts",
     "sourceLocation": {
       "filePath": "src/types/infraManifest.ts",
-      "line": 276,
+      "line": 287,
       "column": 1
     },
     "exportPaths": [
@@ -15122,7 +15202,7 @@
     "modulePath": "src/types/infraManifest.ts",
     "sourceLocation": {
       "filePath": "src/types/infraManifest.ts",
-      "line": 289,
+      "line": 300,
       "column": 1
     },
     "exportPaths": [
@@ -15144,7 +15224,7 @@
     "modulePath": "src/types/infraManifest.ts",
     "sourceLocation": {
       "filePath": "src/types/infraManifest.ts",
-      "line": 312,
+      "line": 323,
       "column": 1
     },
     "exportPaths": [
@@ -15192,7 +15272,7 @@
     "modulePath": "src/types/infraManifest.ts",
     "sourceLocation": {
       "filePath": "src/types/infraManifest.ts",
-      "line": 304,
+      "line": 315,
       "column": 1
     },
     "exportPaths": [
@@ -15214,7 +15294,7 @@
     "modulePath": "src/types/infraManifest.ts",
     "sourceLocation": {
       "filePath": "src/types/infraManifest.ts",
-      "line": 310,
+      "line": 321,
       "column": 1
     },
     "exportPaths": [
@@ -15236,7 +15316,7 @@
     "modulePath": "src/types/infraManifest.ts",
     "sourceLocation": {
       "filePath": "src/types/infraManifest.ts",
-      "line": 306,
+      "line": 317,
       "column": 1
     },
     "exportPaths": [
@@ -15268,7 +15348,7 @@
     "modulePath": "src/types/infraManifest.ts",
     "sourceLocation": {
       "filePath": "src/types/infraManifest.ts",
-      "line": 258,
+      "line": 269,
       "column": 1
     },
     "exportPaths": [
@@ -15314,7 +15394,7 @@
     "modulePath": "src/types/infraManifest.ts",
     "sourceLocation": {
       "filePath": "src/types/infraManifest.ts",
-      "line": 251,
+      "line": 262,
       "column": 1
     },
     "exportPaths": [
@@ -15398,7 +15478,7 @@
     "modulePath": "src/types/infraManifest.ts",
     "sourceLocation": {
       "filePath": "src/types/infraManifest.ts",
-      "line": 236,
+      "line": 244,
       "column": 1
     },
     "exportPaths": [
@@ -16194,7 +16274,7 @@
     "modulePath": "src/types/infraManifest.ts",
     "sourceLocation": {
       "filePath": "src/types/infraManifest.ts",
-      "line": 224,
+      "line": 232,
       "column": 1
     },
     "exportPaths": [
@@ -16224,7 +16304,7 @@
     "modulePath": "src/types/infraManifest.ts",
     "sourceLocation": {
       "filePath": "src/types/infraManifest.ts",
-      "line": 247,
+      "line": 258,
       "column": 1
     },
     "exportPaths": [
@@ -18176,7 +18256,7 @@
     "modulePath": "src/infra/isInfraAuthSpec.ts",
     "sourceLocation": {
       "filePath": "src/infra/isInfraAuthSpec.ts",
-      "line": 21,
+      "line": 20,
       "column": 1
     },
     "exportPaths": [
@@ -22338,7 +22418,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 322,
+      "line": 342,
       "column": 14
     },
     "exportPaths": [
@@ -22360,7 +22440,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 230,
+      "line": 250,
       "column": 1
     },
     "exportPaths": [
@@ -25949,7 +26029,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 293,
+      "line": 313,
       "column": 14
     },
     "exportPaths": [
@@ -25971,7 +26051,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 357,
+      "line": 377,
       "column": 14
     },
     "exportPaths": [
@@ -25993,7 +26073,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 317,
+      "line": 337,
       "column": 14
     },
     "exportPaths": [
@@ -26015,7 +26095,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 305,
+      "line": 325,
       "column": 14
     },
     "exportPaths": [
@@ -26037,7 +26117,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 367,
+      "line": 387,
       "column": 14
     },
     "exportPaths": [
@@ -26059,7 +26139,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 210,
+      "line": 230,
       "column": 1
     },
     "exportPaths": [
@@ -26119,7 +26199,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 226,
+      "line": 246,
       "column": 1
     },
     "exportPaths": [
@@ -26149,7 +26229,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 218,
+      "line": 238,
       "column": 1
     },
     "exportPaths": [
@@ -26651,7 +26731,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 515,
+      "line": 535,
       "column": 14
     },
     "exportPaths": [
@@ -26673,7 +26753,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 468,
+      "line": 488,
       "column": 1
     },
     "exportPaths": [
@@ -31791,7 +31871,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 331,
+      "line": 351,
       "column": 14
     },
     "exportPaths": [
@@ -31813,7 +31893,7 @@
     "modulePath": "src/auth.ts",
     "sourceLocation": {
       "filePath": "src/auth.ts",
-      "line": 235,
+      "line": 255,
       "column": 1
     },
     "exportPaths": [

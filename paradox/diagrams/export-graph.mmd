@@ -604,6 +604,8 @@ graph LR
   module_src_bindings_ts --> export_BindingValueTransform
   export_ButtonPressEventDto["ButtonPressEventDto"]
   module_src_types_ts --> export_ButtonPressEventDto
+  export_CognitoUserPoolConfig["CognitoUserPoolConfig"]
+  module_src_auth_ts --> export_CognitoUserPoolConfig
   export_CollectionItemPressEventDto["CollectionItemPressEventDto"]
   module_src_types_ts --> export_CollectionItemPressEventDto
   export_CollectionItemPressPayload["CollectionItemPressPayload"]
@@ -1143,6 +1145,7 @@ graph LR
   export_InfraAuthConfigMap -.-> export_AuthScope
   export_InfraAuthConfigMap -.-> export_AuthSignInSpec
   export_InfraAuthConfigMap -.-> export_AuthSignUpSpec
+  export_InfraAuthConfigMap -.-> export_CognitoUserPoolConfig
   export_InfraAuthSpec["InfraAuthSpec"]
   module_src_types_infraManifest_ts --> export_InfraAuthSpec
   export_InfraAuthzConfigMap["InfraAuthzConfigMap"]

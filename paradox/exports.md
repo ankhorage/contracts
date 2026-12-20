@@ -859,19 +859,19 @@ Source: `src/state.ts:4:1`
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:283:14`
+Source: `src/auth.ts:303:14`
 
 ## AUTH_EMPTY_INPUT_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:511:14`
+Source: `src/auth.ts:531:14`
 
 ## AUTH_ERROR_RESULT_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:348:14`
+Source: `src/auth.ts:368:14`
 
 ## AUTH_IDENTIFIER_KINDS
 
@@ -883,55 +883,55 @@ Source: `src/auth.ts:9:14`
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:248:14`
+Source: `src/auth.ts:268:14`
 
 ## AUTH_NULLABLE_SESSION_RESULT_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:394:14`
+Source: `src/auth.ts:414:14`
 
 ## AUTH_OAUTH_AUTHORIZATION_REQUEST_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:526:14`
+Source: `src/auth.ts:546:14`
 
 ## AUTH_OAUTH_AUTHORIZATION_RESPONSE_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:571:14`
+Source: `src/auth.ts:591:14`
 
 ## AUTH_OAUTH_CANCELLATION_REASONS
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:450:14`
+Source: `src/auth.ts:470:14`
 
 ## AUTH_OAUTH_COMPLETION_RESULT_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:614:14`
+Source: `src/auth.ts:634:14`
 
 ## AUTH_OAUTH_ERROR_CODES
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:417:14`
+Source: `src/auth.ts:437:14`
 
 ## AUTH_OAUTH_ERROR_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:537:14`
+Source: `src/auth.ts:557:14`
 
 ## AUTH_OAUTH_ERROR_STAGES
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:407:14`
+Source: `src/auth.ts:427:14`
 
 ## AUTH_OAUTH_PROVIDER_IDS
 
@@ -961,19 +961,19 @@ Source: `src/auth.ts:57:14`
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:550:14`
+Source: `src/auth.ts:570:14`
 
 ## AUTH_OAUTH_TRANSPORT_CANCELLATION_REASONS
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:443:14`
+Source: `src/auth.ts:463:14`
 
 ## AUTH_OAUTH_TRANSPORT_ERROR_CODES
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:456:14`
+Source: `src/auth.ts:476:14`
 
 ## AUTH_OAUTH_TRANSPORT_IDS
 
@@ -1015,13 +1015,13 @@ Source: `src/types.ts:110:14`
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:384:14`
+Source: `src/auth.ts:404:14`
 
 ## AUTH_SESSION_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:271:14`
+Source: `src/auth.ts:291:14`
 
 ## AUTH_SIGN_IN_IDENTIFIERS
 
@@ -1045,25 +1045,25 @@ Source: `src/types.ts:116:14`
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:342:14`
+Source: `src/auth.ts:362:14`
 
 ## AUTH_USER_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:257:14`
+Source: `src/auth.ts:277:14`
 
 ## AUTH_VOID_RESULT_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:380:14`
+Source: `src/auth.ts:400:14`
 
 ## AuthAdapter
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:687:1`
+Source: `src/auth.ts:707:1`
 
 ### Members
 
@@ -1083,7 +1083,7 @@ Source: `src/auth.ts:687:1`
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:679:1`
+Source: `src/auth.ts:699:1`
 
 ### Members
 
@@ -1099,7 +1099,7 @@ Source: `src/auth.ts:679:1`
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:194:1`
+Source: `src/auth.ts:214:1`
 
 ### Members
 
@@ -1150,7 +1150,7 @@ Source: `src/auth.ts:10:1`
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:672:1`
+Source: `src/auth.ts:692:1`
 
 ### Members
 
@@ -1164,7 +1164,7 @@ Source: `src/auth.ts:672:1`
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:475:1`
+Source: `src/auth.ts:495:1`
 
 ### Members
 
@@ -1179,19 +1179,19 @@ Source: `src/auth.ts:475:1`
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:492:1`
+Source: `src/auth.ts:512:1`
 
 ## AuthOAuthCancellationReason
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:454:1`
+Source: `src/auth.ts:474:1`
 
 ## AuthOAuthCapabilities
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:667:1`
+Source: `src/auth.ts:687:1`
 
 ### Members
 
@@ -1203,7 +1203,7 @@ Source: `src/auth.ts:667:1`
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:648:1`
+Source: `src/auth.ts:668:1`
 
 ## AuthOAuthConfig
 
@@ -1223,7 +1223,7 @@ Source: `src/auth.ts:157:1`
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:436:1`
+Source: `src/auth.ts:456:1`
 
 ### Members
 
@@ -1240,13 +1240,13 @@ Source: `src/auth.ts:436:1`
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:434:1`
+Source: `src/auth.ts:454:1`
 
 ## AuthOAuthErrorStage
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:415:1`
+Source: `src/auth.ts:435:1`
 
 ## AuthOAuthProviderConfig
 
@@ -1365,19 +1365,19 @@ Source: `src/auth.ts:86:1`
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:482:1`
+Source: `src/auth.ts:502:1`
 
 ## AuthOAuthTransportCancellationReason
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:447:1`
+Source: `src/auth.ts:467:1`
 
 ## AuthOAuthTransportError
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:462:1`
+Source: `src/auth.ts:482:1`
 
 ### Members
 
@@ -1391,7 +1391,7 @@ Source: `src/auth.ts:462:1`
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:460:1`
+Source: `src/auth.ts:480:1`
 
 ## AuthOAuthTransportId
 
@@ -1504,7 +1504,7 @@ Source: `src/types.ts:136:1`
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:163:1`
+Source: `src/auth.ts:183:1`
 
 ### Members
 
@@ -1521,7 +1521,7 @@ Source: `src/auth.ts:163:1`
 
 Kind: `unknown`
 Module: `src/auth.ts`
-Source: `src/auth.ts:200:1`
+Source: `src/auth.ts:220:1`
 
 ## AuthScope
 
@@ -1533,7 +1533,7 @@ Source: `src/types.ts:111:1`
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:186:1`
+Source: `src/auth.ts:206:1`
 
 ### Members
 
@@ -1618,7 +1618,7 @@ Source: `src/types.ts:195:1`
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:176:1`
+Source: `src/auth.ts:196:1`
 
 ### Members
 
@@ -1871,6 +1871,24 @@ Kind: `unknown`
 Module: `src/types.ts`
 Source: `src/types.ts:65:1`
 
+## CognitoUserPoolConfig
+
+Kind: `type`
+Module: `src/auth.ts`
+Source: `src/auth.ts:169:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| clientId | property | `string` | yes |  |
+| hostedDomain | property | `string \| undefined` | no |  |
+| providers | property | `Readonly<Record<string, string>> \| undefined` | no |  |
+| redirectUris | property | `readonly string[] \| undefined` | no |  |
+| region | property | `string` | yes |  |
+| scopes | property | `readonly string[] \| undefined` | no |  |
+| userPoolId | property | `string` | yes |  |
+
 ## CollectionItemPressEventDto
 
 Kind: `unknown`
@@ -1894,13 +1912,13 @@ Source: `src/types.ts:67:1`
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:605:14`
+Source: `src/auth.ts:625:14`
 
 ## CompleteOAuthAuthorizationInput
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:506:1`
+Source: `src/auth.ts:526:1`
 
 ### Members
 
@@ -3909,6 +3927,7 @@ Source: `src/types/infraManifest.ts:200:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| cognito | property | `CognitoUserPoolConfig & { readonly flow?: AuthFlowConfig; readonly profile?: AuthProfileSpec; readonly scope?: AuthScope; readonly signIn?: AuthSignInSpec; readonly signUp?: AuthSignUpSpec; }` | yes |  |
 | neon | property | `{ readonly flow?: AuthFlowConfig; readonly oauth?: AuthOAuthConfig; readonly profile?: AuthProfileSpec; readonly scope?: AuthScope; readonly signIn?: AuthSignInSpec; readonly signUp?: AuthSignUpSpec; }` | yes |  |
 | supabase | property | `{ readonly flow?: AuthFlowConfig; readonly oauth?: AuthOAuthConfig; readonly profile?: AuthProfileSpec; readonly scope?: AuthScope; readonly signIn?: AuthSignInSpec; readonly signUp?: AuthSignUpSpec; }` | yes |  |
 
@@ -3916,13 +3935,13 @@ Source: `src/types/infraManifest.ts:200:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:241:1`
+Source: `src/types/infraManifest.ts:253:1`
 
 ## InfraAuthzConfigMap
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:218:1`
+Source: `src/types/infraManifest.ts:226:1`
 
 ### Members
 
@@ -3934,7 +3953,7 @@ Source: `src/types/infraManifest.ts:218:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:244:1`
+Source: `src/types/infraManifest.ts:255:1`
 
 ## InfraCapability
 
@@ -4056,7 +4075,7 @@ Source: `src/types/infraManifest.ts:150:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:228:1`
+Source: `src/types/infraManifest.ts:236:1`
 
 ## InfraDeploymentSpec
 
@@ -4099,7 +4118,7 @@ Source: `src/types/infraLifecycle.ts:23:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:291:1`
+Source: `src/types/infraManifest.ts:302:1`
 
 ### Members
 
@@ -4180,7 +4199,7 @@ Source: `src/types/infraManifest.ts:171:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:231:1`
+Source: `src/types/infraManifest.ts:239:1`
 
 ## InfraLedger
 
@@ -4204,7 +4223,7 @@ Source: `src/types/infraLifecycle.ts:90:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:271:1`
+Source: `src/types/infraManifest.ts:282:1`
 
 ### Members
 
@@ -4216,13 +4235,13 @@ Source: `src/types/infraManifest.ts:271:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:268:1`
+Source: `src/types/infraManifest.ts:279:1`
 
 ## InfraMailSmtpSpec
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:276:1`
+Source: `src/types/infraManifest.ts:287:1`
 
 ### Members
 
@@ -4239,13 +4258,13 @@ Source: `src/types/infraManifest.ts:276:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:289:1`
+Source: `src/types/infraManifest.ts:300:1`
 
 ## InfraManifest
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:312:1`
+Source: `src/types/infraManifest.ts:323:1`
 
 ### Members
 
@@ -4259,19 +4278,19 @@ Source: `src/types/infraManifest.ts:312:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:304:1`
+Source: `src/types/infraManifest.ts:315:1`
 
 ## InfraModuleRegistry
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:310:1`
+Source: `src/types/infraManifest.ts:321:1`
 
 ## InfraModuleSpec
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:306:1`
+Source: `src/types/infraManifest.ts:317:1`
 
 ### Members
 
@@ -4283,7 +4302,7 @@ Source: `src/types/infraManifest.ts:306:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:258:1`
+Source: `src/types/infraManifest.ts:269:1`
 
 ### Members
 
@@ -4297,7 +4316,7 @@ Source: `src/types/infraManifest.ts:258:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:251:1`
+Source: `src/types/infraManifest.ts:262:1`
 
 ### Members
 
@@ -4324,7 +4343,7 @@ Source: `src/types/infraManifest.ts:184:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:236:1`
+Source: `src/types/infraManifest.ts:244:1`
 
 ## InfraOutput
 
@@ -4543,7 +4562,7 @@ Source: `src/types/infraSecrets.ts:10:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:224:1`
+Source: `src/types/infraManifest.ts:232:1`
 
 ### Members
 
@@ -4555,7 +4574,7 @@ Source: `src/types/infraManifest.ts:224:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:247:1`
+Source: `src/types/infraManifest.ts:258:1`
 
 ## InfraServerlessAdapter
 
@@ -5112,7 +5131,7 @@ Installed adapters must match the canonical identity, capabilities, targets and 
 
 Kind: `function`
 Module: `src/infra/isInfraAuthSpec.ts`
-Source: `src/infra/isInfraAuthSpec.ts:21:1`
+Source: `src/infra/isInfraAuthSpec.ts:20:1`
 
 Preserve application auth configuration while rejecting nested authorization and unknown providers.
 
@@ -6329,13 +6348,13 @@ Source: `src/infra/parseInfraManifest.ts:7:1`
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:322:14`
+Source: `src/auth.ts:342:14`
 
 ## PasswordResetInput
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:230:1`
+Source: `src/auth.ts:250:1`
 
 ### Members
 
@@ -7373,37 +7392,37 @@ Source: `src/serializable.ts:3:1`
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:293:14`
+Source: `src/auth.ts:313:14`
 
 ## SIGN_IN_RESULT_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:357:14`
+Source: `src/auth.ts:377:14`
 
 ## SIGN_OUT_INPUT_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:317:14`
+Source: `src/auth.ts:337:14`
 
 ## SIGN_UP_INPUT_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:305:14`
+Source: `src/auth.ts:325:14`
 
 ## SIGN_UP_RESULT_SCHEMA
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:367:14`
+Source: `src/auth.ts:387:14`
 
 ## SignInInput
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:210:1`
+Source: `src/auth.ts:230:1`
 
 ### Members
 
@@ -7419,7 +7438,7 @@ Source: `src/auth.ts:210:1`
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:226:1`
+Source: `src/auth.ts:246:1`
 
 ### Members
 
@@ -7431,7 +7450,7 @@ Source: `src/auth.ts:226:1`
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:218:1`
+Source: `src/auth.ts:238:1`
 
 ### Members
 
@@ -7570,13 +7589,13 @@ Source: `src/navigator.ts:55:1`
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:515:14`
+Source: `src/auth.ts:535:14`
 
 ## StartOAuthAuthorizationInput
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:468:1`
+Source: `src/auth.ts:488:1`
 
 ### Members
 
@@ -9004,13 +9023,13 @@ Source: `src/secrets.ts:146:1`
 
 Kind: `value`
 Module: `src/auth.ts`
-Source: `src/auth.ts:331:14`
+Source: `src/auth.ts:351:14`
 
 ## VerifyOtpInput
 
 Kind: `type`
 Module: `src/auth.ts`
-Source: `src/auth.ts:235:1`
+Source: `src/auth.ts:255:1`
 
 ### Members
 

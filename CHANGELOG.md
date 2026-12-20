@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.18.0
+
+### Minor Changes
+
+- 1129527: Add a serializable Cognito User Pool client selection for existing environment authentication.
+
 ## 29.17.0
 
 ### Minor Changes
