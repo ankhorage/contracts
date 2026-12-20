@@ -3,7 +3,12 @@ import { hasOnlyKeys, isRecord } from '@ankhorage/utility/object';
 import { isOptionalString } from '@ankhorage/utility/string';
 
 import { isIconSpec } from '../icon.js';
-import { type AppNavigatorManifest, NAVIGATOR_PRESETS, NAVIGATOR_TYPES } from '../navigator.js';
+import {
+  type AppNavigatorManifest,
+  NAVIGATOR_PRESETS,
+  NAVIGATOR_TYPES,
+  type RoutePrimaryNavigation,
+} from '../navigator.js';
 
 import {
   isDrawerNavigatorOptions,
@@ -34,7 +39,8 @@ function isNavigatorNode(value: unknown): boolean {
     !hasNavigatorType(value.type) ||
     !isOptionalString(value.initialRouteName) ||
     !Array.isArray(value.routes) ||
-    !value.routes.every(isRouteDefinition)
+    !value.routes.every(isRouteDefinition) ||
+    !hasValidPrimaryNavigationReferences(value.routes)
   ) {
     return false;
   }
@@ -79,10 +85,78 @@ function isRouteDefinition(value: unknown): boolean {
     (value.icon === undefined || isIconSpec(value.icon)) &&
     (value.showInPrimaryNavigation === undefined ||
       typeof value.showInPrimaryNavigation === 'boolean') &&
+    (value.primaryNavigation === undefined || isRoutePrimaryNavigation(value.primaryNavigation)) &&
     (value.guards === undefined || isStringArray(value.guards)) &&
     (value.stackOptions === undefined || isStackScreenOptions(value.stackOptions)) &&
     (value.navigator === undefined || isNavigatorNode(value.navigator))
   );
+}
+
+/*** Validate serializable responsive visibility and an optional sibling selected-item proxy. */
+function isRoutePrimaryNavigation(value: unknown): value is RoutePrimaryNavigation {
+  return (
+    isRecord(value) &&
+    hasOnlyKeys(value, ['activeRouteName', 'visibility']) &&
+    isOptionalString(value.activeRouteName) &&
+    (value.visibility === undefined || isResponsivePrimaryNavigationVisibility(value.visibility))
+  );
+}
+
+/*** Validate explicit visibility flags without inferring presentation behavior. */
+function isResponsivePrimaryNavigationVisibility(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    hasOnlyKeys(value, ['compact', 'medium', 'expanded']) &&
+    [value.compact, value.medium, value.expanded].every(
+      (visibility) => visibility === undefined || typeof visibility === 'boolean',
+    )
+  );
+}
+
+/*** Ensure each selected-item proxy resolves to one visible sibling for every hidden size. */
+function hasValidPrimaryNavigationReferences(routes: unknown[]): boolean {
+  return routes.every((route) => {
+    if (!isRecord(route)) return true;
+    const { primaryNavigation } = route;
+    if (!isRoutePrimaryNavigation(primaryNavigation)) return true;
+
+    const { activeRouteName } = primaryNavigation;
+    if (activeRouteName === undefined) return true;
+
+    const matchingRoutes = routes.filter(
+      (candidate): candidate is Record<string, unknown> =>
+        isRecord(candidate) && candidate.name === activeRouteName,
+    );
+    const [matchingRoute] = matchingRoutes;
+    if (matchingRoutes.length !== 1 || matchingRoute === undefined || matchingRoute === route) {
+      return false;
+    }
+
+    const hiddenSizes = (['compact', 'medium', 'expanded'] as const).filter(
+      (size) => !isPrimaryNavigationVisibleAtSize(route, size),
+    );
+    return (
+      hiddenSizes.length > 0 &&
+      hiddenSizes.every((size) => isPrimaryNavigationVisibleAtSize(matchingRoute, size))
+    );
+  });
+}
+
+type PrimaryNavigationResponsiveSize = 'compact' | 'expanded' | 'medium';
+
+/*** Resolve one route's primary-navigation visibility using global visibility as the base policy. */
+function isPrimaryNavigationVisibleAtSize(
+  route: Record<string, unknown>,
+  size: PrimaryNavigationResponsiveSize,
+): boolean {
+  if (route.showInPrimaryNavigation === false) return false;
+  const { primaryNavigation } = route;
+  if (!isRoutePrimaryNavigation(primaryNavigation)) return true;
+
+  const { visibility } = primaryNavigation;
+  if (size === 'compact') return visibility?.compact !== false;
+  if (size === 'expanded') return visibility?.expanded !== false;
+  return visibility?.medium !== false;
 }
 
 /*** Validate Split View screen references without duplicating the routed secondary tree. */

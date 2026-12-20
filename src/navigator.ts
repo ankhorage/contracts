@@ -281,11 +281,28 @@ export interface RouteDefinition {
   navigator?: NavigatorNode;
   /** Canonical public URL used for links and navigation actions. */
   path?: string;
+  /** Presentation-specific visibility and selected-item proxy for primary navigation. */
+  primaryNavigation?: RoutePrimaryNavigation;
   screenId?: string;
   /** Hide this route from primary Tabs/Drawer presentation without making it unnavigable. */
   showInPrimaryNavigation?: boolean;
   /** Presentation applied by the resolved parent stack implementation. */
   stackOptions?: StackScreenOptions;
+}
+
+/** Responsive visibility for one primary navigation route. Omitted sizes preserve global visibility. */
+export interface ResponsivePrimaryNavigationVisibility {
+  compact?: boolean;
+  expanded?: boolean;
+  medium?: boolean;
+}
+
+/** Declarative primary-navigation metadata that preserves route reachability. */
+export interface RoutePrimaryNavigation {
+  /** Sibling primary route that represents this hidden route as the selected navigation item. */
+  activeRouteName?: string;
+  /** Responsive visibility overrides constrained by `showInPrimaryNavigation`. */
+  visibility?: ResponsivePrimaryNavigationVisibility;
 }
 
 export interface NavigatorDefaults {

@@ -164,6 +164,24 @@ describe('contracts', () => {
     expect(visibleRoute.expoRouterPath).toBe('index');
   });
 
+  it('serializes responsive primary-navigation visibility and selected-item proxies', () => {
+    const route: RouteDefinition = {
+      name: 'analytics',
+      path: '/analytics',
+      primaryNavigation: {
+        activeRouteName: 'more',
+        visibility: { compact: false, expanded: true, medium: false },
+      },
+      screenId: 'analytics-screen',
+    };
+
+    expect(JSON.parse(JSON.stringify(route))).toEqual(route);
+    expect(route.primaryNavigation).toEqual({
+      activeRouteName: 'more',
+      visibility: { compact: false, expanded: true, medium: false },
+    });
+  });
+
   it('keeps semantic, public, and Expo Router route identities separate in navigator plans', () => {
     const route: NavigatorRoutePlan = {
       name: 'article',
