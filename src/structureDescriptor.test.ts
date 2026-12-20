@@ -33,9 +33,12 @@ test('resolves every domain-owned root through the Structure package', () => {
     'auth-profile',
     'auth-sign-in',
     'auth-sign-up',
+    'component-data-binding-registry',
     'screen-metadata',
     'screen-requirements',
+    'screen-registry',
     'theme-config',
+    'ui-node',
   ]);
 
   for (const root of rootNames) {

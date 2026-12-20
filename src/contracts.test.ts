@@ -78,6 +78,10 @@ describe('contracts', () => {
             source: 'src/types.ts',
             export: 'AuthSignUpSpec',
           },
+          'component-data-binding-registry': {
+            source: 'src/bindings.ts',
+            export: 'ComponentDataBindingRegistry',
+          },
           'screen-metadata': {
             source: 'src/types.ts',
             export: 'ScreenMetadataSpec',
@@ -86,9 +90,17 @@ describe('contracts', () => {
             source: 'src/requirements.ts',
             export: 'ScreenRequirements',
           },
+          'screen-registry': {
+            source: 'src/types.ts',
+            export: 'ScreenRegistry',
+          },
           'theme-config': {
             source: 'src/types.ts',
             export: 'ThemeConfig',
+          },
+          'ui-node': {
+            source: 'src/types.ts',
+            export: 'UiNode',
           },
         },
       },
