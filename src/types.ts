@@ -188,6 +188,8 @@ export interface ScreenSpec extends ScreenMetadataSpec {
   statusBar?: StatusBarSpec;
 }
 
+export type ScreenRegistry = EntityRegistry<string, ScreenSpec, 'id'>;
+
 export interface AuthSignInSpec {
   identifiers: AuthSignInIdentifier[];
 }
@@ -247,7 +249,7 @@ export interface AppManifest {
     updated?: string;
   };
   navigator: AppNavigatorManifest;
-  screens: EntityRegistry<string, ScreenSpec, 'id'>;
+  screens: ScreenRegistry;
   settings: AppSettings;
   themes: ThemeRegistry;
   activeThemeMode?: 'dark' | 'light';
