@@ -13,9 +13,12 @@ export const STRUCTURE_DESCRIPTOR = {
     "auth-profile": "AuthProfileSpec",
     "auth-sign-in": "AuthSignInSpec",
     "auth-sign-up": "AuthSignUpSpec",
+    "component-data-binding-registry": "ComponentDataBindingRegistry",
     "screen-metadata": "ScreenMetadataSpec",
+    "screen-registry": "ScreenRegistry",
     "screen-requirements": "ScreenRequirements",
-    "theme-config": "ThemeConfig"
+    "theme-config": "ThemeConfig",
+    "ui-node": "UiNode"
   },
   "descriptors": {
     "AuthFlowConfig": {
@@ -199,6 +202,1246 @@ export const STRUCTURE_DESCRIPTOR = {
         }
       }
     },
+    "BindingArrayExistenceRule": {
+      "id": "BindingArrayExistenceRule",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "operator": {
+            "value": {
+              "kind": "enum",
+              "values": [
+                "exists",
+                "notExists"
+              ]
+            }
+          },
+          "path": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            }
+          },
+          "when": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingCondition"
+            },
+            "optional": true
+          }
+        }
+      }
+    },
+    "BindingArrayFilterRule": {
+      "id": "BindingArrayFilterRule",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "path": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            }
+          },
+          "value": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingExpression"
+            }
+          },
+          "when": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingCondition"
+            },
+            "optional": true
+          }
+        }
+      }
+    },
+    "BindingCapabilityReference": {
+      "id": "BindingCapabilityReference",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "capability": {
+            "value": {
+              "kind": "constrained-string",
+              "segments": [
+                "",
+                ".",
+                ""
+              ]
+            }
+          },
+          "path": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            },
+            "optional": true
+          },
+          "result": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            },
+            "optional": true
+          }
+        }
+      }
+    },
+    "BindingCondition": {
+      "id": "BindingCondition",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "operator": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingConditionOperator"
+            }
+          },
+          "source": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingExpression"
+            }
+          },
+          "value": {
+            "value": {
+              "kind": "union",
+              "variants": [
+                {
+                  "kind": "object",
+                  "fields": {
+                    "cases": {
+                      "value": {
+                        "kind": "ordered-list",
+                        "item": {
+                          "kind": "ref",
+                          "id": "BindingLookupCase"
+                        }
+                      }
+                    },
+                    "fallback": {
+                      "value": {
+                        "kind": "ref",
+                        "id": "BindingExpression"
+                      }
+                    },
+                    "kind": {
+                      "value": {
+                        "kind": "enum",
+                        "values": [
+                          "lookup"
+                        ]
+                      }
+                    },
+                    "source": {
+                      "value": {
+                        "kind": "ref",
+                        "id": "BindingExpression"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "object",
+                  "fields": {
+                    "existence": {
+                      "value": {
+                        "kind": "ordered-list",
+                        "item": {
+                          "kind": "ref",
+                          "id": "BindingArrayExistenceRule"
+                        }
+                      },
+                      "optional": true
+                    },
+                    "kind": {
+                      "value": {
+                        "kind": "enum",
+                        "values": [
+                          "filter"
+                        ]
+                      }
+                    },
+                    "rules": {
+                      "value": {
+                        "kind": "ordered-list",
+                        "item": {
+                          "kind": "ref",
+                          "id": "BindingArrayFilterRule"
+                        }
+                      }
+                    },
+                    "source": {
+                      "value": {
+                        "kind": "ref",
+                        "id": "BindingExpression"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "object",
+                  "fields": {
+                    "fallback": {
+                      "value": {
+                        "kind": "ref",
+                        "id": "BindingExpression"
+                      }
+                    },
+                    "kind": {
+                      "value": {
+                        "kind": "enum",
+                        "values": [
+                          "fallback"
+                        ]
+                      }
+                    },
+                    "value": {
+                      "value": {
+                        "kind": "ref",
+                        "id": "BindingExpression"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "object",
+                  "fields": {
+                    "fallbacks": {
+                      "value": {
+                        "key": {
+                          "kind": "scalar",
+                          "type": "string"
+                        },
+                        "kind": "value-map",
+                        "value": {
+                          "kind": "ordered-list",
+                          "item": {
+                            "kind": "scalar",
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "optional": true
+                    },
+                    "fields": {
+                      "value": {
+                        "key": {
+                          "kind": "scalar",
+                          "type": "string"
+                        },
+                        "kind": "value-map",
+                        "value": {
+                          "kind": "scalar",
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "kind": {
+                      "value": {
+                        "kind": "enum",
+                        "values": [
+                          "project"
+                        ]
+                      }
+                    },
+                    "source": {
+                      "value": {
+                        "kind": "ref",
+                        "id": "BindingExpression"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "object",
+                  "fields": {
+                    "fields": {
+                      "value": {
+                        "key": {
+                          "kind": "scalar",
+                          "type": "string"
+                        },
+                        "kind": "value-map",
+                        "value": {
+                          "kind": "ref",
+                          "id": "BindingExpression"
+                        }
+                      }
+                    },
+                    "kind": {
+                      "value": {
+                        "kind": "enum",
+                        "values": [
+                          "object"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "object",
+                  "fields": {
+                    "items": {
+                      "value": {
+                        "kind": "ordered-list",
+                        "item": {
+                          "kind": "ref",
+                          "id": "BindingExpression"
+                        }
+                      }
+                    },
+                    "kind": {
+                      "value": {
+                        "kind": "enum",
+                        "values": [
+                          "array"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "object",
+                  "fields": {
+                    "kind": {
+                      "value": {
+                        "kind": "enum",
+                        "values": [
+                          "literal"
+                        ]
+                      }
+                    },
+                    "value": {
+                      "value": {
+                        "kind": "ref",
+                        "id": "SerializableValue"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "object",
+                  "fields": {
+                    "kind": {
+                      "value": {
+                        "kind": "enum",
+                        "values": [
+                          "transform"
+                        ]
+                      }
+                    },
+                    "transforms": {
+                      "value": {
+                        "kind": "ordered-list",
+                        "item": {
+                          "kind": "ref",
+                          "id": "BindingValueTransform"
+                        }
+                      }
+                    },
+                    "value": {
+                      "value": {
+                        "kind": "ref",
+                        "id": "BindingExpression"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "ref",
+                  "id": "BindingCapabilityReference"
+                },
+                {
+                  "kind": "ref",
+                  "id": "BindingStateExpression"
+                },
+                {
+                  "kind": "ref",
+                  "id": "BindingStringExpression"
+                }
+              ]
+            },
+            "optional": true
+          }
+        }
+      }
+    },
+    "BindingConditionOperator": {
+      "id": "BindingConditionOperator",
+      "descriptor": {
+        "kind": "enum",
+        "values": [
+          "eq",
+          "exists",
+          "neq",
+          "notExists"
+        ]
+      }
+    },
+    "BindingExpression": {
+      "id": "BindingExpression",
+      "descriptor": {
+        "kind": "union",
+        "variants": [
+          {
+            "kind": "object",
+            "fields": {
+              "cases": {
+                "value": {
+                  "kind": "ordered-list",
+                  "item": {
+                    "kind": "ref",
+                    "id": "BindingLookupCase"
+                  }
+                }
+              },
+              "fallback": {
+                "value": {
+                  "kind": "ref",
+                  "id": "BindingExpression"
+                }
+              },
+              "kind": {
+                "value": {
+                  "kind": "enum",
+                  "values": [
+                    "lookup"
+                  ]
+                }
+              },
+              "source": {
+                "value": {
+                  "kind": "ref",
+                  "id": "BindingExpression"
+                }
+              }
+            }
+          },
+          {
+            "kind": "object",
+            "fields": {
+              "existence": {
+                "value": {
+                  "kind": "ordered-list",
+                  "item": {
+                    "kind": "ref",
+                    "id": "BindingArrayExistenceRule"
+                  }
+                },
+                "optional": true
+              },
+              "kind": {
+                "value": {
+                  "kind": "enum",
+                  "values": [
+                    "filter"
+                  ]
+                }
+              },
+              "rules": {
+                "value": {
+                  "kind": "ordered-list",
+                  "item": {
+                    "kind": "ref",
+                    "id": "BindingArrayFilterRule"
+                  }
+                }
+              },
+              "source": {
+                "value": {
+                  "kind": "ref",
+                  "id": "BindingExpression"
+                }
+              }
+            }
+          },
+          {
+            "kind": "object",
+            "fields": {
+              "fallback": {
+                "value": {
+                  "kind": "ref",
+                  "id": "BindingExpression"
+                }
+              },
+              "kind": {
+                "value": {
+                  "kind": "enum",
+                  "values": [
+                    "fallback"
+                  ]
+                }
+              },
+              "value": {
+                "value": {
+                  "kind": "ref",
+                  "id": "BindingExpression"
+                }
+              }
+            }
+          },
+          {
+            "kind": "object",
+            "fields": {
+              "fallbacks": {
+                "value": {
+                  "key": {
+                    "kind": "scalar",
+                    "type": "string"
+                  },
+                  "kind": "value-map",
+                  "value": {
+                    "kind": "ordered-list",
+                    "item": {
+                      "kind": "scalar",
+                      "type": "string"
+                    }
+                  }
+                },
+                "optional": true
+              },
+              "fields": {
+                "value": {
+                  "key": {
+                    "kind": "scalar",
+                    "type": "string"
+                  },
+                  "kind": "value-map",
+                  "value": {
+                    "kind": "scalar",
+                    "type": "string"
+                  }
+                }
+              },
+              "kind": {
+                "value": {
+                  "kind": "enum",
+                  "values": [
+                    "project"
+                  ]
+                }
+              },
+              "source": {
+                "value": {
+                  "kind": "ref",
+                  "id": "BindingExpression"
+                }
+              }
+            }
+          },
+          {
+            "kind": "object",
+            "fields": {
+              "fields": {
+                "value": {
+                  "key": {
+                    "kind": "scalar",
+                    "type": "string"
+                  },
+                  "kind": "value-map",
+                  "value": {
+                    "kind": "ref",
+                    "id": "BindingExpression"
+                  }
+                }
+              },
+              "kind": {
+                "value": {
+                  "kind": "enum",
+                  "values": [
+                    "object"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "kind": "object",
+            "fields": {
+              "items": {
+                "value": {
+                  "kind": "ordered-list",
+                  "item": {
+                    "kind": "ref",
+                    "id": "BindingExpression"
+                  }
+                }
+              },
+              "kind": {
+                "value": {
+                  "kind": "enum",
+                  "values": [
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "kind": "object",
+            "fields": {
+              "kind": {
+                "value": {
+                  "kind": "enum",
+                  "values": [
+                    "literal"
+                  ]
+                }
+              },
+              "value": {
+                "value": {
+                  "kind": "ref",
+                  "id": "SerializableValue"
+                }
+              }
+            }
+          },
+          {
+            "kind": "object",
+            "fields": {
+              "kind": {
+                "value": {
+                  "kind": "enum",
+                  "values": [
+                    "transform"
+                  ]
+                }
+              },
+              "transforms": {
+                "value": {
+                  "kind": "ordered-list",
+                  "item": {
+                    "kind": "ref",
+                    "id": "BindingValueTransform"
+                  }
+                }
+              },
+              "value": {
+                "value": {
+                  "kind": "ref",
+                  "id": "BindingExpression"
+                }
+              }
+            }
+          },
+          {
+            "kind": "ref",
+            "id": "BindingCapabilityReference"
+          },
+          {
+            "kind": "ref",
+            "id": "BindingStateExpression"
+          },
+          {
+            "kind": "ref",
+            "id": "BindingStringExpression"
+          }
+        ]
+      }
+    },
+    "BindingInvocation": {
+      "id": "BindingInvocation",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "capability": {
+            "value": {
+              "kind": "constrained-string",
+              "segments": [
+                "",
+                ".",
+                ""
+              ]
+            }
+          },
+          "input": {
+            "value": {
+              "key": {
+                "kind": "scalar",
+                "type": "string"
+              },
+              "kind": "value-map",
+              "value": {
+                "kind": "ref",
+                "id": "BindingExpression"
+              }
+            },
+            "optional": true
+          },
+          "result": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            },
+            "optional": true
+          },
+          "schedule": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingInvocationSchedule"
+            },
+            "optional": true
+          }
+        }
+      }
+    },
+    "BindingInvocationSchedule": {
+      "id": "BindingInvocationSchedule",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "delayMs": {
+            "value": {
+              "kind": "scalar",
+              "type": "number"
+            }
+          },
+          "kind": {
+            "value": {
+              "kind": "enum",
+              "values": [
+                "debounce"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "BindingLifecycleBehavior": {
+      "id": "BindingLifecycleBehavior",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "message": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            },
+            "optional": true
+          },
+          "state": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingLifecycleState"
+            }
+          },
+          "value": {
+            "value": {
+              "kind": "union",
+              "variants": [
+                {
+                  "kind": "object",
+                  "fields": {
+                    "cases": {
+                      "value": {
+                        "kind": "ordered-list",
+                        "item": {
+                          "kind": "ref",
+                          "id": "BindingLookupCase"
+                        }
+                      }
+                    },
+                    "fallback": {
+                      "value": {
+                        "kind": "ref",
+                        "id": "BindingExpression"
+                      }
+                    },
+                    "kind": {
+                      "value": {
+                        "kind": "enum",
+                        "values": [
+                          "lookup"
+                        ]
+                      }
+                    },
+                    "source": {
+                      "value": {
+                        "kind": "ref",
+                        "id": "BindingExpression"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "object",
+                  "fields": {
+                    "existence": {
+                      "value": {
+                        "kind": "ordered-list",
+                        "item": {
+                          "kind": "ref",
+                          "id": "BindingArrayExistenceRule"
+                        }
+                      },
+                      "optional": true
+                    },
+                    "kind": {
+                      "value": {
+                        "kind": "enum",
+                        "values": [
+                          "filter"
+                        ]
+                      }
+                    },
+                    "rules": {
+                      "value": {
+                        "kind": "ordered-list",
+                        "item": {
+                          "kind": "ref",
+                          "id": "BindingArrayFilterRule"
+                        }
+                      }
+                    },
+                    "source": {
+                      "value": {
+                        "kind": "ref",
+                        "id": "BindingExpression"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "object",
+                  "fields": {
+                    "fallback": {
+                      "value": {
+                        "kind": "ref",
+                        "id": "BindingExpression"
+                      }
+                    },
+                    "kind": {
+                      "value": {
+                        "kind": "enum",
+                        "values": [
+                          "fallback"
+                        ]
+                      }
+                    },
+                    "value": {
+                      "value": {
+                        "kind": "ref",
+                        "id": "BindingExpression"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "object",
+                  "fields": {
+                    "fallbacks": {
+                      "value": {
+                        "key": {
+                          "kind": "scalar",
+                          "type": "string"
+                        },
+                        "kind": "value-map",
+                        "value": {
+                          "kind": "ordered-list",
+                          "item": {
+                            "kind": "scalar",
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "optional": true
+                    },
+                    "fields": {
+                      "value": {
+                        "key": {
+                          "kind": "scalar",
+                          "type": "string"
+                        },
+                        "kind": "value-map",
+                        "value": {
+                          "kind": "scalar",
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "kind": {
+                      "value": {
+                        "kind": "enum",
+                        "values": [
+                          "project"
+                        ]
+                      }
+                    },
+                    "source": {
+                      "value": {
+                        "kind": "ref",
+                        "id": "BindingExpression"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "object",
+                  "fields": {
+                    "fields": {
+                      "value": {
+                        "key": {
+                          "kind": "scalar",
+                          "type": "string"
+                        },
+                        "kind": "value-map",
+                        "value": {
+                          "kind": "ref",
+                          "id": "BindingExpression"
+                        }
+                      }
+                    },
+                    "kind": {
+                      "value": {
+                        "kind": "enum",
+                        "values": [
+                          "object"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "object",
+                  "fields": {
+                    "items": {
+                      "value": {
+                        "kind": "ordered-list",
+                        "item": {
+                          "kind": "ref",
+                          "id": "BindingExpression"
+                        }
+                      }
+                    },
+                    "kind": {
+                      "value": {
+                        "kind": "enum",
+                        "values": [
+                          "array"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "object",
+                  "fields": {
+                    "kind": {
+                      "value": {
+                        "kind": "enum",
+                        "values": [
+                          "literal"
+                        ]
+                      }
+                    },
+                    "value": {
+                      "value": {
+                        "kind": "ref",
+                        "id": "SerializableValue"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "object",
+                  "fields": {
+                    "kind": {
+                      "value": {
+                        "kind": "enum",
+                        "values": [
+                          "transform"
+                        ]
+                      }
+                    },
+                    "transforms": {
+                      "value": {
+                        "kind": "ordered-list",
+                        "item": {
+                          "kind": "ref",
+                          "id": "BindingValueTransform"
+                        }
+                      }
+                    },
+                    "value": {
+                      "value": {
+                        "kind": "ref",
+                        "id": "BindingExpression"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "ref",
+                  "id": "BindingCapabilityReference"
+                },
+                {
+                  "kind": "ref",
+                  "id": "BindingStateExpression"
+                },
+                {
+                  "kind": "ref",
+                  "id": "BindingStringExpression"
+                }
+              ]
+            },
+            "optional": true
+          }
+        }
+      }
+    },
+    "BindingLifecycleState": {
+      "id": "BindingLifecycleState",
+      "descriptor": {
+        "kind": "enum",
+        "values": [
+          "empty",
+          "error",
+          "loading"
+        ]
+      }
+    },
+    "BindingLookupCase": {
+      "id": "BindingLookupCase",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "key": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingLookupKey"
+            }
+          },
+          "value": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingExpression"
+            }
+          }
+        }
+      }
+    },
+    "BindingLookupKey": {
+      "id": "BindingLookupKey",
+      "descriptor": {
+        "kind": "union",
+        "variants": [
+          {
+            "kind": "enum",
+            "values": [
+              false
+            ]
+          },
+          {
+            "kind": "enum",
+            "values": [
+              true
+            ]
+          },
+          {
+            "kind": "scalar",
+            "type": "null"
+          },
+          {
+            "kind": "scalar",
+            "type": "number"
+          },
+          {
+            "kind": "scalar",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "BindingStateExpression": {
+      "id": "BindingStateExpression",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "kind": {
+            "value": {
+              "kind": "enum",
+              "values": [
+                "state"
+              ]
+            }
+          },
+          "path": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingExpression"
+            }
+          }
+        }
+      }
+    },
+    "BindingStringExpression": {
+      "id": "BindingStringExpression",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "kind": {
+            "value": {
+              "kind": "enum",
+              "values": [
+                "string"
+              ]
+            }
+          },
+          "parts": {
+            "value": {
+              "kind": "ordered-list",
+              "item": {
+                "kind": "ref",
+                "id": "BindingExpression"
+              }
+            }
+          }
+        }
+      }
+    },
+    "BindingValueTransform": {
+      "id": "BindingValueTransform",
+      "descriptor": {
+        "kind": "enum",
+        "values": [
+          "length",
+          "lowercase",
+          "number",
+          "string",
+          "trim",
+          "uppercase"
+        ]
+      }
+    },
+    "ComponentDataBinding": {
+      "id": "ComponentDataBinding",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "componentId": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            }
+          },
+          "componentType": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            },
+            "optional": true
+          },
+          "events": {
+            "value": {
+              "key": {
+                "kind": "scalar",
+                "type": "string"
+              },
+              "kind": "value-map",
+              "value": {
+                "kind": "ordered-list",
+                "item": {
+                  "kind": "ref",
+                  "id": "EventBinding"
+                }
+              }
+            },
+            "optional": true
+          },
+          "props": {
+            "value": {
+              "key": {
+                "kind": "scalar",
+                "type": "string"
+              },
+              "kind": "value-map",
+              "value": {
+                "kind": "ref",
+                "id": "PropBinding"
+              }
+            },
+            "optional": true
+          }
+        }
+      }
+    },
+    "ComponentDataBindingRegistry": {
+      "id": "ComponentDataBindingRegistry",
+      "descriptor": {
+        "key": {
+          "kind": "scalar",
+          "type": "string"
+        },
+        "kind": "entity-registry",
+        "value": {
+          "kind": "ref",
+          "id": "ComponentDataBinding"
+        },
+        "identityField": "componentId"
+      }
+    },
+    "EventBinding": {
+      "id": "EventBinding",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "target": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingInvocation"
+            }
+          },
+          "when": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingCondition"
+            },
+            "optional": true
+          }
+        }
+      }
+    },
+    "PropBinding": {
+      "id": "PropBinding",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "empty": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingLifecycleBehavior"
+            },
+            "optional": true
+          },
+          "error": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingLifecycleBehavior"
+            },
+            "optional": true
+          },
+          "loading": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingLifecycleBehavior"
+            },
+            "optional": true
+          },
+          "value": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingExpression"
+            }
+          }
+        }
+      }
+    },
     "ScreenMetadataSpec": {
       "id": "ScreenMetadataSpec",
       "descriptor": {
@@ -231,6 +1474,21 @@ export const STRUCTURE_DESCRIPTOR = {
             "optional": true
           }
         }
+      }
+    },
+    "ScreenRegistry": {
+      "id": "ScreenRegistry",
+      "descriptor": {
+        "key": {
+          "kind": "scalar",
+          "type": "string"
+        },
+        "kind": "entity-registry",
+        "value": {
+          "kind": "ref",
+          "id": "ScreenSpec"
+        },
+        "identityField": "id"
       }
     },
     "ScreenRequirements": {
@@ -274,6 +1532,149 @@ export const STRUCTURE_DESCRIPTOR = {
                   "notifications"
                 ]
               }
+            },
+            "optional": true
+          }
+        }
+      }
+    },
+    "ScreenSpec": {
+      "id": "ScreenSpec",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "dataLoaders": {
+            "value": {
+              "kind": "ordered-list",
+              "item": {
+                "kind": "ref",
+                "id": "BindingInvocation"
+              }
+            },
+            "optional": true
+          },
+          "description": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            },
+            "optional": true
+          },
+          "id": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            }
+          },
+          "name": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            }
+          },
+          "requires": {
+            "value": {
+              "kind": "ref",
+              "id": "ScreenRequirements"
+            },
+            "optional": true
+          },
+          "root": {
+            "value": {
+              "kind": "ref",
+              "id": "UiNode"
+            }
+          },
+          "statusBar": {
+            "value": {
+              "kind": "ref",
+              "id": "StatusBarSpec"
+            },
+            "optional": true
+          },
+          "title": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            },
+            "optional": true
+          }
+        }
+      }
+    },
+    "SerializableValue": {
+      "id": "SerializableValue",
+      "descriptor": {
+        "kind": "union",
+        "variants": [
+          {
+            "key": {
+              "kind": "scalar",
+              "type": "string"
+            },
+            "kind": "value-map",
+            "value": {
+              "kind": "ref",
+              "id": "SerializableValue"
+            }
+          },
+          {
+            "kind": "enum",
+            "values": [
+              false
+            ]
+          },
+          {
+            "kind": "enum",
+            "values": [
+              true
+            ]
+          },
+          {
+            "kind": "ordered-list",
+            "item": {
+              "kind": "ref",
+              "id": "SerializableValue"
+            }
+          },
+          {
+            "kind": "scalar",
+            "type": "null"
+          },
+          {
+            "kind": "scalar",
+            "type": "number"
+          },
+          {
+            "kind": "scalar",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "StatusBarSpec": {
+      "id": "StatusBarSpec",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "hidden": {
+            "value": {
+              "kind": "enum",
+              "values": [
+                false,
+                true
+              ]
+            },
+            "optional": true
+          },
+          "style": {
+            "value": {
+              "kind": "enum",
+              "values": [
+                "auto",
+                "dark",
+                "light"
+              ]
             },
             "optional": true
           }
@@ -524,6 +1925,111 @@ export const STRUCTURE_DESCRIPTOR = {
               }
             },
             "optional": true
+          }
+        }
+      }
+    },
+    "UiNode": {
+      "id": "UiNode",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "alias": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            },
+            "optional": true
+          },
+          "children": {
+            "value": {
+              "kind": "ordered-list",
+              "item": {
+                "kind": "ref",
+                "id": "UiNode"
+              }
+            },
+            "optional": true
+          },
+          "id": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            }
+          },
+          "props": {
+            "value": {
+              "kind": "opaque",
+              "type": "object"
+            },
+            "optional": true
+          },
+          "repeat": {
+            "value": {
+              "kind": "ref",
+              "id": "UiNodeRepeatSpec"
+            },
+            "optional": true
+          },
+          "slots": {
+            "value": {
+              "kind": "ref",
+              "packageName": "typescript",
+              "id": "Record"
+            },
+            "optional": true
+          },
+          "style": {
+            "value": {
+              "kind": "ref",
+              "packageName": "typescript",
+              "id": "Record"
+            },
+            "optional": true
+          },
+          "type": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "UiNodeRepeatSpec": {
+      "id": "UiNodeRepeatSpec",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "empty": {
+            "value": {
+              "kind": "ordered-list",
+              "item": {
+                "kind": "ref",
+                "id": "UiNode"
+              }
+            },
+            "optional": true
+          },
+          "itemAlias": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            },
+            "optional": true
+          },
+          "keyPath": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            },
+            "optional": true
+          },
+          "source": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingExpression"
+            }
           }
         }
       }

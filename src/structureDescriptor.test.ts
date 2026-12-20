@@ -35,8 +35,8 @@ test('resolves every domain-owned root through the Structure package', () => {
     'auth-sign-up',
     'component-data-binding-registry',
     'screen-metadata',
-    'screen-requirements',
     'screen-registry',
+    'screen-requirements',
     'theme-config',
     'ui-node',
   ]);
@@ -50,6 +50,13 @@ test('encodes collection semantics through canonical Structure markers', () => {
   const requirements = resolveStructure(STRUCTURE_DESCRIPTOR, 'screen-requirements');
 
   expect(JSON.stringify(requirements)).toContain('"kind":"set"');
+});
+
+test('preserves recursive serializable values as canonical value maps', () => {
+  const serializableValue = STRUCTURE_DESCRIPTOR.descriptors.SerializableValue;
+
+  expect(JSON.stringify(serializableValue)).toContain('"kind":"value-map"');
+  expect(JSON.stringify(serializableValue)).toContain('"id":"SerializableValue"');
 });
 
 test('declares Structure as a dependency and no longer publishes a generic structure subpath', async () => {
