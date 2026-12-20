@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.19.1
+
+### Patch Changes
+
+- c5cbd22: Update dependencies: `@ankhorage/structure`.
+
 ## 29.19.0
 
 ### Minor Changes
