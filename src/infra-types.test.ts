@@ -98,7 +98,10 @@ it('compiles the entire deployment matrix with exact assignability', () => {
 it('closes environment, app-state, bootstrap and privileged-output boundaries', () => {
   const closed: readonly [
     Assignable<'staging', AppEnvironmentId>,
-    Assignable<{ persistence: 'local'; provider: 'legend' }, AppStateSpec>,
+    Assignable<
+      { persistence: { paths: ['workspace.currentProject'] }; provider: 'legend' },
+      AppStateSpec
+    >,
     Assignable<{ provider: 'custom' }, AppStateSpec>,
     Assignable<{ ref: string; source: 'secret-store' }, InfraControlPlaneCredentialRef>,
     Assignable<{ modules: [] }, InfraManifest>,
@@ -111,8 +114,8 @@ it('closes environment, app-state, bootstrap and privileged-output boundaries', 
       Omit<Extract<InfraOutput, { visibility: 'secret' }>, 'value'> & { value: string },
       InfraOutput
     >,
-  ] = [false, false, false, false, false, false, false, false];
-  expect(closed).toEqual([false, false, false, false, false, false, false, false]);
+  ] = [false, true, false, false, false, false, false, false];
+  expect(closed).toEqual([false, true, false, false, false, false, false, false]);
 });
 
 it('rejects open or fictional service providers while accepting the closed S3 selection', () => {

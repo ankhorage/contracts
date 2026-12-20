@@ -67,3 +67,46 @@ describe('AppManifest localStores', () => {
     expect(result.ok).toBe(false);
   });
 });
+
+describe('AppManifest state persistence', () => {
+  it('accepts selected ordinary state paths only through the declared state store consumer', () => {
+    const manifest = {
+      ...createManifest(),
+      state: { provider: 'legend', persistence: { paths: ['workspace.currentProject'] } },
+      localStores: {
+        stores: {
+          'app-state': {
+            protection: 'ordinary',
+            providers: { web: { provider: 'indexed-db' } },
+          },
+        },
+        consumers: { state: { protection: 'ordinary', store: 'app-state' } },
+      },
+    };
+
+    expect(parseAppManifest(manifest).ok).toBe(true);
+    expect(parseAppManifest({ ...manifest, localStores: undefined }).ok).toBe(false);
+  });
+
+  it.each([
+    { paths: [] },
+    { paths: [''] },
+    { paths: ['workspace..currentProject'] },
+    { paths: ['workspace.currentProject', 'workspace.currentProject'] },
+    { paths: ['workspace.currentProject'], provider: 'indexed-db' },
+    { credentials: 'secret', paths: ['workspace.currentProject'] },
+  ])('rejects invalid or provider-bearing state persistence selection: %j', (persistence) => {
+    const manifest = {
+      ...createManifest(),
+      state: { provider: 'legend', persistence },
+      localStores: {
+        stores: {
+          vault: { protection: 'protected', providers: { web: { provider: 'secure-store' } } },
+        },
+        consumers: { state: { protection: 'protected', store: 'vault' } },
+      },
+    };
+
+    expect(parseAppManifest(manifest).ok).toBe(false);
+  });
+});
