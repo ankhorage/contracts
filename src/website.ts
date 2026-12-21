@@ -1,6 +1,10 @@
 import type { SerializableValue } from './serializable.js';
 import type { UiNode } from './types.js';
-import type { WebsiteAuthoredStyle } from './websiteAuthoredStyle.js';
+import type {
+  WebsiteAuthoredStyle,
+  WebsiteAuthoredValue,
+  WebsiteBackgroundOrigin,
+} from './websiteAuthoredStyle.js';
 import type {
   WebsiteFontGlyphObservation,
   WebsiteRecognizedFontGlyph,
@@ -91,8 +95,12 @@ export interface WebsiteNavigationItem {
   readonly label: string;
   readonly sourceRef: string;
   readonly url: string;
+  /** Source-authored background evidence observed while this source-linked item represents the current page. */
+  readonly currentPageBackground?: WebsiteBackgroundOrigin;
   /** Computed foreground color observed while this source-linked item represents the current page. */
   readonly currentPageColor?: string;
+  /** Source-authored text-decoration evidence observed while this source-linked item represents the current page. */
+  readonly currentPageTextDecoration?: WebsiteAuthoredValue;
 }
 
 /*** A rendered viewport used while observing responsive website state. */
