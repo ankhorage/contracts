@@ -22534,7 +22534,7 @@ evaluation, validation, and mappings belong to the consuming adapter, not Contra
               <article class="item" id="symbol-websiteanimationevidence" data-search="WebsiteAnimationEvidence  type src/website.ts State-specific browser evidence for an animation-capable target without inventing unobserved CSS. WebsiteAnimationTarget WebsiteMissingValue WebsitePseudoElementObservation">
     <h4>WebsiteAnimationEvidence</h4>
     
-    <p class="muted">type • <code>src/website.ts:189:1</code></p>
+    <p class="muted">type • <code>src/website.ts:197:1</code></p>
     <p>State-specific browser evidence for an animation-capable target without inventing unobserved CSS.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -22573,7 +22573,7 @@ evaluation, validation, and mappings belong to the consuming adapter, not Contra
   </article><article class="item" id="symbol-websiteanimationproperty" data-search="WebsiteAnimationProperty  type src/website.ts One animation-related computed property with explicit missing-source semantics. WebsiteAvailability">
     <h4>WebsiteAnimationProperty</h4>
     
-    <p class="muted">type • <code>src/website.ts:204:1</code></p>
+    <p class="muted">type • <code>src/website.ts:212:1</code></p>
     <p>One animation-related computed property with explicit missing-source semantics.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -22600,7 +22600,7 @@ evaluation, validation, and mappings belong to the consuming adapter, not Contra
   </article><article class="item" id="symbol-websiteanimationtarget" data-search="WebsiteAnimationTarget  type src/website.ts Computed animation properties of the observed DOM target. WebsiteAnimationProperty">
     <h4>WebsiteAnimationTarget</h4>
     
-    <p class="muted">type • <code>src/website.ts:197:1</code></p>
+    <p class="muted">type • <code>src/website.ts:205:1</code></p>
     <p>Computed animation properties of the observed DOM target.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -22633,7 +22633,7 @@ evaluation, validation, and mappings belong to the consuming adapter, not Contra
   </article><article class="item" id="symbol-websiteavailability" data-search="WebsiteAvailability  type src/website.ts Whether a source value was available without fabricating a replacement. WebsiteMissingValue">
     <h4>WebsiteAvailability</h4>
     
-    <p class="muted">type • <code>src/website.ts:177:1</code></p>
+    <p class="muted">type • <code>src/website.ts:185:1</code></p>
     <p>Whether a source value was available without fabricating a replacement.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -22660,7 +22660,7 @@ evaluation, validation, and mappings belong to the consuming adapter, not Contra
   </article><article class="item" id="symbol-websitedomnode" data-search="WebsiteDomNode  type src/website.ts A portable DOM identity with safe semantic attributes only.">
     <h4>WebsiteDomNode</h4>
     
-    <p class="muted">type • <code>src/website.ts:125:1</code></p>
+    <p class="muted">type • <code>src/website.ts:133:1</code></p>
     <p>A portable DOM identity with safe semantic attributes only.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -22699,7 +22699,7 @@ evaluation, validation, and mappings belong to the consuming adapter, not Contra
   </article><article class="item" id="symbol-websitemissingvalue" data-search="WebsiteMissingValue  type src/website.ts The explicit reason a website source value could not be observed.">
     <h4>WebsiteMissingValue</h4>
     
-    <p class="muted">type • <code>src/website.ts:183:1</code></p>
+    <p class="muted">type • <code>src/website.ts:191:1</code></p>
     <p>The explicit reason a website source value could not be observed.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -22723,22 +22723,34 @@ evaluation, validation, and mappings belong to the consuming adapter, not Contra
           </tr>
     </tbody>
   </table>
-  </article><article class="item" id="symbol-websitenavigationitem" data-search="WebsiteNavigationItem  type src/website.ts One ordered, source-linked navigation target observed on a page.">
+  </article><article class="item" id="symbol-websitenavigationitem" data-search="WebsiteNavigationItem  type src/website.ts One ordered, source-linked navigation target observed on a page. WebsiteAuthoredValue WebsiteBackgroundOrigin">
     <h4>WebsiteNavigationItem</h4>
     
-    <p class="muted">type • <code>src/website.ts:89:1</code></p>
+    <p class="muted">type • <code>src/website.ts:93:1</code></p>
     <p>One ordered, source-linked navigation target observed on a page.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">WebsiteAuthoredValue</li><li class="chip">WebsiteBackgroundOrigin</li></ul></div>
     
     <table>
     <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
     <tbody>
       <tr>
+            <td><code>currentPageBackground</code></td>
+            <td>property</td>
+            <td><code>WebsiteBackgroundOrigin | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
             <td><code>currentPageColor</code></td>
             <td>property</td>
             <td><code>string | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>currentPageTextDecoration</code></td>
+            <td>property</td>
+            <td><code>WebsiteAuthoredValue | undefined</code></td>
             <td>no</td>
             <td></td>
           </tr><tr>
@@ -22771,7 +22783,7 @@ evaluation, validation, and mappings belong to the consuming adapter, not Contra
   </article><article class="item" id="symbol-websitenodeobservation" data-search="WebsiteNodeObservation  type src/website.ts One viewport/state-specific visual observation of a DOM node. WebsiteAnimationEvidence WebsiteAuthoredStyle WebsiteAvailability WebsiteBoundingRect WebsiteComputedCss WebsiteFontGlyphObservation WebsiteObservationProvenance WebsiteSemanticAttributeName WebsiteSemanticAttributeValue">
     <h4>WebsiteNodeObservation</h4>
     
-    <p class="muted">type • <code>src/website.ts:147:1</code></p>
+    <p class="muted">type • <code>src/website.ts:155:1</code></p>
     <p>One viewport/state-specific visual observation of a DOM node.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -22846,7 +22858,7 @@ evaluation, validation, and mappings belong to the consuming adapter, not Contra
   </article><article class="item" id="symbol-websiteobservationdocument" data-search="WebsiteObservationDocument  type src/website.ts A versioned, portable capture of the observable state of one website. WebsitePageObservation WebsiteSite WebsiteSource">
     <h4>WebsiteObservationDocument</h4>
     
-    <p class="muted">type • <code>src/website.ts:53:1</code></p>
+    <p class="muted">type • <code>src/website.ts:57:1</code></p>
     <p>A versioned, portable capture of the observable state of one website.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -22897,7 +22909,7 @@ evaluation, validation, and mappings belong to the consuming adapter, not Contra
   </article><article class="item" id="symbol-websiteobservednode" data-search="WebsiteObservedNode  type src/website.ts A stable DOM node and every source-linked observation collected for it. WebsiteDomNode WebsiteLink WebsiteMediaReference WebsiteNodeObservation WebsiteTextRun">
     <h4>WebsiteObservedNode</h4>
     
-    <p class="muted">type • <code>src/website.ts:113:1</code></p>
+    <p class="muted">type • <code>src/website.ts:121:1</code></p>
     <p>A stable DOM node and every source-linked observation collected for it.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -22960,7 +22972,7 @@ evaluation, validation, and mappings belong to the consuming adapter, not Contra
   </article><article class="item" id="symbol-websitepageobservation" data-search="WebsitePageObservation  type src/website.ts One observed page, including its ordered navigation and captured render states. WebsiteAsset WebsiteNavigationItem WebsiteObservedNode WebsiteState WebsiteViewport">
     <h4>WebsitePageObservation</h4>
     
-    <p class="muted">type • <code>src/website.ts:77:1</code></p>
+    <p class="muted">type • <code>src/website.ts:81:1</code></p>
     <p>One observed page, including its ordered navigation and captured render states.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -23023,7 +23035,7 @@ evaluation, validation, and mappings belong to the consuming adapter, not Contra
   </article><article class="item" id="symbol-websitepagerecognition" data-search="WebsitePageRecognition  type src/website.ts A recognized page with its canonical UiNode tree and retained source mapping. UiNode WebsiteRecognizedNode WebsiteSkipLinkRecognition">
     <h4>WebsitePageRecognition</h4>
     
-    <p class="muted">type • <code>src/website.ts:243:1</code></p>
+    <p class="muted">type • <code>src/website.ts:251:1</code></p>
     <p>A recognized page with its canonical UiNode tree and retained source mapping.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -23074,7 +23086,7 @@ evaluation, validation, and mappings belong to the consuming adapter, not Contra
   </article><article class="item" id="symbol-websitepseudoelementboxsize" data-search="WebsitePseudoElementBoxSize  type src/website.ts Computed pseudo-element dimensions retained as CSS evidence rather than a fabricated DOM rectangle. WebsiteAnimationProperty">
     <h4>WebsitePseudoElementBoxSize</h4>
     
-    <p class="muted">type • <code>src/website.ts:219:1</code></p>
+    <p class="muted">type • <code>src/website.ts:227:1</code></p>
     <p>Computed pseudo-element dimensions retained as CSS evidence rather than a fabricated DOM rectangle.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -23101,7 +23113,7 @@ evaluation, validation, and mappings belong to the consuming adapter, not Contra
   </article><article class="item" id="symbol-websitepseudoelementobservation" data-search="WebsitePseudoElementObservation  type src/website.ts A CSS-generated pseudo-element observed as evidence, never represented as a fabricated DOM child. WebsiteAnimationProperty WebsiteAvailability WebsiteComputedCss WebsitePseudoElementBoxSize">
     <h4>WebsitePseudoElementObservation</h4>
     
-    <p class="muted">type • <code>src/website.ts:210:1</code></p>
+    <p class="muted">type • <code>src/website.ts:218:1</code></p>
     <p>A CSS-generated pseudo-element observed as evidence, never represented as a fabricated DOM child.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -23146,7 +23158,7 @@ evaluation, validation, and mappings belong to the consuming adapter, not Contra
   </article><article class="item" id="symbol-websiterecognitiondocument" data-search="WebsiteRecognitionDocument  type src/website.ts A versioned canonical component recognition derived from website observations. WebsiteDesignToken WebsiteNavigationItem WebsitePageRecognition WebsiteRecognizedFontGlyph WebsiteRecognizedMedia WebsiteSite WebsiteSiteChromeRecognition WebsiteSource">
     <h4>WebsiteRecognitionDocument</h4>
     
-    <p class="muted">type • <code>src/website.ts:225:1</code></p>
+    <p class="muted">type • <code>src/website.ts:233:1</code></p>
     <p>A versioned canonical component recognition derived from website observations.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -23233,7 +23245,7 @@ evaluation, validation, and mappings belong to the consuming adapter, not Contra
   </article><article class="item" id="symbol-websiterecognizednode" data-search="WebsiteRecognizedNode  type src/website.ts A source-linked canonical UiNode mapping; component shape remains owned by UiNode. WebsiteRecognizedProp WebsiteResponsiveVariant WebsiteUnresolvedNode">
     <h4>WebsiteRecognizedNode</h4>
     
-    <p class="muted">type • <code>src/website.ts:259:1</code></p>
+    <p class="muted">type • <code>src/website.ts:267:1</code></p>
     <p>A source-linked canonical UiNode mapping; component shape remains owned by UiNode.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -23296,7 +23308,7 @@ evaluation, validation, and mappings belong to the consuming adapter, not Contra
   </article><article class="item" id="symbol-websiterecognizedprop" data-search="WebsiteRecognizedProp  type src/website.ts A normalized UiNode property and the exact serializable values observed before normalization. SerializableValue">
     <h4>WebsiteRecognizedProp</h4>
     
-    <p class="muted">type • <code>src/website.ts:271:1</code></p>
+    <p class="muted">type • <code>src/website.ts:279:1</code></p>
     <p>A normalized UiNode property and the exact serializable values observed before normalization.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -23329,7 +23341,7 @@ evaluation, validation, and mappings belong to the consuming adapter, not Contra
   </article><article class="item" id="symbol-websiteresponsivevariant" data-search="WebsiteResponsiveVariant  type src/website.ts A viewport-specific UiNode property override retained by the recognition. WebsiteRecognizedProp">
     <h4>WebsiteResponsiveVariant</h4>
     
-    <p class="muted">type • <code>src/website.ts:278:1</code></p>
+    <p class="muted">type • <code>src/website.ts:286:1</code></p>
     <p>A viewport-specific UiNode property override retained by the recognition.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -23356,7 +23368,7 @@ evaluation, validation, and mappings belong to the consuming adapter, not Contra
   </article><article class="item" id="symbol-websitesemanticattributename" data-search="WebsiteSemanticAttributeName  unknown src/website.ts A safe semantic attribute that may differ for one DOM node across observed states.">
     <h4>WebsiteSemanticAttributeName</h4>
     
-    <p class="muted">unknown • <code>src/website.ts:164:1</code></p>
+    <p class="muted">unknown • <code>src/website.ts:172:1</code></p>
     <p>A safe semantic attribute that may differ for one DOM node across observed states.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -23366,7 +23378,7 @@ evaluation, validation, and mappings belong to the consuming adapter, not Contra
   </article><article class="item" id="symbol-websitesemanticattributevalue" data-search="WebsiteSemanticAttributeValue  unknown src/website.ts An explicitly observed semantic value; omission means absent and null remains a real value.">
     <h4>WebsiteSemanticAttributeValue</h4>
     
-    <p class="muted">unknown • <code>src/website.ts:174:1</code></p>
+    <p class="muted">unknown • <code>src/website.ts:182:1</code></p>
     <p>An explicitly observed semantic value; omission means absent and null remains a real value.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -23376,7 +23388,7 @@ evaluation, validation, and mappings belong to the consuming adapter, not Contra
   </article><article class="item" id="symbol-websitesite" data-search="WebsiteSite  type src/website.ts A site identity and its canonical entry URL.">
     <h4>WebsiteSite</h4>
     
-    <p class="muted">type • <code>src/website.ts:71:1</code></p>
+    <p class="muted">type • <code>src/website.ts:75:1</code></p>
     <p>A site identity and its canonical entry URL.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -23403,7 +23415,7 @@ evaluation, validation, and mappings belong to the consuming adapter, not Contra
   </article><article class="item" id="symbol-websitesource" data-search="WebsiteSource  type src/website.ts The scraper identity and immutable crawl revision that produced a website document.">
     <h4>WebsiteSource</h4>
     
-    <p class="muted">type • <code>src/website.ts:63:1</code></p>
+    <p class="muted">type • <code>src/website.ts:67:1</code></p>
     <p>The scraper identity and immutable crawl revision that produced a website document.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -23442,7 +23454,7 @@ evaluation, validation, and mappings belong to the consuming adapter, not Contra
   </article><article class="item" id="symbol-websitestate" data-search="WebsiteState  type src/website.ts A named rendered state, such as default, hover, or expanded.">
     <h4>WebsiteState</h4>
     
-    <p class="muted">type • <code>src/website.ts:107:1</code></p>
+    <p class="muted">type • <code>src/website.ts:115:1</code></p>
     <p>A named rendered state, such as default, hover, or expanded.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -23469,7 +23481,7 @@ evaluation, validation, and mappings belong to the consuming adapter, not Contra
   </article><article class="item" id="symbol-websitetextrun" data-search="WebsiteTextRun  type src/website.ts A text run retained separately from its DOM node so inline styled spans are not lost.&#10;When DOM child positions are observed, retain separate direct text nodes and their whitespace.&#10;Omitted positions mean mixed-content ordering is unavailable; offsets alone do not establish it.">
     <h4>WebsiteTextRun</h4>
     
-    <p class="muted">type • <code>src/website.ts:137:1</code></p>
+    <p class="muted">type • <code>src/website.ts:145:1</code></p>
     <p>A text run retained separately from its DOM node so inline styled spans are not lost.
 When DOM child positions are observed, retain separate direct text nodes and their whitespace.
 Omitted positions mean mixed-content ordering is unavailable; offsets alone do not establish it.</p>
@@ -23516,7 +23528,7 @@ Omitted positions mean mixed-content ordering is unavailable; offsets alone do n
   </article><article class="item" id="symbol-websiteunresolvednode" data-search="WebsiteUnresolvedNode  type src/website.ts A visible source node that could not be mapped without silently discarding it.">
     <h4>WebsiteUnresolvedNode</h4>
     
-    <p class="muted">type • <code>src/website.ts:284:1</code></p>
+    <p class="muted">type • <code>src/website.ts:292:1</code></p>
     <p>A visible source node that could not be mapped without silently discarding it.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -23543,7 +23555,7 @@ Omitted positions mean mixed-content ordering is unavailable; offsets alone do n
   </article><article class="item" id="symbol-websiteviewport" data-search="WebsiteViewport  type src/website.ts A rendered viewport used while observing responsive website state.">
     <h4>WebsiteViewport</h4>
     
-    <p class="muted">type • <code>src/website.ts:99:1</code></p>
+    <p class="muted">type • <code>src/website.ts:107:1</code></p>
     <p>A rendered viewport used while observing responsive website state.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -29136,6 +29148,8 @@ not a substitute SVG or image.</p>
   module_src_website_ts --&gt; export_WebsiteMissingValue
   export_WebsiteNavigationItem[&quot;WebsiteNavigationItem&quot;]
   module_src_website_ts --&gt; export_WebsiteNavigationItem
+  export_WebsiteNavigationItem -.-&gt; export_WebsiteAuthoredValue
+  export_WebsiteNavigationItem -.-&gt; export_WebsiteBackgroundOrigin
   export_WebsiteNodeObservation[&quot;WebsiteNodeObservation&quot;]
   module_src_website_ts --&gt; export_WebsiteNodeObservation
   export_WebsiteNodeObservation -.-&gt; export_WebsiteAnimationEvidence
@@ -31824,6 +31838,8 @@ not a substitute SVG or image.</p>
   module_src_website_ts --&gt; export_WebsiteMissingValue
   export_WebsiteNavigationItem[&quot;WebsiteNavigationItem&quot;]
   module_src_website_ts --&gt; export_WebsiteNavigationItem
+  export_WebsiteNavigationItem -.-&gt; export_WebsiteAuthoredValue
+  export_WebsiteNavigationItem -.-&gt; export_WebsiteBackgroundOrigin
   export_WebsiteNodeObservation[&quot;WebsiteNodeObservation&quot;]
   module_src_website_ts --&gt; export_WebsiteNodeObservation
   export_WebsiteNodeObservation -.-&gt; export_WebsiteAnimationEvidence

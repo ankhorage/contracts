@@ -2556,6 +2556,8 @@ graph LR
   module_src_website_ts --> export_WebsiteMissingValue
   export_WebsiteNavigationItem["WebsiteNavigationItem"]
   module_src_website_ts --> export_WebsiteNavigationItem
+  export_WebsiteNavigationItem -.-> export_WebsiteAuthoredValue
+  export_WebsiteNavigationItem -.-> export_WebsiteBackgroundOrigin
   export_WebsiteNodeObservation["WebsiteNodeObservation"]
   module_src_website_ts --> export_WebsiteNodeObservation
   export_WebsiteNodeObservation -.-> export_WebsiteAnimationEvidence

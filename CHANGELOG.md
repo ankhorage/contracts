@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.23.0
+
+### Minor Changes
+
+- c7535b9: Add source-evidenced current-page navigation background and text-decoration contracts.
+
 ## 29.22.2
 
 ### Patch Changes
