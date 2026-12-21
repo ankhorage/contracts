@@ -91,6 +91,8 @@ export interface WebsiteNavigationItem {
   readonly label: string;
   readonly sourceRef: string;
   readonly url: string;
+  /** Computed foreground color observed while this source-linked item represents the current page. */
+  readonly currentPageColor?: string;
 }
 
 /*** A rendered viewport used while observing responsive website state. */
