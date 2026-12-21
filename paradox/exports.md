@@ -6203,6 +6203,7 @@ Source: `src/navigator/planning.ts:132:1`
 | name | property | `string` | yes |  |
 | navigator | property | `NavigatorNodePlan \| undefined` | no |  |
 | path | property | `string \| undefined` | no |  |
+| primaryNavigation | property | `import("../navigator.js").RoutePrimaryNavigation \| undefined` | no |  |
 | screenId | property | `string \| undefined` | no |  |
 | showInPrimaryNavigation | property | `boolean \| undefined` | no |  |
 | stackOptions | property | `StackScreenOptions \| undefined` | no |  |
@@ -6211,7 +6212,7 @@ Source: `src/navigator/planning.ts:132:1`
 
 Kind: `unknown`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:145:1`
+Source: `src/navigator/planning.ts:146:1`
 
 ## NavigatorScreenModule
 
@@ -6242,7 +6243,7 @@ Source: `src/navigator.ts:190:1`
 
 Kind: `unknown`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:147:1`
+Source: `src/navigator/planning.ts:148:1`
 
 ## NavigatorType
 
@@ -6254,7 +6255,7 @@ Source: `src/navigator.ts:9:1`
 
 Kind: `type`
 Module: `src/navigator/planning.ts`
-Source: `src/navigator/planning.ts:149:1`
+Source: `src/navigator/planning.ts:150:1`
 
 ### Members
 

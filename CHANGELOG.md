@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.22.2
+
+### Patch Changes
+
+- 4ba5910: Expose primary-navigation metadata in navigator route plans.
+
 ## 29.22.1
 
 ### Patch Changes

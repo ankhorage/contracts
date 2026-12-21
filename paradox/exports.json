@@ -21889,6 +21889,7 @@
     "relatedSymbols": [
       "IconSpec",
       "NavigatorNodePlan",
+      "RoutePrimaryNavigation",
       "StackScreenOptions"
     ],
     "signatures": [],
@@ -21943,6 +21944,13 @@
         "description": null
       },
       {
+        "name": "primaryNavigation",
+        "kind": "property",
+        "type": "import(\"../navigator.js\").RoutePrimaryNavigation | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "screenId",
         "kind": "property",
         "type": "string | undefined",
@@ -21977,7 +21985,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 145,
+      "line": 146,
       "column": 1
     },
     "exportPaths": [
@@ -22066,7 +22074,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 147,
+      "line": 148,
       "column": 1
     },
     "exportPaths": [
@@ -22110,7 +22118,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 149,
+      "line": 150,
       "column": 1
     },
     "exportPaths": [

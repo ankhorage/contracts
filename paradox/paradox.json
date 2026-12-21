@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v29.22.1",
+      "value": "v29.22.2",
       "color": "cb3837"
     },
     {
@@ -25186,6 +25186,7 @@
       "relatedSymbols": [
         "IconSpec",
         "NavigatorNodePlan",
+        "RoutePrimaryNavigation",
         "StackScreenOptions"
       ],
       "signatures": [],
@@ -25240,6 +25241,13 @@
           "description": null
         },
         {
+          "name": "primaryNavigation",
+          "kind": "property",
+          "type": "import(\"../navigator.js\").RoutePrimaryNavigation | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "screenId",
           "kind": "property",
           "type": "string | undefined",
@@ -25274,7 +25282,7 @@
       "modulePath": "src/navigator/planning.ts",
       "sourceLocation": {
         "filePath": "src/navigator/planning.ts",
-        "line": 145,
+        "line": 146,
         "column": 1
       },
       "exportPaths": [
@@ -25363,7 +25371,7 @@
       "modulePath": "src/navigator/planning.ts",
       "sourceLocation": {
         "filePath": "src/navigator/planning.ts",
-        "line": 147,
+        "line": 148,
         "column": 1
       },
       "exportPaths": [
@@ -25407,7 +25415,7 @@
       "modulePath": "src/navigator/planning.ts",
       "sourceLocation": {
         "filePath": "src/navigator/planning.ts",
-        "line": 149,
+        "line": 150,
         "column": 1
       },
       "exportPaths": [
@@ -49853,6 +49861,11 @@
       {
         "fromSymbol": "NavigatorRoutePlan",
         "toType": "NavigatorNodePlan",
+        "sourcePath": "src/navigator/planning.ts"
+      },
+      {
+        "fromSymbol": "NavigatorRoutePlan",
+        "toType": "RoutePrimaryNavigation",
         "sourcePath": "src/navigator/planning.ts"
       },
       {

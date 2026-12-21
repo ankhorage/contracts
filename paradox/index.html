@@ -10659,14 +10659,14 @@ location, dependency graphs, exported APIs, contributor data, and executable pac
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
     
     
-  </article><article class="item" id="symbol-navigatorrouteplan" data-search="NavigatorRoutePlan  type src/navigator/planning.ts  IconSpec NavigatorNodePlan StackScreenOptions">
+  </article><article class="item" id="symbol-navigatorrouteplan" data-search="NavigatorRoutePlan  type src/navigator/planning.ts  IconSpec NavigatorNodePlan RoutePrimaryNavigation StackScreenOptions">
     <h4>NavigatorRoutePlan</h4>
     
     <p class="muted">type • <code>src/navigator/planning.ts:132:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">IconSpec</li><li class="chip">NavigatorNodePlan</li><li class="chip">StackScreenOptions</li></ul></div>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">IconSpec</li><li class="chip">NavigatorNodePlan</li><li class="chip">RoutePrimaryNavigation</li><li class="chip">StackScreenOptions</li></ul></div>
     
     <table>
     <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
@@ -10714,6 +10714,12 @@ location, dependency graphs, exported APIs, contributor data, and executable pac
             <td>no</td>
             <td></td>
           </tr><tr>
+            <td><code>primaryNavigation</code></td>
+            <td>property</td>
+            <td><code>import(&quot;../navigator.js&quot;).RoutePrimaryNavigation | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
             <td><code>screenId</code></td>
             <td>property</td>
             <td><code>string | undefined</code></td>
@@ -10737,7 +10743,7 @@ location, dependency graphs, exported APIs, contributor data, and executable pac
   </article><article class="item" id="symbol-navigatorruntimeplatform" data-search="NavigatorRuntimePlatform  unknown src/navigator/planning.ts ">
     <h4>NavigatorRuntimePlatform</h4>
     
-    <p class="muted">unknown • <code>src/navigator/planning.ts:145:1</code></p>
+    <p class="muted">unknown • <code>src/navigator/planning.ts:146:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -10747,7 +10753,7 @@ location, dependency graphs, exported APIs, contributor data, and executable pac
   </article><article class="item" id="symbol-navigatorsupportstatus" data-search="NavigatorSupportStatus  unknown src/navigator/planning.ts ">
     <h4>NavigatorSupportStatus</h4>
     
-    <p class="muted">unknown • <code>src/navigator/planning.ts:147:1</code></p>
+    <p class="muted">unknown • <code>src/navigator/planning.ts:148:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -10757,7 +10763,7 @@ location, dependency graphs, exported APIs, contributor data, and executable pac
   </article><article class="item" id="symbol-navigatorvalidationcontext" data-search="NavigatorValidationContext  type src/navigator/planning.ts  NavigatorRuntimePlatform">
     <h4>NavigatorValidationContext</h4>
     
-    <p class="muted">type • <code>src/navigator/planning.ts:149:1</code></p>
+    <p class="muted">type • <code>src/navigator/planning.ts:150:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -28318,6 +28324,7 @@ not a substitute SVG or image.</p>
   module_src_navigator_planning_ts --&gt; export_NavigatorRoutePlan
   export_NavigatorRoutePlan -.-&gt; export_IconSpec
   export_NavigatorRoutePlan -.-&gt; export_NavigatorNodePlan
+  export_NavigatorRoutePlan -.-&gt; export_RoutePrimaryNavigation
   export_NavigatorRoutePlan -.-&gt; export_StackScreenOptions
   export_NavigatorRuntimePlatform[&quot;NavigatorRuntimePlatform&quot;]
   module_src_navigator_planning_ts --&gt; export_NavigatorRuntimePlatform
@@ -31005,6 +31012,7 @@ not a substitute SVG or image.</p>
   module_src_navigator_planning_ts --&gt; export_NavigatorRoutePlan
   export_NavigatorRoutePlan -.-&gt; export_IconSpec
   export_NavigatorRoutePlan -.-&gt; export_NavigatorNodePlan
+  export_NavigatorRoutePlan -.-&gt; export_RoutePrimaryNavigation
   export_NavigatorRoutePlan -.-&gt; export_StackScreenOptions
   export_NavigatorRuntimePlatform[&quot;NavigatorRuntimePlatform&quot;]
   module_src_navigator_planning_ts --&gt; export_NavigatorRuntimePlatform
