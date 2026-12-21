@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.22.0
+
+### Minor Changes
+
+- 51346bf: Preserve source-bound current-page navigation color evidence in website contracts.
+
 ## 29.21.0
 
 ### Minor Changes
