@@ -137,6 +137,7 @@ export interface NavigatorRoutePlan {
   label?: string;
   navigator?: NavigatorNodePlan;
   path?: string;
+  primaryNavigation?: RouteDefinition['primaryNavigation'];
   screenId?: string;
   showInPrimaryNavigation?: boolean;
   stackOptions?: StackScreenOptions;

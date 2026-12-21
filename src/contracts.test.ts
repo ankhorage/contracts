@@ -196,17 +196,25 @@ describe('contracts', () => {
 
   it('keeps semantic, public, and Expo Router route identities separate in navigator plans', () => {
     const route: NavigatorRoutePlan = {
-      name: 'article',
-      path: '/articles/42',
       expoRouterPath: '(content)/articles/[id]',
       guards: [],
+      name: 'article',
+      path: '/articles/42',
+      primaryNavigation: {
+        activeRouteName: 'articles',
+        visibility: { compact: false, expanded: true, medium: false },
+      },
     };
 
     expect(route).toEqual({
-      name: 'article',
-      path: '/articles/42',
       expoRouterPath: '(content)/articles/[id]',
       guards: [],
+      name: 'article',
+      path: '/articles/42',
+      primaryNavigation: {
+        activeRouteName: 'articles',
+        visibility: { compact: false, expanded: true, medium: false },
+      },
     });
   });
 
