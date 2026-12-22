@@ -1,12 +1,46 @@
 import { describe, expect, it } from 'bun:test';
 
-import type { UiComponentMeta, UiComponentMetaRegistry, UiComponentPackageManifest } from './index';
+import type {
+  UiComponentColorValue,
+  UiComponentMeta,
+  UiComponentMetaRegistry,
+  UiComponentPackageManifest,
+} from './index';
 
 function assertSerializable<TValue>(value: TValue): void {
   expect(JSON.parse(JSON.stringify(value))).toEqual(value);
 }
 
 describe('ui component metadata contracts', () => {
+  it('serializes scalar and structured color defaults, including nested responsive gradient stops', () => {
+    const color: UiComponentColorValue = { alpha: 0.375, color: 'brand', step: 500 };
+    const meta: UiComponentMeta = {
+      name: 'Hero',
+      category: 'pattern',
+      directManifestNode: true,
+      allowedChildren: [],
+      bindings: { props: { background: { value: { type: 'color' } } } },
+      props: {
+        background: {
+          category: 'Style',
+          type: 'color',
+          default: {
+            compact: {
+              stops: [
+                { color, position: 0 },
+                { color: '#ffffff00', position: 1 },
+              ],
+            },
+            expanded: { stops: [{ color: { alpha: 0, color: 'brand', step: 500 }, position: 0 }] },
+          },
+        },
+      },
+    };
+
+    assertSerializable(meta);
+    expect(meta.bindings?.props?.background?.value.type).toBe('color');
+  });
+
   it('serializes component metadata with props, events, slots, i18n, and blueprint defaults', () => {
     const meta: UiComponentMeta = {
       name: 'Button',

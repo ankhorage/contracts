@@ -59,7 +59,16 @@ function isThemeConfig(value: unknown): boolean {
     typeof value.name === 'string' &&
     isThemeModeConfig(value.light) &&
     isThemeModeConfig(value.dark) &&
-    (value.colors === undefined || isThemeColorConfig(value.colors, value.light, value.dark))
+    (value.colors === undefined || isThemeColorConfig(value.colors, value.light, value.dark)) &&
+    (value.recipes === undefined ||
+      isThemeRecipeOverrides(
+        value.recipes,
+        isRecord(value.colors) && isThemeColorDefinitions(value.colors.definitions)
+          ? value.colors.definitions
+          : {},
+        value.light,
+        value.dark,
+      ))
   );
 }
 
@@ -146,11 +155,56 @@ function isThemeColorSwatchReference(
 ): boolean {
   return (
     isRecord(value) &&
-    hasOnlyKeys(value, ['color', 'step']) &&
+    hasOnlyKeys(value, ['alpha', 'color', 'step']) &&
     typeof value.color === 'string' &&
     (isGeneratedPaletteRole(value.color, mode) || Object.hasOwn(definitions, value.color)) &&
     typeof value.step === 'number' &&
-    COLOR_SWATCH_STEP_SET.has(value.step)
+    COLOR_SWATCH_STEP_SET.has(value.step) &&
+    (value.alpha === undefined ||
+      (typeof value.alpha === 'number' &&
+        Number.isFinite(value.alpha) &&
+        value.alpha >= 0 &&
+        value.alpha <= 1))
+  );
+}
+
+/*** Validate recipe overrides without accepting arbitrary object-valued fields. */
+function isThemeRecipeOverrides(
+  value: unknown,
+  definitions: Record<string, string>,
+  light: ThemeModeConfig,
+  dark: ThemeModeConfig,
+): boolean {
+  return (
+    isRecord(value) &&
+    hasOnlyKeys(value, ['components', 'patterns']) &&
+    (value.components === undefined ||
+      isThemeRecipeOverrideGroups(value.components, definitions, light, dark)) &&
+    (value.patterns === undefined ||
+      isThemeRecipeOverrideGroups(value.patterns, definitions, light, dark))
+  );
+}
+
+/*** Validate one recipe group as named boolean, string, or canonical color-reference fields. */
+function isThemeRecipeOverrideGroups(
+  value: unknown,
+  definitions: Record<string, string>,
+  light: ThemeModeConfig,
+  dark: ThemeModeConfig,
+): boolean {
+  return (
+    isRecord(value) &&
+    Object.values(value).every(
+      (fields) =>
+        isRecord(fields) &&
+        Object.values(fields).every(
+          (field) =>
+            typeof field === 'boolean' ||
+            typeof field === 'string' ||
+            (isThemeColorSwatchReference(field, definitions, light) &&
+              isThemeColorSwatchReference(field, definitions, dark)),
+        ),
+    )
   );
 }
 

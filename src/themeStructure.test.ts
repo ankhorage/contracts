@@ -90,6 +90,7 @@ test('publishes the Color Theory semantic and palette roles with canonical swatc
     'textMuted',
   ]);
   expect(STRUCTURE_DESCRIPTOR.descriptors.ThemeColorSwatchReference.descriptor.fields).toEqual({
+    alpha: { optional: true, value: { kind: 'scalar', type: 'number' } },
     color: { value: { kind: 'scalar', type: 'string' } },
     step: {
       value: {

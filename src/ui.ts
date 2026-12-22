@@ -1,5 +1,5 @@
 import type { MediaAssetKind } from './media.js';
-import type { ComponentEventDtoKind } from './types.js';
+import type { ComponentEventDtoKind, ThemeColorSwatchReference } from './types.js';
 
 export type UiComponentCategory = 'component' | 'foundation' | 'layout' | 'pattern';
 
@@ -20,12 +20,15 @@ export type UiComponentPropType =
   | 'typographySize'
   | 'typographyWeight';
 
+/** A legacy scalar paint value or a canonical Theme color swatch reference. */
+export type UiComponentColorValue = string | ThemeColorSwatchReference;
+
 export type UiComponentPropValue =
   | boolean
   | null
   | number
   | readonly UiComponentPropValue[]
-  | string
+  | UiComponentColorValue
   | {
       readonly [key: string]: UiComponentPropValue;
     };
@@ -87,6 +90,7 @@ export interface UiComponentEventMeta {
 export type UiBindableValueType =
   | 'array'
   | 'boolean'
+  | 'color'
   | 'date'
   | 'imageAsset'
   | 'number'

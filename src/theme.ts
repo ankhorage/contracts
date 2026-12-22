@@ -1,5 +1,7 @@
 import type { ValueMap } from '@ankhorage/structure';
 
+import type { ThemeColorSwatchReference } from './types.js';
+
 /** Numeric token values authored at theme level. */
 export type ThemeNumericTokenOverrides = ValueMap<string, number>;
 
@@ -35,7 +37,7 @@ export interface ThemeGlobalTokenOverrides {
 }
 
 /** Serializable value supported by the current theme-recipe metadata field kinds. */
-export type ThemeRecipeOverrideValue = boolean | string;
+export type ThemeRecipeOverrideValue = boolean | string | ThemeColorSwatchReference;
 
 /** Persisted values for one component or pattern recipe. */
 export type ThemeRecipeFieldOverrides = ValueMap<string, ThemeRecipeOverrideValue>;

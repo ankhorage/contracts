@@ -19,6 +19,25 @@ function assertSerializable<TValue>(value: TValue): void {
 }
 
 describe('capability binding contracts', () => {
+  it('preserves canonical color references in nested responsive gradient binding literals', () => {
+    const expression: BindingExpression = {
+      kind: 'literal',
+      value: {
+        compact: { stops: [{ color: { alpha: 0, color: 'brand', step: 500 }, position: 0 }] },
+        expanded: {
+          stops: [{ color: { alpha: 0.625, color: 'brand', step: 500 }, position: 1 }],
+        },
+      },
+    };
+
+    assertSerializable(expression);
+    expect(
+      isComponentDataBindingRegistry({
+        hero: { componentId: 'hero', props: { background: { value: expression } } },
+      }),
+    ).toBe(true);
+  });
+
   it('uses an emitted capability as a readable reference with a projected path', () => {
     const reference: BindingExpression = {
       capability: 'event.formChanged',

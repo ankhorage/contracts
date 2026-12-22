@@ -2,7 +2,7 @@
 import type { StructureDescriptorDocument } from '@ankhorage/structure';
 
 export const STRUCTURE_DESCRIPTOR_COMPILER_VERSION = '6.0.3';
-export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:831c4af80aa1c94809d0ac7d3340e3e21291abeffeaeb9766f42bd9810eb0ef0';
+export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:9252ebc67bc4a444f6aa99e6b836e776db9515d94d852c83c04a131cf1c0ece4';
 
 export const STRUCTURE_DESCRIPTOR = {
   "protocolVersion": 1,
@@ -563,7 +563,7 @@ export const STRUCTURE_DESCRIPTOR = {
               "value": {
                 "value": {
                   "kind": "ref",
-                  "id": "SerializableValue"
+                  "id": "BindingValue"
                 }
               }
             }
@@ -822,6 +822,60 @@ export const STRUCTURE_DESCRIPTOR = {
             }
           }
         }
+      }
+    },
+    "BindingValue": {
+      "id": "BindingValue",
+      "descriptor": {
+        "kind": "union",
+        "variants": [
+          {
+            "key": {
+              "kind": "scalar",
+              "type": "string"
+            },
+            "kind": "value-map",
+            "value": {
+              "kind": "ref",
+              "id": "SerializableValue"
+            }
+          },
+          {
+            "kind": "enum",
+            "values": [
+              false
+            ]
+          },
+          {
+            "kind": "enum",
+            "values": [
+              true
+            ]
+          },
+          {
+            "kind": "ordered-list",
+            "item": {
+              "kind": "ref",
+              "id": "SerializableValue"
+            }
+          },
+          {
+            "kind": "ref",
+            "id": "ThemeColorSwatchReference"
+          },
+          {
+            "kind": "scalar",
+            "type": "null"
+          },
+          {
+            "kind": "scalar",
+            "type": "number"
+          },
+          {
+            "kind": "scalar",
+            "type": "string"
+          }
+        ]
       }
     },
     "BindingValueTransform": {
@@ -1445,6 +1499,13 @@ export const STRUCTURE_DESCRIPTOR = {
       "descriptor": {
         "kind": "object",
         "fields": {
+          "alpha": {
+            "value": {
+              "kind": "scalar",
+              "type": "number"
+            },
+            "optional": true
+          },
           "color": {
             "value": {
               "kind": "scalar",

@@ -37,6 +37,8 @@ export type ThemeColorDefinitionRegistry = ValueMap<string, string>;
 export interface ThemeColorSwatchReference {
   color: string;
   step: ColorSwatchStep;
+  /** Per-paint transparency from fully transparent (0) to fully opaque (1); omitted is opaque. */
+  alpha?: number;
 }
 
 /** The existing Color Theory semantic-token and generated-palette-role vocabulary. */
