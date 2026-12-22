@@ -26,6 +26,7 @@ export type {
   WebsiteAuthoredValue,
   WebsiteBackgroundOrigin,
   WebsiteColorSchemeEvidence,
+  WebsiteForegroundOrigin,
   WebsiteResolvedAuthoredValue,
 } from './websiteAuthoredStyle.js';
 export type {

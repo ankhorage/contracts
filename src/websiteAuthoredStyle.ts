@@ -1,10 +1,11 @@
-/*** Source-authored layout, background origin, and color-scheme evidence for one observed node.
+/*** Source-authored layout, color origin, and color-scheme evidence for one observed node.
  * Computed CSS and rects describe the capture; this describes what the author declared.
  */
 export interface WebsiteAuthoredStyle {
   readonly background: WebsiteBackgroundOrigin;
   readonly colorScheme: WebsiteColorSchemeEvidence;
   readonly divider: WebsiteAuthoredDivider;
+  readonly foreground: WebsiteForegroundOrigin;
   readonly layout: WebsiteAuthoredLayout;
 }
 
@@ -92,6 +93,24 @@ export type WebsiteBackgroundOrigin =
   | { readonly kind: 'explicit'; readonly value: string }
   /** The author declared no background, or `transparent`; nothing is painted by this node. */
   | { readonly kind: 'transparent' }
+  | { readonly kind: 'unknown' };
+
+/*** Where a node's effective foreground comes from. `inherited` records the absence of a local
+ * authored color declaration, preserving default and ancestor-provided text semantics without
+ * claiming a computed color was authored.
+ */
+export type WebsiteForegroundOrigin =
+  /** A theme-dependent declaration with its source reference and any proven custom-property value. */
+  | {
+      readonly declaration: WebsiteAuthoredValue;
+      readonly kind: 'theme';
+      readonly reference: string;
+    }
+  /** The author declared a literal foreground on this node. */
+  | { readonly kind: 'explicit'; readonly value: string }
+  /** This node has no local authored foreground declaration. */
+  | { readonly kind: 'inherited' }
+  /** Cascade evidence was insufficient to determine the local authored foreground origin. */
   | { readonly kind: 'unknown' };
 
 /*** Observable light/dark scheme evidence; unobserved parts stay null or unknown. */

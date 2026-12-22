@@ -31,6 +31,7 @@ const columnAuthored: WebsiteAuthoredStyle = {
     variants: ['dark', 'light'],
   },
   divider: { color: unknown, style: unknown, width: unknown },
+  foreground: { kind: 'inherited' },
   layout: {
     alignItems: authored('center'),
     aspectRatio: authored('16 / 9'),
@@ -98,6 +99,29 @@ it('records background origin per node, not per computed color', () => {
     'unknown',
   ]);
   expect(restored[2]).not.toHaveProperty('value');
+  expect(restored[3]).not.toHaveProperty('reference');
+});
+
+it('keeps explicit, inherited, theme, and unknown foreground origins distinct', () => {
+  const origins: readonly WebsiteAuthoredStyle['foreground'][] = [
+    { kind: 'explicit', value: '#3e4858' },
+    { kind: 'inherited' },
+    {
+      declaration: authored('var(--foreground)'),
+      kind: 'theme',
+      reference: '--foreground',
+    },
+    { kind: 'unknown' },
+  ];
+
+  const restored = JSON.parse(JSON.stringify(origins)) as typeof origins;
+  expect(restored.map((origin) => origin.kind)).toEqual([
+    'explicit',
+    'inherited',
+    'theme',
+    'unknown',
+  ]);
+  expect(restored[1]).not.toHaveProperty('value');
   expect(restored[3]).not.toHaveProperty('reference');
 });
 
