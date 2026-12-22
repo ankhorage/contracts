@@ -64,12 +64,12 @@ export interface BindingInvocationSchedule {
 
 /** A portable request to invoke a capability and optionally retain its result in a local slot. */
 export interface BindingInvocation {
+  readonly capability: Capability['id'];
   /**
    * Identity of a write sequence that must be flushed and settled before this invocation is
    * dispatched. A failed write prevents the dispatch. Excludes `schedule.sequence`.
    */
   readonly awaitSequence?: BindingExpression;
-  readonly capability: Capability['id'];
   readonly enrich?: BindingCollectionItemEnrichment;
   readonly input?: BindingInputMap;
   readonly result?: string;
