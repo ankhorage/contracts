@@ -5,10 +5,11 @@ import { isOptionalString } from '@ankhorage/utility/string';
 
 import { isMediaAssetReference } from '../media.js';
 import { ANKHORAGE_CAPABILITY_NAMES, ANKHORAGE_PERMISSION_NAMES } from '../requirements.js';
-import { APP_CATEGORIES, type ThemeRegistry } from '../types.js';
+import { APP_CATEGORIES, type ThemeModeConfig, type ThemeRegistry } from '../types.js';
 
 import { isBindingExpression, isScreenDataLoaderDefinition } from './bindings.js';
 import { isStatusBarSpec } from './statusBar.js';
+import { isThemeColorConfiguration } from './themeColors.js';
 
 export { isAppNavigatorManifest } from './navigator.js';
 
@@ -40,7 +41,8 @@ function isThemeConfig(value: unknown): boolean {
     typeof value.id === 'string' &&
     typeof value.name === 'string' &&
     isThemeModeConfig(value.light) &&
-    isThemeModeConfig(value.dark)
+    isThemeModeConfig(value.dark) &&
+    isThemeColorConfiguration(value.colors, value.recipes, value.light, value.dark)
   );
 }
 
@@ -75,7 +77,7 @@ export function isSplashScreenSpec(value: unknown): boolean {
 }
 
 /*** Validate the primary color and supported color harmony of a theme mode. */
-function isThemeModeConfig(value: unknown): boolean {
+function isThemeModeConfig(value: unknown): value is ThemeModeConfig {
   return (
     isRecord(value) &&
     typeof value.primaryColor === 'string' &&
