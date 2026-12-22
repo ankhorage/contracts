@@ -2,11 +2,10 @@ import type { EntityRegistry, ValueMap } from '@ankhorage/structure';
 
 import type { Capability } from './capability.js';
 import type { SerializableValue } from './serializable.js';
-import type { ThemeColorSwatchReference } from './types.js';
 
 export type ComponentInstanceId = string;
 export type ComponentTypeId = string;
-export type BindingValue = SerializableValue | ThemeColorSwatchReference;
+export type BindingValue = SerializableValue;
 export type BindingDataPath = string;
 export type BindingValueTransform =
   'length' | 'lowercase' | 'number' | 'string' | 'trim' | 'uppercase';

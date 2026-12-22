@@ -2,7 +2,7 @@
 import type { StructureDescriptorDocument } from '@ankhorage/structure';
 
 export const STRUCTURE_DESCRIPTOR_COMPILER_VERSION = '6.0.3';
-export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:1375a7d9d17f5edcab5e6959ba94c7e0046c14fd8aa0b21f56d3091049812a69';
+export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:f9db530fcd6403ab6e3b17914e1b08ecc6878a2f59559d6d422758996d3209e1';
 
 export const STRUCTURE_DESCRIPTOR = {
   "protocolVersion": 1,
@@ -563,7 +563,7 @@ export const STRUCTURE_DESCRIPTOR = {
               "value": {
                 "value": {
                   "kind": "ref",
-                  "id": "BindingValue"
+                  "id": "SerializableValue"
                 }
               }
             }
@@ -822,60 +822,6 @@ export const STRUCTURE_DESCRIPTOR = {
             }
           }
         }
-      }
-    },
-    "BindingValue": {
-      "id": "BindingValue",
-      "descriptor": {
-        "kind": "union",
-        "variants": [
-          {
-            "key": {
-              "kind": "scalar",
-              "type": "string"
-            },
-            "kind": "value-map",
-            "value": {
-              "kind": "ref",
-              "id": "SerializableValue"
-            }
-          },
-          {
-            "kind": "enum",
-            "values": [
-              false
-            ]
-          },
-          {
-            "kind": "enum",
-            "values": [
-              true
-            ]
-          },
-          {
-            "kind": "ordered-list",
-            "item": {
-              "kind": "ref",
-              "id": "SerializableValue"
-            }
-          },
-          {
-            "kind": "ref",
-            "id": "ThemeColorSwatchReference"
-          },
-          {
-            "kind": "scalar",
-            "type": "null"
-          },
-          {
-            "kind": "scalar",
-            "type": "number"
-          },
-          {
-            "kind": "scalar",
-            "type": "string"
-          }
-        ]
       }
     },
     "BindingValueTransform": {
