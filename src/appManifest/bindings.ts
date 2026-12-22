@@ -64,8 +64,22 @@ function isEventBinding(value: unknown): boolean {
 function isBindingInvocation(value: unknown): boolean {
   return (
     isBindingCapabilityReference(value) &&
+    isRecord(value) &&
     (value.input === undefined || isBindingInputMap(value.input)) &&
-    (value.schedule === undefined || isBindingInvocationSchedule(value.schedule))
+    (value.schedule === undefined || isBindingInvocationSchedule(value.schedule)) &&
+    (value.enrich === undefined ||
+      (isNonEmptyString(value.result) && isBindingCollectionItemRead(value.enrich)))
+  );
+}
+
+/*** Validate a collection path and item invocation with an explicit result slot. */
+function isBindingCollectionItemRead(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    typeof value.path === 'string' &&
+    isBindingInvocation(value.item) &&
+    isRecord(value.item) &&
+    isNonEmptyString(value.item.result)
   );
 }
 

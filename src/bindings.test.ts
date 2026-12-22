@@ -7,6 +7,7 @@ import {
 
 import type {
   BindingArrayFilterRule,
+  BindingCollectionItemEnrichment,
   BindingExpression,
   BindingInvocation,
   ComponentDataBindingRegistry,
@@ -442,6 +443,54 @@ describe('capability binding contracts', () => {
 
     assertSerializable(loader);
     expect(isScreenDataLoaderDefinition(loader)).toBe(true);
+  });
+
+  it('declares a collection item read through existing invocation inputs and result slots', () => {
+    const item: BindingInvocation = {
+      capability: 'projects.social.media.content',
+      input: { mediaId: { capability: 'runtime.repeat.item', path: 'id' } },
+      result: 'content',
+    };
+    const enrich: BindingCollectionItemEnrichment = {
+      item,
+      path: 'items',
+    };
+    const loader: ScreenDataLoaderDefinition = {
+      capability: 'projects.social.media.list',
+      enrich,
+      result: 'media',
+    };
+
+    assertSerializable(loader);
+    expect(isScreenDataLoaderDefinition(loader)).toBe(true);
+  });
+
+  it('rejects collection item reads without loader, item or path contracts', () => {
+    const loader = (enrich: unknown, result: unknown = 'media') => ({
+      capability: 'projects.social.media.list',
+      enrich,
+      result,
+    });
+
+    for (const invalid of [
+      { item: { capability: 'projects.social.media.content', result: 'content' } },
+      { path: 'items', item: { capability: 'projects.social.media.content' } },
+      { path: 'items', item: { capability: 'projects.social.media.content', result: '' } },
+      { path: 1, item: { capability: 'projects.social.media.content', result: 'content' } },
+    ]) {
+      expect(isScreenDataLoaderDefinition(loader(invalid))).toBe(false);
+    }
+    expect(
+      isScreenDataLoaderDefinition(
+        loader(
+          {
+            path: 'items',
+            item: { capability: 'projects.social.media.content', result: 'content' },
+          },
+          null,
+        ),
+      ),
+    ).toBe(false);
   });
 
   it('rejects superseded action, operation and source union shapes', () => {

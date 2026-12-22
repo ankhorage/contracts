@@ -59,9 +59,19 @@ export interface BindingInvocationSchedule {
 /** A portable request to invoke a capability and optionally retain its result in a local slot. */
 export interface BindingInvocation {
   readonly capability: Capability['id'];
+  readonly enrich?: BindingCollectionItemEnrichment;
   readonly input?: BindingInputMap;
   readonly result?: string;
   readonly schedule?: BindingInvocationSchedule;
+}
+
+/**
+ * A collection path and per-record read that enriches every record in a loader result. Consumers
+ * retain the source records when a read is unavailable; validation requires both result slots.
+ */
+export interface BindingCollectionItemEnrichment {
+  readonly item: BindingInvocation;
+  readonly path: BindingDataPath;
 }
 
 /** A recursive, serializable value expression used by bindings and invocation inputs. */
@@ -130,7 +140,7 @@ export interface PropBinding {
   readonly loading?: BindingLifecycleBehavior;
 }
 
-/** A screen loader is one capability invocation, optionally storing its result by slot name. */
+/** A screen loader is one capability invocation, optionally enriching a collection in its result slot. */
 export type ScreenDataLoaderDefinition = BindingInvocation;
 
 export interface EventBinding {

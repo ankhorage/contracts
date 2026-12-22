@@ -2,7 +2,7 @@
 import type { StructureDescriptorDocument } from '@ankhorage/structure';
 
 export const STRUCTURE_DESCRIPTOR_COMPILER_VERSION = '6.0.3';
-export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:c64b6302e8d870994b9509d0f4b0ff3f0516758584147856a3a980d0e8154004';
+export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:1b266fd6b68d9c1907d9894861225d1e3c8aefa720adab37b85bce4eccf926f2';
 
 export const STRUCTURE_DESCRIPTOR = {
   "protocolVersion": 1,
@@ -287,6 +287,26 @@ export const STRUCTURE_DESCRIPTOR = {
               "type": "string"
             },
             "optional": true
+          }
+        }
+      }
+    },
+    "BindingCollectionItemEnrichment": {
+      "id": "BindingCollectionItemEnrichment",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "item": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingInvocation"
+            }
+          },
+          "path": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            }
           }
         }
       }
@@ -605,6 +625,13 @@ export const STRUCTURE_DESCRIPTOR = {
                 ""
               ]
             }
+          },
+          "enrich": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingCollectionItemEnrichment"
+            },
+            "optional": true
           },
           "input": {
             "value": {
