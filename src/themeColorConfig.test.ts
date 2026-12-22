@@ -1,5 +1,11 @@
 import { expect, test } from 'bun:test';
 
+import {
+  COLOR_HARMONY_CATALOG,
+  DEFAULT_SEMANTIC_STATUS_COLOR_SEEDS,
+  LIGHT_SEMANTIC_COLOR_REFERENCES,
+} from '@ankhorage/color-theory';
+
 import { isThemeRegistry } from './appManifest/screens.js';
 
 const generatedThemeModes = {
@@ -7,12 +13,15 @@ const generatedThemeModes = {
   light: { harmony: 'analogous', primaryColor: '#3366ff' },
 };
 
-function createThemeRegistry(colors: unknown): Record<string, unknown> {
+function createThemeRegistry(
+  colors: unknown,
+  modes: typeof generatedThemeModes = generatedThemeModes,
+): Record<string, unknown> {
   return {
     default: {
       id: 'default',
       name: 'Default',
-      ...generatedThemeModes,
+      ...modes,
       colors,
     },
   };
@@ -31,6 +40,88 @@ test('ThemeConfig color configuration accepts independently generated and manual
   };
 
   expect(isThemeRegistry(createThemeRegistry(JSON.parse(JSON.stringify(colors))))).toBe(true);
+});
+
+test('ThemeConfig color configuration accepts every manual mapping target independently of harmony', () => {
+  const mappingTargets = [
+    ...Object.keys(LIGHT_SEMANTIC_COLOR_REFERENCES),
+    ...new Set(COLOR_HARMONY_CATALOG.flatMap(({ roles }) => roles)),
+    'neutral',
+    ...Object.keys(DEFAULT_SEMANTIC_STATUS_COLOR_SEEDS),
+    'error',
+  ];
+  const roles = Object.fromEntries(
+    mappingTargets
+      .filter((role) => role !== 'danger')
+      .map((role) => [role, { alpha: 0.375, color: 'red', step: 500 }]),
+  );
+
+  expect(
+    isThemeRegistry(
+      createThemeRegistry({
+        definitions: { red: '#D9333A' },
+        mapping: {
+          light: { strategy: 'manual', roles },
+          dark: { strategy: 'generated' },
+        },
+      }),
+    ),
+  ).toBe(true);
+  expect(
+    isThemeRegistry(
+      createThemeRegistry({
+        definitions: { red: '#D9333A' },
+        mapping: {
+          light: { strategy: 'manual', roles: { danger: { color: 'red', step: 500 } } },
+          dark: { strategy: 'generated' },
+        },
+      }),
+    ),
+  ).toBe(true);
+});
+
+test('ThemeConfig color configuration only accepts harmony swatches generated for each mode and always accepts generated status swatches', () => {
+  const paletteRoles = [...new Set(COLOR_HARMONY_CATALOG.flatMap(({ roles }) => roles))];
+  const statusRoles = Object.keys(DEFAULT_SEMANTIC_STATUS_COLOR_SEEDS);
+
+  for (const harmony of COLOR_HARMONY_CATALOG) {
+    const availableSources = [...harmony.roles, 'neutral', ...statusRoles];
+    const unavailableSources = paletteRoles.filter((role) => !harmony.roles.includes(role));
+
+    for (const color of availableSources) {
+      expect(
+        isThemeRegistry(
+          createThemeRegistry(
+            {
+              definitions: {},
+              mapping: {
+                light: { strategy: 'manual', roles: { primary: { color, step: 500 } } },
+                dark: { strategy: 'generated' },
+              },
+            },
+            { ...generatedThemeModes, light: { harmony: harmony.id, primaryColor: '#3366ff' } },
+          ),
+        ),
+      ).toBe(true);
+    }
+
+    for (const color of unavailableSources) {
+      expect(
+        isThemeRegistry(
+          createThemeRegistry(
+            {
+              definitions: {},
+              mapping: {
+                light: { strategy: 'manual', roles: { primary: { color, step: 500 } } },
+                dark: { strategy: 'generated' },
+              },
+            },
+            { ...generatedThemeModes, light: { harmony: harmony.id, primaryColor: '#3366ff' } },
+          ),
+        ),
+      ).toBe(false);
+    }
+  }
 });
 
 test('ThemeConfig color configuration preserves omitted, transparent, fractional, and opaque alpha on individual swatch references', () => {
@@ -79,7 +170,7 @@ test('ThemeConfig color configuration accepts canonical color references in reci
   const theme = registry.default as Record<string, unknown>;
   theme.recipes = {
     components: {
-      Button: { background: { alpha: 0.5, color: 'red', step: 500 }, disabled: false },
+      Button: { background: { alpha: 0.5, color: 'danger', step: 500 }, disabled: false },
     },
     patterns: { Hero: { variant: 'editorial' } },
   };
@@ -89,8 +180,19 @@ test('ThemeConfig color configuration accepts canonical color references in reci
   expect(isThemeRegistry(registry)).toBe(false);
 });
 
-test('ThemeConfig color configuration rejects ambiguous identifiers and non-opaque color definitions', () => {
-  const invalidDefinitions = [{ primary: '#D9333A' }, { Red: '#D9333A' }, { red: '#D9333A80' }];
+test('ThemeConfig color configuration reserves canonical generated identifiers and non-opaque color definitions', () => {
+  const reservedIdentifiers = [
+    ...Object.keys(LIGHT_SEMANTIC_COLOR_REFERENCES),
+    ...new Set(COLOR_HARMONY_CATALOG.flatMap(({ roles }) => roles)),
+    'neutral',
+    ...Object.keys(DEFAULT_SEMANTIC_STATUS_COLOR_SEEDS),
+    'error',
+  ];
+  const invalidDefinitions = [
+    ...reservedIdentifiers.map((identifier) => ({ [identifier]: '#D9333A' })),
+    { Red: '#D9333A' },
+    { red: '#D9333A80' },
+  ];
 
   for (const definitions of invalidDefinitions) {
     expect(
@@ -102,6 +204,47 @@ test('ThemeConfig color configuration rejects ambiguous identifiers and non-opaq
       ),
     ).toBe(false);
   }
+});
+
+test('ThemeConfig color configuration keeps error as a mutually exclusive danger mapping alias', () => {
+  const mappingFor = (role: 'danger' | 'error') => ({
+    definitions: { red: '#D9333A' },
+    mapping: {
+      light: { strategy: 'manual', roles: { [role]: { color: 'red', step: 500 } } },
+      dark: { strategy: 'generated' },
+    },
+  });
+
+  expect(isThemeRegistry(createThemeRegistry(mappingFor('danger')))).toBe(true);
+  expect(isThemeRegistry(createThemeRegistry(mappingFor('error')))).toBe(true);
+  expect(
+    isThemeRegistry(
+      createThemeRegistry({
+        definitions: { red: '#D9333A' },
+        mapping: {
+          light: {
+            strategy: 'manual',
+            roles: {
+              danger: { color: 'red', step: 500 },
+              error: { color: 'red', step: 500 },
+            },
+          },
+          dark: { strategy: 'generated' },
+        },
+      }),
+    ),
+  ).toBe(false);
+  expect(
+    isThemeRegistry(
+      createThemeRegistry({
+        definitions: {},
+        mapping: {
+          light: { strategy: 'manual', roles: { primary: { color: 'error', step: 500 } } },
+          dark: { strategy: 'generated' },
+        },
+      }),
+    ),
+  ).toBe(false);
 });
 
 test('ThemeConfig color configuration rejects dangling custom references, unknown roles, invalid steps, and unavailable swatches', () => {

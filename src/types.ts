@@ -1,6 +1,7 @@
 import type {
   ColorHarmony,
   ColorSwatchStep,
+  DefaultSemanticStatusRole,
   SemanticColorRole,
   SemanticColorToken,
 } from '@ankhorage/color-theory';
@@ -41,8 +42,10 @@ export interface ThemeColorSwatchReference {
   alpha?: number;
 }
 
-/** The existing Color Theory semantic-token and generated-palette-role vocabulary. */
-export type ThemeColorMappingRole = SemanticColorRole | SemanticColorToken;
+/** The existing Color Theory semantic-token, palette, and status-role vocabulary. */
+export type ThemeColorMappingRole =
+  /** `error` is the legacy manual-mapping alias for the canonical `danger` status role. */
+  'error' | DefaultSemanticStatusRole | SemanticColorRole | SemanticColorToken;
 
 /** Explicit swatch selections for the existing semantic tokens and generated palette roles. */
 export interface ThemeColorManualRoleMappings {
@@ -52,18 +55,24 @@ export interface ThemeColorManualRoleMappings {
   readonly border?: ThemeColorSwatchReference;
   readonly brand?: ThemeColorSwatchReference;
   readonly brandEmphasis?: ThemeColorSwatchReference;
+  readonly danger?: ThemeColorSwatchReference;
   readonly disabledBg?: ThemeColorSwatchReference;
   readonly disabledText?: ThemeColorSwatchReference;
   readonly divider?: ThemeColorSwatchReference;
+  /** Legacy alias for `danger`; it cannot be authored beside `danger` in one mode. */
+  readonly error?: ThemeColorSwatchReference;
+  readonly info?: ThemeColorSwatchReference;
   readonly neutral?: ThemeColorSwatchReference;
   readonly primary?: ThemeColorSwatchReference;
   readonly quaternary?: ThemeColorSwatchReference;
   readonly secondary?: ThemeColorSwatchReference;
+  readonly success?: ThemeColorSwatchReference;
   readonly surface?: ThemeColorSwatchReference;
   readonly surfaceRaised?: ThemeColorSwatchReference;
   readonly tertiary?: ThemeColorSwatchReference;
   readonly text?: ThemeColorSwatchReference;
   readonly textMuted?: ThemeColorSwatchReference;
+  readonly warning?: ThemeColorSwatchReference;
 }
 
 /** Keep the generated swatches and semantic defaults for one color mode. */

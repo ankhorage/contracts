@@ -1,11 +1,4 @@
-import {
-  COLOR_HARMONIES,
-  COLOR_HARMONY_CATALOG,
-  COLOR_SWATCH_STEPS,
-  DARK_SEMANTIC_COLOR_REFERENCES,
-  isHexColor,
-  LIGHT_SEMANTIC_COLOR_REFERENCES,
-} from '@ankhorage/color-theory';
+import { COLOR_HARMONIES } from '@ankhorage/color-theory';
 import { isSerializableSet } from '@ankhorage/structure';
 import { isRecord } from '@ankhorage/utility/object';
 import { isOptionalString } from '@ankhorage/utility/string';
@@ -16,22 +9,12 @@ import { APP_CATEGORIES, type ThemeModeConfig, type ThemeRegistry } from '../typ
 
 import { isBindingExpression, isScreenDataLoaderDefinition } from './bindings.js';
 import { isStatusBarSpec } from './statusBar.js';
+import { isThemeColorConfiguration } from './themeColors.js';
 
 export { isAppNavigatorManifest } from './navigator.js';
 
 const APP_CATEGORY_SET = new Set<string>(APP_CATEGORIES);
 const COLOR_HARMONY_SET = new Set<string>(COLOR_HARMONIES);
-const COLOR_SWATCH_STEP_SET = new Set<number>(COLOR_SWATCH_STEPS);
-const SEMANTIC_COLOR_TOKEN_SET = new Set<string>([
-  ...Object.keys(LIGHT_SEMANTIC_COLOR_REFERENCES),
-  ...Object.keys(DARK_SEMANTIC_COLOR_REFERENCES),
-]);
-const PALETTE_ROLE_SET = new Set<string>([
-  ...Object.values(LIGHT_SEMANTIC_COLOR_REFERENCES).map(({ role }) => role),
-  ...Object.values(DARK_SEMANTIC_COLOR_REFERENCES).map(({ role }) => role),
-]);
-const THEME_COLOR_ROLE_SET = new Set<string>([...SEMANTIC_COLOR_TOKEN_SET, ...PALETTE_ROLE_SET]);
-const THEME_COLOR_DEFINITION_ID_PATTERN = /^[a-z][a-z0-9-]*$/u;
 const SPLASH_SCREEN_RESIZE_MODE_SET = new Set<string>(['contain', 'cover', 'native']);
 const PERMISSION_NAME_SET = new Set<string>(ANKHORAGE_PERMISSION_NAMES);
 const CAPABILITY_NAME_SET = new Set<string>(ANKHORAGE_CAPABILITY_NAMES);
@@ -59,168 +42,8 @@ function isThemeConfig(value: unknown): boolean {
     typeof value.name === 'string' &&
     isThemeModeConfig(value.light) &&
     isThemeModeConfig(value.dark) &&
-    (value.colors === undefined || isThemeColorConfig(value.colors, value.light, value.dark)) &&
-    (value.recipes === undefined ||
-      isThemeRecipeOverrides(
-        value.recipes,
-        isRecord(value.colors) && isThemeColorDefinitions(value.colors.definitions)
-          ? value.colors.definitions
-          : {},
-        value.light,
-        value.dark,
-      ))
+    isThemeColorConfiguration(value.colors, value.recipes, value.light, value.dark)
   );
-}
-
-/*** Validate named opaque anchors and independent light/dark color mapping strategies. */
-function isThemeColorConfig(
-  value: unknown,
-  light: ThemeModeConfig,
-  dark: ThemeModeConfig,
-): boolean {
-  return (
-    isRecord(value) &&
-    hasOnlyKeys(value, ['definitions', 'mapping']) &&
-    isThemeColorDefinitions(value.definitions) &&
-    isThemeColorMapping(value.mapping, value.definitions, light, dark)
-  );
-}
-
-/*** Validate unambiguous custom color names and exact opaque hexadecimal anchors. */
-function isThemeColorDefinitions(value: unknown): value is Record<string, string> {
-  return (
-    isRecord(value) &&
-    Object.entries(value).every(
-      ([name, color]) =>
-        THEME_COLOR_DEFINITION_ID_PATTERN.test(name) &&
-        !PALETTE_ROLE_SET.has(name) &&
-        typeof color === 'string' &&
-        isHexColor(color),
-    )
-  );
-}
-
-/*** Validate both color modes so each selects generated defaults or explicit swatches independently. */
-function isThemeColorMapping(
-  value: unknown,
-  definitions: Record<string, string>,
-  light: ThemeModeConfig,
-  dark: ThemeModeConfig,
-): boolean {
-  return (
-    isRecord(value) &&
-    hasOnlyKeys(value, ['dark', 'light']) &&
-    isThemeColorModeMapping(value.light, definitions, light) &&
-    isThemeColorModeMapping(value.dark, definitions, dark)
-  );
-}
-
-/*** Validate a mode strategy without accepting unrecognized manual mapping fields. */
-function isThemeColorModeMapping(
-  value: unknown,
-  definitions: Record<string, string>,
-  mode: ThemeModeConfig,
-): boolean {
-  if (!isRecord(value) || typeof value.strategy !== 'string') return false;
-
-  if (value.strategy === 'generated') return hasOnlyKeys(value, ['strategy']);
-
-  return (
-    value.strategy === 'manual' &&
-    hasOnlyKeys(value, ['roles', 'strategy']) &&
-    isThemeColorManualRoleMappings(value.roles, definitions, mode)
-  );
-}
-
-/*** Validate manual semantic and palette selections against known generated or custom swatches. */
-function isThemeColorManualRoleMappings(
-  value: unknown,
-  definitions: Record<string, string>,
-  mode: ThemeModeConfig,
-): boolean {
-  return (
-    isRecord(value) &&
-    Object.entries(value).every(
-      ([role, reference]) =>
-        THEME_COLOR_ROLE_SET.has(role) && isThemeColorSwatchReference(reference, definitions, mode),
-    )
-  );
-}
-
-/*** Validate a complete swatch selection rather than an isolated rendered color override. */
-function isThemeColorSwatchReference(
-  value: unknown,
-  definitions: Record<string, string>,
-  mode: ThemeModeConfig,
-): boolean {
-  return (
-    isRecord(value) &&
-    hasOnlyKeys(value, ['alpha', 'color', 'step']) &&
-    typeof value.color === 'string' &&
-    (isGeneratedPaletteRole(value.color, mode) || Object.hasOwn(definitions, value.color)) &&
-    typeof value.step === 'number' &&
-    COLOR_SWATCH_STEP_SET.has(value.step) &&
-    (value.alpha === undefined ||
-      (typeof value.alpha === 'number' &&
-        Number.isFinite(value.alpha) &&
-        value.alpha >= 0 &&
-        value.alpha <= 1))
-  );
-}
-
-/*** Validate recipe overrides without accepting arbitrary object-valued fields. */
-function isThemeRecipeOverrides(
-  value: unknown,
-  definitions: Record<string, string>,
-  light: ThemeModeConfig,
-  dark: ThemeModeConfig,
-): boolean {
-  return (
-    isRecord(value) &&
-    hasOnlyKeys(value, ['components', 'patterns']) &&
-    (value.components === undefined ||
-      isThemeRecipeOverrideGroups(value.components, definitions, light, dark)) &&
-    (value.patterns === undefined ||
-      isThemeRecipeOverrideGroups(value.patterns, definitions, light, dark))
-  );
-}
-
-/*** Validate one recipe group as named boolean, string, or canonical color-reference fields. */
-function isThemeRecipeOverrideGroups(
-  value: unknown,
-  definitions: Record<string, string>,
-  light: ThemeModeConfig,
-  dark: ThemeModeConfig,
-): boolean {
-  return (
-    isRecord(value) &&
-    Object.values(value).every(
-      (fields) =>
-        isRecord(fields) &&
-        Object.values(fields).every(
-          (field) =>
-            typeof field === 'boolean' ||
-            typeof field === 'string' ||
-            (isThemeColorSwatchReference(field, definitions, light) &&
-              isThemeColorSwatchReference(field, definitions, dark)),
-        ),
-    )
-  );
-}
-
-/*** Check that a palette-role reference exists in the current mode's generated swatches. */
-function isGeneratedPaletteRole(value: string, mode: ThemeModeConfig): boolean {
-  return (
-    value === 'neutral' ||
-    COLOR_HARMONY_CATALOG.some(
-      (harmony) => harmony.id === mode.harmony && harmony.roles.some((role) => role === value),
-    )
-  );
-}
-
-/*** Reject fields outside a closed portable configuration shape. */
-function hasOnlyKeys(value: Record<string, unknown>, keys: readonly string[]): boolean {
-  return Object.keys(value).every((key) => keys.includes(key));
 }
 
 /*** Validate themes in the authored theme registry and require registry keys to match theme identity. */

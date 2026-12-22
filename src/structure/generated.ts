@@ -2,7 +2,7 @@
 import type { StructureDescriptorDocument } from '@ankhorage/structure';
 
 export const STRUCTURE_DESCRIPTOR_COMPILER_VERSION = '6.0.3';
-export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:9252ebc67bc4a444f6aa99e6b836e776db9515d94d852c83c04a131cf1c0ece4';
+export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:1375a7d9d17f5edcab5e6959ba94c7e0046c14fd8aa0b21f56d3091049812a69';
 
 export const STRUCTURE_DESCRIPTOR = {
   "protocolVersion": 1,
@@ -1370,6 +1370,13 @@ export const STRUCTURE_DESCRIPTOR = {
             },
             "optional": true
           },
+          "danger": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
           "disabledBg": {
             "value": {
               "kind": "ref",
@@ -1385,6 +1392,20 @@ export const STRUCTURE_DESCRIPTOR = {
             "optional": true
           },
           "divider": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "error": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "info": {
             "value": {
               "kind": "ref",
               "id": "ThemeColorSwatchReference"
@@ -1413,6 +1434,13 @@ export const STRUCTURE_DESCRIPTOR = {
             "optional": true
           },
           "secondary": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "success": {
             "value": {
               "kind": "ref",
               "id": "ThemeColorSwatchReference"
@@ -1448,6 +1476,13 @@ export const STRUCTURE_DESCRIPTOR = {
             "optional": true
           },
           "textMuted": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "warning": {
             "value": {
               "kind": "ref",
               "id": "ThemeColorSwatchReference"
