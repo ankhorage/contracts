@@ -67,6 +67,7 @@ function isBindingInvocation(value: unknown): boolean {
     isRecord(value) &&
     (value.input === undefined || isBindingInputMap(value.input)) &&
     (value.schedule === undefined || isBindingInvocationSchedule(value.schedule)) &&
+    (value.awaitSequence === undefined || isBindingSequenceAwait(value)) &&
     (value.enrich === undefined ||
       (isNonEmptyString(value.result) && isBindingCollectionItemRead(value.enrich)))
   );
@@ -90,7 +91,16 @@ function isBindingInvocationSchedule(value: unknown): boolean {
     value.kind === 'debounce' &&
     typeof value.delayMs === 'number' &&
     Number.isSafeInteger(value.delayMs) &&
-    value.delayMs > 0
+    value.delayMs > 0 &&
+    (value.sequence === undefined || isBindingExpression(value.sequence))
+  );
+}
+
+/*** Validate an awaited sequence identity on an invocation that is not itself a sequence member. */
+function isBindingSequenceAwait(value: Record<string, unknown>): boolean {
+  return (
+    isBindingExpression(value.awaitSequence) &&
+    !(isRecord(value.schedule) && value.schedule.sequence !== undefined)
   );
 }
 

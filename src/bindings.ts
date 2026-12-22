@@ -54,10 +54,21 @@ export interface BindingStringExpression {
 export interface BindingInvocationSchedule {
   readonly delayMs: number;
   readonly kind: 'debounce';
+  /**
+   * Identity of a shared durable-write sequence, resolving to a non-empty string. Invocations with
+   * an equal identity coalesce pending changes and never abort or overlap a dispatched write.
+   * Without it, the schedule debounces only its own event binding.
+   */
+  readonly sequence?: BindingExpression;
 }
 
 /** A portable request to invoke a capability and optionally retain its result in a local slot. */
 export interface BindingInvocation {
+  /**
+   * Identity of a write sequence that must be flushed and settled before this invocation is
+   * dispatched. A failed write prevents the dispatch. Excludes `schedule.sequence`.
+   */
+  readonly awaitSequence?: BindingExpression;
   readonly capability: Capability['id'];
   readonly enrich?: BindingCollectionItemEnrichment;
   readonly input?: BindingInputMap;
