@@ -1,12 +1,14 @@
 /*** Source-authored layout, color origin, and color-scheme evidence for one observed node.
- * Computed CSS and rects describe the capture; this describes what the author declared.
+ * Computed CSS and rects describe the capture; this describes only what the author declared.
+ * Omitted foreground evidence is neither an authored declaration nor an unknown origin.
  */
 export interface WebsiteAuthoredStyle {
   readonly background: WebsiteBackgroundOrigin;
   readonly colorScheme: WebsiteColorSchemeEvidence;
   readonly divider: WebsiteAuthoredDivider;
-  readonly foreground: WebsiteForegroundOrigin;
   readonly layout: WebsiteAuthoredLayout;
+  /** Omitted when this serialized observation contains no foreground-origin evidence. */
+  readonly foreground?: WebsiteForegroundOrigin;
 }
 
 /*** A declaration exactly as authored, or unknown when no authored declaration was observed.

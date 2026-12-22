@@ -31,7 +31,6 @@ const columnAuthored: WebsiteAuthoredStyle = {
     variants: ['dark', 'light'],
   },
   divider: { color: unknown, style: unknown, width: unknown },
-  foreground: { kind: 'inherited' },
   layout: {
     alignItems: authored('center'),
     aspectRatio: authored('16 / 9'),
@@ -84,6 +83,15 @@ it('keeps unobserved authored values unknown and omission distinct', () => {
   expect(observationWith().authored).toBeUndefined();
 });
 
+it('preserves serialized observations without foreground-origin evidence', () => {
+  const restored = JSON.parse(
+    JSON.stringify(observationWith(columnAuthored)),
+  ) as WebsiteNodeObservation;
+
+  expect(restored.authored).not.toHaveProperty('foreground');
+  expect(restored.authored?.foreground).toBeUndefined();
+});
+
 it('records background origin per node, not per computed color', () => {
   const origins: readonly WebsiteAuthoredStyle['background'][] = [
     { kind: 'explicit', value: '#ffffff' },
@@ -103,7 +111,7 @@ it('records background origin per node, not per computed color', () => {
 });
 
 it('keeps explicit, inherited, theme, and unknown foreground origins distinct', () => {
-  const origins: readonly WebsiteAuthoredStyle['foreground'][] = [
+  const origins: readonly NonNullable<WebsiteAuthoredStyle['foreground']>[] = [
     { kind: 'explicit', value: '#3e4858' },
     { kind: 'inherited' },
     {
