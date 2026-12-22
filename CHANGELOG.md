@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.25.0
+
+### Minor Changes
+
+- a42fce2: Add optional shared generated theme color anchors, per-mode manual or generated swatch mappings, and reusable per-paint transparency references.
+
 ## 29.24.0
 
 ### Minor Changes

@@ -16,6 +16,7 @@ graph LR
   module_src_appManifest_parseAppManifest_ts["src/appManifest/parseAppManifest.ts"]
   module_src_appManifest_screens_ts["src/appManifest/screens.ts"]
   module_src_appManifest_statusBar_ts["src/appManifest/statusBar.ts"]
+  module_src_appManifest_themeColors_ts["src/appManifest/themeColors.ts"]
   module_src_auth_ts["src/auth.ts"]
   module_src_authorization_ts["src/authorization.ts"]
   module_src_bindings_ts["src/bindings.ts"]
@@ -2355,8 +2356,31 @@ graph LR
   export_TabsNavigatorPlan -.-> export_ResolvedTabsPresentation
   export_TargetIdentity["TargetIdentity"]
   module_src_types_rules_ts --> export_TargetIdentity
+  export_ThemeColorConfig["ThemeColorConfig"]
+  module_src_types_ts --> export_ThemeColorConfig
+  export_ThemeColorConfig -.-> export_ThemeColorMapping
+  export_ThemeColorDefinitionRegistry["ThemeColorDefinitionRegistry"]
+  module_src_types_ts --> export_ThemeColorDefinitionRegistry
+  export_ThemeColorGeneratedMapping["ThemeColorGeneratedMapping"]
+  module_src_types_ts --> export_ThemeColorGeneratedMapping
+  export_ThemeColorManualMapping["ThemeColorManualMapping"]
+  module_src_types_ts --> export_ThemeColorManualMapping
+  export_ThemeColorManualMapping -.-> export_ThemeColorManualRoleMappings
+  export_ThemeColorManualRoleMappings["ThemeColorManualRoleMappings"]
+  module_src_types_ts --> export_ThemeColorManualRoleMappings
+  export_ThemeColorManualRoleMappings -.-> export_ThemeColorSwatchReference
+  export_ThemeColorMapping["ThemeColorMapping"]
+  module_src_types_ts --> export_ThemeColorMapping
+  export_ThemeColorMapping -.-> export_ThemeColorModeMapping
+  export_ThemeColorMappingRole["ThemeColorMappingRole"]
+  module_src_types_ts --> export_ThemeColorMappingRole
+  export_ThemeColorModeMapping["ThemeColorModeMapping"]
+  module_src_types_ts --> export_ThemeColorModeMapping
+  export_ThemeColorSwatchReference["ThemeColorSwatchReference"]
+  module_src_types_ts --> export_ThemeColorSwatchReference
   export_ThemeConfig["ThemeConfig"]
   module_src_types_ts --> export_ThemeConfig
+  export_ThemeConfig -.-> export_ThemeColorConfig
   export_ThemeConfig -.-> export_ThemeGlobalTokenOverrides
   export_ThemeConfig -.-> export_ThemeModeConfig
   export_ThemeConfig -.-> export_ThemeRecipeOverrides
@@ -2416,6 +2440,8 @@ graph LR
   module_src_ui_ts --> export_UiComponentBlueprintIcon
   export_UiComponentCategory["UiComponentCategory"]
   module_src_ui_ts --> export_UiComponentCategory
+  export_UiComponentColorValue["UiComponentColorValue"]
+  module_src_ui_ts --> export_UiComponentColorValue
   export_UiComponentEventMeta["UiComponentEventMeta"]
   module_src_ui_ts --> export_UiComponentEventMeta
   export_UiComponentEventMeta -.-> export_UiComponentEventPayloadFieldMeta
