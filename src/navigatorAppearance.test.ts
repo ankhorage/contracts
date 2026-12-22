@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'bun:test';
+import { expect, test } from 'bun:test';
 
 import { type AppNavigatorManifest, isAppNavigatorManifest } from './navigator';
 
@@ -13,54 +13,71 @@ const appearance = {
     disabled: { themeRole: 'navigation.disabled' },
     focus: { themeRole: 'navigation.focus' },
   },
-  branding: { logo: { mediaId: 'application-logo' }, label: 'Application' },
+  branding: { inline: true, logo: { mediaId: 'application-logo' }, label: 'Application' },
+  sidebarBackground: { mediaId: 'sidebar-artwork' },
 } as const;
 
-describe('Headless Tabs appearance', () => {
-  it('preserves responsive semantic theme and media references through JSON serialization', () => {
-    const navigator = {
-      type: 'tabs',
-      implementation: 'headless',
-      presentation: 'responsive',
-      responsive: { compact: 'bottom', expanded: 'sidebar', medium: 'rail' },
-      appearance,
-      routes: [{ name: 'home', icon: { source: { mediaId: 'navigation-home' } } }],
-    } as const satisfies AppNavigatorManifest;
+test('Headless Tabs appearance preserves responsive semantic theme and media references through JSON serialization', () => {
+  const navigator = {
+    type: 'tabs',
+    implementation: 'headless',
+    presentation: 'responsive',
+    responsive: { compact: 'bottom', expanded: 'sidebar', medium: 'rail' },
+    appearance,
+    routes: [{ name: 'home', icon: { source: { mediaId: 'navigation-home' } } }],
+  } as const satisfies AppNavigatorManifest;
 
-    expect(isAppNavigatorManifest(navigator)).toBe(true);
-    expect(JSON.parse(JSON.stringify(navigator))).toEqual(navigator);
-  });
+  expect(isAppNavigatorManifest(navigator)).toBe(true);
+  expect(JSON.parse(JSON.stringify(navigator))).toEqual(navigator);
+});
 
-  it('rejects raw colors, incomplete interaction states, and malformed branding references', () => {
-    const invalidAppearances = [
-      { ...appearance, background: { themeRole: '#24002f' } },
-      { ...appearance, interaction: { ...appearance.interaction, focus: undefined } },
-      { ...appearance, branding: { logo: { url: 'https://example.test/logo.svg' } } },
-    ];
+test('Headless Tabs appearance keeps the existing stacked branding and solid sidebar fallback when appearance extensions omit them', () => {
+  const navigator = {
+    type: 'tabs',
+    implementation: 'headless',
+    presentation: 'sidebar',
+    appearance: {
+      ...appearance,
+      branding: { logo: appearance.branding.logo, label: appearance.branding.label },
+      sidebarBackground: undefined,
+    },
+    routes: [],
+  };
 
-    for (const invalidAppearance of invalidAppearances) {
-      expect(
-        isAppNavigatorManifest({
-          type: 'tabs',
-          implementation: 'headless',
-          presentation: 'sidebar',
-          appearance: invalidAppearance,
-          routes: [],
-        }),
-      ).toBe(false);
-    }
-  });
+  expect(isAppNavigatorManifest(navigator)).toBe(true);
+});
 
-  it('rejects appearance on a consumer-owned custom presentation', () => {
+test('Headless Tabs appearance rejects raw colors, incomplete interaction states, and malformed media-backed appearance', () => {
+  const invalidAppearances = [
+    { ...appearance, background: { themeRole: '#24002f' } },
+    { ...appearance, interaction: { ...appearance.interaction, focus: undefined } },
+    { ...appearance, branding: { logo: { url: 'https://example.test/logo.svg' } } },
+    { ...appearance, branding: { ...appearance.branding, inline: 'inline' } },
+    { ...appearance, sidebarBackground: { url: 'https://example.test/sidebar.png' } },
+  ];
+
+  for (const invalidAppearance of invalidAppearances) {
     expect(
       isAppNavigatorManifest({
         type: 'tabs',
         implementation: 'headless',
-        presentation: 'custom',
-        customPresentationId: 'consumer-tabs',
-        appearance,
+        presentation: 'sidebar',
+        appearance: invalidAppearance,
         routes: [],
       }),
     ).toBe(false);
-  });
+  }
+});
+
+test('Headless Tabs appearance rejects appearance on a consumer-owned custom presentation', () => {
+  expect(
+    isAppNavigatorManifest({
+      type: 'tabs',
+      implementation: 'headless',
+      presentation: 'custom',
+      customPresentationId: 'consumer-tabs',
+      appearance,
+      routes: [],
+    }),
+  ).toBe(false);
 });

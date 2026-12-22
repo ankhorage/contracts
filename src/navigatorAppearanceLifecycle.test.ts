@@ -17,7 +17,8 @@ const appearance = {
     disabled: { themeRole: 'navigation.disabled' },
     focus: { themeRole: 'navigation.focus' },
   },
-  branding: { logo: { mediaId: 'application-logo' }, label: 'Application' },
+  branding: { inline: true, logo: { mediaId: 'application-logo' }, label: 'Application' },
+  sidebarBackground: { mediaId: 'sidebar-artwork' },
 } as const;
 
 test('keeps Headless Tabs appearance through resolution, planning, and generation bindings', () => {
