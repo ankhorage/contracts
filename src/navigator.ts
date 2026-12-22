@@ -143,6 +143,8 @@ export interface NavigationInteractionAppearance {
 /** Portable branding content reserved for the navigation presentation's branding region. */
 export interface NavigationBranding {
   logo: MediaAssetReference;
+  /** Place the logo and label next to each other instead of the default stacked arrangement. */
+  inline?: boolean;
   label?: string;
 }
 
@@ -158,6 +160,8 @@ export interface HeadlessTabsAppearance {
   foreground: NavigationThemeRoleReference;
   interaction: NavigationInteractionAppearance;
   branding?: NavigationBranding;
+  /** Decorative artwork rendered only for sidebar placements. */
+  sidebarBackground?: MediaAssetReference;
 }
 
 export type HeadlessTabsPresentationConfig =

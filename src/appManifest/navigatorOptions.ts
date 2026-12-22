@@ -266,12 +266,20 @@ function isHeadlessTabsPresentationConfig(value: Record<string, unknown>): boole
 function isHeadlessTabsAppearance(value: unknown): boolean {
   return (
     isRecord(value) &&
-    hasOnlyKeys(value, ['background', 'foreground', 'divider', 'interaction', 'branding']) &&
+    hasOnlyKeys(value, [
+      'background',
+      'foreground',
+      'divider',
+      'interaction',
+      'branding',
+      'sidebarBackground',
+    ]) &&
     isNavigationThemeRoleReference(value.background) &&
     isNavigationThemeRoleReference(value.foreground) &&
     isNavigationThemeRoleReference(value.divider) &&
     isNavigationInteractionAppearance(value.interaction) &&
-    (value.branding === undefined || isNavigationBranding(value.branding))
+    (value.branding === undefined || isNavigationBranding(value.branding)) &&
+    (value.sidebarBackground === undefined || isMediaAssetReference(value.sidebarBackground))
   );
 }
 
@@ -307,8 +315,9 @@ function isNavigationInteractionAppearance(value: unknown): boolean {
 function isNavigationBranding(value: unknown): boolean {
   return (
     isRecord(value) &&
-    hasOnlyKeys(value, ['logo', 'label']) &&
+    hasOnlyKeys(value, ['inline', 'logo', 'label']) &&
     isMediaAssetReference(value.logo) &&
+    (value.inline === undefined || typeof value.inline === 'boolean') &&
     isOptionalString(value.label)
   );
 }
