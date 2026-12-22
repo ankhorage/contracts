@@ -31,6 +31,7 @@ import {
   type StoragePublicUrlResult,
   type StorageResult,
   type StorageUploadResult,
+  type ThemeColorConfig,
   type ThemeConfig,
   type ThemeModeConfig,
 } from './index';
@@ -234,6 +235,28 @@ describe('contracts', () => {
 
     expect(theme.light.primaryColor).toBe('#3366ff');
     expect(theme.light.harmony).toBe('analogous');
+  });
+
+  it('exports the shared canonical theme color configuration contract', () => {
+    const colors = {
+      definitions: {
+        navy: '#002D5B',
+        red: '#D9333A',
+        slate: '#3E4858',
+      },
+      mapping: {
+        light: {
+          strategy: 'manual',
+          roles: {
+            primary: { color: 'red', step: 500 },
+            text: { color: 'slate', step: 500 },
+          },
+        },
+        dark: { strategy: 'generated' },
+      },
+    } satisfies ThemeColorConfig;
+
+    expect(JSON.parse(JSON.stringify(colors))).toEqual(colors);
   });
 
   it('serializes authored global theme tokens and recipe override values', () => {

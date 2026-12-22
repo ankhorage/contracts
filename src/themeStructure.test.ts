@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 
-import { COLOR_HARMONIES } from '@ankhorage/color-theory';
+import { COLOR_HARMONIES, COLOR_SWATCH_STEPS } from '@ankhorage/color-theory';
 
 import { STRUCTURE_DESCRIPTOR } from './structure/generated.js';
 
@@ -42,5 +42,60 @@ test('publishes ThemeConfig and canonical Theme authoring semantics', () => {
     kind: 'value-map',
     key: { kind: 'scalar', type: 'string' },
     value: { id: 'ThemeTypographyHeadingOverrides', kind: 'ref' },
+  });
+});
+
+test('publishes editable canonical color anchors and strategy mappings', () => {
+  expect(STRUCTURE_DESCRIPTOR.descriptors.ThemeColorConfig.descriptor.fields).toEqual({
+    definitions: {
+      value: {
+        kind: 'value-map',
+        key: { kind: 'scalar', type: 'string' },
+        value: { kind: 'scalar', type: 'string' },
+      },
+    },
+    mapping: { value: { id: 'ThemeColorMapping', kind: 'ref' } },
+  });
+  expect(STRUCTURE_DESCRIPTOR.descriptors.ThemeColorModeMapping.descriptor).toEqual({
+    kind: 'union',
+    discriminator: 'strategy',
+    variants: [
+      { id: 'ThemeColorGeneratedMapping', kind: 'ref' },
+      { id: 'ThemeColorManualMapping', kind: 'ref' },
+    ],
+  });
+});
+
+test('publishes the Color Theory semantic and palette roles with canonical swatch steps', () => {
+  expect(
+    Object.keys(STRUCTURE_DESCRIPTOR.descriptors.ThemeColorManualRoleMappings.descriptor.fields),
+  ).toEqual([
+    'action',
+    'actionEmphasis',
+    'background',
+    'border',
+    'brand',
+    'brandEmphasis',
+    'disabledBg',
+    'disabledText',
+    'divider',
+    'neutral',
+    'primary',
+    'quaternary',
+    'secondary',
+    'surface',
+    'surfaceRaised',
+    'tertiary',
+    'text',
+    'textMuted',
+  ]);
+  expect(STRUCTURE_DESCRIPTOR.descriptors.ThemeColorSwatchReference.descriptor.fields).toEqual({
+    color: { value: { kind: 'scalar', type: 'string' } },
+    step: {
+      value: {
+        kind: 'enum',
+        values: [...COLOR_SWATCH_STEPS].sort(),
+      },
+    },
   });
 });
