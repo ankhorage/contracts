@@ -1,5 +1,12 @@
 # @ankhorage/contracts
 
+## 29.24.0
+
+### Minor Changes
+
+- 5061df5: Add collection item read enrichment for screen loader results.
+- 38668f6: Add optional sidebar artwork and inline branding appearance data for Headless Tabs.
+
 ## 29.23.0
 
 ### Minor Changes

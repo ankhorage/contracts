@@ -32,7 +32,7 @@ Source: `src/data/refs.ts:15:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:207:1`
+Source: `src/navigator.ts:211:1`
 
 ### Members
 
@@ -816,7 +816,7 @@ Source: `src/types/appManifest.ts:3:1`
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:330:1`
+Source: `src/navigator.ts:334:1`
 
 ## AppRequirements
 
@@ -1728,11 +1728,24 @@ Source: `src/bindings.ts:35:1`
 | path | property | `string \| undefined` | no |  |
 | result | property | `string \| undefined` | no |  |
 
+## BindingCollectionItemEnrichment
+
+Kind: `type`
+Module: `src/bindings.ts`
+Source: `src/bindings.ts:72:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| item | property | `BindingInvocation` | yes |  |
+| path | property | `string` | yes |  |
+
 ## BindingCondition
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:111:1`
+Source: `src/bindings.ts:121:1`
 
 ### Members
 
@@ -1746,7 +1759,7 @@ Source: `src/bindings.ts:111:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:108:1`
+Source: `src/bindings.ts:118:1`
 
 ## BindingDataPath
 
@@ -1758,19 +1771,19 @@ Source: `src/bindings.ts:9:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:68:1`
+Source: `src/bindings.ts:78:1`
 
 ## BindingInputMap
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:107:1`
+Source: `src/bindings.ts:117:1`
 
 ## BindingInputValue
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:106:1`
+Source: `src/bindings.ts:116:1`
 
 ## BindingInvocation
 
@@ -1783,6 +1796,7 @@ Source: `src/bindings.ts:60:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | capability | property | ``${string}.${string}`` | yes |  |
+| enrich | property | `BindingCollectionItemEnrichment \| undefined` | no |  |
 | input | property | `Readonly<Record<string, BindingExpression>> \| undefined` | no |  |
 | result | property | `string \| undefined` | no |  |
 | schedule | property | `BindingInvocationSchedule \| undefined` | no |  |
@@ -1804,7 +1818,7 @@ Source: `src/bindings.ts:54:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:118:1`
+Source: `src/bindings.ts:128:1`
 
 ### Members
 
@@ -1818,7 +1832,7 @@ Source: `src/bindings.ts:118:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:124:1`
+Source: `src/bindings.ts:134:1`
 
 ## BindingLookupCase
 
@@ -1943,7 +1957,7 @@ Source: `src/auth.ts:526:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:141:1`
+Source: `src/bindings.ts:151:1`
 
 ### Members
 
@@ -1958,7 +1972,7 @@ Source: `src/bindings.ts:141:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:148:1`
+Source: `src/bindings.ts:158:1`
 
 ## ComponentEventDto
 
@@ -2071,7 +2085,7 @@ Source: `src/navigator/extensions.ts:4:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:254:1`
+Source: `src/navigator.ts:258:1`
 
 ### Members
 
@@ -3196,7 +3210,7 @@ Source: `src/navigator.ts:92:14`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:232:1`
+Source: `src/navigator.ts:236:1`
 
 ### Members
 
@@ -3244,7 +3258,7 @@ Source: `src/data/ids.ts:3:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:136:1`
+Source: `src/bindings.ts:146:1`
 
 ### Members
 
@@ -3843,7 +3857,7 @@ Source: `src/navigator.ts:105:14`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:155:1`
+Source: `src/navigator.ts:157:1`
 
 ### Members
 
@@ -3854,12 +3868,13 @@ Source: `src/navigator.ts:155:1`
 | divider | property | `NavigationThemeRoleReference` | yes |  |
 | foreground | property | `NavigationThemeRoleReference` | yes |  |
 | interaction | property | `NavigationInteractionAppearance` | yes |  |
+| sidebarBackground | property | `MediaAssetReference \| undefined` | no |  |
 
 ## HeadlessTabsConfig
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:184:1`
+Source: `src/navigator.ts:188:1`
 
 ## HeadlessTabsPresentation
 
@@ -3871,13 +3886,13 @@ Source: `src/navigator.ts:110:1`
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:163:1`
+Source: `src/navigator.ts:167:1`
 
 ## HeadlessTabsWebConfig
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:188:1`
+Source: `src/navigator.ts:192:1`
 
 ## IconSpec
 
@@ -5265,7 +5280,7 @@ Source: `src/navigator.ts:69:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:202:1`
+Source: `src/navigator.ts:206:1`
 
 ### Members
 
@@ -5795,7 +5810,7 @@ Source: `src/navigator.ts:115:14`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:194:1`
+Source: `src/navigator.ts:198:1`
 
 ### Members
 
@@ -5821,6 +5836,7 @@ Source: `src/navigator.ts:144:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| inline | property | `boolean \| undefined` | no |  |
 | label | property | `string \| undefined` | no |  |
 | logo | property | `MediaAssetReference` | yes |  |
 
@@ -5977,7 +5993,7 @@ Source: `src/navigator/catalog.ts:77:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:308:1`
+Source: `src/navigator.ts:312:1`
 
 ### Members
 
@@ -6087,7 +6103,7 @@ Source: `src/navigator/catalog.ts:33:1`
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:260:1`
+Source: `src/navigator.ts:264:1`
 
 ## NavigatorNodePlan
 
@@ -6131,7 +6147,7 @@ Source: `src/navigator/planning.ts:121:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:313:1`
+Source: `src/navigator.ts:317:1`
 
 ### Members
 
@@ -6144,7 +6160,7 @@ Source: `src/navigator.ts:313:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:318:1`
+Source: `src/navigator.ts:322:1`
 
 ### Members
 
@@ -6231,7 +6247,7 @@ Source: `src/navigator/generation.ts:49:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:190:1`
+Source: `src/navigator.ts:194:1`
 
 ### Members
 
@@ -6380,7 +6396,7 @@ Source: `src/auth.ts:250:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:126:1`
+Source: `src/bindings.ts:136:1`
 
 ### Members
 
@@ -6904,7 +6920,7 @@ Source: `src/navigator/planning.ts:22:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:294:1`
+Source: `src/navigator.ts:298:1`
 
 ### Members
 
@@ -6932,7 +6948,7 @@ Source: `src/navigator.ts:123:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:268:1`
+Source: `src/navigator.ts:272:1`
 
 ### Members
 
@@ -6954,7 +6970,7 @@ Source: `src/navigator.ts:268:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:301:1`
+Source: `src/navigator.ts:305:1`
 
 ### Members
 
@@ -7181,7 +7197,7 @@ The exact semantic scope of a fact or rule evaluation.
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:134:1`
+Source: `src/bindings.ts:144:1`
 
 ## ScreenMetadataSpec
 
@@ -7519,7 +7535,7 @@ Source: `src/auth.ts:238:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:224:1`
+Source: `src/navigator.ts:228:1`
 
 ### Members
 
@@ -7568,7 +7584,7 @@ Source: `src/types.ts:225:1`
 
 Kind: `type`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:243:1`
+Source: `src/navigator.ts:247:1`
 
 ### Members
 
@@ -7624,7 +7640,7 @@ Source: `src/navigator.ts:73:1`
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:228:1`
+Source: `src/navigator.ts:232:1`
 
 ## StackPresentation
 
@@ -8527,19 +8543,19 @@ Source: `src/types.ts:149:1`
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:216:1`
+Source: `src/navigator.ts:220:1`
 
 ## TabsNavigatorConfig
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:237:1`
+Source: `src/navigator.ts:241:1`
 
 ## TabsNavigatorNode
 
 Kind: `unknown`
 Module: `src/navigator.ts`
-Source: `src/navigator.ts:241:1`
+Source: `src/navigator.ts:245:1`
 
 ## TabsNavigatorPlan
 

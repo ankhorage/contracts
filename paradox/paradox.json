@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v29.23.0",
+      "value": "v29.24.0",
       "color": "cb3837"
     },
     {
@@ -478,6 +478,7 @@
         "BindingArrayExistenceRule",
         "BindingArrayFilterRule",
         "BindingCapabilityReference",
+        "BindingCollectionItemEnrichment",
         "BindingCondition",
         "BindingConditionOperator",
         "BindingDataPath",
@@ -1199,6 +1200,7 @@
         "BindingArrayExistenceRule",
         "BindingArrayFilterRule",
         "BindingCapabilityReference",
+        "BindingCollectionItemEnrichment",
         "BindingCondition",
         "BindingConditionOperator",
         "BindingDataPath",
@@ -3412,7 +3414,7 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 207,
+        "line": 211,
         "column": 1
       },
       "exportPaths": [
@@ -6231,7 +6233,7 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 330,
+        "line": 334,
         "column": 1
       },
       "exportPaths": [
@@ -9478,6 +9480,45 @@
       "structuredRows": []
     },
     {
+      "name": "BindingCollectionItemEnrichment",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/bindings.ts",
+      "sourceLocation": {
+        "filePath": "src/bindings.ts",
+        "line": 72,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "BindingInvocation"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "item",
+          "kind": "property",
+          "type": "BindingInvocation",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "path",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "BindingCondition",
       "title": null,
       "description": null,
@@ -9488,7 +9529,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 111,
+        "line": 121,
         "column": 1
       },
       "exportPaths": [
@@ -9535,7 +9576,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 108,
+        "line": 118,
         "column": 1
       },
       "exportPaths": [
@@ -9579,7 +9620,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 68,
+        "line": 78,
         "column": 1
       },
       "exportPaths": [
@@ -9601,7 +9642,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 107,
+        "line": 117,
         "column": 1
       },
       "exportPaths": [
@@ -9623,7 +9664,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 106,
+        "line": 116,
         "column": 1
       },
       "exportPaths": [
@@ -9652,6 +9693,7 @@
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "BindingCollectionItemEnrichment",
         "BindingExpression",
         "BindingInvocationSchedule"
       ],
@@ -9662,6 +9704,13 @@
           "kind": "property",
           "type": "`${string}.${string}`",
           "required": true,
+          "description": null
+        },
+        {
+          "name": "enrich",
+          "kind": "property",
+          "type": "BindingCollectionItemEnrichment | undefined",
+          "required": false,
           "description": null
         },
         {
@@ -9736,7 +9785,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 118,
+        "line": 128,
         "column": 1
       },
       "exportPaths": [
@@ -9783,7 +9832,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 124,
+        "line": 134,
         "column": 1
       },
       "exportPaths": [
@@ -10205,7 +10254,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 141,
+        "line": 151,
         "column": 1
       },
       "exportPaths": [
@@ -10259,7 +10308,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 148,
+        "line": 158,
         "column": 1
       },
       "exportPaths": [
@@ -10646,7 +10695,7 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 254,
+        "line": 258,
         "column": 1
       },
       "exportPaths": [
@@ -14806,7 +14855,7 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 232,
+        "line": 236,
         "column": 1
       },
       "exportPaths": [
@@ -14977,7 +15026,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 136,
+        "line": 146,
         "column": 1
       },
       "exportPaths": [
@@ -16975,13 +17024,14 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 155,
+        "line": 157,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "MediaAssetReference",
         "NavigationBranding",
         "NavigationInteractionAppearance",
         "NavigationThemeRoleReference"
@@ -17022,6 +17072,13 @@
           "type": "NavigationInteractionAppearance",
           "required": true,
           "description": null
+        },
+        {
+          "name": "sidebarBackground",
+          "kind": "property",
+          "type": "MediaAssetReference | undefined",
+          "required": false,
+          "description": null
         }
       ],
       "structuredRows": []
@@ -17037,7 +17094,7 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 184,
+        "line": 188,
         "column": 1
       },
       "exportPaths": [
@@ -17081,7 +17138,7 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 163,
+        "line": 167,
         "column": 1
       },
       "exportPaths": [
@@ -17103,7 +17160,7 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 188,
+        "line": 192,
         "column": 1
       },
       "exportPaths": [
@@ -21925,7 +21982,7 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 202,
+        "line": 206,
         "column": 1
       },
       "exportPaths": [
@@ -23761,7 +23818,7 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 194,
+        "line": 198,
         "column": 1
       },
       "exportPaths": [
@@ -23840,6 +23897,13 @@
       ],
       "signatures": [],
       "members": [
+        {
+          "name": "inline",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "label",
           "kind": "property",
@@ -24402,7 +24466,7 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 308,
+        "line": 312,
         "column": 1
       },
       "exportPaths": [
@@ -24787,7 +24851,7 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 260,
+        "line": 264,
         "column": 1
       },
       "exportPaths": [
@@ -24981,7 +25045,7 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 313,
+        "line": 317,
         "column": 1
       },
       "exportPaths": [
@@ -25021,7 +25085,7 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 318,
+        "line": 322,
         "column": 1
       },
       "exportPaths": [
@@ -25341,7 +25405,7 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 190,
+        "line": 194,
         "column": 1
       },
       "exportPaths": [
@@ -25816,7 +25880,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 126,
+        "line": 136,
         "column": 1
       },
       "exportPaths": [
@@ -27674,7 +27738,7 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 294,
+        "line": 298,
         "column": 1
       },
       "exportPaths": [
@@ -27762,7 +27826,7 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 268,
+        "line": 272,
         "column": 1
       },
       "exportPaths": [
@@ -27867,7 +27931,7 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 301,
+        "line": 305,
         "column": 1
       },
       "exportPaths": [
@@ -28566,7 +28630,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 134,
+        "line": 144,
         "column": 1
       },
       "exportPaths": [
@@ -29761,7 +29825,7 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 224,
+        "line": 228,
         "column": 1
       },
       "exportPaths": [
@@ -29930,7 +29994,7 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 243,
+        "line": 247,
         "column": 1
       },
       "exportPaths": [
@@ -30137,7 +30201,7 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 228,
+        "line": 232,
         "column": 1
       },
       "exportPaths": [
@@ -33372,7 +33436,7 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 216,
+        "line": 220,
         "column": 1
       },
       "exportPaths": [
@@ -33394,7 +33458,7 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 237,
+        "line": 241,
         "column": 1
       },
       "exportPaths": [
@@ -33416,7 +33480,7 @@
       "modulePath": "src/navigator.ts",
       "sourceLocation": {
         "filePath": "src/navigator.ts",
-        "line": 241,
+        "line": 245,
         "column": 1
       },
       "exportPaths": [
@@ -39111,13 +39175,24 @@
       }
     },
     {
+      "name": "isBindingCollectionItemRead",
+      "description": "Validate a collection path and item invocation with an explicit result slot.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/bindings.ts",
+        "line": 76,
+        "column": 1
+      }
+    },
+    {
       "name": "isBindingInvocationSchedule",
       "description": "Validate one portable trailing-edge invocation schedule.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 73,
+        "line": 87,
         "column": 1
       }
     },
@@ -39128,7 +39203,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 84,
+        "line": 98,
         "column": 1
       }
     },
@@ -39139,7 +39214,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 95,
+        "line": 109,
         "column": 1
       }
     },
@@ -39150,7 +39225,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 113,
+        "line": 127,
         "column": 1
       }
     },
@@ -39161,7 +39236,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 118,
+        "line": 132,
         "column": 1
       }
     },
@@ -39172,7 +39247,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 128,
+        "line": 142,
         "column": 1
       }
     },
@@ -39183,7 +39258,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 135,
+        "line": 149,
         "column": 1
       }
     },
@@ -39194,7 +39269,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 147,
+        "line": 161,
         "column": 1
       }
     },
@@ -39205,7 +39280,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 158,
+        "line": 172,
         "column": 1
       }
     },
@@ -39216,7 +39291,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 163,
+        "line": 177,
         "column": 1
       }
     },
@@ -39227,7 +39302,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 174,
+        "line": 188,
         "column": 1
       }
     },
@@ -39238,7 +39313,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 186,
+        "line": 200,
         "column": 1
       }
     },
@@ -39249,7 +39324,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 200,
+        "line": 214,
         "column": 1
       }
     },
@@ -39260,7 +39335,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 209,
+        "line": 223,
         "column": 1
       }
     },
@@ -39271,7 +39346,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 214,
+        "line": 228,
         "column": 1
       }
     },
@@ -39282,7 +39357,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 224,
+        "line": 238,
         "column": 1
       }
     },
@@ -39293,7 +39368,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 229,
+        "line": 243,
         "column": 1
       }
     },
@@ -39304,7 +39379,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 238,
+        "line": 252,
         "column": 1
       }
     },
@@ -39315,7 +39390,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 248,
+        "line": 262,
         "column": 1
       }
     },
@@ -39326,7 +39401,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 262,
+        "line": 276,
         "column": 1
       }
     },
@@ -39337,7 +39412,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 272,
+        "line": 286,
         "column": 1
       }
     },
@@ -39348,7 +39423,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 277,
+        "line": 291,
         "column": 1
       }
     },
@@ -39359,7 +39434,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 287,
+        "line": 301,
         "column": 1
       }
     },
@@ -39370,7 +39445,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 292,
+        "line": 306,
         "column": 1
       }
     },
@@ -39381,7 +39456,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 303,
+        "line": 317,
         "column": 1
       }
     },
@@ -39392,7 +39467,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 308,
+        "line": 322,
         "column": 1
       }
     },
@@ -40305,7 +40380,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/navigatorOptions.ts",
-        "line": 279,
+        "line": 287,
         "column": 1
       }
     },
@@ -40316,7 +40391,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/navigatorOptions.ts",
-        "line": 289,
+        "line": 297,
         "column": 1
       }
     },
@@ -40327,7 +40402,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/navigatorOptions.ts",
-        "line": 294,
+        "line": 302,
         "column": 1
       }
     },
@@ -40338,7 +40413,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/navigatorOptions.ts",
-        "line": 307,
+        "line": 315,
         "column": 1
       }
     },
@@ -40349,7 +40424,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/navigatorOptions.ts",
-        "line": 317,
+        "line": 326,
         "column": 1
       }
     },
@@ -40360,7 +40435,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/navigatorOptions.ts",
-        "line": 332,
+        "line": 341,
         "column": 1
       }
     },
@@ -40371,7 +40446,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/navigatorOptions.ts",
-        "line": 337,
+        "line": 346,
         "column": 1
       }
     },
@@ -43400,6 +43475,12 @@
       },
       {
         "fromSymbol": "isBindingInvocation",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/appManifest/bindings.ts"
+      },
+      {
+        "fromSymbol": "isBindingInvocation",
         "toSymbol": "isBindingInputMap",
         "callExpression": "isBindingInputMap",
         "sourcePath": "src/appManifest/bindings.ts"
@@ -43408,6 +43489,36 @@
         "fromSymbol": "isBindingInvocation",
         "toSymbol": "isBindingInvocationSchedule",
         "callExpression": "isBindingInvocationSchedule",
+        "sourcePath": "src/appManifest/bindings.ts"
+      },
+      {
+        "fromSymbol": "isBindingInvocation",
+        "toSymbol": "isNonEmptyString",
+        "callExpression": "isNonEmptyString",
+        "sourcePath": "src/appManifest/bindings.ts"
+      },
+      {
+        "fromSymbol": "isBindingInvocation",
+        "toSymbol": "isBindingCollectionItemRead",
+        "callExpression": "isBindingCollectionItemRead",
+        "sourcePath": "src/appManifest/bindings.ts"
+      },
+      {
+        "fromSymbol": "isBindingCollectionItemRead",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/appManifest/bindings.ts"
+      },
+      {
+        "fromSymbol": "isBindingCollectionItemRead",
+        "toSymbol": "isBindingInvocation",
+        "callExpression": "isBindingInvocation",
+        "sourcePath": "src/appManifest/bindings.ts"
+      },
+      {
+        "fromSymbol": "isBindingCollectionItemRead",
+        "toSymbol": "isNonEmptyString",
+        "callExpression": "isNonEmptyString",
         "sourcePath": "src/appManifest/bindings.ts"
       },
       {
@@ -44920,6 +45031,12 @@
         "fromSymbol": "isHeadlessTabsAppearance",
         "toSymbol": "isNavigationBranding",
         "callExpression": "isNavigationBranding",
+        "sourcePath": "src/appManifest/navigatorOptions.ts"
+      },
+      {
+        "fromSymbol": "isHeadlessTabsAppearance",
+        "toSymbol": "isMediaAssetReference",
+        "callExpression": "isMediaAssetReference",
         "sourcePath": "src/appManifest/navigatorOptions.ts"
       },
       {
@@ -47092,6 +47209,11 @@
       },
       {
         "fromSymbol": "BindingInvocation",
+        "toType": "BindingCollectionItemEnrichment",
+        "sourcePath": "src/bindings.ts"
+      },
+      {
+        "fromSymbol": "BindingInvocation",
         "toType": "BindingExpression",
         "sourcePath": "src/bindings.ts"
       },
@@ -47103,6 +47225,11 @@
       {
         "fromSymbol": "BindingInvocation",
         "toType": "Readonly",
+        "sourcePath": "src/bindings.ts"
+      },
+      {
+        "fromSymbol": "BindingCollectionItemEnrichment",
+        "toType": "BindingInvocation",
         "sourcePath": "src/bindings.ts"
       },
       {
@@ -49532,6 +49659,11 @@
       },
       {
         "fromSymbol": "NavigationBranding",
+        "toType": "MediaAssetReference",
+        "sourcePath": "src/navigator.ts"
+      },
+      {
+        "fromSymbol": "HeadlessTabsAppearance",
         "toType": "MediaAssetReference",
         "sourcePath": "src/navigator.ts"
       },

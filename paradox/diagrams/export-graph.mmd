@@ -563,6 +563,9 @@ graph LR
   export_BindingArrayFilterRule -.-> export_BindingExpression
   export_BindingCapabilityReference["BindingCapabilityReference"]
   module_src_bindings_ts --> export_BindingCapabilityReference
+  export_BindingCollectionItemEnrichment["BindingCollectionItemEnrichment"]
+  module_src_bindings_ts --> export_BindingCollectionItemEnrichment
+  export_BindingCollectionItemEnrichment -.-> export_BindingInvocation
   export_BindingCondition["BindingCondition"]
   module_src_bindings_ts --> export_BindingCondition
   export_BindingCondition -.-> export_BindingConditionOperator
@@ -579,6 +582,7 @@ graph LR
   module_src_bindings_ts --> export_BindingInputValue
   export_BindingInvocation["BindingInvocation"]
   module_src_bindings_ts --> export_BindingInvocation
+  export_BindingInvocation -.-> export_BindingCollectionItemEnrichment
   export_BindingInvocation -.-> export_BindingExpression
   export_BindingInvocation -.-> export_BindingInvocationSchedule
   export_BindingInvocationSchedule["BindingInvocationSchedule"]
@@ -1115,6 +1119,7 @@ graph LR
   module_src_navigator_ts --> export_HEADLESS_TABS_PRESENTATIONS
   export_HeadlessTabsAppearance["HeadlessTabsAppearance"]
   module_src_navigator_ts --> export_HeadlessTabsAppearance
+  export_HeadlessTabsAppearance -.-> export_MediaAssetReference
   export_HeadlessTabsAppearance -.-> export_NavigationBranding
   export_HeadlessTabsAppearance -.-> export_NavigationInteractionAppearance
   export_HeadlessTabsAppearance -.-> export_NavigationThemeRoleReference
