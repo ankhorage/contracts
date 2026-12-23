@@ -706,6 +706,7 @@ graph LR
   export_DataOperationConfig -.-> export_DataOperationProtocol
   export_DataOperationConfig -.-> export_DataOperationRequest
   export_DataOperationConfig -.-> export_DataOperationResponse
+  export_DataOperationConfig -.-> export_DataOperationValidationError
   export_DataOperationConfig -.-> export_SerializableValue
   export_DataOperationDatabaseTarget["DataOperationDatabaseTarget"]
   module_src_data_operations_ts --> export_DataOperationDatabaseTarget
@@ -737,6 +738,8 @@ graph LR
   module_src_data_operations_ts --> export_DataOperationResponse
   export_DataOperationResponse -.-> export_DataSchema
   export_DataOperationResponse -.-> export_DataSchemaRef
+  export_DataOperationValidationError["DataOperationValidationError"]
+  module_src_data_operations_ts --> export_DataOperationValidationError
   export_DataPath["DataPath"]
   module_src_data_values_ts --> export_DataPath
   export_DataSchema["DataSchema"]

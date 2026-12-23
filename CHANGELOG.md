@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.27.0
+
+### Minor Changes
+
+- 82d314e: Add the optional `DataOperationConfig.validationError` declaration (`DataOperationValidationError`: `codePath` and `codes`) for HTTP 400 validation error codes, separate from the success `response`, with structural validation.
+
 ## 29.26.1
 
 ### Patch Changes

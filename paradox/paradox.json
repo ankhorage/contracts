@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v29.26.1",
+      "value": "v29.27.0",
       "color": "cb3837"
     },
     {
@@ -665,6 +665,7 @@
         "DataOperationRegistry",
         "DataOperationRequest",
         "DataOperationResponse",
+        "DataOperationValidationError",
         "DataPath",
         "DataSchema",
         "DataSchemaPrimitiveType",
@@ -726,7 +727,8 @@
         "DataOperationProtocol",
         "DataOperationRegistry",
         "DataOperationRequest",
-        "DataOperationResponse"
+        "DataOperationResponse",
+        "DataOperationValidationError"
       ]
     },
     {
@@ -1269,6 +1271,7 @@
         "DataOperationRegistry",
         "DataOperationRequest",
         "DataOperationResponse",
+        "DataOperationValidationError",
         "DataPath",
         "DataSchema",
         "DataSchemaPrimitiveType",
@@ -11272,7 +11275,7 @@
       "modulePath": "src/data/operations.ts",
       "sourceLocation": {
         "filePath": "src/data/operations.ts",
-        "line": 61,
+        "line": 82,
         "column": 1
       },
       "exportPaths": [
@@ -11287,6 +11290,7 @@
         "DataOperationProtocol",
         "DataOperationRequest",
         "DataOperationResponse",
+        "DataOperationValidationError",
         "SerializableValue"
       ],
       "signatures": [],
@@ -11386,6 +11390,13 @@
           "name": "response",
           "kind": "property",
           "type": "DataOperationResponse | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "validationError",
+          "kind": "property",
+          "type": "DataOperationValidationError | undefined",
           "required": false,
           "description": null
         }
@@ -11686,7 +11697,7 @@
       "modulePath": "src/data/operations.ts",
       "sourceLocation": {
         "filePath": "src/data/operations.ts",
-        "line": 78,
+        "line": 100,
         "column": 1
       },
       "exportPaths": [
@@ -11808,6 +11819,45 @@
           "kind": "property",
           "type": "string | number | undefined",
           "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "DataOperationValidationError",
+      "title": null,
+      "description": "Declares which HTTP 400 validation error codes of an operation a consumer may surface. It is\nindependent of `response`, which keeps describing the success response.\n\n`codePath` is a dot-separated chain of own properties in the parsed JSON error body, for example\n`error.code`. `codes` is the complete allow-list of lowercase snake_case identifiers of at most\n64 characters.\n\n\nApply the declaration only to HTTP 400. Surface the value at `codePath` only when it is\na string that exactly equals a declared code, for example as the diagnostic `code`, with a\nconsumer-owned message. In every other case (undeclared operation or code, other status, missing\nor malformed body) keep the normal diagnostic. Never forward the raw body, server messages or\ncredentials.",
+      "isReadme": false,
+      "see": [],
+      "security": [
+        "validationError.test.ts#admits only a body path and allow-listed codes, never server messages"
+      ],
+      "kind": "type",
+      "modulePath": "src/data/operations.ts",
+      "sourceLocation": {
+        "filePath": "src/data/operations.ts",
+        "line": 77,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "codePath",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "codes",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
           "description": null
         }
       ],
@@ -21583,7 +21633,7 @@
       "modulePath": "src/data/dataValidation.ts",
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 221,
+        "line": 240,
         "column": 1
       },
       "exportPaths": [
@@ -21619,7 +21669,7 @@
       "modulePath": "src/data/dataValidation.ts",
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 212,
+        "line": 231,
         "column": 1
       },
       "exportPaths": [
@@ -41287,7 +41337,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 24,
+        "line": 27,
         "column": 1
       }
     },
@@ -41298,7 +41348,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 35,
+        "line": 38,
         "column": 1
       }
     },
@@ -41309,7 +41359,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 40,
+        "line": 43,
         "column": 1
       }
     },
@@ -41320,7 +41370,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 51,
+        "line": 54,
         "column": 1
       }
     },
@@ -41331,7 +41381,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 63,
+        "line": 66,
         "column": 1
       }
     },
@@ -41342,7 +41392,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 83,
+        "line": 86,
         "column": 1
       }
     },
@@ -41353,7 +41403,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 88,
+        "line": 91,
         "column": 1
       }
     },
@@ -41364,7 +41414,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 103,
+        "line": 106,
         "column": 1
       }
     },
@@ -41375,7 +41425,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 115,
+        "line": 120,
         "column": 1
       }
     },
@@ -41386,7 +41436,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 132,
+        "line": 137,
         "column": 1
       }
     },
@@ -41397,7 +41447,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 142,
+        "line": 147,
         "column": 1
       }
     },
@@ -41408,7 +41458,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 158,
+        "line": 163,
         "column": 1
       }
     },
@@ -41419,7 +41469,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 174,
+        "line": 179,
         "column": 1
       }
     },
@@ -41430,7 +41480,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 185,
+        "line": 190,
         "column": 1
       }
     },
@@ -41441,7 +41491,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 199,
+        "line": 204,
+        "column": 1
+      }
+    },
+    {
+      "name": "isDataOperationValidationError",
+      "description": "Validate the body path and unique non-empty code allow-list of declared validation errors.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/data/dataValidation.ts",
+        "line": 217,
         "column": 1
       }
     },
@@ -41452,7 +41513,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 212,
+        "line": 231,
         "column": 1
       }
     },
@@ -41463,7 +41524,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 221,
+        "line": 240,
         "column": 1
       }
     },
@@ -41474,7 +41535,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 229,
+        "line": 248,
         "column": 1
       }
     },
@@ -41485,7 +41546,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 239,
+        "line": 258,
         "column": 1
       }
     },
@@ -41496,7 +41557,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 254,
+        "line": 273,
         "column": 1
       }
     },
@@ -41507,7 +41568,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 267,
+        "line": 286,
         "column": 1
       }
     },
@@ -41518,7 +41579,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 275,
+        "line": 294,
         "column": 1
       }
     },
@@ -46286,6 +46347,12 @@
       },
       {
         "fromSymbol": "isDataOperationDetails",
+        "toSymbol": "isDataOperationValidationError",
+        "callExpression": "isDataOperationValidationError",
+        "sourcePath": "src/data/dataValidation.ts"
+      },
+      {
+        "fromSymbol": "isDataOperationDetails",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
         "sourcePath": "src/data/dataValidation.ts"
@@ -46408,6 +46475,24 @@
         "fromSymbol": "isDataOperationResponse",
         "toSymbol": "isOptionalString",
         "callExpression": "isOptionalString",
+        "sourcePath": "src/data/dataValidation.ts"
+      },
+      {
+        "fromSymbol": "isDataOperationValidationError",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/data/dataValidation.ts"
+      },
+      {
+        "fromSymbol": "isDataOperationValidationError",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/data/dataValidation.ts"
+      },
+      {
+        "fromSymbol": "isDataOperationValidationError",
+        "toSymbol": "isStringArray",
+        "callExpression": "isStringArray",
         "sourcePath": "src/data/dataValidation.ts"
       },
       {
@@ -48414,6 +48499,11 @@
       {
         "fromSymbol": "DataOperationConfig",
         "toType": "DataOperationResponse",
+        "sourcePath": "src/data/operations.ts"
+      },
+      {
+        "fromSymbol": "DataOperationConfig",
+        "toType": "DataOperationValidationError",
         "sourcePath": "src/data/operations.ts"
       },
       {

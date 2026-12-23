@@ -2215,7 +2215,7 @@ Source: `src/data/endpoints.ts:22:1`
 
 Kind: `type`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:61:1`
+Source: `src/data/operations.ts:82:1`
 
 ### Members
 
@@ -2235,6 +2235,7 @@ Source: `src/data/operations.ts:61:1`
 | protocol | property | `DataOperationProtocol` | yes |  |
 | request | property | `DataOperationRequest \| undefined` | no |  |
 | response | property | `DataOperationResponse \| undefined` | no |  |
+| validationError | property | `DataOperationValidationError \| undefined` | no |  |
 
 ## DataOperationDatabaseTarget
 
@@ -2314,7 +2315,7 @@ Source: `src/data/operations.ts:15:1`
 
 Kind: `unknown`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:78:1`
+Source: `src/data/operations.ts:100:1`
 
 ## DataOperationRequest
 
@@ -2346,6 +2347,35 @@ Source: `src/data/operations.ts:32:1`
 | schema | property | `DataSchema \| undefined` | no |  |
 | schemaRef | property | `DataSchemaRef \| undefined` | no |  |
 | status | property | `string \| number \| undefined` | no |  |
+
+## DataOperationValidationError
+
+Kind: `type`
+Module: `src/data/operations.ts`
+Source: `src/data/operations.ts:77:1`
+
+Declares which HTTP 400 validation error codes of an operation a consumer may surface. It is
+independent of `response`, which keeps describing the success response.
+
+`codePath` is a dot-separated chain of own properties in the parsed JSON error body, for example
+`error.code`. `codes` is the complete allow-list of lowercase snake_case identifiers of at most
+64 characters.
+
+
+Apply the declaration only to HTTP 400. Surface the value at `codePath` only when it is
+a string that exactly equals a declared code, for example as the diagnostic `code`, with a
+consumer-owned message. In every other case (undeclared operation or code, other status, missing
+or malformed body) keep the normal diagnostic. Never forward the raw body, server messages or
+credentials.
+
+Security tests: `validationError.test.ts#admits only a body path and allow-listed codes, never server messages`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| codePath | property | `string` | yes |  |
+| codes | property | `readonly string[]` | yes |  |
 
 ## DataPath
 
@@ -5118,7 +5148,7 @@ Validate the complete serialized `AppManifest.navigator` slice.
 
 Kind: `function`
 Module: `src/data/dataValidation.ts`
-Source: `src/data/dataValidation.ts:221:1`
+Source: `src/data/dataValidation.ts:240:1`
 
 Validate supported schema types, constraints and compositions.
 
@@ -5132,7 +5162,7 @@ Validate supported schema types, constraints and compositions.
 
 Kind: `function`
 Module: `src/data/dataValidation.ts`
-Source: `src/data/dataValidation.ts:212:1`
+Source: `src/data/dataValidation.ts:231:1`
 
 Validate an inline schema or named schema-reference slot.
 
