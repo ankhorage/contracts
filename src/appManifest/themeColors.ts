@@ -8,7 +8,7 @@ import {
 } from '@ankhorage/color-theory';
 import { isRecord } from '@ankhorage/utility/object';
 
-import type { ThemeModeConfig } from '../types.js';
+import type { ThemeColorSwatchReference, ThemeModeConfig } from '../types.js';
 
 const COLOR_SWATCH_STEP_SET = new Set<number>(COLOR_SWATCH_STEPS);
 const SEMANTIC_COLOR_TOKEN_SET = new Set<string>([
@@ -122,7 +122,9 @@ function isThemeColorManualRoleMappings(
     Object.entries(value).every(
       ([role, reference]) =>
         THEME_COLOR_MAPPING_TARGET_SET.has(role) &&
-        isThemeColorSwatchReference(reference, definitions, mode),
+        isThemeColorSwatchReference(reference, definitions, mode) &&
+        // The semantic background is the root backdrop: nothing exists behind it to blend with.
+        (role !== 'background' || reference.alpha === undefined || reference.alpha === 1),
     )
   );
 }
@@ -132,7 +134,7 @@ function isThemeColorSwatchReference(
   value: unknown,
   definitions: Record<string, string>,
   mode: ThemeModeConfig,
-): boolean {
+): value is ThemeColorSwatchReference {
   return (
     isRecord(value) &&
     hasOnlyKeys(value, ['alpha', 'color', 'step']) &&

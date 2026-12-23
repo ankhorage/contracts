@@ -2,7 +2,7 @@
 import type { StructureDescriptorDocument } from '@ankhorage/structure';
 
 export const STRUCTURE_DESCRIPTOR_COMPILER_VERSION = '6.0.3';
-export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:23c3758b4c40b7ba799a6b3956b392e31fc5aeae675975187f20fca9efd6fc0c';
+export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:7671a2649e6322fdd7b29ba7a88ef3b6113c48a202ae3d29011c4eb5a546ae07';
 
 export const STRUCTURE_DESCRIPTOR = {
   "protocolVersion": 1,
@@ -1305,7 +1305,7 @@ export const STRUCTURE_DESCRIPTOR = {
           "background": {
             "value": {
               "kind": "ref",
-              "id": "ThemeColorSwatchReference"
+              "id": "ThemeOpaqueColorSwatchReference"
             },
             "optional": true
           },
@@ -1661,6 +1661,47 @@ export const STRUCTURE_DESCRIPTOR = {
             "value": {
               "kind": "scalar",
               "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "ThemeOpaqueColorSwatchReference": {
+      "id": "ThemeOpaqueColorSwatchReference",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "alpha": {
+            "value": {
+              "kind": "enum",
+              "values": [
+                1
+              ]
+            },
+            "optional": true
+          },
+          "color": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            }
+          },
+          "step": {
+            "value": {
+              "kind": "enum",
+              "values": [
+                100,
+                200,
+                300,
+                400,
+                50,
+                500,
+                600,
+                700,
+                800,
+                900,
+                950
+              ]
             }
           }
         }

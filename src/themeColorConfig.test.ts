@@ -52,7 +52,7 @@ test('ThemeConfig color configuration accepts every manual mapping target indepe
   ];
   const roles = Object.fromEntries(
     mappingTargets
-      .filter((role) => role !== 'danger')
+      .filter((role) => role !== 'danger' && role !== 'background')
       .map((role) => [role, { alpha: 0.375, color: 'red', step: 500 }]),
   );
 

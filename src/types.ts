@@ -42,6 +42,11 @@ export interface ThemeColorSwatchReference {
   alpha?: number;
 }
 
+/** Opaque swatch selection for the semantic theme `background`, which is the root backdrop. */
+export interface ThemeOpaqueColorSwatchReference extends ThemeColorSwatchReference {
+  alpha?: 1;
+}
+
 /** The existing Color Theory semantic-token, palette, and status-role vocabulary. */
 export type ThemeColorMappingRole =
   /** `error` is the legacy manual-mapping alias for the canonical `danger` status role. */
@@ -51,7 +56,8 @@ export type ThemeColorMappingRole =
 export interface ThemeColorManualRoleMappings {
   readonly action?: ThemeColorSwatchReference;
   readonly actionEmphasis?: ThemeColorSwatchReference;
-  readonly background?: ThemeColorSwatchReference;
+  /** Root backdrop; `alpha` must be omitted or `1`. */
+  readonly background?: ThemeOpaqueColorSwatchReference;
   readonly border?: ThemeColorSwatchReference;
   readonly brand?: ThemeColorSwatchReference;
   readonly brandEmphasis?: ThemeColorSwatchReference;
