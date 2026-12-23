@@ -1,5 +1,12 @@
 # @ankhorage/contracts
 
+## 29.26.0
+
+### Minor Changes
+
+- d53dba6: Add `schedule.sequence` to share one durable-write sequence across component events, and
+  `awaitSequence` for invocations that must wait for its pending writes.
+
 ## 29.25.0
 
 ### Minor Changes

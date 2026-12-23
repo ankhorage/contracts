@@ -588,6 +588,7 @@ graph LR
   export_BindingInvocation -.-> export_BindingInvocationSchedule
   export_BindingInvocationSchedule["BindingInvocationSchedule"]
   module_src_bindings_ts --> export_BindingInvocationSchedule
+  export_BindingInvocationSchedule -.-> export_BindingExpression
   export_BindingLifecycleBehavior["BindingLifecycleBehavior"]
   module_src_bindings_ts --> export_BindingLifecycleBehavior
   export_BindingLifecycleBehavior -.-> export_BindingExpression
