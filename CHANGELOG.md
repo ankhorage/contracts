@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 29.26.1
+
+### Patch Changes
+
+- 05681df: Update dependencies: `@ankhorage/structure`.
+
 ## 29.26.0
 
 ### Minor Changes
