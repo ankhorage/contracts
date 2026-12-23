@@ -2,7 +2,7 @@
 import type { StructureDescriptorDocument } from '@ankhorage/structure';
 
 export const STRUCTURE_DESCRIPTOR_COMPILER_VERSION = '6.0.3';
-export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:2611b237c958be8d615493bc89061f5454ea9b371de9675d2521a2278af82356';
+export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:d0a2312410fa0927bbb322fcaec7a6f7471b3185ad98191ecf7016a004d6c291';
 
 export const STRUCTURE_DESCRIPTOR = {
   "protocolVersion": 1,
@@ -616,6 +616,13 @@ export const STRUCTURE_DESCRIPTOR = {
       "descriptor": {
         "kind": "object",
         "fields": {
+          "awaitSequence": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingExpression"
+            },
+            "optional": true
+          },
           "capability": {
             "value": {
               "kind": "constrained-string",
@@ -682,6 +689,13 @@ export const STRUCTURE_DESCRIPTOR = {
                 "debounce"
               ]
             }
+          },
+          "sequence": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingExpression"
+            },
+            "optional": true
           }
         }
       }

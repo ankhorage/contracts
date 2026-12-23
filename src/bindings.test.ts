@@ -83,6 +83,62 @@ describe('capability binding contracts', () => {
     ).toBe(false);
   });
 
+  it('shares one write sequence across component events and lets dependent actions await it', () => {
+    const sequence: BindingExpression = {
+      kind: 'string',
+      parts: [
+        { capability: 'context.route', path: 'params.projectId' },
+        { kind: 'literal', value: '/' },
+        { capability: 'context.route', path: 'params.draftId' },
+      ],
+    };
+    const save: BindingInvocation = {
+      capability: 'api.drafts.update',
+      input: {
+        expectedRevision: { capability: 'state.editor', path: 'revision' },
+        values: { capability: 'state.editor', path: 'values' },
+      },
+      schedule: { delayMs: 800, kind: 'debounce', sequence },
+    };
+    const publish: BindingInvocation = {
+      awaitSequence: sequence,
+      capability: 'api.drafts.publish',
+    };
+    const bindings: ComponentDataBindingRegistry = {
+      body: { componentId: 'body', events: { changeText: [{ target: save }] } },
+      publish: { componentId: 'publish', events: { press: [{ target: publish }] } },
+      title: { componentId: 'title', events: { changeText: [{ target: save }] } },
+    };
+
+    assertSerializable(bindings);
+    expect(isComponentDataBindingRegistry(bindings)).toBe(true);
+  });
+
+  it('rejects malformed write sequence metadata', () => {
+    const sequence = { kind: 'literal', value: 'draft' };
+    const schedule = { delayMs: 400, kind: 'debounce' };
+
+    for (const invalid of [
+      { schedule: { ...schedule, sequence: 'draft' } },
+      { schedule: { ...schedule, sequence: null } },
+      { schedule: { kind: 'debounce', sequence } },
+      { awaitSequence: 'draft' },
+      { awaitSequence: null },
+      { awaitSequence: sequence, schedule: { ...schedule, sequence } },
+    ]) {
+      expect(isScreenDataLoaderDefinition({ capability: 'api.drafts.update', ...invalid })).toBe(
+        false,
+      );
+    }
+    expect(
+      isScreenDataLoaderDefinition({
+        awaitSequence: sequence,
+        capability: 'api.drafts.read',
+        schedule,
+      }),
+    ).toBe(true);
+  });
+
   it('references a cached invocation result without modelling another execution target', () => {
     const reference: BindingExpression = {
       capability: 'api.products.lookup',
