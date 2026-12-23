@@ -83,6 +83,15 @@ it('keeps unobserved authored values unknown and omission distinct', () => {
   expect(observationWith().authored).toBeUndefined();
 });
 
+it('preserves serialized observations without foreground-origin evidence', () => {
+  const restored = JSON.parse(
+    JSON.stringify(observationWith(columnAuthored)),
+  ) as WebsiteNodeObservation;
+
+  expect(restored.authored).not.toHaveProperty('foreground');
+  expect(restored.authored?.foreground).toBeUndefined();
+});
+
 it('records background origin per node, not per computed color', () => {
   const origins: readonly WebsiteAuthoredStyle['background'][] = [
     { kind: 'explicit', value: '#ffffff' },
@@ -98,6 +107,29 @@ it('records background origin per node, not per computed color', () => {
     'unknown',
   ]);
   expect(restored[2]).not.toHaveProperty('value');
+  expect(restored[3]).not.toHaveProperty('reference');
+});
+
+it('keeps explicit, inherited, theme, and unknown foreground origins distinct', () => {
+  const origins: readonly NonNullable<WebsiteAuthoredStyle['foreground']>[] = [
+    { kind: 'explicit', value: '#3e4858' },
+    { kind: 'inherited' },
+    {
+      declaration: authored('var(--foreground)'),
+      kind: 'theme',
+      reference: '--foreground',
+    },
+    { kind: 'unknown' },
+  ];
+
+  const restored = JSON.parse(JSON.stringify(origins)) as typeof origins;
+  expect(restored.map((origin) => origin.kind)).toEqual([
+    'explicit',
+    'inherited',
+    'theme',
+    'unknown',
+  ]);
+  expect(restored[1]).not.toHaveProperty('value');
   expect(restored[3]).not.toHaveProperty('reference');
 });
 
