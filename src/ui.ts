@@ -1,5 +1,11 @@
+import type { ValueMap } from '@ankhorage/structure';
+
 import type { MediaAssetKind } from './media.js';
-import type { ComponentEventDtoKind, ThemeColorSwatchReference } from './types.js';
+import type {
+  ComponentEventDtoKind,
+  ThemeColorMappingRole,
+  ThemeColorSwatchReference,
+} from './types.js';
 
 export type UiComponentCategory = 'component' | 'foundation' | 'layout' | 'pattern';
 
@@ -33,19 +39,69 @@ export type UiComponentPropValue =
       readonly [key: string]: UiComponentPropValue;
     };
 
-export interface UiComponentPropArrayItemSchema {
-  readonly key: string;
-  readonly schema: UiComponentPropSchema;
+/**
+ * The values a color accepts. Only the declared members are accepted, and each is independent: a
+ * role list does not exclude swatch references.
+ */
+export interface UiComponentColorDomain {
+  /** Accepted semantic role names. */
+  readonly roles?: readonly ThemeColorMappingRole[];
+  /** Accepted free strings: any scalar paint value, or only an opaque hexadecimal color. */
+  readonly scalar?: 'opaqueHex' | 'paint';
+  /** Whether a `ThemeColorSwatchReference`, including its `alpha`, is accepted. */
+  readonly swatchReference?: boolean;
 }
 
-export interface UiComponentPropSchema {
-  readonly category: string;
+/** The serializable shape of one prop value, at any depth. */
+export interface UiComponentPropValueSchema {
   readonly type: UiComponentPropType;
+  /** Authoritative accepted values of a `color`; when omitted the domain is unspecified. */
+  readonly colorDomain?: UiComponentColorDomain;
   readonly default?: UiComponentPropValue;
+  /** The key that selects one of the `variants` of a discriminated `object`. */
+  readonly discriminator?: string;
+  /** The schema of every element of an `array` that is not described by keyed `itemSchema`. */
+  readonly elementSchema?: UiComponentPropValueSchema;
+  /** Listed choices. On a `color` with `colorDomain` they do not narrow that domain. */
   readonly enum?: readonly (number | string)[];
+  /** The data fields of an `object` or `action`. Executable behavior is never a field. */
+  readonly fields?: readonly UiComponentPropFieldSchema[];
+  /** A `dataField` string names a field of the data records the component renders. */
+  readonly format?: 'dataField';
   readonly itemSchema?: readonly UiComponentPropArrayItemSchema[];
   readonly label?: string;
   readonly mediaKinds?: readonly MediaAssetKind[];
+  /**
+   * Names an entry in the `definitions` of the enclosing component prop, which then describes the
+   * shape of this value. Both declare the same `type`.
+   */
+  readonly ref?: string;
+  /** The alternatives of a discriminated `object`. */
+  readonly variants?: readonly UiComponentPropVariantSchema[];
+}
+
+/** One keyed data field of a structured value. */
+export interface UiComponentPropFieldSchema {
+  readonly key: string;
+  readonly schema: UiComponentPropValueSchema;
+  readonly required?: boolean;
+}
+
+/** One alternative of a discriminated object; its fields exclude the discriminator itself. */
+export interface UiComponentPropVariantSchema {
+  readonly fields: readonly UiComponentPropFieldSchema[];
+  readonly value: string;
+  readonly label?: string;
+}
+
+export interface UiComponentPropArrayItemSchema extends UiComponentPropFieldSchema {
+  readonly schema: UiComponentPropSchema;
+}
+
+export interface UiComponentPropSchema extends UiComponentPropValueSchema {
+  readonly category: string;
+  /** Schemas that `ref` may name; read only from the top-level schema of a component prop. */
+  readonly definitions?: ValueMap<string, UiComponentPropValueSchema>;
 }
 
 export interface UiComponentBlueprintIcon {
@@ -102,6 +158,7 @@ export type UiBindableValueType =
 export interface UiBindableValueFieldMeta {
   readonly path: string;
   readonly type: UiBindableValueType;
+  readonly colorDomain?: UiComponentColorDomain;
   readonly description?: string;
   readonly label?: string;
   readonly required?: boolean;
@@ -109,6 +166,8 @@ export interface UiBindableValueFieldMeta {
 
 export interface UiBindableValueMeta {
   readonly type: UiBindableValueType;
+  /** Accepted colors of a `color` value, or of each item when `itemType` is `color`. */
+  readonly colorDomain?: UiComponentColorDomain;
   readonly description?: string;
   readonly fields?: readonly UiBindableValueFieldMeta[];
   readonly itemType?: UiBindableValueType;
