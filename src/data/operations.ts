@@ -5,7 +5,7 @@ import type { DbCrudOperation } from '../db.js';
 import type { DataSourceId, EndpointId, OperationId } from './ids.js';
 import type { CredentialRef } from './refs.js';
 import type { DataSchemaSlot } from './schemas.js';
-import type { DataContractValue } from './values.js';
+import type { DataContractValue, DataPath } from './values.js';
 
 export type DataOperationIntent = 'action' | 'create' | 'delete' | 'read' | 'update';
 
@@ -58,6 +58,25 @@ export interface DataOperationDatabaseTarget {
   readonly schema?: string;
 }
 
+/***
+ * Declares which HTTP 400 validation error codes of an operation a consumer may surface. It is
+ * independent of `response`, which keeps describing the success response.
+ *
+ * `codePath` is a dot-separated chain of own properties in the parsed JSON error body, for example
+ * `error.code`. `codes` is the complete allow-list of lowercase snake_case identifiers of at most
+ * 64 characters.
+ *
+ * @security Apply the declaration only to HTTP 400. Surface the value at `codePath` only when it is
+ * a string that exactly equals a declared code, for example as the diagnostic `code`, with a
+ * consumer-owned message. In every other case (undeclared operation or code, other status, missing
+ * or malformed body) keep the normal diagnostic. Never forward the raw body, server messages or
+ * credentials.
+ */
+export interface DataOperationValidationError {
+  readonly codePath: DataPath;
+  readonly codes: readonly string[];
+}
+
 export interface DataOperationConfig {
   readonly id: OperationId;
   readonly intent: DataOperationIntent;
@@ -73,6 +92,7 @@ export interface DataOperationConfig {
   readonly path?: string;
   readonly request?: DataOperationRequest;
   readonly response?: DataOperationResponse;
+  readonly validationError?: DataOperationValidationError;
 }
 
 export type DataOperationRegistry = EntityRegistry<OperationId, DataOperationConfig, 'id'>;
