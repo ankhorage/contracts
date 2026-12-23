@@ -33,6 +33,15 @@ describe('operation validation error declarations', () => {
     expect(isValidOperation(operation)).toBe(true);
   });
 
+  it('admits only a body path and allow-listed codes, never server messages', () => {
+    const withMessage = { ...validationError, message: 'The time is in the past.' };
+    const withFreeText = { ...validationError, codes: ['The time is in the past.'] };
+
+    expect(isValidOperation(operation)).toBe(true);
+    expect(isValidOperation({ ...operation, validationError: withMessage })).toBe(false);
+    expect(isValidOperation({ ...operation, validationError: withFreeText })).toBe(false);
+  });
+
   it('stays optional', () => {
     expect(isValidOperation({ ...operation, validationError: undefined })).toBe(true);
   });

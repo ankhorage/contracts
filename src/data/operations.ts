@@ -66,7 +66,9 @@ export interface DataOperationDatabaseTarget {
  * `error.code`. `codes` is the complete allow-list of lowercase snake_case identifiers of at most
  * 64 characters.
  *
- * @security Apply the declaration only to HTTP 400. Surface the value at `codePath` only when it is
+ * @security validationError.test.ts#admits only a body path and allow-listed codes, never server messages
+ *
+ * Apply the declaration only to HTTP 400. Surface the value at `codePath` only when it is
  * a string that exactly equals a declared code, for example as the diagnostic `code`, with a
  * consumer-owned message. In every other case (undeclared operation or code, other status, missing
  * or malformed body) keep the normal diagnostic. Never forward the raw body, server messages or
