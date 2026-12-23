@@ -1,5 +1,46 @@
 # @ankhorage/contracts
 
+## 30.0.0
+
+### Major Changes
+
+- e5c15c6: Require the semantic theme `background` mapping, the root backdrop, to be opaque: `alpha` must be omitted or `1` in both color modes. It is now typed as `ThemeOpaqueColorSwatchReference`, and theme validation rejects lower values. Every other swatch reference keeps its alpha support. To migrate, remove `alpha` from `colors.mapping.<mode>.roles.background` or set it to `1`.
+
+### Patch Changes
+
+- a2243c6: Update dependencies: `@ankhorage/color-theory`.
+
+## 29.27.1
+
+### Patch Changes
+
+- bb9b966: Update dependencies: `@ankhorage/structure`.
+
+## 29.27.0
+
+### Minor Changes
+
+- 82d314e: Add the optional `DataOperationConfig.validationError` declaration (`DataOperationValidationError`: `codePath` and `codes`) for HTTP 400 validation error codes, separate from the success `response`, with structural validation.
+
+## 29.26.1
+
+### Patch Changes
+
+- 05681df: Update dependencies: `@ankhorage/structure`.
+
+## 29.26.0
+
+### Minor Changes
+
+- d53dba6: Add `schedule.sequence` to share one durable-write sequence across component events, and
+  `awaitSequence` for invocations that must wait for its pending writes.
+
+## 29.25.0
+
+### Minor Changes
+
+- a42fce2: Add optional shared generated theme color anchors, per-mode manual or generated swatch mappings, and reusable per-paint transparency references.
+
 ## 29.24.0
 
 ### Minor Changes

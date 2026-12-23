@@ -1,5 +1,11 @@
-import type { ColorHarmony } from '@ankhorage/color-theory';
-import type { EntityRegistry } from '@ankhorage/structure';
+import type {
+  ColorHarmony,
+  ColorSwatchStep,
+  DefaultSemanticStatusRole,
+  SemanticColorRole,
+  SemanticColorToken,
+} from '@ankhorage/color-theory';
+import type { EntityRegistry, ValueMap } from '@ankhorage/structure';
 
 import type { AuthIdentifierKind, AuthSignUpField } from './auth.js';
 import type {
@@ -25,6 +31,81 @@ export interface ThemeModeConfig {
   primaryColor: string;
 }
 
+/** A named opaque hexadecimal anchor used to generate one color swatch. */
+export type ThemeColorDefinitionRegistry = ValueMap<string, string>;
+
+/** A selected step from either a generated palette role or a named color definition. */
+export interface ThemeColorSwatchReference {
+  color: string;
+  step: ColorSwatchStep;
+  /** Per-paint transparency from fully transparent (0) to fully opaque (1); omitted is opaque. */
+  alpha?: number;
+}
+
+/** Opaque swatch selection for the semantic theme `background`, which is the root backdrop. */
+export interface ThemeOpaqueColorSwatchReference extends ThemeColorSwatchReference {
+  alpha?: 1;
+}
+
+/** The existing Color Theory semantic-token, palette, and status-role vocabulary. */
+export type ThemeColorMappingRole =
+  /** `error` is the legacy manual-mapping alias for the canonical `danger` status role. */
+  'error' | DefaultSemanticStatusRole | SemanticColorRole | SemanticColorToken;
+
+/** Explicit swatch selections for the existing semantic tokens and generated palette roles. */
+export interface ThemeColorManualRoleMappings {
+  readonly action?: ThemeColorSwatchReference;
+  readonly actionEmphasis?: ThemeColorSwatchReference;
+  /** Root backdrop; `alpha` must be omitted or `1`. */
+  readonly background?: ThemeOpaqueColorSwatchReference;
+  readonly border?: ThemeColorSwatchReference;
+  readonly brand?: ThemeColorSwatchReference;
+  readonly brandEmphasis?: ThemeColorSwatchReference;
+  readonly danger?: ThemeColorSwatchReference;
+  readonly disabledBg?: ThemeColorSwatchReference;
+  readonly disabledText?: ThemeColorSwatchReference;
+  readonly divider?: ThemeColorSwatchReference;
+  /** Legacy alias for `danger`; it cannot be authored beside `danger` in one mode. */
+  readonly error?: ThemeColorSwatchReference;
+  readonly info?: ThemeColorSwatchReference;
+  readonly neutral?: ThemeColorSwatchReference;
+  readonly primary?: ThemeColorSwatchReference;
+  readonly quaternary?: ThemeColorSwatchReference;
+  readonly secondary?: ThemeColorSwatchReference;
+  readonly success?: ThemeColorSwatchReference;
+  readonly surface?: ThemeColorSwatchReference;
+  readonly surfaceRaised?: ThemeColorSwatchReference;
+  readonly tertiary?: ThemeColorSwatchReference;
+  readonly text?: ThemeColorSwatchReference;
+  readonly textMuted?: ThemeColorSwatchReference;
+  readonly warning?: ThemeColorSwatchReference;
+}
+
+/** Keep the generated swatches and semantic defaults for one color mode. */
+export interface ThemeColorGeneratedMapping {
+  strategy: 'generated';
+}
+
+/** Select complete generated swatches for individual semantic or palette roles. */
+export interface ThemeColorManualMapping {
+  roles: ThemeColorManualRoleMappings;
+  strategy: 'manual';
+}
+
+export type ThemeColorModeMapping = ThemeColorGeneratedMapping | ThemeColorManualMapping;
+
+/** Per-mode generation or explicit swatch-selection policy. */
+export interface ThemeColorMapping {
+  dark: ThemeColorModeMapping;
+  light: ThemeColorModeMapping;
+}
+
+/** Shared color anchors and per-mode mapping policy for a generated theme. */
+export interface ThemeColorConfig {
+  definitions: ThemeColorDefinitionRegistry;
+  mapping: ThemeColorMapping;
+}
+
 export type ThemeId = string;
 
 export interface ThemeConfig {
@@ -32,6 +113,8 @@ export interface ThemeConfig {
   id: ThemeId;
   light: ThemeModeConfig;
   name: string;
+  /** Optional shared generated-color configuration; legacy theme modes remain valid when omitted. */
+  colors?: ThemeColorConfig;
   /** Component/pattern recipe override values; recipe schemas remain package-owned metadata. */
   recipes?: ThemeRecipeOverrides;
   /** Theme-global authored token overrides shared by light and dark mode. */

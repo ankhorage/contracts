@@ -19,6 +19,25 @@ function assertSerializable<TValue>(value: TValue): void {
 }
 
 describe('capability binding contracts', () => {
+  it('preserves canonical color references in nested responsive gradient binding literals', () => {
+    const expression: BindingExpression = {
+      kind: 'literal',
+      value: {
+        compact: { stops: [{ color: { alpha: 0, color: 'brand', step: 500 }, position: 0 }] },
+        expanded: {
+          stops: [{ color: { alpha: 0.625, color: 'brand', step: 500 }, position: 1 }],
+        },
+      },
+    };
+
+    assertSerializable(expression);
+    expect(
+      isComponentDataBindingRegistry({
+        hero: { componentId: 'hero', props: { background: { value: expression } } },
+      }),
+    ).toBe(true);
+  });
+
   it('uses an emitted capability as a readable reference with a projected path', () => {
     const reference: BindingExpression = {
       capability: 'event.formChanged',
@@ -62,6 +81,62 @@ describe('capability binding contracts', () => {
         },
       }),
     ).toBe(false);
+  });
+
+  it('shares one write sequence across component events and lets dependent actions await it', () => {
+    const sequence: BindingExpression = {
+      kind: 'string',
+      parts: [
+        { capability: 'context.route', path: 'params.projectId' },
+        { kind: 'literal', value: '/' },
+        { capability: 'context.route', path: 'params.draftId' },
+      ],
+    };
+    const save: BindingInvocation = {
+      capability: 'api.drafts.update',
+      input: {
+        expectedRevision: { capability: 'state.editor', path: 'revision' },
+        values: { capability: 'state.editor', path: 'values' },
+      },
+      schedule: { delayMs: 800, kind: 'debounce', sequence },
+    };
+    const publish: BindingInvocation = {
+      awaitSequence: sequence,
+      capability: 'api.drafts.publish',
+    };
+    const bindings: ComponentDataBindingRegistry = {
+      body: { componentId: 'body', events: { changeText: [{ target: save }] } },
+      publish: { componentId: 'publish', events: { press: [{ target: publish }] } },
+      title: { componentId: 'title', events: { changeText: [{ target: save }] } },
+    };
+
+    assertSerializable(bindings);
+    expect(isComponentDataBindingRegistry(bindings)).toBe(true);
+  });
+
+  it('rejects malformed write sequence metadata', () => {
+    const sequence = { kind: 'literal', value: 'draft' };
+    const schedule = { delayMs: 400, kind: 'debounce' };
+
+    for (const invalid of [
+      { schedule: { ...schedule, sequence: 'draft' } },
+      { schedule: { ...schedule, sequence: null } },
+      { schedule: { kind: 'debounce', sequence } },
+      { awaitSequence: 'draft' },
+      { awaitSequence: null },
+      { awaitSequence: sequence, schedule: { ...schedule, sequence } },
+    ]) {
+      expect(isScreenDataLoaderDefinition({ capability: 'api.drafts.update', ...invalid })).toBe(
+        false,
+      );
+    }
+    expect(
+      isScreenDataLoaderDefinition({
+        awaitSequence: sequence,
+        capability: 'api.drafts.read',
+        schedule,
+      }),
+    ).toBe(true);
   });
 
   it('references a cached invocation result without modelling another execution target', () => {

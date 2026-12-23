@@ -2,12 +2,12 @@
 import type { StructureDescriptorDocument } from '@ankhorage/structure';
 
 export const STRUCTURE_DESCRIPTOR_COMPILER_VERSION = '6.0.3';
-export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:bf7d2ae850e035118cfb6591a5b94438259b0d013d1c67003ad8427ba97f0648';
+export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:403f87c1209d992d9994c99ea3ad9091ce069ab3f9d5e9dc9bb7e710c4c0832b';
 
 export const STRUCTURE_DESCRIPTOR = {
   "protocolVersion": 1,
   "packageName": "@ankhorage/contracts",
-  "packageVersion": "29.24.0",
+  "packageVersion": "30.0.0",
   "roots": {
     "auth-flow": "AuthFlowConfig",
     "auth-profile": "AuthProfileSpec",
@@ -616,6 +616,13 @@ export const STRUCTURE_DESCRIPTOR = {
       "descriptor": {
         "kind": "object",
         "fields": {
+          "awaitSequence": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingExpression"
+            },
+            "optional": true
+          },
           "capability": {
             "value": {
               "kind": "constrained-string",
@@ -682,6 +689,13 @@ export const STRUCTURE_DESCRIPTOR = {
                 "debounce"
               ]
             }
+          },
+          "sequence": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingExpression"
+            },
+            "optional": true
           }
         }
       }
@@ -751,16 +765,8 @@ export const STRUCTURE_DESCRIPTOR = {
         "kind": "union",
         "variants": [
           {
-            "kind": "enum",
-            "values": [
-              false
-            ]
-          },
-          {
-            "kind": "enum",
-            "values": [
-              true
-            ]
+            "kind": "scalar",
+            "type": "boolean"
           },
           {
             "kind": "scalar",
@@ -1138,16 +1144,8 @@ export const STRUCTURE_DESCRIPTOR = {
             }
           },
           {
-            "kind": "enum",
-            "values": [
-              false
-            ]
-          },
-          {
-            "kind": "enum",
-            "values": [
-              true
-            ]
+            "kind": "scalar",
+            "type": "boolean"
           },
           {
             "kind": "ordered-list",
@@ -1204,11 +1202,328 @@ export const STRUCTURE_DESCRIPTOR = {
         ]
       }
     },
+    "ThemeColorConfig": {
+      "id": "ThemeColorConfig",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "definitions": {
+            "value": {
+              "key": {
+                "kind": "scalar",
+                "type": "string"
+              },
+              "kind": "value-map",
+              "value": {
+                "kind": "scalar",
+                "type": "string"
+              }
+            }
+          },
+          "mapping": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorMapping"
+            }
+          }
+        }
+      }
+    },
+    "ThemeColorGeneratedMapping": {
+      "id": "ThemeColorGeneratedMapping",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "strategy": {
+            "value": {
+              "kind": "enum",
+              "values": [
+                "generated"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "ThemeColorManualMapping": {
+      "id": "ThemeColorManualMapping",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "roles": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorManualRoleMappings"
+            }
+          },
+          "strategy": {
+            "value": {
+              "kind": "enum",
+              "values": [
+                "manual"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "ThemeColorManualRoleMappings": {
+      "id": "ThemeColorManualRoleMappings",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "action": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "actionEmphasis": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "background": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeOpaqueColorSwatchReference"
+            },
+            "optional": true
+          },
+          "border": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "brand": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "brandEmphasis": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "danger": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "disabledBg": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "disabledText": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "divider": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "error": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "info": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "neutral": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "primary": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "quaternary": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "secondary": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "success": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "surface": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "surfaceRaised": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "tertiary": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "text": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "textMuted": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "warning": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          }
+        }
+      }
+    },
+    "ThemeColorMapping": {
+      "id": "ThemeColorMapping",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "dark": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorModeMapping"
+            }
+          },
+          "light": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorModeMapping"
+            }
+          }
+        }
+      }
+    },
+    "ThemeColorModeMapping": {
+      "id": "ThemeColorModeMapping",
+      "descriptor": {
+        "kind": "union",
+        "variants": [
+          {
+            "kind": "ref",
+            "id": "ThemeColorGeneratedMapping"
+          },
+          {
+            "kind": "ref",
+            "id": "ThemeColorManualMapping"
+          }
+        ],
+        "discriminator": "strategy"
+      }
+    },
+    "ThemeColorSwatchReference": {
+      "id": "ThemeColorSwatchReference",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "alpha": {
+            "value": {
+              "kind": "scalar",
+              "type": "number"
+            },
+            "optional": true
+          },
+          "color": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            }
+          },
+          "step": {
+            "value": {
+              "kind": "enum",
+              "values": [
+                100,
+                200,
+                300,
+                400,
+                50,
+                500,
+                600,
+                700,
+                800,
+                900,
+                950
+              ]
+            }
+          }
+        }
+      }
+    },
     "ThemeConfig": {
       "id": "ThemeConfig",
       "descriptor": {
         "kind": "object",
         "fields": {
+          "colors": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorConfig"
+            },
+            "optional": true
+          },
           "dark": {
             "value": {
               "kind": "ref",
@@ -1330,6 +1645,47 @@ export const STRUCTURE_DESCRIPTOR = {
             "value": {
               "kind": "scalar",
               "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "ThemeOpaqueColorSwatchReference": {
+      "id": "ThemeOpaqueColorSwatchReference",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "alpha": {
+            "value": {
+              "kind": "enum",
+              "values": [
+                1
+              ]
+            },
+            "optional": true
+          },
+          "color": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            }
+          },
+          "step": {
+            "value": {
+              "kind": "enum",
+              "values": [
+                100,
+                200,
+                300,
+                400,
+                50,
+                500,
+                600,
+                700,
+                800,
+                900,
+                950
+              ]
             }
           }
         }
