@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v30.1.0",
+      "value": "v30.2.0",
       "color": "cb3837"
     },
     {
@@ -1856,6 +1856,7 @@
         "UiComponentBlueprint",
         "UiComponentBlueprintIcon",
         "UiComponentCategory",
+        "UiComponentColorDomain",
         "UiComponentColorValue",
         "UiComponentEventMeta",
         "UiComponentEventPayloadFieldMeta",
@@ -1867,9 +1868,12 @@
         "UiComponentMetaRegistry",
         "UiComponentPackageManifest",
         "UiComponentPropArrayItemSchema",
+        "UiComponentPropFieldSchema",
         "UiComponentPropSchema",
         "UiComponentPropType",
         "UiComponentPropValue",
+        "UiComponentPropValueSchema",
+        "UiComponentPropVariantSchema",
         "UiComponentSlotMeta",
         "UiNode",
         "UiNodeRepeatSpec",
@@ -3155,6 +3159,7 @@
         "UiComponentBlueprint",
         "UiComponentBlueprintIcon",
         "UiComponentCategory",
+        "UiComponentColorDomain",
         "UiComponentColorValue",
         "UiComponentEventMeta",
         "UiComponentEventPayloadFieldMeta",
@@ -3166,9 +3171,12 @@
         "UiComponentMetaRegistry",
         "UiComponentPackageManifest",
         "UiComponentPropArrayItemSchema",
+        "UiComponentPropFieldSchema",
         "UiComponentPropSchema",
         "UiComponentPropType",
         "UiComponentPropValue",
+        "UiComponentPropValueSchema",
+        "UiComponentPropVariantSchema",
         "UiComponentSlotMeta"
       ]
     },
@@ -34673,7 +34681,7 @@
       "modulePath": "src/ui.ts",
       "sourceLocation": {
         "filePath": "src/ui.ts",
-        "line": 132,
+        "line": 191,
         "column": 1
       },
       "exportPaths": [
@@ -34719,7 +34727,7 @@
       "modulePath": "src/ui.ts",
       "sourceLocation": {
         "filePath": "src/ui.ts",
-        "line": 127,
+        "line": 186,
         "column": 1
       },
       "exportPaths": [
@@ -34759,7 +34767,7 @@
       "modulePath": "src/ui.ts",
       "sourceLocation": {
         "filePath": "src/ui.ts",
-        "line": 118,
+        "line": 177,
         "column": 1
       },
       "exportPaths": [
@@ -34826,17 +34834,25 @@
       "modulePath": "src/ui.ts",
       "sourceLocation": {
         "filePath": "src/ui.ts",
-        "line": 102,
+        "line": 158,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
-        "UiBindableValueType"
+        "UiBindableValueType",
+        "UiComponentColorDomain"
       ],
       "signatures": [],
       "members": [
+        {
+          "name": "colorDomain",
+          "kind": "property",
+          "type": "UiComponentColorDomain | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "description",
           "kind": "property",
@@ -34886,7 +34902,7 @@
       "modulePath": "src/ui.ts",
       "sourceLocation": {
         "filePath": "src/ui.ts",
-        "line": 110,
+        "line": 167,
         "column": 1
       },
       "exportPaths": [
@@ -34894,10 +34910,18 @@
       ],
       "relatedSymbols": [
         "UiBindableValueFieldMeta",
-        "UiBindableValueType"
+        "UiBindableValueType",
+        "UiComponentColorDomain"
       ],
       "signatures": [],
       "members": [
+        {
+          "name": "colorDomain",
+          "kind": "property",
+          "type": "UiComponentColorDomain | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "description",
           "kind": "property",
@@ -34947,7 +34971,7 @@
       "modulePath": "src/ui.ts",
       "sourceLocation": {
         "filePath": "src/ui.ts",
-        "line": 90,
+        "line": 146,
         "column": 1
       },
       "exportPaths": [
@@ -34969,7 +34993,7 @@
       "modulePath": "src/ui.ts",
       "sourceLocation": {
         "filePath": "src/ui.ts",
-        "line": 138,
+        "line": 197,
         "column": 1
       },
       "exportPaths": [
@@ -35009,7 +35033,7 @@
       "modulePath": "src/ui.ts",
       "sourceLocation": {
         "filePath": "src/ui.ts",
-        "line": 56,
+        "line": 112,
         "column": 1
       },
       "exportPaths": [
@@ -35056,7 +35080,7 @@
       "modulePath": "src/ui.ts",
       "sourceLocation": {
         "filePath": "src/ui.ts",
-        "line": 51,
+        "line": 107,
         "column": 1
       },
       "exportPaths": [
@@ -35093,7 +35117,7 @@
       "modulePath": "src/ui.ts",
       "sourceLocation": {
         "filePath": "src/ui.ts",
-        "line": 4,
+        "line": 10,
         "column": 1
       },
       "exportPaths": [
@@ -35102,6 +35126,52 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "UiComponentColorDomain",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/ui.ts",
+      "sourceLocation": {
+        "filePath": "src/ui.ts",
+        "line": 46,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ThemeColorMappingRole"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "roles",
+          "kind": "property",
+          "type": "readonly ThemeColorMappingRole[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "scalar",
+          "kind": "property",
+          "type": "\"opaqueHex\" | \"paint\" | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "swatchReference",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -35115,7 +35185,7 @@
       "modulePath": "src/ui.ts",
       "sourceLocation": {
         "filePath": "src/ui.ts",
-        "line": 24,
+        "line": 30,
         "column": 1
       },
       "exportPaths": [
@@ -35137,7 +35207,7 @@
       "modulePath": "src/ui.ts",
       "sourceLocation": {
         "filePath": "src/ui.ts",
-        "line": 83,
+        "line": 139,
         "column": 1
       },
       "exportPaths": [
@@ -35191,7 +35261,7 @@
       "modulePath": "src/ui.ts",
       "sourceLocation": {
         "filePath": "src/ui.ts",
-        "line": 76,
+        "line": 132,
         "column": 1
       },
       "exportPaths": [
@@ -35244,7 +35314,7 @@
       "modulePath": "src/ui.ts",
       "sourceLocation": {
         "filePath": "src/ui.ts",
-        "line": 73,
+        "line": 129,
         "column": 1
       },
       "exportPaths": [
@@ -35266,7 +35336,7 @@
       "modulePath": "src/ui.ts",
       "sourceLocation": {
         "filePath": "src/ui.ts",
-        "line": 71,
+        "line": 127,
         "column": 1
       },
       "exportPaths": [
@@ -35288,7 +35358,7 @@
       "modulePath": "src/ui.ts",
       "sourceLocation": {
         "filePath": "src/ui.ts",
-        "line": 62,
+        "line": 118,
         "column": 1
       },
       "exportPaths": [
@@ -35325,7 +35395,7 @@
       "modulePath": "src/ui.ts",
       "sourceLocation": {
         "filePath": "src/ui.ts",
-        "line": 67,
+        "line": 123,
         "column": 1
       },
       "exportPaths": [
@@ -35357,7 +35427,7 @@
       "modulePath": "src/ui.ts",
       "sourceLocation": {
         "filePath": "src/ui.ts",
-        "line": 148,
+        "line": 207,
         "column": 1
       },
       "exportPaths": [
@@ -35472,7 +35542,7 @@
       "modulePath": "src/ui.ts",
       "sourceLocation": {
         "filePath": "src/ui.ts",
-        "line": 163,
+        "line": 222,
         "column": 1
       },
       "exportPaths": [
@@ -35494,7 +35564,7 @@
       "modulePath": "src/ui.ts",
       "sourceLocation": {
         "filePath": "src/ui.ts",
-        "line": 165,
+        "line": 224,
         "column": 1
       },
       "exportPaths": [
@@ -35540,7 +35610,7 @@
       "modulePath": "src/ui.ts",
       "sourceLocation": {
         "filePath": "src/ui.ts",
-        "line": 36,
+        "line": 97,
         "column": 1
       },
       "exportPaths": [
@@ -35559,9 +35629,62 @@
           "description": null
         },
         {
+          "name": "required",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "schema",
           "kind": "property",
           "type": "UiComponentPropSchema",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "UiComponentPropFieldSchema",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/ui.ts",
+      "sourceLocation": {
+        "filePath": "src/ui.ts",
+        "line": 84,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "UiComponentPropValueSchema"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "key",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "required",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "schema",
+          "kind": "property",
+          "type": "UiComponentPropValueSchema",
           "required": true,
           "description": null
         }
@@ -35579,16 +35702,20 @@
       "modulePath": "src/ui.ts",
       "sourceLocation": {
         "filePath": "src/ui.ts",
-        "line": 41,
+        "line": 101,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "UiComponentColorDomain",
         "UiComponentPropArrayItemSchema",
+        "UiComponentPropFieldSchema",
         "UiComponentPropType",
-        "UiComponentPropValue"
+        "UiComponentPropValue",
+        "UiComponentPropValueSchema",
+        "UiComponentPropVariantSchema"
       ],
       "signatures": [],
       "members": [
@@ -35600,6 +35727,13 @@
           "description": null
         },
         {
+          "name": "colorDomain",
+          "kind": "property",
+          "type": "UiComponentColorDomain | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "default",
           "kind": "property",
           "type": "UiComponentPropValue | undefined",
@@ -35607,9 +35741,44 @@
           "description": null
         },
         {
+          "name": "definitions",
+          "kind": "property",
+          "type": "Readonly<Record<string, UiComponentPropValueSchema>> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "discriminator",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "elementSchema",
+          "kind": "property",
+          "type": "UiComponentPropValueSchema | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "enum",
           "kind": "property",
           "type": "readonly (string | number)[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "fields",
+          "kind": "property",
+          "type": "readonly UiComponentPropFieldSchema[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "format",
+          "kind": "property",
+          "type": "\"dataField\" | undefined",
           "required": false,
           "description": null
         },
@@ -35635,10 +35804,24 @@
           "description": null
         },
         {
+          "name": "ref",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "type",
           "kind": "property",
           "type": "UiComponentPropType",
           "required": true,
+          "description": null
+        },
+        {
+          "name": "variants",
+          "kind": "property",
+          "type": "readonly UiComponentPropVariantSchema[] | undefined",
+          "required": false,
           "description": null
         }
       ],
@@ -35655,7 +35838,7 @@
       "modulePath": "src/ui.ts",
       "sourceLocation": {
         "filePath": "src/ui.ts",
-        "line": 6,
+        "line": 12,
         "column": 1
       },
       "exportPaths": [
@@ -35677,7 +35860,7 @@
       "modulePath": "src/ui.ts",
       "sourceLocation": {
         "filePath": "src/ui.ts",
-        "line": 26,
+        "line": 32,
         "column": 1
       },
       "exportPaths": [
@@ -35686,6 +35869,173 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "UiComponentPropValueSchema",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/ui.ts",
+      "sourceLocation": {
+        "filePath": "src/ui.ts",
+        "line": 56,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "UiComponentColorDomain",
+        "UiComponentPropArrayItemSchema",
+        "UiComponentPropFieldSchema",
+        "UiComponentPropType",
+        "UiComponentPropValue",
+        "UiComponentPropVariantSchema"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "colorDomain",
+          "kind": "property",
+          "type": "UiComponentColorDomain | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "default",
+          "kind": "property",
+          "type": "UiComponentPropValue | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "discriminator",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "elementSchema",
+          "kind": "property",
+          "type": "UiComponentPropValueSchema | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "enum",
+          "kind": "property",
+          "type": "readonly (string | number)[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "fields",
+          "kind": "property",
+          "type": "readonly UiComponentPropFieldSchema[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "format",
+          "kind": "property",
+          "type": "\"dataField\" | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "itemSchema",
+          "kind": "property",
+          "type": "readonly UiComponentPropArrayItemSchema[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "label",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mediaKinds",
+          "kind": "property",
+          "type": "readonly (\"image\" | \"audio\" | \"video\" | \"font\" | \"file\")[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "ref",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "type",
+          "kind": "property",
+          "type": "UiComponentPropType",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "variants",
+          "kind": "property",
+          "type": "readonly UiComponentPropVariantSchema[] | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "UiComponentPropVariantSchema",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/ui.ts",
+      "sourceLocation": {
+        "filePath": "src/ui.ts",
+        "line": 91,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "UiComponentPropFieldSchema"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "fields",
+          "kind": "property",
+          "type": "readonly UiComponentPropFieldSchema[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "label",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "value",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -35699,7 +36049,7 @@
       "modulePath": "src/ui.ts",
       "sourceLocation": {
         "filePath": "src/ui.ts",
-        "line": 143,
+        "line": 202,
         "column": 1
       },
       "exportPaths": [
@@ -51872,13 +52222,73 @@
         "sourcePath": "src/types.ts"
       },
       {
+        "fromSymbol": "UiComponentColorDomain",
+        "toType": "ThemeColorMappingRole",
+        "sourcePath": "src/ui.ts"
+      },
+      {
+        "fromSymbol": "UiComponentPropValueSchema",
+        "toType": "UiComponentColorDomain",
+        "sourcePath": "src/ui.ts"
+      },
+      {
+        "fromSymbol": "UiComponentPropValueSchema",
+        "toType": "UiComponentPropArrayItemSchema",
+        "sourcePath": "src/ui.ts"
+      },
+      {
+        "fromSymbol": "UiComponentPropValueSchema",
+        "toType": "UiComponentPropFieldSchema",
+        "sourcePath": "src/ui.ts"
+      },
+      {
+        "fromSymbol": "UiComponentPropValueSchema",
+        "toType": "UiComponentPropType",
+        "sourcePath": "src/ui.ts"
+      },
+      {
+        "fromSymbol": "UiComponentPropValueSchema",
+        "toType": "UiComponentPropValue",
+        "sourcePath": "src/ui.ts"
+      },
+      {
+        "fromSymbol": "UiComponentPropValueSchema",
+        "toType": "UiComponentPropVariantSchema",
+        "sourcePath": "src/ui.ts"
+      },
+      {
+        "fromSymbol": "UiComponentPropFieldSchema",
+        "toType": "UiComponentPropValueSchema",
+        "sourcePath": "src/ui.ts"
+      },
+      {
+        "fromSymbol": "UiComponentPropVariantSchema",
+        "toType": "UiComponentPropFieldSchema",
+        "sourcePath": "src/ui.ts"
+      },
+      {
         "fromSymbol": "UiComponentPropArrayItemSchema",
         "toType": "UiComponentPropSchema",
         "sourcePath": "src/ui.ts"
       },
       {
         "fromSymbol": "UiComponentPropSchema",
+        "toType": "Readonly",
+        "sourcePath": "src/ui.ts"
+      },
+      {
+        "fromSymbol": "UiComponentPropSchema",
+        "toType": "UiComponentColorDomain",
+        "sourcePath": "src/ui.ts"
+      },
+      {
+        "fromSymbol": "UiComponentPropSchema",
         "toType": "UiComponentPropArrayItemSchema",
+        "sourcePath": "src/ui.ts"
+      },
+      {
+        "fromSymbol": "UiComponentPropSchema",
+        "toType": "UiComponentPropFieldSchema",
         "sourcePath": "src/ui.ts"
       },
       {
@@ -51889,6 +52299,16 @@
       {
         "fromSymbol": "UiComponentPropSchema",
         "toType": "UiComponentPropValue",
+        "sourcePath": "src/ui.ts"
+      },
+      {
+        "fromSymbol": "UiComponentPropSchema",
+        "toType": "UiComponentPropValueSchema",
+        "sourcePath": "src/ui.ts"
+      },
+      {
+        "fromSymbol": "UiComponentPropSchema",
+        "toType": "UiComponentPropVariantSchema",
         "sourcePath": "src/ui.ts"
       },
       {
@@ -51932,6 +52352,11 @@
         "sourcePath": "src/ui.ts"
       },
       {
+        "fromSymbol": "UiBindableValueFieldMeta",
+        "toType": "UiComponentColorDomain",
+        "sourcePath": "src/ui.ts"
+      },
+      {
         "fromSymbol": "UiBindableValueMeta",
         "toType": "UiBindableValueFieldMeta",
         "sourcePath": "src/ui.ts"
@@ -51939,6 +52364,11 @@
       {
         "fromSymbol": "UiBindableValueMeta",
         "toType": "UiBindableValueType",
+        "sourcePath": "src/ui.ts"
+      },
+      {
+        "fromSymbol": "UiBindableValueMeta",
+        "toType": "UiComponentColorDomain",
         "sourcePath": "src/ui.ts"
       },
       {

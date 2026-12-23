@@ -8885,7 +8885,7 @@ Source: `src/theme.ts:19:1`
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:132:1`
+Source: `src/ui.ts:191:1`
 
 ### Members
 
@@ -8899,7 +8899,7 @@ Source: `src/ui.ts:132:1`
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:127:1`
+Source: `src/ui.ts:186:1`
 
 ### Members
 
@@ -8912,7 +8912,7 @@ Source: `src/ui.ts:127:1`
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:118:1`
+Source: `src/ui.ts:177:1`
 
 ### Members
 
@@ -8929,12 +8929,13 @@ Source: `src/ui.ts:118:1`
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:102:1`
+Source: `src/ui.ts:158:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| colorDomain | property | `UiComponentColorDomain \| undefined` | no |  |
 | description | property | `string \| undefined` | no |  |
 | label | property | `string \| undefined` | no |  |
 | path | property | `string` | yes |  |
@@ -8945,12 +8946,13 @@ Source: `src/ui.ts:102:1`
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:110:1`
+Source: `src/ui.ts:167:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| colorDomain | property | `UiComponentColorDomain \| undefined` | no |  |
 | description | property | `string \| undefined` | no |  |
 | fields | property | `readonly UiBindableValueFieldMeta[] \| undefined` | no |  |
 | itemType | property | `UiBindableValueType \| undefined` | no |  |
@@ -8961,13 +8963,13 @@ Source: `src/ui.ts:110:1`
 
 Kind: `unknown`
 Module: `src/ui.ts`
-Source: `src/ui.ts:90:1`
+Source: `src/ui.ts:146:1`
 
 ## UiComponentBindingMeta
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:138:1`
+Source: `src/ui.ts:197:1`
 
 ### Members
 
@@ -8980,7 +8982,7 @@ Source: `src/ui.ts:138:1`
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:56:1`
+Source: `src/ui.ts:112:1`
 
 ### Members
 
@@ -8994,7 +8996,7 @@ Source: `src/ui.ts:56:1`
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:51:1`
+Source: `src/ui.ts:107:1`
 
 ### Members
 
@@ -9007,19 +9009,33 @@ Source: `src/ui.ts:51:1`
 
 Kind: `unknown`
 Module: `src/ui.ts`
-Source: `src/ui.ts:4:1`
+Source: `src/ui.ts:10:1`
+
+## UiComponentColorDomain
+
+Kind: `type`
+Module: `src/ui.ts`
+Source: `src/ui.ts:46:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| roles | property | `readonly ThemeColorMappingRole[] \| undefined` | no |  |
+| scalar | property | `"opaqueHex" \| "paint" \| undefined` | no |  |
+| swatchReference | property | `boolean \| undefined` | no |  |
 
 ## UiComponentColorValue
 
 Kind: `unknown`
 Module: `src/ui.ts`
-Source: `src/ui.ts:24:1`
+Source: `src/ui.ts:30:1`
 
 ## UiComponentEventMeta
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:83:1`
+Source: `src/ui.ts:139:1`
 
 ### Members
 
@@ -9034,7 +9050,7 @@ Source: `src/ui.ts:83:1`
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:76:1`
+Source: `src/ui.ts:132:1`
 
 ### Members
 
@@ -9049,19 +9065,19 @@ Source: `src/ui.ts:76:1`
 
 Kind: `unknown`
 Module: `src/ui.ts`
-Source: `src/ui.ts:73:1`
+Source: `src/ui.ts:129:1`
 
 ## UiComponentEventPayloadKind
 
 Kind: `unknown`
 Module: `src/ui.ts`
-Source: `src/ui.ts:71:1`
+Source: `src/ui.ts:127:1`
 
 ## UiComponentI18nFieldMeta
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:62:1`
+Source: `src/ui.ts:118:1`
 
 ### Members
 
@@ -9074,7 +9090,7 @@ Source: `src/ui.ts:62:1`
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:67:1`
+Source: `src/ui.ts:123:1`
 
 ### Members
 
@@ -9086,7 +9102,7 @@ Source: `src/ui.ts:67:1`
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:148:1`
+Source: `src/ui.ts:207:1`
 
 ### Members
 
@@ -9109,13 +9125,13 @@ Source: `src/ui.ts:148:1`
 
 Kind: `unknown`
 Module: `src/ui.ts`
-Source: `src/ui.ts:163:1`
+Source: `src/ui.ts:222:1`
 
 ## UiComponentPackageManifest
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:165:1`
+Source: `src/ui.ts:224:1`
 
 ### Members
 
@@ -9129,50 +9145,111 @@ Source: `src/ui.ts:165:1`
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:36:1`
+Source: `src/ui.ts:97:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | key | property | `string` | yes |  |
+| required | property | `boolean \| undefined` | no |  |
 | schema | property | `UiComponentPropSchema` | yes |  |
+
+## UiComponentPropFieldSchema
+
+Kind: `type`
+Module: `src/ui.ts`
+Source: `src/ui.ts:84:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| key | property | `string` | yes |  |
+| required | property | `boolean \| undefined` | no |  |
+| schema | property | `UiComponentPropValueSchema` | yes |  |
 
 ## UiComponentPropSchema
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:41:1`
+Source: `src/ui.ts:101:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | category | property | `string` | yes |  |
+| colorDomain | property | `UiComponentColorDomain \| undefined` | no |  |
 | default | property | `UiComponentPropValue \| undefined` | no |  |
+| definitions | property | `Readonly<Record<string, UiComponentPropValueSchema>> \| undefined` | no |  |
+| discriminator | property | `string \| undefined` | no |  |
+| elementSchema | property | `UiComponentPropValueSchema \| undefined` | no |  |
 | enum | property | `readonly (string \| number)[] \| undefined` | no |  |
+| fields | property | `readonly UiComponentPropFieldSchema[] \| undefined` | no |  |
+| format | property | `"dataField" \| undefined` | no |  |
 | itemSchema | property | `readonly UiComponentPropArrayItemSchema[] \| undefined` | no |  |
 | label | property | `string \| undefined` | no |  |
 | mediaKinds | property | `readonly ("image" \| "audio" \| "video" \| "font" \| "file")[] \| undefined` | no |  |
+| ref | property | `string \| undefined` | no |  |
 | type | property | `UiComponentPropType` | yes |  |
+| variants | property | `readonly UiComponentPropVariantSchema[] \| undefined` | no |  |
 
 ## UiComponentPropType
 
 Kind: `unknown`
 Module: `src/ui.ts`
-Source: `src/ui.ts:6:1`
+Source: `src/ui.ts:12:1`
 
 ## UiComponentPropValue
 
 Kind: `unknown`
 Module: `src/ui.ts`
-Source: `src/ui.ts:26:1`
+Source: `src/ui.ts:32:1`
+
+## UiComponentPropValueSchema
+
+Kind: `type`
+Module: `src/ui.ts`
+Source: `src/ui.ts:56:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| colorDomain | property | `UiComponentColorDomain \| undefined` | no |  |
+| default | property | `UiComponentPropValue \| undefined` | no |  |
+| discriminator | property | `string \| undefined` | no |  |
+| elementSchema | property | `UiComponentPropValueSchema \| undefined` | no |  |
+| enum | property | `readonly (string \| number)[] \| undefined` | no |  |
+| fields | property | `readonly UiComponentPropFieldSchema[] \| undefined` | no |  |
+| format | property | `"dataField" \| undefined` | no |  |
+| itemSchema | property | `readonly UiComponentPropArrayItemSchema[] \| undefined` | no |  |
+| label | property | `string \| undefined` | no |  |
+| mediaKinds | property | `readonly ("image" \| "audio" \| "video" \| "font" \| "file")[] \| undefined` | no |  |
+| ref | property | `string \| undefined` | no |  |
+| type | property | `UiComponentPropType` | yes |  |
+| variants | property | `readonly UiComponentPropVariantSchema[] \| undefined` | no |  |
+
+## UiComponentPropVariantSchema
+
+Kind: `type`
+Module: `src/ui.ts`
+Source: `src/ui.ts:91:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| fields | property | `readonly UiComponentPropFieldSchema[]` | yes |  |
+| label | property | `string \| undefined` | no |  |
+| value | property | `string` | yes |  |
 
 ## UiComponentSlotMeta
 
 Kind: `type`
 Module: `src/ui.ts`
-Source: `src/ui.ts:143:1`
+Source: `src/ui.ts:202:1`
 
 ### Members
 

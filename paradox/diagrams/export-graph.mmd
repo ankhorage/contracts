@@ -2429,10 +2429,12 @@ graph LR
   export_UiBindableValueFieldMeta["UiBindableValueFieldMeta"]
   module_src_ui_ts --> export_UiBindableValueFieldMeta
   export_UiBindableValueFieldMeta -.-> export_UiBindableValueType
+  export_UiBindableValueFieldMeta -.-> export_UiComponentColorDomain
   export_UiBindableValueMeta["UiBindableValueMeta"]
   module_src_ui_ts --> export_UiBindableValueMeta
   export_UiBindableValueMeta -.-> export_UiBindableValueFieldMeta
   export_UiBindableValueMeta -.-> export_UiBindableValueType
+  export_UiBindableValueMeta -.-> export_UiComponentColorDomain
   export_UiBindableValueType["UiBindableValueType"]
   module_src_ui_ts --> export_UiBindableValueType
   export_UiComponentBindingMeta["UiComponentBindingMeta"]
@@ -2447,6 +2449,9 @@ graph LR
   module_src_ui_ts --> export_UiComponentBlueprintIcon
   export_UiComponentCategory["UiComponentCategory"]
   module_src_ui_ts --> export_UiComponentCategory
+  export_UiComponentColorDomain["UiComponentColorDomain"]
+  module_src_ui_ts --> export_UiComponentColorDomain
+  export_UiComponentColorDomain -.-> export_ThemeColorMappingRole
   export_UiComponentColorValue["UiComponentColorValue"]
   module_src_ui_ts --> export_UiComponentColorValue
   export_UiComponentEventMeta["UiComponentEventMeta"]
@@ -2482,15 +2487,33 @@ graph LR
   export_UiComponentPropArrayItemSchema["UiComponentPropArrayItemSchema"]
   module_src_ui_ts --> export_UiComponentPropArrayItemSchema
   export_UiComponentPropArrayItemSchema -.-> export_UiComponentPropSchema
+  export_UiComponentPropFieldSchema["UiComponentPropFieldSchema"]
+  module_src_ui_ts --> export_UiComponentPropFieldSchema
+  export_UiComponentPropFieldSchema -.-> export_UiComponentPropValueSchema
   export_UiComponentPropSchema["UiComponentPropSchema"]
   module_src_ui_ts --> export_UiComponentPropSchema
+  export_UiComponentPropSchema -.-> export_UiComponentColorDomain
   export_UiComponentPropSchema -.-> export_UiComponentPropArrayItemSchema
+  export_UiComponentPropSchema -.-> export_UiComponentPropFieldSchema
   export_UiComponentPropSchema -.-> export_UiComponentPropType
   export_UiComponentPropSchema -.-> export_UiComponentPropValue
+  export_UiComponentPropSchema -.-> export_UiComponentPropValueSchema
+  export_UiComponentPropSchema -.-> export_UiComponentPropVariantSchema
   export_UiComponentPropType["UiComponentPropType"]
   module_src_ui_ts --> export_UiComponentPropType
   export_UiComponentPropValue["UiComponentPropValue"]
   module_src_ui_ts --> export_UiComponentPropValue
+  export_UiComponentPropValueSchema["UiComponentPropValueSchema"]
+  module_src_ui_ts --> export_UiComponentPropValueSchema
+  export_UiComponentPropValueSchema -.-> export_UiComponentColorDomain
+  export_UiComponentPropValueSchema -.-> export_UiComponentPropArrayItemSchema
+  export_UiComponentPropValueSchema -.-> export_UiComponentPropFieldSchema
+  export_UiComponentPropValueSchema -.-> export_UiComponentPropType
+  export_UiComponentPropValueSchema -.-> export_UiComponentPropValue
+  export_UiComponentPropValueSchema -.-> export_UiComponentPropVariantSchema
+  export_UiComponentPropVariantSchema["UiComponentPropVariantSchema"]
+  module_src_ui_ts --> export_UiComponentPropVariantSchema
+  export_UiComponentPropVariantSchema -.-> export_UiComponentPropFieldSchema
   export_UiComponentSlotMeta["UiComponentSlotMeta"]
   module_src_ui_ts --> export_UiComponentSlotMeta
   export_UiNode["UiNode"]
