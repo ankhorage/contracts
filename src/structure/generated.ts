@@ -2,12 +2,12 @@
 import type { StructureDescriptorDocument } from '@ankhorage/structure';
 
 export const STRUCTURE_DESCRIPTOR_COMPILER_VERSION = '6.0.3';
-export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:7671a2649e6322fdd7b29ba7a88ef3b6113c48a202ae3d29011c4eb5a546ae07';
+export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:403f87c1209d992d9994c99ea3ad9091ce069ab3f9d5e9dc9bb7e710c4c0832b';
 
 export const STRUCTURE_DESCRIPTOR = {
   "protocolVersion": 1,
   "packageName": "@ankhorage/contracts",
-  "packageVersion": "29.27.1",
+  "packageVersion": "30.0.0",
   "roots": {
     "auth-flow": "AuthFlowConfig",
     "auth-profile": "AuthProfileSpec",
@@ -765,16 +765,8 @@ export const STRUCTURE_DESCRIPTOR = {
         "kind": "union",
         "variants": [
           {
-            "kind": "enum",
-            "values": [
-              false
-            ]
-          },
-          {
-            "kind": "enum",
-            "values": [
-              true
-            ]
+            "kind": "scalar",
+            "type": "boolean"
           },
           {
             "kind": "scalar",
@@ -1152,16 +1144,8 @@ export const STRUCTURE_DESCRIPTOR = {
             }
           },
           {
-            "kind": "enum",
-            "values": [
-              false
-            ]
-          },
-          {
-            "kind": "enum",
-            "values": [
-              true
-            ]
+            "kind": "scalar",
+            "type": "boolean"
           },
           {
             "kind": "ordered-list",

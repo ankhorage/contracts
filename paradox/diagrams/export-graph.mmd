@@ -2373,6 +2373,7 @@ graph LR
   export_ThemeColorManualRoleMappings["ThemeColorManualRoleMappings"]
   module_src_types_ts --> export_ThemeColorManualRoleMappings
   export_ThemeColorManualRoleMappings -.-> export_ThemeColorSwatchReference
+  export_ThemeColorManualRoleMappings -.-> export_ThemeOpaqueColorSwatchReference
   export_ThemeColorMapping["ThemeColorMapping"]
   module_src_types_ts --> export_ThemeColorMapping
   export_ThemeColorMapping -.-> export_ThemeColorModeMapping
@@ -2397,6 +2398,8 @@ graph LR
   module_src_types_ts --> export_ThemeModeConfig
   export_ThemeNumericTokenOverrides["ThemeNumericTokenOverrides"]
   module_src_theme_ts --> export_ThemeNumericTokenOverrides
+  export_ThemeOpaqueColorSwatchReference["ThemeOpaqueColorSwatchReference"]
+  module_src_types_ts --> export_ThemeOpaqueColorSwatchReference
   export_ThemeRecipeFieldOverrides["ThemeRecipeFieldOverrides"]
   module_src_theme_ts --> export_ThemeRecipeFieldOverrides
   export_ThemeRecipeOverrides["ThemeRecipeOverrides"]
