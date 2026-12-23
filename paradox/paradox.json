@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v30.0.0",
+      "value": "v30.1.0",
       "color": "cb3837"
     },
     {
@@ -1901,6 +1901,7 @@
         "WebsiteDomNode",
         "WebsiteFontGlyphObservation",
         "WebsiteFontGlyphSource",
+        "WebsiteForegroundOrigin",
         "WebsiteLink",
         "WebsiteMediaReference",
         "WebsiteMissingValue",
@@ -3205,6 +3206,7 @@
         "WebsiteDomNode",
         "WebsiteFontGlyphObservation",
         "WebsiteFontGlyphSource",
+        "WebsiteForegroundOrigin",
         "WebsiteLink",
         "WebsiteMediaReference",
         "WebsiteMissingValue",
@@ -3256,6 +3258,7 @@
         "WebsiteAuthoredValue",
         "WebsiteBackgroundOrigin",
         "WebsiteColorSchemeEvidence",
+        "WebsiteForegroundOrigin",
         "WebsiteResolvedAuthoredValue"
       ]
     },
@@ -36313,7 +36316,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 197,
+        "line": 198,
         "column": 1
       },
       "exportPaths": [
@@ -36368,7 +36371,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 212,
+        "line": 213,
         "column": 1
       },
       "exportPaths": [
@@ -36407,7 +36410,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 205,
+        "line": 206,
         "column": 1
       },
       "exportPaths": [
@@ -36511,7 +36514,7 @@
       "modulePath": "src/websiteAuthoredStyle.ts",
       "sourceLocation": {
         "filePath": "src/websiteAuthoredStyle.ts",
-        "line": 75,
+        "line": 78,
         "column": 1
       },
       "exportPaths": [
@@ -36557,7 +36560,7 @@
       "modulePath": "src/websiteAuthoredStyle.ts",
       "sourceLocation": {
         "filePath": "src/websiteAuthoredStyle.ts",
-        "line": 61,
+        "line": 64,
         "column": 1
       },
       "exportPaths": [
@@ -36611,7 +36614,7 @@
       "modulePath": "src/websiteAuthoredStyle.ts",
       "sourceLocation": {
         "filePath": "src/websiteAuthoredStyle.ts",
-        "line": 41,
+        "line": 44,
         "column": 1
       },
       "exportPaths": [
@@ -36740,7 +36743,7 @@
     {
       "name": "WebsiteAuthoredStyle",
       "title": null,
-      "description": "Source-authored layout, background origin, and color-scheme evidence for one observed node.\nComputed CSS and rects describe the capture; this describes what the author declared.",
+      "description": "Source-authored layout, color origin, and color-scheme evidence for one observed node.\nComputed CSS and rects describe the capture; this describes only what the author declared.\nOmitted foreground evidence is neither an authored declaration nor an unknown origin.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -36748,7 +36751,7 @@
       "modulePath": "src/websiteAuthoredStyle.ts",
       "sourceLocation": {
         "filePath": "src/websiteAuthoredStyle.ts",
-        "line": 4,
+        "line": 5,
         "column": 1
       },
       "exportPaths": [
@@ -36758,7 +36761,8 @@
         "WebsiteAuthoredDivider",
         "WebsiteAuthoredLayout",
         "WebsiteBackgroundOrigin",
-        "WebsiteColorSchemeEvidence"
+        "WebsiteColorSchemeEvidence",
+        "WebsiteForegroundOrigin"
       ],
       "signatures": [],
       "members": [
@@ -36784,6 +36788,13 @@
           "description": null
         },
         {
+          "name": "foreground",
+          "kind": "property",
+          "type": "WebsiteForegroundOrigin | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "layout",
           "kind": "property",
           "type": "WebsiteAuthoredLayout",
@@ -36804,7 +36815,7 @@
       "modulePath": "src/websiteAuthoredStyle.ts",
       "sourceLocation": {
         "filePath": "src/websiteAuthoredStyle.ts",
-        "line": 14,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
@@ -36826,7 +36837,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 185,
+        "line": 186,
         "column": 1
       },
       "exportPaths": [
@@ -36865,7 +36876,7 @@
       "modulePath": "src/websiteAuthoredStyle.ts",
       "sourceLocation": {
         "filePath": "src/websiteAuthoredStyle.ts",
-        "line": 84,
+        "line": 87,
         "column": 1
       },
       "exportPaths": [
@@ -36989,7 +37000,7 @@
       "modulePath": "src/websiteAuthoredStyle.ts",
       "sourceLocation": {
         "filePath": "src/websiteAuthoredStyle.ts",
-        "line": 98,
+        "line": 119,
         "column": 1
       },
       "exportPaths": [
@@ -37519,7 +37530,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 133,
+        "line": 134,
         "column": 1
       },
       "exportPaths": [
@@ -37670,6 +37681,28 @@
       "structuredRows": []
     },
     {
+      "name": "WebsiteForegroundOrigin",
+      "title": null,
+      "description": "Where a node's effective foreground comes from. `inherited` records the absence of a local\nauthored color declaration, preserving default and ancestor-provided text semantics without\nclaiming a computed color was authored.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/websiteAuthoredStyle.ts",
+      "sourceLocation": {
+        "filePath": "src/websiteAuthoredStyle.ts",
+        "line": 104,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "WebsiteLink",
       "title": null,
       "description": "A source-linked hyperlink observed on a DOM node.",
@@ -37782,7 +37815,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 191,
+        "line": 192,
         "column": 1
       },
       "exportPaths": [
@@ -37819,7 +37852,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 93,
+        "line": 94,
         "column": 1
       },
       "exportPaths": [
@@ -37894,7 +37927,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 155,
+        "line": 156,
         "column": 1
       },
       "exportPaths": [
@@ -37997,7 +38030,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 57,
+        "line": 58,
         "column": 1
       },
       "exportPaths": [
@@ -38110,7 +38143,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 121,
+        "line": 122,
         "column": 1
       },
       "exportPaths": [
@@ -38195,7 +38228,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 81,
+        "line": 82,
         "column": 1
       },
       "exportPaths": [
@@ -38280,7 +38313,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 251,
+        "line": 252,
         "column": 1
       },
       "exportPaths": [
@@ -38349,7 +38382,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 227,
+        "line": 228,
         "column": 1
       },
       "exportPaths": [
@@ -38388,7 +38421,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 218,
+        "line": 219,
         "column": 1
       },
       "exportPaths": [
@@ -38451,7 +38484,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 233,
+        "line": 234,
         "column": 1
       },
       "exportPaths": [
@@ -38767,7 +38800,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 267,
+        "line": 268,
         "column": 1
       },
       "exportPaths": [
@@ -38850,7 +38883,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 279,
+        "line": 280,
         "column": 1
       },
       "exportPaths": [
@@ -38896,7 +38929,7 @@
       "modulePath": "src/websiteAuthoredStyle.ts",
       "sourceLocation": {
         "filePath": "src/websiteAuthoredStyle.ts",
-        "line": 30,
+        "line": 33,
         "column": 1
       },
       "exportPaths": [
@@ -38918,7 +38951,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 286,
+        "line": 287,
         "column": 1
       },
       "exportPaths": [
@@ -38957,7 +38990,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 172,
+        "line": 173,
         "column": 1
       },
       "exportPaths": [
@@ -38979,7 +39012,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 182,
+        "line": 183,
         "column": 1
       },
       "exportPaths": [
@@ -39001,7 +39034,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 75,
+        "line": 76,
         "column": 1
       },
       "exportPaths": [
@@ -39490,7 +39523,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 67,
+        "line": 68,
         "column": 1
       },
       "exportPaths": [
@@ -39541,7 +39574,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 115,
+        "line": 116,
         "column": 1
       },
       "exportPaths": [
@@ -39578,7 +39611,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 145,
+        "line": 146,
         "column": 1
       },
       "exportPaths": [
@@ -39636,7 +39669,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 292,
+        "line": 293,
         "column": 1
       },
       "exportPaths": [
@@ -39673,7 +39706,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 107,
+        "line": 108,
         "column": 1
       },
       "exportPaths": [
@@ -52031,6 +52064,11 @@
       {
         "fromSymbol": "WebsiteAuthoredStyle",
         "toType": "WebsiteColorSchemeEvidence",
+        "sourcePath": "src/websiteAuthoredStyle.ts"
+      },
+      {
+        "fromSymbol": "WebsiteAuthoredStyle",
+        "toType": "WebsiteForegroundOrigin",
         "sourcePath": "src/websiteAuthoredStyle.ts"
       },
       {

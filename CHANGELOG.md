@@ -1,5 +1,12 @@
 # @ankhorage/contracts
 
+## 30.1.0
+
+### Minor Changes
+
+- c2f1a19: Add optional portable authored foreground-origin evidence for website observations. Existing
+  serialized observations without this evidence remain evidence-unobserved.
+
 ## 30.0.0
 
 ### Major Changes

@@ -2559,6 +2559,7 @@ graph LR
   export_WebsiteAuthoredStyle -.-> export_WebsiteAuthoredLayout
   export_WebsiteAuthoredStyle -.-> export_WebsiteBackgroundOrigin
   export_WebsiteAuthoredStyle -.-> export_WebsiteColorSchemeEvidence
+  export_WebsiteAuthoredStyle -.-> export_WebsiteForegroundOrigin
   export_WebsiteAuthoredValue["WebsiteAuthoredValue"]
   module_src_websiteAuthoredStyle_ts --> export_WebsiteAuthoredValue
   export_WebsiteAvailability["WebsiteAvailability"]
@@ -2586,6 +2587,8 @@ graph LR
   export_WebsiteFontGlyphObservation -.-> export_WebsiteFontGlyphSource
   export_WebsiteFontGlyphSource["WebsiteFontGlyphSource"]
   module_src_websiteFontGlyph_ts --> export_WebsiteFontGlyphSource
+  export_WebsiteForegroundOrigin["WebsiteForegroundOrigin"]
+  module_src_websiteAuthoredStyle_ts --> export_WebsiteForegroundOrigin
   export_WebsiteLink["WebsiteLink"]
   module_src_websiteResource_ts --> export_WebsiteLink
   export_WebsiteMediaReference["WebsiteMediaReference"]

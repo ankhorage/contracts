@@ -9343,7 +9343,7 @@ Source: `src/types/deployProvider.ts:152:1`
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:197:1`
+Source: `src/website.ts:198:1`
 
 State-specific browser evidence for an animation-capable target without inventing unobserved CSS.
 
@@ -9360,7 +9360,7 @@ State-specific browser evidence for an animation-capable target without inventin
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:212:1`
+Source: `src/website.ts:213:1`
 
 One animation-related computed property with explicit missing-source semantics.
 
@@ -9375,7 +9375,7 @@ One animation-related computed property with explicit missing-source semantics.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:205:1`
+Source: `src/website.ts:206:1`
 
 Computed animation properties of the observed DOM target.
 
@@ -9409,7 +9409,7 @@ A reusable media asset discovered during the crawl.
 
 Kind: `type`
 Module: `src/websiteAuthoredStyle.ts`
-Source: `src/websiteAuthoredStyle.ts:75:1`
+Source: `src/websiteAuthoredStyle.ts:78:1`
 
 Source-authored border facts for one physical side of a divider.
 
@@ -9425,7 +9425,7 @@ Source-authored border facts for one physical side of a divider.
 
 Kind: `type`
 Module: `src/websiteAuthoredStyle.ts`
-Source: `src/websiteAuthoredStyle.ts:61:1`
+Source: `src/websiteAuthoredStyle.ts:64:1`
 
 Source-authored border facts that can render a divider without classifying the node as one.
 
@@ -9442,7 +9442,7 @@ Source-authored border facts that can render a divider without classifying the n
 
 Kind: `type`
 Module: `src/websiteAuthoredStyle.ts`
-Source: `src/websiteAuthoredStyle.ts:41:1`
+Source: `src/websiteAuthoredStyle.ts:44:1`
 
 Authored responsive sizing, flex, grid, and image-fit declarations of one node.
 
@@ -9471,10 +9471,11 @@ Authored responsive sizing, flex, grid, and image-fit declarations of one node.
 
 Kind: `type`
 Module: `src/websiteAuthoredStyle.ts`
-Source: `src/websiteAuthoredStyle.ts:4:1`
+Source: `src/websiteAuthoredStyle.ts:5:1`
 
-Source-authored layout, background origin, and color-scheme evidence for one observed node.
-Computed CSS and rects describe the capture; this describes what the author declared.
+Source-authored layout, color origin, and color-scheme evidence for one observed node.
+Computed CSS and rects describe the capture; this describes only what the author declared.
+Omitted foreground evidence is neither an authored declaration nor an unknown origin.
 
 ### Members
 
@@ -9483,13 +9484,14 @@ Computed CSS and rects describe the capture; this describes what the author decl
 | background | property | `WebsiteBackgroundOrigin` | yes |  |
 | colorScheme | property | `WebsiteColorSchemeEvidence` | yes |  |
 | divider | property | `WebsiteAuthoredDivider` | yes |  |
+| foreground | property | `WebsiteForegroundOrigin \| undefined` | no |  |
 | layout | property | `WebsiteAuthoredLayout` | yes |  |
 
 ## WebsiteAuthoredValue
 
 Kind: `unknown`
 Module: `src/websiteAuthoredStyle.ts`
-Source: `src/websiteAuthoredStyle.ts:14:1`
+Source: `src/websiteAuthoredStyle.ts:17:1`
 
 A declaration exactly as authored, or unknown when no authored declaration was observed.
 Never fill authored values from computed or measured capture pixels.
@@ -9498,7 +9500,7 @@ Never fill authored values from computed or measured capture pixels.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:185:1`
+Source: `src/website.ts:186:1`
 
 Whether a source value was available without fabricating a replacement.
 
@@ -9513,7 +9515,7 @@ Whether a source value was available without fabricating a replacement.
 
 Kind: `unknown`
 Module: `src/websiteAuthoredStyle.ts`
-Source: `src/websiteAuthoredStyle.ts:84:1`
+Source: `src/websiteAuthoredStyle.ts:87:1`
 
 Where a node's background color comes from. Equal computed colors on different nodes never
 prove a shared origin; each node states its own origin.
@@ -9556,7 +9558,7 @@ The four computed edges of a CSS box value.
 
 Kind: `type`
 Module: `src/websiteAuthoredStyle.ts`
-Source: `src/websiteAuthoredStyle.ts:98:1`
+Source: `src/websiteAuthoredStyle.ts:119:1`
 
 Observable light/dark scheme evidence; unobserved parts stay null or unknown.
 
@@ -9660,7 +9662,7 @@ A normalized design token with its exact source values retained.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:133:1`
+Source: `src/website.ts:134:1`
 
 A portable DOM identity with safe semantic attributes only.
 
@@ -9705,6 +9707,16 @@ The source association for a visible glyph. A font media reference is present on
 family, weight, and style mapping has been verified. `absent` records that no source association
 was observed, while `unresolved` preserves why an expected association could not be established.
 
+## WebsiteForegroundOrigin
+
+Kind: `unknown`
+Module: `src/websiteAuthoredStyle.ts`
+Source: `src/websiteAuthoredStyle.ts:104:1`
+
+Where a node's effective foreground comes from. `inherited` records the absence of a local
+authored color declaration, preserving default and ancestor-provided text semantics without
+claiming a computed color was authored.
+
 ## WebsiteLink
 
 Kind: `type`
@@ -9743,7 +9755,7 @@ An image, video, audio, or embedded media reference observed on a DOM node.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:191:1`
+Source: `src/website.ts:192:1`
 
 The explicit reason a website source value could not be observed.
 
@@ -9758,7 +9770,7 @@ The explicit reason a website source value could not be observed.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:93:1`
+Source: `src/website.ts:94:1`
 
 One ordered, source-linked navigation target observed on a page.
 
@@ -9778,7 +9790,7 @@ One ordered, source-linked navigation target observed on a page.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:155:1`
+Source: `src/website.ts:156:1`
 
 One viewport/state-specific visual observation of a DOM node.
 
@@ -9801,7 +9813,7 @@ One viewport/state-specific visual observation of a DOM node.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:57:1`
+Source: `src/website.ts:58:1`
 
 A versioned, portable capture of the observable state of one website.
 
@@ -9836,7 +9848,7 @@ How an observation was obtained from the source page.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:121:1`
+Source: `src/website.ts:122:1`
 
 A stable DOM node and every source-linked observation collected for it.
 
@@ -9857,7 +9869,7 @@ A stable DOM node and every source-linked observation collected for it.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:81:1`
+Source: `src/website.ts:82:1`
 
 One observed page, including its ordered navigation and captured render states.
 
@@ -9878,7 +9890,7 @@ One observed page, including its ordered navigation and captured render states.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:251:1`
+Source: `src/website.ts:252:1`
 
 A recognized page with its canonical UiNode tree and retained source mapping.
 
@@ -9897,7 +9909,7 @@ A recognized page with its canonical UiNode tree and retained source mapping.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:227:1`
+Source: `src/website.ts:228:1`
 
 Computed pseudo-element dimensions retained as CSS evidence rather than a fabricated DOM rectangle.
 
@@ -9912,7 +9924,7 @@ Computed pseudo-element dimensions retained as CSS evidence rather than a fabric
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:218:1`
+Source: `src/website.ts:219:1`
 
 A CSS-generated pseudo-element observed as evidence, never represented as a fabricated DOM child.
 
@@ -9930,7 +9942,7 @@ A CSS-generated pseudo-element observed as evidence, never represented as a fabr
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:233:1`
+Source: `src/website.ts:234:1`
 
 A versioned canonical component recognition derived from website observations.
 
@@ -10013,7 +10025,7 @@ A recognized portable media reference, optionally compatible with an app media a
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:267:1`
+Source: `src/website.ts:268:1`
 
 A source-linked canonical UiNode mapping; component shape remains owned by UiNode.
 
@@ -10034,7 +10046,7 @@ A source-linked canonical UiNode mapping; component shape remains owned by UiNod
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:279:1`
+Source: `src/website.ts:280:1`
 
 A normalized UiNode property and the exact serializable values observed before normalization.
 
@@ -10050,7 +10062,7 @@ A normalized UiNode property and the exact serializable values observed before n
 
 Kind: `unknown`
 Module: `src/websiteAuthoredStyle.ts`
-Source: `src/websiteAuthoredStyle.ts:30:1`
+Source: `src/websiteAuthoredStyle.ts:33:1`
 
 The authored value after substituting the custom properties its `var()` references name.
 Units stay as authored, so percentages remain percentages. `unknown` means the substitution could
@@ -10060,7 +10072,7 @@ not be proven from the observed source; never guess it from computed or measured
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:286:1`
+Source: `src/website.ts:287:1`
 
 A viewport-specific UiNode property override retained by the recognition.
 
@@ -10075,7 +10087,7 @@ A viewport-specific UiNode property override retained by the recognition.
 
 Kind: `unknown`
 Module: `src/website.ts`
-Source: `src/website.ts:172:1`
+Source: `src/website.ts:173:1`
 
 A safe semantic attribute that may differ for one DOM node across observed states.
 
@@ -10083,7 +10095,7 @@ A safe semantic attribute that may differ for one DOM node across observed state
 
 Kind: `unknown`
 Module: `src/website.ts`
-Source: `src/website.ts:182:1`
+Source: `src/website.ts:183:1`
 
 An explicitly observed semantic value; omission means absent and null remains a real value.
 
@@ -10091,7 +10103,7 @@ An explicitly observed semantic value; omission means absent and null remains a 
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:75:1`
+Source: `src/website.ts:76:1`
 
 A site identity and its canonical entry URL.
 
@@ -10250,7 +10262,7 @@ Page-local accessibility navigation that a producer verified as a skip link.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:67:1`
+Source: `src/website.ts:68:1`
 
 The scraper identity and immutable crawl revision that produced a website document.
 
@@ -10267,7 +10279,7 @@ The scraper identity and immutable crawl revision that produced a website docume
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:115:1`
+Source: `src/website.ts:116:1`
 
 A named rendered state, such as default, hover, or expanded.
 
@@ -10282,7 +10294,7 @@ A named rendered state, such as default, hover, or expanded.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:145:1`
+Source: `src/website.ts:146:1`
 
 A text run retained separately from its DOM node so inline styled spans are not lost.
 When DOM child positions are observed, retain separate direct text nodes and their whitespace.
@@ -10302,7 +10314,7 @@ Omitted positions mean mixed-content ordering is unavailable; offsets alone do n
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:292:1`
+Source: `src/website.ts:293:1`
 
 A visible source node that could not be mapped without silently discarding it.
 
@@ -10317,7 +10329,7 @@ A visible source node that could not be mapped without silently discarding it.
 
 Kind: `type`
 Module: `src/website.ts`
-Source: `src/website.ts:107:1`
+Source: `src/website.ts:108:1`
 
 A rendered viewport used while observing responsive website state.
 
