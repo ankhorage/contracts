@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 
 import { isDataEndpointRegistry } from './dataValidation';
+
 import type { DataOperationConfig, DataOperationValidationError } from './index';
 
 const validationError: DataOperationValidationError = {
