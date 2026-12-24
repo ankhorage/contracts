@@ -6,9 +6,13 @@ graph LR
   module_src_appManifest_dataSources_ts["src/appManifest/dataSources.ts"]
   module_src_appManifest_deploy_ts["src/appManifest/deploy.ts"]
   module_src_appManifest_deviceAuthentication_ts["src/appManifest/deviceAuthentication.ts"]
+  module_src_appManifest_findBindingLiterals_ts["src/appManifest/findBindingLiterals.ts"]
+  module_src_appManifest_findColorSchemaValues_ts["src/appManifest/findColorSchemaValues.ts"]
+  module_src_appManifest_findInvalidThemeColorReferences_ts["src/appManifest/findInvalidThemeColorReferences.ts"]
   module_src_appManifest_isAppManifest_ts["src/appManifest/isAppManifest.ts"]
   module_src_appManifest_isAppStateSpec_ts["src/appManifest/isAppStateSpec.ts"]
   module_src_appManifest_isManifestValue_ts["src/appManifest/isManifestValue.ts"]
+  module_src_appManifest_isThemeConfig_ts["src/appManifest/isThemeConfig.ts"]
   module_src_appManifest_localStores_ts["src/appManifest/localStores.ts"]
   module_src_appManifest_media_ts["src/appManifest/media.ts"]
   module_src_appManifest_navigator_ts["src/appManifest/navigator.ts"]
@@ -91,6 +95,7 @@ graph LR
   module_src_types_infraValidation_ts["src/types/infraValidation.ts"]
   module_src_types_infraWorkload_ts["src/types/infraWorkload.ts"]
   module_src_types_rules_ts["src/types/rules.ts"]
+  module_src_types_themeColorReferences_ts["src/types/themeColorReferences.ts"]
   module_src_ui_ts["src/ui.ts"]
   module_src_website_ts["src/website.ts"]
   module_src_websiteAuthoredStyle_ts["src/websiteAuthoredStyle.ts"]
@@ -1005,6 +1010,11 @@ graph LR
   module_src_types_rules_ts --> export_FactEnvelope
   export_findForbiddenInlineSecretFields["findForbiddenInlineSecretFields"]
   module_src_secrets_ts --> export_findForbiddenInlineSecretFields
+  export_findInvalidThemeColorReferences["findInvalidThemeColorReferences"]
+  module_src_appManifest_findInvalidThemeColorReferences_ts --> export_findInvalidThemeColorReferences
+  export_findInvalidThemeColorReferences -.-> export_ThemeColorReferenceIssue
+  export_findInvalidThemeColorReferences -.-> export_ThemeColorReferenceSource
+  export_findInvalidThemeColorReferences -.-> export_UiComponentMeta
   export_FIXED_HEADLESS_TABS_PRESENTATIONS["FIXED_HEADLESS_TABS_PRESENTATIONS"]
   module_src_navigator_ts --> export_FIXED_HEADLESS_TABS_PRESENTATIONS
   export_FixedHeadlessTabsPresentation["FixedHeadlessTabsPresentation"]
@@ -1496,6 +1506,8 @@ graph LR
   module_src_media_ts --> export_isMediaAssetReference
   export_isSerializableValue["isSerializableValue"]
   module_src_serializable_ts --> export_isSerializableValue
+  export_isThemeConfig["isThemeConfig"]
+  module_src_appManifest_isThemeConfig_ts --> export_isThemeConfig
   export_JAVASCRIPT_STACK_PRESENTATIONS["JAVASCRIPT_STACK_PRESENTATIONS"]
   module_src_navigator_ts --> export_JAVASCRIPT_STACK_PRESENTATIONS
   export_JAVASCRIPT_TABS_PRESENTATIONS["JAVASCRIPT_TABS_PRESENTATIONS"]
@@ -2381,6 +2393,10 @@ graph LR
   module_src_types_ts --> export_ThemeColorMappingRole
   export_ThemeColorModeMapping["ThemeColorModeMapping"]
   module_src_types_ts --> export_ThemeColorModeMapping
+  export_ThemeColorReferenceIssue["ThemeColorReferenceIssue"]
+  module_src_types_themeColorReferences_ts --> export_ThemeColorReferenceIssue
+  export_ThemeColorReferenceSource["ThemeColorReferenceSource"]
+  module_src_types_themeColorReferences_ts --> export_ThemeColorReferenceSource
   export_ThemeColorSwatchReference["ThemeColorSwatchReference"]
   module_src_types_ts --> export_ThemeColorSwatchReference
   export_ThemeConfig["ThemeConfig"]

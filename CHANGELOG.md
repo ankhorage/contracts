@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 30.3.0
+
+### Minor Changes
+
+- 32a0674: Publish the canonical `isThemeConfig` validator and add `findInvalidThemeColorReferences`, which checks Component props and literal bindings against owner-supplied `UiComponentMetaRegistry` color schemas in every applicable Theme scope and mode. Structural AppManifest parsing is unchanged.
+
 ## 30.2.0
 
 ### Minor Changes

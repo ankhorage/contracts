@@ -6,9 +6,13 @@ graph LR
   module_src_appManifest_dataSources_ts["src/appManifest/dataSources.ts"]
   module_src_appManifest_deploy_ts["src/appManifest/deploy.ts"]
   module_src_appManifest_deviceAuthentication_ts["src/appManifest/deviceAuthentication.ts"]
+  module_src_appManifest_findBindingLiterals_ts["src/appManifest/findBindingLiterals.ts"]
+  module_src_appManifest_findColorSchemaValues_ts["src/appManifest/findColorSchemaValues.ts"]
+  module_src_appManifest_findInvalidThemeColorReferences_ts["src/appManifest/findInvalidThemeColorReferences.ts"]
   module_src_appManifest_isAppManifest_ts["src/appManifest/isAppManifest.ts"]
   module_src_appManifest_isAppStateSpec_ts["src/appManifest/isAppStateSpec.ts"]
   module_src_appManifest_isManifestValue_ts["src/appManifest/isManifestValue.ts"]
+  module_src_appManifest_isThemeConfig_ts["src/appManifest/isThemeConfig.ts"]
   module_src_appManifest_localStores_ts["src/appManifest/localStores.ts"]
   module_src_appManifest_media_ts["src/appManifest/media.ts"]
   module_src_appManifest_navigator_ts["src/appManifest/navigator.ts"]
@@ -91,6 +95,7 @@ graph LR
   module_src_types_infraValidation_ts["src/types/infraValidation.ts"]
   module_src_types_infraWorkload_ts["src/types/infraWorkload.ts"]
   module_src_types_rules_ts["src/types/rules.ts"]
+  module_src_types_themeColorReferences_ts["src/types/themeColorReferences.ts"]
   module_src_ui_ts["src/ui.ts"]
   module_src_website_ts["src/website.ts"]
   module_src_websiteAuthoredStyle_ts["src/websiteAuthoredStyle.ts"]
@@ -106,6 +111,14 @@ graph LR
   module_src_appManifest_dataSources_ts --> module_src_data_dataValidation_ts
   module_src_appManifest_deploy_ts --> module_src_deploy_ts
   module_src_appManifest_deviceAuthentication_ts --> module_src_appManifest_localStores_ts
+  module_src_appManifest_findBindingLiterals_ts --> module_src_bindings_ts
+  module_src_appManifest_findColorSchemaValues_ts --> module_src_ui_ts
+  module_src_appManifest_findInvalidThemeColorReferences_ts --> module_src_appManifest_findBindingLiterals_ts
+  module_src_appManifest_findInvalidThemeColorReferences_ts --> module_src_appManifest_findColorSchemaValues_ts
+  module_src_appManifest_findInvalidThemeColorReferences_ts --> module_src_appManifest_themeColors_ts
+  module_src_appManifest_findInvalidThemeColorReferences_ts --> module_src_types_ts
+  module_src_appManifest_findInvalidThemeColorReferences_ts --> module_src_types_themeColorReferences_ts
+  module_src_appManifest_findInvalidThemeColorReferences_ts --> module_src_ui_ts
   module_src_appManifest_isAppManifest_ts --> module_src_appManifest_bindings_ts
   module_src_appManifest_isAppManifest_ts --> module_src_appManifest_constants_ts
   module_src_appManifest_isAppManifest_ts --> module_src_appManifest_dataSources_ts
@@ -122,6 +135,8 @@ graph LR
   module_src_appManifest_isAppStateSpec_ts --> module_src_appManifest_localStores_ts
   module_src_appManifest_isAppStateSpec_ts --> module_src_state_ts
   module_src_appManifest_isManifestValue_ts --> module_src_serializable_ts
+  module_src_appManifest_isThemeConfig_ts --> module_src_appManifest_themeColors_ts
+  module_src_appManifest_isThemeConfig_ts --> module_src_types_ts
   module_src_appManifest_localStores_ts --> module_src_localStores_ts
   module_src_appManifest_media_ts --> module_src_media_ts
   module_src_appManifest_navigator_ts --> module_src_appManifest_navigatorOptions_ts
@@ -132,8 +147,8 @@ graph LR
   module_src_appManifest_parseAppManifest_ts --> module_src_appManifest_isAppManifest_ts
   module_src_appManifest_parseAppManifest_ts --> module_src_types_appManifest_ts
   module_src_appManifest_screens_ts --> module_src_appManifest_bindings_ts
+  module_src_appManifest_screens_ts --> module_src_appManifest_isThemeConfig_ts
   module_src_appManifest_screens_ts --> module_src_appManifest_statusBar_ts
-  module_src_appManifest_screens_ts --> module_src_appManifest_themeColors_ts
   module_src_appManifest_screens_ts --> module_src_media_ts
   module_src_appManifest_screens_ts --> module_src_requirements_ts
   module_src_appManifest_screens_ts --> module_src_types_ts
@@ -298,6 +313,7 @@ graph LR
   module_src_types_infraTargets_ts --> module_src_types_infraSecrets_ts
   module_src_types_infraWorkload_ts --> module_src_types_infraSecrets_ts
   module_src_types_rules_ts --> module_src_serializable_ts
+  module_src_types_themeColorReferences_ts --> module_src_types_ts
   module_src_ui_ts --> module_src_media_ts
   module_src_ui_ts --> module_src_types_ts
   module_src_website_ts --> module_src_serializable_ts

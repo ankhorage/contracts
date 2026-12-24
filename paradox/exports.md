@@ -3369,6 +3369,26 @@ Source: `src/secrets.ts:183:1`
   - value: `unknown`
   - returns: `readonly string[]`
 
+## findInvalidThemeColorReferences
+
+Kind: `function`
+Module: `src/appManifest/findInvalidThemeColorReferences.ts`
+Source: `src/appManifest/findInvalidThemeColorReferences.ts:22:1`
+
+Report Component color values whose swatch references do not resolve in their applicable Theme
+and color mode. Input must already be structurally valid; `components` is the metadata published
+by the packages that own the node types, and nodes without metadata are not inspected.
+
+Both modes apply unless a node or ancestor pins a literal `mode`. A `themeId` naming a registered
+Theme selects it for that subtree; otherwise the inherited Theme applies.
+
+### Signatures
+
+- `(source: ThemeColorReferenceSource, components: Readonly<Record<string, import("../ui.js").UiComponentMeta>>) => readonly ThemeColorReferenceIssue[]`
+  - components: `Readonly<Record<string, import("../ui.js").UiComponentMeta>>`
+  - source: `ThemeColorReferenceSource`
+  - returns: `readonly ThemeColorReferenceIssue[]`
+
 ## FIXED_HEADLESS_TABS_PRESENTATIONS
 
 Kind: `value`
@@ -5277,6 +5297,20 @@ Module: `src/serializable.ts`
 Source: `src/serializable.ts:12:1`
 
 Validate recursively serializable manifest/config values without accepting functions or host objects.
+
+### Signatures
+
+- `(value: unknown) => boolean`
+  - value: `unknown`
+  - returns: `boolean`
+
+## isThemeConfig
+
+Kind: `function`
+Module: `src/appManifest/isThemeConfig.ts`
+Source: `src/appManifest/isThemeConfig.ts:11:1`
+
+Validate one Theme: identity, light and dark modes, color mappings, and recipe references.
 
 ### Signatures
 
@@ -8729,6 +8763,29 @@ Source: `src/types.ts:51:1`
 Kind: `unknown`
 Module: `src/types.ts`
 Source: `src/types.ts:95:1`
+
+## ThemeColorReferenceIssue
+
+Kind: `type`
+Module: `src/types/themeColorReferences.ts`
+Source: `src/types/themeColorReferences.ts:10:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| mode | property | `"dark" \| "light"` | yes |  |
+| nodeId | property | `string` | yes |  |
+| path | property | `string` | yes |  |
+| reason | property | `"invalid-reference" \| "reference-not-accepted"` | yes |  |
+| screenId | property | `string` | yes |  |
+| themeId | property | `string` | yes |  |
+
+## ThemeColorReferenceSource
+
+Kind: `unknown`
+Module: `src/types/themeColorReferences.ts`
+Source: `src/types/themeColorReferences.ts:4:1`
 
 ## ThemeColorSwatchReference
 

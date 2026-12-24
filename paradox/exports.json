@@ -12112,6 +12112,52 @@
     "structuredRows": []
   },
   {
+    "name": "findInvalidThemeColorReferences",
+    "title": null,
+    "description": "Report Component color values whose swatch references do not resolve in their applicable Theme\nand color mode. Input must already be structurally valid; `components` is the metadata published\nby the packages that own the node types, and nodes without metadata are not inspected.\n\nBoth modes apply unless a node or ancestor pins a literal `mode`. A `themeId` naming a registered\nTheme selects it for that subtree; otherwise the inherited Theme applies.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/appManifest/findInvalidThemeColorReferences.ts",
+    "sourceLocation": {
+      "filePath": "src/appManifest/findInvalidThemeColorReferences.ts",
+      "line": 22,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ThemeColorReferenceIssue",
+      "ThemeColorReferenceSource",
+      "UiComponentMeta"
+    ],
+    "signatures": [
+      {
+        "label": "(source: ThemeColorReferenceSource, components: Readonly<Record<string, import(\"../ui.js\").UiComponentMeta>>) => readonly ThemeColorReferenceIssue[]",
+        "parameters": [
+          {
+            "name": "components",
+            "type": "Readonly<Record<string, import(\"../ui.js\").UiComponentMeta>>",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "source",
+            "type": "ThemeColorReferenceSource",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "readonly ThemeColorReferenceIssue[]",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "FIXED_HEADLESS_TABS_PRESENTATIONS",
     "title": null,
     "description": null,
@@ -18623,6 +18669,42 @@
     "sourceLocation": {
       "filePath": "src/serializable.ts",
       "line": 12,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "(value: unknown) => boolean",
+        "parameters": [
+          {
+            "name": "value",
+            "type": "unknown",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "boolean",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "isThemeConfig",
+    "title": null,
+    "description": "Validate one Theme: identity, light and dark modes, color mappings, and recipe references.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/appManifest/isThemeConfig.ts",
+    "sourceLocation": {
+      "filePath": "src/appManifest/isThemeConfig.ts",
+      "line": 11,
       "column": 1
     },
     "exportPaths": [
@@ -30796,6 +30878,93 @@
     "sourceLocation": {
       "filePath": "src/types.ts",
       "line": 95,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ThemeColorReferenceIssue",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/themeColorReferences.ts",
+    "sourceLocation": {
+      "filePath": "src/types/themeColorReferences.ts",
+      "line": 10,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "mode",
+        "kind": "property",
+        "type": "\"dark\" | \"light\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "nodeId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "path",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "reason",
+        "kind": "property",
+        "type": "\"invalid-reference\" | \"reference-not-accepted\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "screenId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "themeId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ThemeColorReferenceSource",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/themeColorReferences.ts",
+    "sourceLocation": {
+      "filePath": "src/types/themeColorReferences.ts",
+      "line": 4,
       "column": 1
     },
     "exportPaths": [
