@@ -228,7 +228,7 @@
     "@ankhorage/utility": "^1.14.0"
   },
   "devDependencies": {
-    "@ankhorage/ankh": "^0.13.48",
+    "@ankhorage/ankh": "^0.13.49",
     "@ankhorage/devtools": "^3.4.29",
     "@ankhorage/paradox": "^0.7.8",
     "@types/bun": "^1.4.5",
