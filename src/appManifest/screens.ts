@@ -1,20 +1,18 @@
-import { COLOR_HARMONIES } from '@ankhorage/color-theory';
 import { isSerializableSet } from '@ankhorage/structure';
 import { isRecord } from '@ankhorage/utility/object';
 import { isOptionalString } from '@ankhorage/utility/string';
 
 import { isMediaAssetReference } from '../media.js';
 import { ANKHORAGE_CAPABILITY_NAMES, ANKHORAGE_PERMISSION_NAMES } from '../requirements.js';
-import { APP_CATEGORIES, type ThemeModeConfig, type ThemeRegistry } from '../types.js';
+import { APP_CATEGORIES, type ThemeRegistry } from '../types.js';
 
 import { isBindingExpression, isScreenDataLoaderDefinition } from './bindings.js';
+import { isThemeConfig } from './isThemeConfig.js';
 import { isStatusBarSpec } from './statusBar.js';
-import { isThemeColorConfiguration } from './themeColors.js';
 
 export { isAppNavigatorManifest } from './navigator.js';
 
 const APP_CATEGORY_SET = new Set<string>(APP_CATEGORIES);
-const COLOR_HARMONY_SET = new Set<string>(COLOR_HARMONIES);
 const SPLASH_SCREEN_RESIZE_MODE_SET = new Set<string>(['contain', 'cover', 'native']);
 const PERMISSION_NAME_SET = new Set<string>(ANKHORAGE_PERMISSION_NAMES);
 const CAPABILITY_NAME_SET = new Set<string>(ANKHORAGE_CAPABILITY_NAMES);
@@ -31,18 +29,6 @@ export function isManifestMetadata(value: unknown): boolean {
     typeof value.themeId === 'string' &&
     isOptionalString(value.created) &&
     isOptionalString(value.updated)
-  );
-}
-
-/*** Validate theme identity and its required light and dark modes. */
-function isThemeConfig(value: unknown): boolean {
-  return (
-    isRecord(value) &&
-    typeof value.id === 'string' &&
-    typeof value.name === 'string' &&
-    isThemeModeConfig(value.light) &&
-    isThemeModeConfig(value.dark) &&
-    isThemeColorConfiguration(value.colors, value.recipes, value.light, value.dark)
   );
 }
 
@@ -73,16 +59,6 @@ export function isSplashScreenSpec(value: unknown): boolean {
     isSplashScreenModeSpec(value) &&
     isRecord(value) &&
     (value.dark === undefined || isSplashScreenModeSpec(value.dark))
-  );
-}
-
-/*** Validate the primary color and supported color harmony of a theme mode. */
-function isThemeModeConfig(value: unknown): value is ThemeModeConfig {
-  return (
-    isRecord(value) &&
-    typeof value.primaryColor === 'string' &&
-    typeof value.harmony === 'string' &&
-    COLOR_HARMONY_SET.has(value.harmony)
   );
 }
 
