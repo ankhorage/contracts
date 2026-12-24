@@ -14,8 +14,9 @@ import { isThemeColorSwatchReference } from './themeColors.js';
 
 /***
  * Report Component color values that are not a string accepted by their `colorDomain` or a swatch
- * reference resolving in the applicable Theme and color mode. Input must already be structurally valid; `components` is the metadata published
- * by the packages that own the node types, and nodes without metadata are not inspected.
+ * reference resolving in the applicable Theme and color mode. Input must already be structurally
+ * valid; `components` is the metadata published by the packages that own the node types, and nodes
+ * without metadata are not inspected.
  *
  * Both modes apply unless a node or ancestor pins a literal `mode`. A `themeId` naming a registered
  * Theme selects it for that subtree; otherwise the inherited Theme applies.
