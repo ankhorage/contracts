@@ -138,25 +138,24 @@ describe('component color reference integrity', () => {
 });
 
 describe('component color reference paths', () => {
-  it('follows declared nested, responsive, recursive, and slotted color paths', () => {
+  it('follows declared nested, recursive, and slotted color paths', () => {
     const root = box(
       {
-        bg: { base: accent, md: gone },
+        bg: gone,
         layers: [{ colors: ['#000000', gone] }],
         action: { color: gone },
         cell: { kind: 'stack', children: [{ kind: 'action', color: gone }] },
-        colors: { compact: [gone] },
+        colors: [gone],
       },
       { slots: { actions: [{ id: 'slot', type: 'Box', props: { bg: gone } }] } },
     );
 
     expect(new Set(paths(source(root)).map((entry) => entry.split(':')[1]))).toEqual(
       new Set([
-        'props.bg.md',
         'props.layers[0].colors[1]',
         'props.action.color',
         'props.cell.children[0].color',
-        'props.colors.compact[0]',
+        'props.colors[0]',
         'props.bg',
       ]),
     );
@@ -180,6 +179,93 @@ describe('component color reference paths', () => {
     expect(
       findInvalidThemeColorReferences(source(box({ hex: accent })), components)[0]?.reason,
     ).toBe('reference-not-accepted');
+  });
+});
+
+function reasons(value: ThemeColorReferenceSource): string[] {
+  return findInvalidThemeColorReferences(value, components)
+    .filter(({ mode }) => mode === 'light')
+    .map(({ path, reason }) => `${path}:${reason}`);
+}
+
+describe('unsupported color forms', () => {
+  const responsive = { base: accent, md: accent };
+
+  it('rejects breakpoint records and lists instead of unwrapping them', () => {
+    const forms = [responsive, { base: '#000000' }, [accent], {}, null, 1, true];
+
+    for (const bg of forms) {
+      expect(reasons(source(box({ bg })))).toEqual(['props.bg:unsupported-color-value']);
+    }
+
+    for (const colors of [{ compact: [accent] }, { compact: '#000000' }]) {
+      expect(reasons(source(box({ colors })))).toEqual(['props.colors:unsupported-color-value']);
+    }
+
+    expect(reasons(source(box({ colors: [responsive, [accent]] })))).toEqual([
+      'props.colors[0]:unsupported-color-value',
+      'props.colors[1]:unsupported-color-value',
+    ]);
+  });
+
+  it('rejects responsive colors in nested, layered, and recursive schemas', () => {
+    const layer = { colors: ['#000000'] };
+    const root = box({
+      layers: [{ colors: { base: ['#000000'] } }, { base: layer }],
+      action: { base: { color: accent } },
+      cell: { kind: 'stack', children: [{ compact: { color: accent, kind: 'action' } }] },
+    });
+
+    expect(reasons(source(root))).toEqual([
+      'props.layers[0].colors:unsupported-color-value',
+      'props.layers[1]:unsupported-color-value',
+      'props.action:unsupported-color-value',
+      'props.cell.children[0]:unsupported-color-value',
+    ]);
+    expect(reasons(source(box({ layers: { base: [layer] } })))).toEqual([
+      'props.layers:unsupported-color-value',
+    ]);
+  });
+});
+
+describe('unsupported color sources', () => {
+  it('rejects responsive bound colors, including runtime alternatives', () => {
+    const read = { kind: 'state', path: { kind: 'literal', value: 'color' } } as const;
+    const literal = { kind: 'literal', value: gone } as const;
+    const bound = (fields: Record<string, typeof literal | typeof read>) =>
+      source(box({}), {
+        dataBindings: {
+          box: { componentId: 'box', props: { bg: { value: { kind: 'object', fields } } } },
+        },
+      });
+
+    for (const fields of [{ base: literal }, { base: read, md: read }]) {
+      expect(reasons(bound(fields))).toEqual(['dataBindings.bg:unsupported-color-value']);
+    }
+  });
+
+  it('leaves responsive values without colors untouched', () => {
+    const root = box({
+      rows: { base: [1], md: [2] },
+      accessor: { base: 'name', md: 'title' },
+      action: { base: { label: 'Open' } },
+      cell: { compact: { color: 'status', kind: 'badge' } },
+      spacing: { base: 's', md: 'l' },
+    });
+
+    expect(reasons(source(root))).toEqual([]);
+  });
+
+  it('accepts only the strings that the color domain declares', () => {
+    expect(reasons(source(box({ hex: '#ff6600' })))).toEqual([]);
+    expect(reasons(source(box({ hex: 'primary' })))).toEqual(['props.hex:unsupported-color-value']);
+    expect(reasons(source(box({ bg: 'rebeccapurple' })))).toEqual([]);
+  });
+
+  it('rejects responsive recipe colors at the Theme boundary', () => {
+    for (const bg of [{ base: accent, md: accent }, [accent]]) {
+      expect(isThemeConfig({ ...theme, recipes: { components: { Box: { bg } } } })).toBe(false);
+    }
   });
 });
 
