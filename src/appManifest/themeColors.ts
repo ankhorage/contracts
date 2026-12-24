@@ -130,7 +130,7 @@ function isThemeColorManualRoleMappings(
 }
 
 /*** Validate a complete swatch selection rather than an isolated rendered color override. */
-function isThemeColorSwatchReference(
+export function isThemeColorSwatchReference(
   value: unknown,
   definitions: Record<string, string>,
   mode: ThemeModeConfig,
