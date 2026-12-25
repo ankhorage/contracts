@@ -190,3 +190,20 @@ it('retains resolved authored divider borders for their physical sides', () => {
   expect(restored.sides).not.toHaveProperty('bottom');
   expect(columnAuthored.divider.sides).toBeUndefined();
 });
+
+it('keeps authored auto margins apart from their computed capture pixels', () => {
+  const margined: WebsiteAuthoredStyle = {
+    ...columnAuthored,
+    margin: {
+      bottom: unknown,
+      left: authored('auto'),
+      right: authored('auto'),
+      top: authored('0px'),
+    },
+  };
+  const restored = JSON.parse(JSON.stringify(observationWith(margined))) as WebsiteNodeObservation;
+
+  expect(restored.authored?.margin?.left).toEqual(authored('auto'));
+  expect(restored.authored?.margin?.bottom).toEqual({ status: 'unknown' });
+  expect(observationWith(columnAuthored).authored).not.toHaveProperty('margin');
+});

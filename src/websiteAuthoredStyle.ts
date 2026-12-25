@@ -9,6 +9,18 @@ export interface WebsiteAuthoredStyle {
   readonly layout: WebsiteAuthoredLayout;
   /** Omitted when this serialized observation contains no foreground-origin evidence. */
   readonly foreground?: WebsiteForegroundOrigin;
+  /** Omitted when this serialized observation contains no margin evidence. */
+  readonly margin?: WebsiteAuthoredMargin;
+}
+
+/*** Source-authored margin declarations per physical side. Computed margins resolve `auto` and
+ * percentages into capture pixels, so only these declarations state the author's placement intent.
+ */
+export interface WebsiteAuthoredMargin {
+  readonly bottom: WebsiteAuthoredValue;
+  readonly left: WebsiteAuthoredValue;
+  readonly right: WebsiteAuthoredValue;
+  readonly top: WebsiteAuthoredValue;
 }
 
 /*** A declaration exactly as authored, or unknown when no authored declaration was observed.
