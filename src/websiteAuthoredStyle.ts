@@ -60,8 +60,8 @@ export type WebsiteSchemeDependence =
   | { readonly status: 'invariant' }
   /** Neither was proven: a redefinition may switch it, a source was unreadable, or substitution failed. */
   | {
-      readonly status: 'unproven';
       readonly reason: 'redefinition' | 'uninspectable' | 'unresolved';
+      readonly status: 'unproven';
     };
 
 /*** The authored value after substituting the custom properties its `var()` references name.
