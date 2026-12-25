@@ -51,18 +51,18 @@ export type WebsiteAuthoredColor =
  * A class or attribute name such as `.dark` or `data-theme` alone never proves `dependent`.
  */
 export type WebsiteSchemeDependence =
+  /** Neither was proven: a redefinition may switch it, a source was unreadable, or substitution failed. */
+  | {
+      readonly reason: 'redefinition' | 'uninspectable' | 'unresolved';
+      readonly status: 'unproven';
+    }
   /** Proven by standard CSS: the value differs between light and dark. */
   | { readonly status: 'dependent' }
   /**
    * Both schemes and every inspected redefinition give the same value. This is a statement about the
    * inspected stylesheets only; it does not cover scripts that later set styles or swap stylesheets.
    */
-  | { readonly status: 'invariant' }
-  /** Neither was proven: a redefinition may switch it, a source was unreadable, or substitution failed. */
-  | {
-      readonly reason: 'redefinition' | 'uninspectable' | 'unresolved';
-      readonly status: 'unproven';
-    };
+  | { readonly status: 'invariant' };
 
 /*** The authored value after substituting the custom properties its `var()` references name.
  * Units stay as authored, so percentages remain percentages. `unknown` means the substitution could
