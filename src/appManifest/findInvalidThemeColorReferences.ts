@@ -1,3 +1,4 @@
+import { isHexColor } from '@ankhorage/color-theory';
 import { isRecord } from '@ankhorage/utility/object';
 
 import type { UiNode } from '../types.js';
@@ -5,16 +6,17 @@ import type {
   ThemeColorReferenceIssue,
   ThemeColorReferenceSource,
 } from '../types/themeColorReferences.js';
-import type { UiComponentMetaRegistry } from '../ui.js';
+import type { UiComponentColorDomain, UiComponentMetaRegistry } from '../ui.js';
 
 import { findBindingLiterals } from './findBindingLiterals.js';
 import { findColorSchemaValues } from './findColorSchemaValues.js';
-import { isThemeColorSwatchReference } from './themeColors.js';
+import { isPossibleThemeColorSwatchReference } from './themeColors.js';
 
 /***
- * Report Component color values whose swatch references do not resolve in their applicable Theme
- * and color mode. Input must already be structurally valid; `components` is the metadata published
- * by the packages that own the node types, and nodes without metadata are not inspected.
+ * Report Component color values that are not a string accepted by their `colorDomain` or a swatch
+ * reference resolving in the applicable Theme and color mode. Input must already be structurally
+ * valid; `components` is the metadata published by the packages that own the node types, and nodes
+ * without metadata are not inspected.
  *
  * Both modes apply unless a node or ancestor pins a literal `mode`. A `themeId` naming a registered
  * Theme selects it for that subtree; otherwise the inherited Theme applies.
@@ -112,30 +114,70 @@ function findPropIssues(node: UiNode, context: ScopeContext): readonly ThemeColo
   });
 }
 
-/*** Validate one declared color value in every applicable mode of its scoped Theme. */
+/*** Report one declared color value in every applicable mode of its scoped Theme. */
 function findValueIssues(
   found: ReturnType<typeof findColorSchemaValues>[number],
   nodeId: string,
   context: ScopeContext,
 ): readonly ThemeColorReferenceIssue[] {
-  const { path, value, domain } = found;
+  const { path, value, domain, unsupported } = found;
+  const { screenId, themeId } = context;
   const theme = context.source.themes[context.themeId];
-  if (!isRecord(value) || !theme) return [];
 
   return context.modes.flatMap((mode) => {
-    const reason =
-      domain && domain.swatchReference !== true
-        ? 'reference-not-accepted'
-        : isThemeColorSwatchReference(
-              value,
-              theme.colors?.definitions ?? {},
-              mode === 'light' ? theme.light : theme.dark,
-            )
-          ? undefined
-          : 'invalid-reference';
+    const reason = unsupported
+      ? 'unsupported-color-value'
+      : findValueReason(value, domain, theme, mode);
 
-    return reason
-      ? [{ screenId: context.screenId, nodeId, path, themeId: context.themeId, mode, reason }]
-      : [];
+    return reason ? [{ screenId, nodeId, path, themeId, mode, reason }] : [];
   });
+}
+
+/*** Classify one color value; only swatch references depend on the Theme and its mode. */
+function findValueReason(
+  value: unknown,
+  domain: UiComponentColorDomain | undefined,
+  theme: ThemeColorReferenceSource['themes'][string] | undefined,
+  mode: ThemeColorReferenceIssue['mode'],
+): ThemeColorReferenceIssue['reason'] | undefined {
+  if (typeof value === 'string') {
+    return isAcceptedColorString(value, domain) ? undefined : 'unsupported-color-value';
+  }
+
+  if (!isRecord(value) || !['alpha', 'color', 'step'].some((key) => Object.hasOwn(value, key))) {
+    return 'unsupported-color-value';
+  }
+
+  return findReferenceReason(value, domain, theme, mode);
+}
+
+/*** Check a swatch-shaped value against its color domain and the applicable Theme mode. */
+function findReferenceReason(
+  value: Record<string, unknown>,
+  domain: UiComponentColorDomain | undefined,
+  theme: ThemeColorReferenceSource['themes'][string] | undefined,
+  mode: ThemeColorReferenceIssue['mode'],
+): ThemeColorReferenceIssue['reason'] | undefined {
+  if (!theme) return undefined;
+  if (domain && domain.swatchReference !== true) return 'reference-not-accepted';
+
+  const definitions = theme.colors?.definitions ?? {};
+
+  return isPossibleThemeColorSwatchReference(
+    value,
+    definitions,
+    mode === 'light' ? theme.light : theme.dark,
+  )
+    ? undefined
+    : 'invalid-reference';
+}
+
+/*** Accept any string for an unspecified domain, otherwise only its roles and scalar values. */
+function isAcceptedColorString(value: string, domain: UiComponentColorDomain | undefined): boolean {
+  return (
+    !domain ||
+    domain.roles?.some((role) => role === value) === true ||
+    domain.scalar === 'paint' ||
+    (domain.scalar === 'opaqueHex' && isHexColor(value))
+  );
 }

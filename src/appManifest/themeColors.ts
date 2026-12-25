@@ -130,18 +130,37 @@ function isThemeColorManualRoleMappings(
 }
 
 /*** Validate a complete swatch selection rather than an isolated rendered color override. */
-export function isThemeColorSwatchReference(
+function isThemeColorSwatchReference(
   value: unknown,
   definitions: Record<string, string>,
   mode: ThemeModeConfig,
 ): value is ThemeColorSwatchReference {
   return (
     isRecord(value) &&
+    value.color !== undefined &&
+    value.step !== undefined &&
+    isPossibleThemeColorSwatchReference(value, definitions, mode)
+  );
+}
+
+/***
+ * Check the known parts of a swatch selection. A `color` or `step` that is present but `undefined`
+ * is only known at runtime and cannot disprove the selection.
+ */
+export function isPossibleThemeColorSwatchReference(
+  value: Record<string, unknown>,
+  definitions: Record<string, string>,
+  mode: ThemeModeConfig,
+): boolean {
+  return (
     hasOnlyKeys(value, ['alpha', 'color', 'step']) &&
-    typeof value.color === 'string' &&
-    (isGeneratedSwatch(value.color, mode) || Object.hasOwn(definitions, value.color)) &&
-    typeof value.step === 'number' &&
-    COLOR_SWATCH_STEP_SET.has(value.step) &&
+    Object.hasOwn(value, 'color') &&
+    Object.hasOwn(value, 'step') &&
+    (value.color === undefined ||
+      (typeof value.color === 'string' &&
+        (isGeneratedSwatch(value.color, mode) || Object.hasOwn(definitions, value.color)))) &&
+    (value.step === undefined ||
+      (typeof value.step === 'number' && COLOR_SWATCH_STEP_SET.has(value.step))) &&
     (value.alpha === undefined ||
       (typeof value.alpha === 'number' &&
         Number.isFinite(value.alpha) &&
