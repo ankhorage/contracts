@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v31.1.0",
+      "value": "v31.2.0",
       "color": "cb3837"
     },
     {
@@ -1946,6 +1946,7 @@
         "WebsiteAnimationTarget",
         "WebsiteAsset",
         "WebsiteAuthoredBorder",
+        "WebsiteAuthoredColor",
         "WebsiteAuthoredDivider",
         "WebsiteAuthoredLayout",
         "WebsiteAuthoredMargin",
@@ -1982,6 +1983,7 @@
         "WebsiteRecognizedProp",
         "WebsiteResolvedAuthoredValue",
         "WebsiteResponsiveVariant",
+        "WebsiteSchemeDependence",
         "WebsiteSemanticAttributeName",
         "WebsiteSemanticAttributeValue",
         "WebsiteSite",
@@ -3267,6 +3269,7 @@
         "WebsiteAnimationTarget",
         "WebsiteAsset",
         "WebsiteAuthoredBorder",
+        "WebsiteAuthoredColor",
         "WebsiteAuthoredDivider",
         "WebsiteAuthoredLayout",
         "WebsiteAuthoredMargin",
@@ -3303,6 +3306,7 @@
         "WebsiteRecognizedProp",
         "WebsiteResolvedAuthoredValue",
         "WebsiteResponsiveVariant",
+        "WebsiteSchemeDependence",
         "WebsiteSemanticAttributeName",
         "WebsiteSemanticAttributeValue",
         "WebsiteSite",
@@ -3328,6 +3332,7 @@
       "dependencies": [],
       "exports": [
         "WebsiteAuthoredBorder",
+        "WebsiteAuthoredColor",
         "WebsiteAuthoredDivider",
         "WebsiteAuthoredLayout",
         "WebsiteAuthoredMargin",
@@ -3336,7 +3341,8 @@
         "WebsiteBackgroundOrigin",
         "WebsiteColorSchemeEvidence",
         "WebsiteForegroundOrigin",
-        "WebsiteResolvedAuthoredValue"
+        "WebsiteResolvedAuthoredValue",
+        "WebsiteSchemeDependence"
       ]
     },
     {
@@ -36904,7 +36910,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 199,
+        "line": 201,
         "column": 1
       },
       "exportPaths": [
@@ -36959,7 +36965,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 214,
+        "line": 216,
         "column": 1
       },
       "exportPaths": [
@@ -36998,7 +37004,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 207,
+        "line": 209,
         "column": 1
       },
       "exportPaths": [
@@ -37102,13 +37108,14 @@
       "modulePath": "src/websiteAuthoredStyle.ts",
       "sourceLocation": {
         "filePath": "src/websiteAuthoredStyle.ts",
-        "line": 90,
+        "line": 116,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "WebsiteAuthoredColor",
         "WebsiteAuthoredValue"
       ],
       "signatures": [],
@@ -37116,7 +37123,7 @@
         {
           "name": "color",
           "kind": "property",
-          "type": "WebsiteAuthoredValue",
+          "type": "WebsiteAuthoredColor",
           "required": true,
           "description": null
         },
@@ -37138,6 +37145,28 @@
       "structuredRows": []
     },
     {
+      "name": "WebsiteAuthoredColor",
+      "title": null,
+      "description": "An authored color declaration together with its own color-scheme verdict, when one was derived.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/websiteAuthoredStyle.ts",
+      "sourceLocation": {
+        "filePath": "src/websiteAuthoredStyle.ts",
+        "line": 42,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "WebsiteAuthoredDivider",
       "title": null,
       "description": "Source-authored border facts that can render a divider without classifying the node as one.",
@@ -37148,7 +37177,7 @@
       "modulePath": "src/websiteAuthoredStyle.ts",
       "sourceLocation": {
         "filePath": "src/websiteAuthoredStyle.ts",
-        "line": 76,
+        "line": 102,
         "column": 1
       },
       "exportPaths": [
@@ -37156,6 +37185,7 @@
       ],
       "relatedSymbols": [
         "WebsiteAuthoredBorder",
+        "WebsiteAuthoredColor",
         "WebsiteAuthoredValue"
       ],
       "signatures": [],
@@ -37163,7 +37193,7 @@
         {
           "name": "color",
           "kind": "property",
-          "type": "WebsiteAuthoredValue",
+          "type": "WebsiteAuthoredColor",
           "required": true,
           "description": null
         },
@@ -37202,7 +37232,7 @@
       "modulePath": "src/websiteAuthoredStyle.ts",
       "sourceLocation": {
         "filePath": "src/websiteAuthoredStyle.ts",
-        "line": 56,
+        "line": 82,
         "column": 1
       },
       "exportPaths": [
@@ -37486,7 +37516,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 187,
+        "line": 189,
         "column": 1
       },
       "exportPaths": [
@@ -37525,7 +37555,7 @@
       "modulePath": "src/websiteAuthoredStyle.ts",
       "sourceLocation": {
         "filePath": "src/websiteAuthoredStyle.ts",
-        "line": 99,
+        "line": 125,
         "column": 1
       },
       "exportPaths": [
@@ -37649,7 +37679,7 @@
       "modulePath": "src/websiteAuthoredStyle.ts",
       "sourceLocation": {
         "filePath": "src/websiteAuthoredStyle.ts",
-        "line": 131,
+        "line": 171,
         "column": 1
       },
       "exportPaths": [
@@ -38179,7 +38209,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 135,
+        "line": 137,
         "column": 1
       },
       "exportPaths": [
@@ -38340,7 +38370,7 @@
       "modulePath": "src/websiteAuthoredStyle.ts",
       "sourceLocation": {
         "filePath": "src/websiteAuthoredStyle.ts",
-        "line": 116,
+        "line": 149,
         "column": 1
       },
       "exportPaths": [
@@ -38464,7 +38494,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 193,
+        "line": 195,
         "column": 1
       },
       "exportPaths": [
@@ -38501,7 +38531,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 95,
+        "line": 97,
         "column": 1
       },
       "exportPaths": [
@@ -38576,7 +38606,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 157,
+        "line": 159,
         "column": 1
       },
       "exportPaths": [
@@ -38679,7 +38709,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 59,
+        "line": 61,
         "column": 1
       },
       "exportPaths": [
@@ -38792,7 +38822,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 123,
+        "line": 125,
         "column": 1
       },
       "exportPaths": [
@@ -38877,7 +38907,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 83,
+        "line": 85,
         "column": 1
       },
       "exportPaths": [
@@ -38962,7 +38992,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 253,
+        "line": 255,
         "column": 1
       },
       "exportPaths": [
@@ -39031,7 +39061,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 229,
+        "line": 231,
         "column": 1
       },
       "exportPaths": [
@@ -39070,7 +39100,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 220,
+        "line": 222,
         "column": 1
       },
       "exportPaths": [
@@ -39133,7 +39163,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 235,
+        "line": 237,
         "column": 1
       },
       "exportPaths": [
@@ -39449,7 +39479,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 269,
+        "line": 271,
         "column": 1
       },
       "exportPaths": [
@@ -39532,7 +39562,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 281,
+        "line": 283,
         "column": 1
       },
       "exportPaths": [
@@ -39578,7 +39608,7 @@
       "modulePath": "src/websiteAuthoredStyle.ts",
       "sourceLocation": {
         "filePath": "src/websiteAuthoredStyle.ts",
-        "line": 45,
+        "line": 71,
         "column": 1
       },
       "exportPaths": [
@@ -39600,7 +39630,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 288,
+        "line": 290,
         "column": 1
       },
       "exportPaths": [
@@ -39629,6 +39659,28 @@
       "structuredRows": []
     },
     {
+      "name": "WebsiteSchemeDependence",
+      "title": null,
+      "description": "Whether one authored color differs between color schemes. The verdict belongs to a single\ndeclaration and the custom properties substituted into it, never to the whole document.\nA class or attribute name such as `.dark` or `data-theme` alone never proves `dependent`.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/websiteAuthoredStyle.ts",
+      "sourceLocation": {
+        "filePath": "src/websiteAuthoredStyle.ts",
+        "line": 53,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "WebsiteSemanticAttributeName",
       "title": null,
       "description": "A safe semantic attribute that may differ for one DOM node across observed states.",
@@ -39639,7 +39691,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 174,
+        "line": 176,
         "column": 1
       },
       "exportPaths": [
@@ -39661,7 +39713,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 184,
+        "line": 186,
         "column": 1
       },
       "exportPaths": [
@@ -39683,7 +39735,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 77,
+        "line": 79,
         "column": 1
       },
       "exportPaths": [
@@ -40172,7 +40224,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 69,
+        "line": 71,
         "column": 1
       },
       "exportPaths": [
@@ -40223,7 +40275,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 117,
+        "line": 119,
         "column": 1
       },
       "exportPaths": [
@@ -40260,7 +40312,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 147,
+        "line": 149,
         "column": 1
       },
       "exportPaths": [
@@ -40318,7 +40370,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 294,
+        "line": 296,
         "column": 1
       },
       "exportPaths": [
@@ -40355,7 +40407,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 109,
+        "line": 111,
         "column": 1
       },
       "exportPaths": [
@@ -53307,12 +53359,22 @@
       },
       {
         "fromSymbol": "WebsiteAuthoredBorder",
+        "toType": "WebsiteAuthoredColor",
+        "sourcePath": "src/websiteAuthoredStyle.ts"
+      },
+      {
+        "fromSymbol": "WebsiteAuthoredBorder",
         "toType": "WebsiteAuthoredValue",
         "sourcePath": "src/websiteAuthoredStyle.ts"
       },
       {
         "fromSymbol": "WebsiteAuthoredDivider",
         "toType": "WebsiteAuthoredBorder",
+        "sourcePath": "src/websiteAuthoredStyle.ts"
+      },
+      {
+        "fromSymbol": "WebsiteAuthoredDivider",
+        "toType": "WebsiteAuthoredColor",
         "sourcePath": "src/websiteAuthoredStyle.ts"
       },
       {

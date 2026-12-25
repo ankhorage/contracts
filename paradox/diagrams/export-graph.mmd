@@ -2584,10 +2584,14 @@ graph LR
   module_src_websiteResource_ts --> export_WebsiteAsset
   export_WebsiteAuthoredBorder["WebsiteAuthoredBorder"]
   module_src_websiteAuthoredStyle_ts --> export_WebsiteAuthoredBorder
+  export_WebsiteAuthoredBorder -.-> export_WebsiteAuthoredColor
   export_WebsiteAuthoredBorder -.-> export_WebsiteAuthoredValue
+  export_WebsiteAuthoredColor["WebsiteAuthoredColor"]
+  module_src_websiteAuthoredStyle_ts --> export_WebsiteAuthoredColor
   export_WebsiteAuthoredDivider["WebsiteAuthoredDivider"]
   module_src_websiteAuthoredStyle_ts --> export_WebsiteAuthoredDivider
   export_WebsiteAuthoredDivider -.-> export_WebsiteAuthoredBorder
+  export_WebsiteAuthoredDivider -.-> export_WebsiteAuthoredColor
   export_WebsiteAuthoredDivider -.-> export_WebsiteAuthoredValue
   export_WebsiteAuthoredLayout["WebsiteAuthoredLayout"]
   module_src_websiteAuthoredStyle_ts --> export_WebsiteAuthoredLayout
@@ -2720,6 +2724,8 @@ graph LR
   export_WebsiteResponsiveVariant["WebsiteResponsiveVariant"]
   module_src_website_ts --> export_WebsiteResponsiveVariant
   export_WebsiteResponsiveVariant -.-> export_WebsiteRecognizedProp
+  export_WebsiteSchemeDependence["WebsiteSchemeDependence"]
+  module_src_websiteAuthoredStyle_ts --> export_WebsiteSchemeDependence
   export_WebsiteSemanticAttributeName["WebsiteSemanticAttributeName"]
   module_src_website_ts --> export_WebsiteSemanticAttributeName
   export_WebsiteSemanticAttributeValue["WebsiteSemanticAttributeValue"]

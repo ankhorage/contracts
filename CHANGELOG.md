@@ -1,5 +1,13 @@
 # @ankhorage/contracts
 
+## 31.2.0
+
+### Minor Changes
+
+- ab9bffc: Add optional color-scheme evidence to website observations: `WebsiteSchemeDependence` on `theme` and
+  `explicit` foreground and background origins, and on authored divider colors through
+  `WebsiteAuthoredColor`. An omitted verdict means unproven.
+
 ## 31.1.0
 
 ### Minor Changes
