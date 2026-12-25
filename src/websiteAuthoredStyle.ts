@@ -38,6 +38,32 @@ export type WebsiteAuthoredValue =
     }
   | { readonly status: 'unknown' };
 
+/*** An authored color declaration together with its own color-scheme verdict, when one was derived. */
+export type WebsiteAuthoredColor =
+  | (Extract<WebsiteAuthoredValue, { readonly status: 'authored' }> & {
+      /** Omitted means unproven; never read an absent verdict as invariant. */
+      readonly scheme?: WebsiteSchemeDependence;
+    })
+  | Extract<WebsiteAuthoredValue, { readonly status: 'unknown' }>;
+
+/*** Whether one authored color differs between color schemes. The verdict belongs to a single
+ * declaration and the custom properties substituted into it, never to the whole document.
+ * A class or attribute name such as `.dark` or `data-theme` alone never proves `dependent`.
+ */
+export type WebsiteSchemeDependence =
+  /** Proven by standard CSS: the value differs between light and dark. */
+  | { readonly status: 'dependent' }
+  /**
+   * Both schemes and every inspected redefinition give the same value. This is a statement about the
+   * inspected stylesheets only; it does not cover scripts that later set styles or swap stylesheets.
+   */
+  | { readonly status: 'invariant' }
+  /** Neither was proven: a redefinition may switch it, a source was unreadable, or substitution failed. */
+  | {
+      readonly status: 'unproven';
+      readonly reason: 'redefinition' | 'uninspectable' | 'unresolved';
+    };
+
 /*** The authored value after substituting the custom properties its `var()` references name.
  * Units stay as authored, so percentages remain percentages. `unknown` means the substitution could
  * not be proven from the observed source; never guess it from computed or measured capture pixels.
@@ -74,7 +100,7 @@ export interface WebsiteAuthoredLayout {
 
 /*** Source-authored border facts that can render a divider without classifying the node as one. */
 export interface WebsiteAuthoredDivider {
-  readonly color: WebsiteAuthoredValue;
+  readonly color: WebsiteAuthoredColor;
   readonly style: WebsiteAuthoredValue;
   readonly width: WebsiteAuthoredValue;
   /** Present when the source retained authored evidence for one or more physical border sides. */
@@ -88,7 +114,7 @@ export interface WebsiteAuthoredDivider {
 
 /*** Source-authored border facts for one physical side of a divider. */
 export interface WebsiteAuthoredBorder {
-  readonly color: WebsiteAuthoredValue;
+  readonly color: WebsiteAuthoredColor;
   readonly style: WebsiteAuthoredValue;
   readonly width: WebsiteAuthoredValue;
 }
@@ -102,9 +128,16 @@ export type WebsiteBackgroundOrigin =
       readonly declaration: WebsiteAuthoredValue;
       readonly kind: 'theme';
       readonly reference: string;
+      /** Omitted means unproven. */
+      readonly scheme?: WebsiteSchemeDependence;
     }
   /** The author declared a literal color on this node. */
-  | { readonly kind: 'explicit'; readonly value: string }
+  | {
+      readonly kind: 'explicit';
+      readonly value: string;
+      /** Omitted means unproven. */
+      readonly scheme?: WebsiteSchemeDependence;
+    }
   /** The author declared no background, or `transparent`; nothing is painted by this node. */
   | { readonly kind: 'transparent' }
   | { readonly kind: 'unknown' };
@@ -119,9 +152,16 @@ export type WebsiteForegroundOrigin =
       readonly declaration: WebsiteAuthoredValue;
       readonly kind: 'theme';
       readonly reference: string;
+      /** Omitted means unproven. */
+      readonly scheme?: WebsiteSchemeDependence;
     }
   /** The author declared a literal foreground on this node. */
-  | { readonly kind: 'explicit'; readonly value: string }
+  | {
+      readonly kind: 'explicit';
+      readonly value: string;
+      /** Omitted means unproven. */
+      readonly scheme?: WebsiteSchemeDependence;
+    }
   /** This node has no local authored foreground declaration. */
   | { readonly kind: 'inherited' }
   /** Cascade evidence was insufficient to determine the local authored foreground origin. */
