@@ -22,6 +22,7 @@ import type {
 export type { WebsiteAuthoredBorder, WebsiteAuthoredDivider } from './websiteAuthoredStyle.js';
 export type {
   WebsiteAuthoredLayout,
+  WebsiteAuthoredMargin,
   WebsiteAuthoredStyle,
   WebsiteAuthoredValue,
   WebsiteBackgroundOrigin,
