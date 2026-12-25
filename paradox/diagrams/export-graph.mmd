@@ -2592,10 +2592,14 @@ graph LR
   export_WebsiteAuthoredLayout["WebsiteAuthoredLayout"]
   module_src_websiteAuthoredStyle_ts --> export_WebsiteAuthoredLayout
   export_WebsiteAuthoredLayout -.-> export_WebsiteAuthoredValue
+  export_WebsiteAuthoredMargin["WebsiteAuthoredMargin"]
+  module_src_websiteAuthoredStyle_ts --> export_WebsiteAuthoredMargin
+  export_WebsiteAuthoredMargin -.-> export_WebsiteAuthoredValue
   export_WebsiteAuthoredStyle["WebsiteAuthoredStyle"]
   module_src_websiteAuthoredStyle_ts --> export_WebsiteAuthoredStyle
   export_WebsiteAuthoredStyle -.-> export_WebsiteAuthoredDivider
   export_WebsiteAuthoredStyle -.-> export_WebsiteAuthoredLayout
+  export_WebsiteAuthoredStyle -.-> export_WebsiteAuthoredMargin
   export_WebsiteAuthoredStyle -.-> export_WebsiteBackgroundOrigin
   export_WebsiteAuthoredStyle -.-> export_WebsiteColorSchemeEvidence
   export_WebsiteAuthoredStyle -.-> export_WebsiteForegroundOrigin

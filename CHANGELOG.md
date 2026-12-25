@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 31.1.0
+
+### Minor Changes
+
+- 5466e86: Add optional source-authored margin evidence (`WebsiteAuthoredStyle.margin`) so recognizers can tell an authored `auto` margin from the capture pixels the browser computed for it.
+
 ## 31.0.0
 
 ### Major Changes
