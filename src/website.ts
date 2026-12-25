@@ -21,6 +21,7 @@ import type {
 
 export type { WebsiteAuthoredBorder, WebsiteAuthoredDivider } from './websiteAuthoredStyle.js';
 export type {
+  WebsiteAuthoredColor,
   WebsiteAuthoredLayout,
   WebsiteAuthoredMargin,
   WebsiteAuthoredStyle,
@@ -29,6 +30,7 @@ export type {
   WebsiteColorSchemeEvidence,
   WebsiteForegroundOrigin,
   WebsiteResolvedAuthoredValue,
+  WebsiteSchemeDependence,
 } from './websiteAuthoredStyle.js';
 export type {
   WebsiteFontGlyphObservation,
