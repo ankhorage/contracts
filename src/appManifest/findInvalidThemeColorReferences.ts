@@ -10,7 +10,7 @@ import type { UiComponentColorDomain, UiComponentMetaRegistry } from '../ui.js';
 
 import { findBindingLiterals } from './findBindingLiterals.js';
 import { findColorSchemaValues } from './findColorSchemaValues.js';
-import { isThemeColorSwatchReference } from './themeColors.js';
+import { isPossibleThemeColorSwatchReference } from './themeColors.js';
 
 /***
  * Report Component color values that are not a string accepted by their `colorDomain` or a swatch
@@ -120,12 +120,14 @@ function findValueIssues(
   nodeId: string,
   context: ScopeContext,
 ): readonly ThemeColorReferenceIssue[] {
-  const { path, value, domain } = found;
+  const { path, value, domain, unsupported } = found;
   const { screenId, themeId } = context;
   const theme = context.source.themes[context.themeId];
 
   return context.modes.flatMap((mode) => {
-    const reason = findValueReason(value, domain, theme, mode);
+    const reason = unsupported
+      ? 'unsupported-color-value'
+      : findValueReason(value, domain, theme, mode);
 
     return reason ? [{ screenId, nodeId, path, themeId, mode, reason }] : [];
   });
@@ -161,7 +163,7 @@ function findReferenceReason(
 
   const definitions = theme.colors?.definitions ?? {};
 
-  return isThemeColorSwatchReference(
+  return isPossibleThemeColorSwatchReference(
     value,
     definitions,
     mode === 'light' ? theme.light : theme.dark,

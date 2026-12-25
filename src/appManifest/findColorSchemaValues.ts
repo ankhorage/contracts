@@ -10,6 +10,7 @@ import type {
  * Locate the authored values that a published prop schema declares as colors. Only declared schema
  * positions are followed, so undeclared data is never mistaken for a color. A color never varies by
  * breakpoint: a record wrapping colors or a color list is returned as one value, never unwrapped.
+ * An `undefined` value is only known at runtime and is skipped.
  */
 export function findColorSchemaValues(
   value: unknown,
@@ -17,6 +18,8 @@ export function findColorSchemaValues(
   definitions: UiComponentPropSchema['definitions'],
   path: string,
 ): readonly ColorSchemaValue[] {
+  if (value === undefined) return [];
+
   const resolved = resolveSchema(schema, definitions);
 
   if (resolved.type === 'color') return [{ path, value, domain: resolved.colorDomain }];
@@ -27,7 +30,9 @@ export function findColorSchemaValues(
     );
   }
 
-  if (!isRecord(value)) return [];
+  if (!isRecord(value)) {
+    return isColorList(resolved, definitions) ? [unsupportedValue(path, value)] : [];
+  }
 
   if (resolved.type === 'array' || isWrapper(value, resolved)) {
     const wrapsColors =
@@ -36,7 +41,7 @@ export function findColorSchemaValues(
         (item) => findColorSchemaValues(item, resolved, definitions, path).length > 0,
       );
 
-    return wrapsColors ? [{ path, value, domain: undefined }] : [];
+    return wrapsColors ? [unsupportedValue(path, value)] : [];
   }
 
   return findFieldValues(value, selectFields(value, resolved), definitions, path);
@@ -46,6 +51,13 @@ interface ColorSchemaValue {
   readonly domain: UiComponentPropValueSchema['colorDomain'];
   readonly path: string;
   readonly value: unknown;
+  /** The value has a shape that no color position accepts, whatever it contains. */
+  readonly unsupported?: true;
+}
+
+/*** Mark a value that wraps or replaces the color or color list expected at its position. */
+function unsupportedValue(path: string, value: unknown): ColorSchemaValue {
+  return { path, value, domain: undefined, unsupported: true };
 }
 
 /*** Follow a `ref` into the definitions of the enclosing component prop. */
