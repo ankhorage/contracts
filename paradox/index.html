@@ -150,17 +150,17 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/appManifest/findBindingLiterals.ts">
       src/appManifest/findBindingLiterals.ts
-      <small>3 functions</small>
+      <small>5 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/appManifest/findColorSchemaValues.ts">
       src/appManifest/findColorSchemaValues.ts
-      <small>6 functions</small>
+      <small>8 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/appManifest/findInvalidThemeColorReferences.ts">
       src/appManifest/findInvalidThemeColorReferences.ts
-      <small>7 functions</small>
+      <small>10 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/appManifest/isAppManifest.ts">
@@ -220,7 +220,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/appManifest/themeColors.ts">
       src/appManifest/themeColors.ts
-      <small>11 functions</small>
+      <small>12 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/auth.ts">
@@ -482,11 +482,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>isStatusBarSpec</code></p>
-  </article><article class="item" data-search="src/appManifest/themeColors.ts src/types.ts isThemeColorConfiguration isThemeColorSwatchReference">
+  </article><article class="item" data-search="src/appManifest/themeColors.ts src/types.ts isPossibleThemeColorSwatchReference isThemeColorConfiguration">
     <h3>src/appManifest/themeColors.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types.ts</code></p>
-    <p><strong>Exports:</strong> <code>isThemeColorConfiguration</code>, <code>isThemeColorSwatchReference</code></p>
+    <p><strong>Exports:</strong> <code>isPossibleThemeColorSwatchReference</code>, <code>isThemeColorConfiguration</code></p>
   </article><article class="item" data-search="src/auth.ts src/data/schemas.ts src/deploy.ts src/environments.ts src/secrets.ts src/types.ts AUTH_ADAPTER_ERROR_SCHEMA AUTH_EMPTY_INPUT_SCHEMA AUTH_ERROR_RESULT_SCHEMA AUTH_IDENTIFIER_KINDS AUTH_IDENTIFIER_SCHEMA AUTH_NULLABLE_SESSION_RESULT_SCHEMA AUTH_OAUTH_AUTHORIZATION_REQUEST_SCHEMA AUTH_OAUTH_AUTHORIZATION_RESPONSE_SCHEMA AUTH_OAUTH_CANCELLATION_REASONS AUTH_OAUTH_COMPLETION_RESULT_SCHEMA AUTH_OAUTH_ERROR_CODES AUTH_OAUTH_ERROR_SCHEMA AUTH_OAUTH_ERROR_STAGES AUTH_OAUTH_PROVIDER_IDS AUTH_OAUTH_SETUP_CALLBACK_ROLES AUTH_OAUTH_SETUP_FIELD_PERSISTENCE_KINDS AUTH_OAUTH_SETUP_FIELD_SENSITIVITIES AUTH_OAUTH_START_RESULT_SCHEMA AUTH_OAUTH_TRANSPORT_CANCELLATION_REASONS AUTH_OAUTH_TRANSPORT_ERROR_CODES AUTH_OAUTH_TRANSPORT_IDS AUTH_SESSION_RESULT_SCHEMA AUTH_SESSION_SCHEMA AUTH_SIGN_UP_FIELDS AUTH_SUCCESS_SCHEMA AUTH_USER_SCHEMA AUTH_VOID_RESULT_SCHEMA AuthAdapter AuthAdapterCapabilities AuthAdapterError AuthFlowConfig AuthIdentifier AuthIdentifierKind AuthOAuthAdapter AuthOAuthAuthorizationRequest AuthOAuthAuthorizationResponse AuthOAuthCancellationReason AuthOAuthCapabilities AuthOAuthCompletionResult AuthOAuthConfig AuthOAuthError AuthOAuthErrorCode AuthOAuthErrorStage AuthOAuthProviderConfig AuthOAuthProviderId AuthOAuthSetupCallbackRequirement AuthOAuthSetupCallbackRole AuthOAuthSetupCapabilities AuthOAuthSetupFieldPersistence AuthOAuthSetupFieldRequirement AuthOAuthSetupFieldSensitivity AuthOAuthSetupPlan AuthOAuthSetupRequirement AuthOAuthStartResult AuthOAuthTransportCancellationReason AuthOAuthTransportError AuthOAuthTransportErrorCode AuthOAuthTransportId AuthProviderConfig AuthResult AuthSession AuthSignInConfig AuthSignUpConfig AuthSignUpField AuthUser CognitoUserPoolConfig COMPLETE_OAUTH_AUTHORIZATION_INPUT_SCHEMA CompleteOAuthAuthorizationInput DEFAULT_AUTH_FLOW KnownAuthOAuthProviderId KnownAuthOAuthTransportId KnownAuthSignUpField PASSWORD_RESET_INPUT_SCHEMA PasswordResetInput resolveAuthFlow SIGN_IN_INPUT_SCHEMA SIGN_IN_RESULT_SCHEMA SIGN_OUT_INPUT_SCHEMA SIGN_UP_INPUT_SCHEMA SIGN_UP_RESULT_SCHEMA SignInInput SignOutInput SignUpInput START_OAUTH_AUTHORIZATION_INPUT_SCHEMA StartOAuthAuthorizationInput VERIFY_OTP_INPUT_SCHEMA VerifyOtpInput">
     <h3>src/auth.ts</h3>
     <p class="muted">Referenced module</p>
@@ -943,13 +943,14 @@
             </section>
             <section>
               <h3>src/appManifest/findInvalidThemeColorReferences.ts</h3>
-              <article class="item" id="symbol-findinvalidthemecolorreferences" data-search="findInvalidThemeColorReferences  function src/appManifest/findInvalidThemeColorReferences.ts Report Component color values whose swatch references do not resolve in their applicable Theme&#10;and color mode. Input must already be structurally valid; `components` is the metadata published&#10;by the packages that own the node types, and nodes without metadata are not inspected.&#10;&#10;Both modes apply unless a node or ancestor pins a literal `mode`. A `themeId` naming a registered&#10;Theme selects it for that subtree; otherwise the inherited Theme applies. ThemeColorReferenceIssue ThemeColorReferenceSource UiComponentMeta (source: ThemeColorReferenceSource, components: Readonly&lt;Record&lt;string, import(&quot;../ui.js&quot;).UiComponentMeta&gt;&gt;) =&gt; readonly ThemeColorReferenceIssue[]">
+              <article class="item" id="symbol-findinvalidthemecolorreferences" data-search="findInvalidThemeColorReferences  function src/appManifest/findInvalidThemeColorReferences.ts Report Component color values that are not a string accepted by their `colorDomain` or a swatch&#10;reference resolving in the applicable Theme and color mode. Input must already be structurally&#10;valid; `components` is the metadata published by the packages that own the node types, and nodes&#10;without metadata are not inspected.&#10;&#10;Both modes apply unless a node or ancestor pins a literal `mode`. A `themeId` naming a registered&#10;Theme selects it for that subtree; otherwise the inherited Theme applies. ThemeColorReferenceIssue ThemeColorReferenceSource UiComponentMeta (source: ThemeColorReferenceSource, components: Readonly&lt;Record&lt;string, import(&quot;../ui.js&quot;).UiComponentMeta&gt;&gt;) =&gt; readonly ThemeColorReferenceIssue[]">
     <h4>findInvalidThemeColorReferences</h4>
     
-    <p class="muted">function • <code>src/appManifest/findInvalidThemeColorReferences.ts:22:1</code></p>
-    <p>Report Component color values whose swatch references do not resolve in their applicable Theme
-and color mode. Input must already be structurally valid; `components` is the metadata published
-by the packages that own the node types, and nodes without metadata are not inspected.
+    <p class="muted">function • <code>src/appManifest/findInvalidThemeColorReferences.ts:24:1</code></p>
+    <p>Report Component color values that are not a string accepted by their `colorDomain` or a swatch
+reference resolving in the applicable Theme and color mode. Input must already be structurally
+valid; `components` is the metadata published by the packages that own the node types, and nodes
+without metadata are not inspected.
 
 Both modes apply unless a node or ancestor pins a literal `mode`. A `themeId` naming a registered
 Theme selects it for that subtree; otherwise the inherited Theme applies.</p>
@@ -22427,7 +22428,7 @@ evaluation, validation, and mappings belong to the consuming adapter, not Contra
           </tr><tr>
             <td><code>reason</code></td>
             <td>property</td>
-            <td><code>&quot;invalid-reference&quot; | &quot;reference-not-accepted&quot;</code></td>
+            <td><code>&quot;invalid-reference&quot; | &quot;reference-not-accepted&quot; | &quot;unsupported-color-value&quot;</code></td>
             <td>yes</td>
             <td></td>
           </tr><tr>
@@ -33616,86 +33617,118 @@ not a substitute SVG or image.</p>
   </section><section id="view-src-appmanifest-findbindingliterals-ts" class="view" data-view="src/appManifest/findBindingLiterals.ts" hidden>
     <section class="panel">
       <h2>src/appManifest/findBindingLiterals.ts</h2>
-      <article class="item" data-search="findBindingLiterals src/appManifest/findBindingLiterals.ts Collect every authored value that one prop binding can render without runtime data.">
+      <article class="item" data-search="findBindingLiterals src/appManifest/findBindingLiterals.ts Collect every value that one prop binding can render, as far as it is authored. Inside objects and&#10;arrays, `undefined` marks a field or index that is only known at runtime.">
     <h3>findBindingLiterals</h3>
-    <p class="muted"><code>src/appManifest/findBindingLiterals.ts:4:1</code></p>
-    <p>Collect every authored value that one prop binding can render without runtime data.</p>
-</article><article class="item" data-search="findExpressionLiterals src/appManifest/findBindingLiterals.ts Materialize the literal alternatives of one expression; runtime reads contribute nothing.">
+    <p class="muted"><code>src/appManifest/findBindingLiterals.ts:7:1</code></p>
+    <p>Collect every value that one prop binding can render, as far as it is authored. Inside objects and
+arrays, `undefined` marks a field or index that is only known at runtime.</p>
+</article><article class="item" data-search="findExpressionLiterals src/appManifest/findBindingLiterals.ts Materialize the alternatives of one expression; a runtime read is one unknown alternative.">
     <h3>findExpressionLiterals</h3>
-    <p class="muted"><code>src/appManifest/findBindingLiterals.ts:11:1</code></p>
-    <p>Materialize the literal alternatives of one expression; runtime reads contribute nothing.</p>
+    <p class="muted"><code>src/appManifest/findBindingLiterals.ts:15:1</code></p>
+    <p>Materialize the alternatives of one expression; a runtime read is one unknown alternative.</p>
+</article><article class="item" data-search="findPositionLiterals src/appManifest/findBindingLiterals.ts Keep the authored alternatives of one field or index, which is unknown only without any.">
+    <h3>findPositionLiterals</h3>
+    <p class="muted"><code>src/appManifest/findBindingLiterals.ts:37:1</code></p>
+    <p>Keep the authored alternatives of one field or index, which is unknown only without any.</p>
+</article><article class="item" data-search="findArrayLiterals src/appManifest/findBindingLiterals.ts Cover every item alternative at its own index; further alternatives leave other items unknown.">
+    <h3>findArrayLiterals</h3>
+    <p class="muted"><code>src/appManifest/findBindingLiterals.ts:44:1</code></p>
+    <p>Cover every item alternative at its own index; further alternatives leave other items unknown.</p>
 </article><article class="item" data-search="findObjectLiterals src/appManifest/findBindingLiterals.ts Cover every field alternative while keeping sibling fields, such as discriminators, together.">
     <h3>findObjectLiterals</h3>
-    <p class="muted"><code>src/appManifest/findBindingLiterals.ts:33:1</code></p>
+    <p class="muted"><code>src/appManifest/findBindingLiterals.ts:58:1</code></p>
     <p>Cover every field alternative while keeping sibling fields, such as discriminators, together.</p>
 </article>
     </section>
   </section><section id="view-src-appmanifest-findcolorschemavalues-ts" class="view" data-view="src/appManifest/findColorSchemaValues.ts" hidden>
     <section class="panel">
       <h2>src/appManifest/findColorSchemaValues.ts</h2>
-      <article class="item" data-search="findColorSchemaValues src/appManifest/findColorSchemaValues.ts Locate the authored values that a published prop schema declares as colors. Only declared schema&#10;positions are followed, so undeclared data is never mistaken for a swatch reference.">
+      <article class="item" data-search="findColorSchemaValues src/appManifest/findColorSchemaValues.ts Locate the authored values that a published prop schema declares as colors. Only declared schema&#10;positions are followed, so undeclared data is never mistaken for a color. A color never varies by&#10;breakpoint: a record wrapping colors or a color list is returned as one value, never unwrapped.&#10;An `undefined` value is only known at runtime and is skipped.">
     <h3>findColorSchemaValues</h3>
-    <p class="muted"><code>src/appManifest/findColorSchemaValues.ts:13:1</code></p>
+    <p class="muted"><code>src/appManifest/findColorSchemaValues.ts:15:1</code></p>
     <p>Locate the authored values that a published prop schema declares as colors. Only declared schema
-positions are followed, so undeclared data is never mistaken for a swatch reference.</p>
+positions are followed, so undeclared data is never mistaken for a color. A color never varies by
+breakpoint: a record wrapping colors or a color list is returned as one value, never unwrapped.
+An `undefined` value is only known at runtime and is skipped.</p>
+</article><article class="item" data-search="unsupportedValue src/appManifest/findColorSchemaValues.ts Mark a value that wraps or replaces the color or color list expected at its position.">
+    <h3>unsupportedValue</h3>
+    <p class="muted"><code>src/appManifest/findColorSchemaValues.ts:59:1</code></p>
+    <p>Mark a value that wraps or replaces the color or color list expected at its position.</p>
+</article><article class="item" data-search="resolveSchema src/appManifest/findColorSchemaValues.ts Follow a `ref` into the definitions of the enclosing component prop.">
+    <h3>resolveSchema</h3>
+    <p class="muted"><code>src/appManifest/findColorSchemaValues.ts:64:1</code></p>
+    <p>Follow a `ref` into the definitions of the enclosing component prop.</p>
+</article><article class="item" data-search="isColorList src/appManifest/findColorSchemaValues.ts Recognize an array whose elements are themselves colors.">
+    <h3>isColorList</h3>
+    <p class="muted"><code>src/appManifest/findColorSchemaValues.ts:72:1</code></p>
+    <p>Recognize an array whose elements are themselves colors.</p>
 </article><article class="item" data-search="findArrayItemValues src/appManifest/findColorSchemaValues.ts Apply the element schema or the keyed item schema to one array element.">
     <h3>findArrayItemValues</h3>
-    <p class="muted"><code>src/appManifest/findColorSchemaValues.ts:52:1</code></p>
+    <p class="muted"><code>src/appManifest/findColorSchemaValues.ts:83:1</code></p>
     <p>Apply the element schema or the keyed item schema to one array element.</p>
 </article><article class="item" data-search="findFieldValues src/appManifest/findColorSchemaValues.ts Follow each declared field that the authored record actually holds.">
     <h3>findFieldValues</h3>
-    <p class="muted"><code>src/appManifest/findColorSchemaValues.ts:66:1</code></p>
+    <p class="muted"><code>src/appManifest/findColorSchemaValues.ts:95:1</code></p>
     <p>Follow each declared field that the authored record actually holds.</p>
 </article><article class="item" data-search="selectFields src/appManifest/findColorSchemaValues.ts Select the plain fields or the fields of the discriminated variant of an object.">
     <h3>selectFields</h3>
-    <p class="muted"><code>src/appManifest/findColorSchemaValues.ts:82:1</code></p>
+    <p class="muted"><code>src/appManifest/findColorSchemaValues.ts:111:1</code></p>
     <p>Select the plain fields or the fields of the discriminated variant of an object.</p>
-</article><article class="item" data-search="isResponsive src/appManifest/findColorSchemaValues.ts Recognize a structured value that is authored per viewport instead of as its own fields.">
-    <h3>isResponsive</h3>
-    <p class="muted"><code>src/appManifest/findColorSchemaValues.ts:93:1</code></p>
-    <p>Recognize a structured value that is authored per viewport instead of as its own fields.</p>
-</article><article class="item" data-search="isSwatchShaped src/appManifest/findColorSchemaValues.ts Distinguish an attempted swatch reference from a responsive color record.">
-    <h3>isSwatchShaped</h3>
-    <p class="muted"><code>src/appManifest/findColorSchemaValues.ts:105:1</code></p>
-    <p>Distinguish an attempted swatch reference from a responsive color record.</p>
+</article><article class="item" data-search="isWrapper src/appManifest/findColorSchemaValues.ts Recognize a record that holds none of the declared fields of its structured schema.">
+    <h3>isWrapper</h3>
+    <p class="muted"><code>src/appManifest/findColorSchemaValues.ts:122:1</code></p>
+    <p>Recognize a record that holds none of the declared fields of its structured schema.</p>
 </article>
     </section>
   </section><section id="view-src-appmanifest-findinvalidthemecolorreferences-ts" class="view" data-view="src/appManifest/findInvalidThemeColorReferences.ts" hidden>
     <section class="panel">
       <h2>src/appManifest/findInvalidThemeColorReferences.ts</h2>
-      <article class="item" data-search="findInvalidThemeColorReferences src/appManifest/findInvalidThemeColorReferences.ts Report Component color values whose swatch references do not resolve in their applicable Theme&#10;and color mode. Input must already be structurally valid; `components` is the metadata published&#10;by the packages that own the node types, and nodes without metadata are not inspected.&#10;&#10;Both modes apply unless a node or ancestor pins a literal `mode`. A `themeId` naming a registered&#10;Theme selects it for that subtree; otherwise the inherited Theme applies.">
+      <article class="item" data-search="findInvalidThemeColorReferences src/appManifest/findInvalidThemeColorReferences.ts Report Component color values that are not a string accepted by their `colorDomain` or a swatch&#10;reference resolving in the applicable Theme and color mode. Input must already be structurally&#10;valid; `components` is the metadata published by the packages that own the node types, and nodes&#10;without metadata are not inspected.&#10;&#10;Both modes apply unless a node or ancestor pins a literal `mode`. A `themeId` naming a registered&#10;Theme selects it for that subtree; otherwise the inherited Theme applies.">
     <h3>findInvalidThemeColorReferences</h3>
-    <p class="muted"><code>src/appManifest/findInvalidThemeColorReferences.ts:22:1</code></p>
-    <p>Report Component color values whose swatch references do not resolve in their applicable Theme
-and color mode. Input must already be structurally valid; `components` is the metadata published
-by the packages that own the node types, and nodes without metadata are not inspected.
+    <p class="muted"><code>src/appManifest/findInvalidThemeColorReferences.ts:24:1</code></p>
+    <p>Report Component color values that are not a string accepted by their `colorDomain` or a swatch
+reference resolving in the applicable Theme and color mode. Input must already be structurally
+valid; `components` is the metadata published by the packages that own the node types, and nodes
+without metadata are not inspected.
 
 Both modes apply unless a node or ancestor pins a literal `mode`. A `themeId` naming a registered
 Theme selects it for that subtree; otherwise the inherited Theme applies.</p>
 </article><article class="item" data-search="findNodeIssues src/appManifest/findInvalidThemeColorReferences.ts Check one node in its own scope, then its children, slots, and empty-repeat content.">
     <h3>findNodeIssues</h3>
-    <p class="muted"><code>src/appManifest/findInvalidThemeColorReferences.ts:46:1</code></p>
+    <p class="muted"><code>src/appManifest/findInvalidThemeColorReferences.ts:48:1</code></p>
     <p>Check one node in its own scope, then its children, slots, and empty-repeat content.</p>
 </article><article class="item" data-search="resolveScope src/appManifest/findInvalidThemeColorReferences.ts Apply a node&#39;s Theme scope props to its subtree.">
     <h3>resolveScope</h3>
-    <p class="muted"><code>src/appManifest/findInvalidThemeColorReferences.ts:64:1</code></p>
+    <p class="muted"><code>src/appManifest/findInvalidThemeColorReferences.ts:66:1</code></p>
     <p>Apply a node&#39;s Theme scope props to its subtree.</p>
 </article><article class="item" data-search="resolveThemeId src/appManifest/findInvalidThemeColorReferences.ts Select a registered scoped Theme unless the owner declares `themeId` for another purpose.">
     <h3>resolveThemeId</h3>
-    <p class="muted"><code>src/appManifest/findInvalidThemeColorReferences.ts:73:1</code></p>
+    <p class="muted"><code>src/appManifest/findInvalidThemeColorReferences.ts:75:1</code></p>
     <p>Select a registered scoped Theme unless the owner declares `themeId` for another purpose.</p>
 </article><article class="item" data-search="resolveModes src/appManifest/findInvalidThemeColorReferences.ts Pin a literal scoped mode; a bound mode can render either one.">
     <h3>resolveModes</h3>
-    <p class="muted"><code>src/appManifest/findInvalidThemeColorReferences.ts:80:1</code></p>
+    <p class="muted"><code>src/appManifest/findInvalidThemeColorReferences.ts:82:1</code></p>
     <p>Pin a literal scoped mode; a bound mode can render either one.</p>
 </article><article class="item" data-search="findPropIssues src/appManifest/findInvalidThemeColorReferences.ts Check authored props and literal bindings against the owner&#39;s declared prop schemas.">
     <h3>findPropIssues</h3>
-    <p class="muted"><code>src/appManifest/findInvalidThemeColorReferences.ts:90:1</code></p>
+    <p class="muted"><code>src/appManifest/findInvalidThemeColorReferences.ts:92:1</code></p>
     <p>Check authored props and literal bindings against the owner&#39;s declared prop schemas.</p>
-</article><article class="item" data-search="findValueIssues src/appManifest/findInvalidThemeColorReferences.ts Validate one declared color value in every applicable mode of its scoped Theme.">
+</article><article class="item" data-search="findValueIssues src/appManifest/findInvalidThemeColorReferences.ts Report one declared color value in every applicable mode of its scoped Theme.">
     <h3>findValueIssues</h3>
-    <p class="muted"><code>src/appManifest/findInvalidThemeColorReferences.ts:116:1</code></p>
-    <p>Validate one declared color value in every applicable mode of its scoped Theme.</p>
+    <p class="muted"><code>src/appManifest/findInvalidThemeColorReferences.ts:118:1</code></p>
+    <p>Report one declared color value in every applicable mode of its scoped Theme.</p>
+</article><article class="item" data-search="findValueReason src/appManifest/findInvalidThemeColorReferences.ts Classify one color value; only swatch references depend on the Theme and its mode.">
+    <h3>findValueReason</h3>
+    <p class="muted"><code>src/appManifest/findInvalidThemeColorReferences.ts:137:1</code></p>
+    <p>Classify one color value; only swatch references depend on the Theme and its mode.</p>
+</article><article class="item" data-search="findReferenceReason src/appManifest/findInvalidThemeColorReferences.ts Check a swatch-shaped value against its color domain and the applicable Theme mode.">
+    <h3>findReferenceReason</h3>
+    <p class="muted"><code>src/appManifest/findInvalidThemeColorReferences.ts:155:1</code></p>
+    <p>Check a swatch-shaped value against its color domain and the applicable Theme mode.</p>
+</article><article class="item" data-search="isAcceptedColorString src/appManifest/findInvalidThemeColorReferences.ts Accept any string for an unspecified domain, otherwise only its roles and scalar values.">
+    <h3>isAcceptedColorString</h3>
+    <p class="muted"><code>src/appManifest/findInvalidThemeColorReferences.ts:176:1</code></p>
+    <p>Accept any string for an unspecified domain, otherwise only its roles and scalar values.</p>
 </article>
     </section>
   </section><section id="view-src-appmanifest-isappmanifest-ts" class="view" data-view="src/appManifest/isAppManifest.ts" hidden>
@@ -34136,21 +34169,26 @@ Theme selects it for that subtree; otherwise the inherited Theme applies.</p>
     <h3>isThemeColorSwatchReference</h3>
     <p class="muted"><code>src/appManifest/themeColors.ts:133:1</code></p>
     <p>Validate a complete swatch selection rather than an isolated rendered color override.</p>
+</article><article class="item" data-search="isPossibleThemeColorSwatchReference src/appManifest/themeColors.ts Check the known parts of a swatch selection. A `color` or `step` that is present but `undefined`&#10;is only known at runtime and cannot disprove the selection.">
+    <h3>isPossibleThemeColorSwatchReference</h3>
+    <p class="muted"><code>src/appManifest/themeColors.ts:150:1</code></p>
+    <p>Check the known parts of a swatch selection. A `color` or `step` that is present but `undefined`
+is only known at runtime and cannot disprove the selection.</p>
 </article><article class="item" data-search="isThemeRecipeOverrides src/appManifest/themeColors.ts Validate recipe overrides without accepting arbitrary object-valued fields.">
     <h3>isThemeRecipeOverrides</h3>
-    <p class="muted"><code>src/appManifest/themeColors.ts:154:1</code></p>
+    <p class="muted"><code>src/appManifest/themeColors.ts:173:1</code></p>
     <p>Validate recipe overrides without accepting arbitrary object-valued fields.</p>
 </article><article class="item" data-search="isThemeRecipeOverrideGroups src/appManifest/themeColors.ts Validate one recipe group as named boolean, string, or canonical color-reference fields.">
     <h3>isThemeRecipeOverrideGroups</h3>
-    <p class="muted"><code>src/appManifest/themeColors.ts:171:1</code></p>
+    <p class="muted"><code>src/appManifest/themeColors.ts:190:1</code></p>
     <p>Validate one recipe group as named boolean, string, or canonical color-reference fields.</p>
 </article><article class="item" data-search="isGeneratedSwatch src/appManifest/themeColors.ts Check that a generated swatch reference exists in the current mode.">
     <h3>isGeneratedSwatch</h3>
-    <p class="muted"><code>src/appManifest/themeColors.ts:194:1</code></p>
+    <p class="muted"><code>src/appManifest/themeColors.ts:213:1</code></p>
     <p>Check that a generated swatch reference exists in the current mode.</p>
 </article><article class="item" data-search="hasOnlyKeys src/appManifest/themeColors.ts Reject fields outside a closed portable configuration shape.">
     <h3>hasOnlyKeys</h3>
-    <p class="muted"><code>src/appManifest/themeColors.ts:205:1</code></p>
+    <p class="muted"><code>src/appManifest/themeColors.ts:224:1</code></p>
     <p>Reject fields outside a closed portable configuration shape.</p>
 </article>
     </section>

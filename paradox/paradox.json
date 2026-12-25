@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v30.3.0",
+      "value": "v31.0.0",
       "color": "cb3837"
     },
     {
@@ -411,8 +411,8 @@
         "src/types.ts"
       ],
       "exports": [
-        "isThemeColorConfiguration",
-        "isThemeColorSwatchReference"
+        "isPossibleThemeColorSwatchReference",
+        "isThemeColorConfiguration"
       ]
     },
     {
@@ -15528,7 +15528,7 @@
     {
       "name": "findInvalidThemeColorReferences",
       "title": null,
-      "description": "Report Component color values whose swatch references do not resolve in their applicable Theme\nand color mode. Input must already be structurally valid; `components` is the metadata published\nby the packages that own the node types, and nodes without metadata are not inspected.\n\nBoth modes apply unless a node or ancestor pins a literal `mode`. A `themeId` naming a registered\nTheme selects it for that subtree; otherwise the inherited Theme applies.",
+      "description": "Report Component color values that are not a string accepted by their `colorDomain` or a swatch\nreference resolving in the applicable Theme and color mode. Input must already be structurally\nvalid; `components` is the metadata published by the packages that own the node types, and nodes\nwithout metadata are not inspected.\n\nBoth modes apply unless a node or ancestor pins a literal `mode`. A `themeId` naming a registered\nTheme selects it for that subtree; otherwise the inherited Theme applies.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -15536,7 +15536,7 @@
       "modulePath": "src/appManifest/findInvalidThemeColorReferences.ts",
       "sourceLocation": {
         "filePath": "src/appManifest/findInvalidThemeColorReferences.ts",
-        "line": 22,
+        "line": 24,
         "column": 1
       },
       "exportPaths": [
@@ -34346,7 +34346,7 @@
         {
           "name": "reason",
           "kind": "property",
-          "type": "\"invalid-reference\" | \"reference-not-accepted\"",
+          "type": "\"invalid-reference\" | \"reference-not-accepted\" | \"unsupported-color-value\"",
           "required": true,
           "description": null
         },
@@ -40897,23 +40897,45 @@
     },
     {
       "name": "findBindingLiterals",
-      "description": "Collect every authored value that one prop binding can render without runtime data.",
+      "description": "Collect every value that one prop binding can render, as far as it is authored. Inside objects and\narrays, `undefined` marks a field or index that is only known at runtime.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/findBindingLiterals.ts",
-        "line": 4,
+        "line": 7,
         "column": 1
       }
     },
     {
       "name": "findExpressionLiterals",
-      "description": "Materialize the literal alternatives of one expression; runtime reads contribute nothing.",
+      "description": "Materialize the alternatives of one expression; a runtime read is one unknown alternative.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/findBindingLiterals.ts",
-        "line": 11,
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "findPositionLiterals",
+      "description": "Keep the authored alternatives of one field or index, which is unknown only without any.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/findBindingLiterals.ts",
+        "line": 37,
+        "column": 1
+      }
+    },
+    {
+      "name": "findArrayLiterals",
+      "description": "Cover every item alternative at its own index; further alternatives leave other items unknown.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/findBindingLiterals.ts",
+        "line": 44,
         "column": 1
       }
     },
@@ -40924,18 +40946,51 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/findBindingLiterals.ts",
-        "line": 33,
+        "line": 58,
         "column": 1
       }
     },
     {
       "name": "findColorSchemaValues",
-      "description": "Locate the authored values that a published prop schema declares as colors. Only declared schema\npositions are followed, so undeclared data is never mistaken for a swatch reference.",
+      "description": "Locate the authored values that a published prop schema declares as colors. Only declared schema\npositions are followed, so undeclared data is never mistaken for a color. A color never varies by\nbreakpoint: a record wrapping colors or a color list is returned as one value, never unwrapped.\nAn `undefined` value is only known at runtime and is skipped.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/findColorSchemaValues.ts",
-        "line": 13,
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "unsupportedValue",
+      "description": "Mark a value that wraps or replaces the color or color list expected at its position.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/findColorSchemaValues.ts",
+        "line": 59,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveSchema",
+      "description": "Follow a `ref` into the definitions of the enclosing component prop.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/findColorSchemaValues.ts",
+        "line": 64,
+        "column": 1
+      }
+    },
+    {
+      "name": "isColorList",
+      "description": "Recognize an array whose elements are themselves colors.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/findColorSchemaValues.ts",
+        "line": 72,
         "column": 1
       }
     },
@@ -40946,7 +41001,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/findColorSchemaValues.ts",
-        "line": 52,
+        "line": 83,
         "column": 1
       }
     },
@@ -40957,7 +41012,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/findColorSchemaValues.ts",
-        "line": 66,
+        "line": 95,
         "column": 1
       }
     },
@@ -40968,40 +41023,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/findColorSchemaValues.ts",
-        "line": 82,
+        "line": 111,
         "column": 1
       }
     },
     {
-      "name": "isResponsive",
-      "description": "Recognize a structured value that is authored per viewport instead of as its own fields.",
+      "name": "isWrapper",
+      "description": "Recognize a record that holds none of the declared fields of its structured schema.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/findColorSchemaValues.ts",
-        "line": 93,
-        "column": 1
-      }
-    },
-    {
-      "name": "isSwatchShaped",
-      "description": "Distinguish an attempted swatch reference from a responsive color record.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/appManifest/findColorSchemaValues.ts",
-        "line": 105,
+        "line": 122,
         "column": 1
       }
     },
     {
       "name": "findInvalidThemeColorReferences",
-      "description": "Report Component color values whose swatch references do not resolve in their applicable Theme\nand color mode. Input must already be structurally valid; `components` is the metadata published\nby the packages that own the node types, and nodes without metadata are not inspected.\n\nBoth modes apply unless a node or ancestor pins a literal `mode`. A `themeId` naming a registered\nTheme selects it for that subtree; otherwise the inherited Theme applies.",
+      "description": "Report Component color values that are not a string accepted by their `colorDomain` or a swatch\nreference resolving in the applicable Theme and color mode. Input must already be structurally\nvalid; `components` is the metadata published by the packages that own the node types, and nodes\nwithout metadata are not inspected.\n\nBoth modes apply unless a node or ancestor pins a literal `mode`. A `themeId` naming a registered\nTheme selects it for that subtree; otherwise the inherited Theme applies.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/findInvalidThemeColorReferences.ts",
-        "line": 22,
+        "line": 24,
         "column": 1
       }
     },
@@ -41012,7 +41056,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/findInvalidThemeColorReferences.ts",
-        "line": 46,
+        "line": 48,
         "column": 1
       }
     },
@@ -41023,7 +41067,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/findInvalidThemeColorReferences.ts",
-        "line": 64,
+        "line": 66,
         "column": 1
       }
     },
@@ -41034,7 +41078,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/findInvalidThemeColorReferences.ts",
-        "line": 73,
+        "line": 75,
         "column": 1
       }
     },
@@ -41045,7 +41089,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/findInvalidThemeColorReferences.ts",
-        "line": 80,
+        "line": 82,
         "column": 1
       }
     },
@@ -41056,18 +41100,51 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/findInvalidThemeColorReferences.ts",
-        "line": 90,
+        "line": 92,
         "column": 1
       }
     },
     {
       "name": "findValueIssues",
-      "description": "Validate one declared color value in every applicable mode of its scoped Theme.",
+      "description": "Report one declared color value in every applicable mode of its scoped Theme.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/findInvalidThemeColorReferences.ts",
-        "line": 116,
+        "line": 118,
+        "column": 1
+      }
+    },
+    {
+      "name": "findValueReason",
+      "description": "Classify one color value; only swatch references depend on the Theme and its mode.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/findInvalidThemeColorReferences.ts",
+        "line": 137,
+        "column": 1
+      }
+    },
+    {
+      "name": "findReferenceReason",
+      "description": "Check a swatch-shaped value against its color domain and the applicable Theme mode.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/findInvalidThemeColorReferences.ts",
+        "line": 155,
+        "column": 1
+      }
+    },
+    {
+      "name": "isAcceptedColorString",
+      "description": "Accept any string for an unspecified domain, otherwise only its roles and scalar values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/findInvalidThemeColorReferences.ts",
+        "line": 176,
         "column": 1
       }
     },
@@ -42117,13 +42194,24 @@
       }
     },
     {
+      "name": "isPossibleThemeColorSwatchReference",
+      "description": "Check the known parts of a swatch selection. A `color` or `step` that is present but `undefined`\nis only known at runtime and cannot disprove the selection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/themeColors.ts",
+        "line": 150,
+        "column": 1
+      }
+    },
+    {
       "name": "isThemeRecipeOverrides",
       "description": "Validate recipe overrides without accepting arbitrary object-valued fields.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/themeColors.ts",
-        "line": 154,
+        "line": 173,
         "column": 1
       }
     },
@@ -42134,7 +42222,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/themeColors.ts",
-        "line": 171,
+        "line": 190,
         "column": 1
       }
     },
@@ -42145,7 +42233,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/themeColors.ts",
-        "line": 194,
+        "line": 213,
         "column": 1
       }
     },
@@ -42156,7 +42244,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/themeColors.ts",
-        "line": 205,
+        "line": 224,
         "column": 1
       }
     },
@@ -43308,7 +43396,7 @@
       "name": "findInvalidThemeColorReferences",
       "sourcePath": "src/appManifest/findInvalidThemeColorReferences.ts",
       "symbolName": "findInvalidThemeColorReferences",
-      "description": "Report Component color values whose swatch references do not resolve in their applicable Theme\nand color mode. Input must already be structurally valid; `components` is the metadata published\nby the packages that own the node types, and nodes without metadata are not inspected.\n\nBoth modes apply unless a node or ancestor pins a literal `mode`. A `themeId` naming a registered\nTheme selects it for that subtree; otherwise the inherited Theme applies.",
+      "description": "Report Component color values that are not a string accepted by their `colorDomain` or a swatch\nreference resolving in the applicable Theme and color mode. Input must already be structurally\nvalid; `components` is the metadata published by the packages that own the node types, and nodes\nwithout metadata are not inspected.\n\nBoth modes apply unless a node or ancestor pins a literal `mode`. A `themeId` naming a registered\nTheme selects it for that subtree; otherwise the inherited Theme applies.",
       "isReadme": false
     },
     {
@@ -45702,15 +45790,33 @@
       },
       {
         "fromSymbol": "findExpressionLiterals",
+        "toSymbol": "findArrayLiterals",
+        "callExpression": "findArrayLiterals",
+        "sourcePath": "src/appManifest/findBindingLiterals.ts"
+      },
+      {
+        "fromSymbol": "findExpressionLiterals",
         "toSymbol": "findObjectLiterals",
         "callExpression": "findObjectLiterals",
         "sourcePath": "src/appManifest/findBindingLiterals.ts"
       },
       {
-        "fromSymbol": "src/appManifest/findBindingLiterals.ts",
+        "fromSymbol": "findPositionLiterals",
         "toSymbol": "findExpressionLiterals",
         "callExpression": "findExpressionLiterals",
         "sourcePath": "src/appManifest/findBindingLiterals.ts"
+      },
+      {
+        "fromSymbol": "src/appManifest/findBindingLiterals.ts",
+        "toSymbol": "findPositionLiterals",
+        "callExpression": "findPositionLiterals",
+        "sourcePath": "src/appManifest/findBindingLiterals.ts"
+      },
+      {
+        "fromSymbol": "findColorSchemaValues",
+        "toSymbol": "resolveSchema",
+        "callExpression": "resolveSchema",
+        "sourcePath": "src/appManifest/findColorSchemaValues.ts"
       },
       {
         "fromSymbol": "src/appManifest/findColorSchemaValues.ts",
@@ -45726,20 +45832,20 @@
       },
       {
         "fromSymbol": "findColorSchemaValues",
-        "toSymbol": "isSwatchShaped",
-        "callExpression": "isSwatchShaped",
+        "toSymbol": "isColorList",
+        "callExpression": "isColorList",
         "sourcePath": "src/appManifest/findColorSchemaValues.ts"
       },
       {
         "fromSymbol": "findColorSchemaValues",
-        "toSymbol": "selectFields",
-        "callExpression": "selectFields",
+        "toSymbol": "unsupportedValue",
+        "callExpression": "unsupportedValue",
         "sourcePath": "src/appManifest/findColorSchemaValues.ts"
       },
       {
         "fromSymbol": "findColorSchemaValues",
-        "toSymbol": "isResponsive",
-        "callExpression": "isResponsive",
+        "toSymbol": "isWrapper",
+        "callExpression": "isWrapper",
         "sourcePath": "src/appManifest/findColorSchemaValues.ts"
       },
       {
@@ -45755,21 +45861,21 @@
         "sourcePath": "src/appManifest/findColorSchemaValues.ts"
       },
       {
+        "fromSymbol": "findColorSchemaValues",
+        "toSymbol": "selectFields",
+        "callExpression": "selectFields",
+        "sourcePath": "src/appManifest/findColorSchemaValues.ts"
+      },
+      {
+        "fromSymbol": "isColorList",
+        "toSymbol": "resolveSchema",
+        "callExpression": "resolveSchema",
+        "sourcePath": "src/appManifest/findColorSchemaValues.ts"
+      },
+      {
         "fromSymbol": "findArrayItemValues",
         "toSymbol": "findColorSchemaValues",
         "callExpression": "findColorSchemaValues",
-        "sourcePath": "src/appManifest/findColorSchemaValues.ts"
-      },
-      {
-        "fromSymbol": "findArrayItemValues",
-        "toSymbol": "isRecord",
-        "callExpression": "isRecord",
-        "sourcePath": "src/appManifest/findColorSchemaValues.ts"
-      },
-      {
-        "fromSymbol": "findArrayItemValues",
-        "toSymbol": "findFieldValues",
-        "callExpression": "findFieldValues",
         "sourcePath": "src/appManifest/findColorSchemaValues.ts"
       },
       {
@@ -45821,15 +45927,39 @@
         "sourcePath": "src/appManifest/findInvalidThemeColorReferences.ts"
       },
       {
-        "fromSymbol": "findValueIssues",
+        "fromSymbol": "src/appManifest/findInvalidThemeColorReferences.ts",
+        "toSymbol": "findValueReason",
+        "callExpression": "findValueReason",
+        "sourcePath": "src/appManifest/findInvalidThemeColorReferences.ts"
+      },
+      {
+        "fromSymbol": "findValueReason",
+        "toSymbol": "isAcceptedColorString",
+        "callExpression": "isAcceptedColorString",
+        "sourcePath": "src/appManifest/findInvalidThemeColorReferences.ts"
+      },
+      {
+        "fromSymbol": "findValueReason",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
         "sourcePath": "src/appManifest/findInvalidThemeColorReferences.ts"
       },
       {
-        "fromSymbol": "src/appManifest/findInvalidThemeColorReferences.ts",
-        "toSymbol": "isThemeColorSwatchReference",
-        "callExpression": "isThemeColorSwatchReference",
+        "fromSymbol": "findValueReason",
+        "toSymbol": "findReferenceReason",
+        "callExpression": "findReferenceReason",
+        "sourcePath": "src/appManifest/findInvalidThemeColorReferences.ts"
+      },
+      {
+        "fromSymbol": "findReferenceReason",
+        "toSymbol": "isPossibleThemeColorSwatchReference",
+        "callExpression": "isPossibleThemeColorSwatchReference",
+        "sourcePath": "src/appManifest/findInvalidThemeColorReferences.ts"
+      },
+      {
+        "fromSymbol": "isAcceptedColorString",
+        "toSymbol": "isHexColor",
+        "callExpression": "isHexColor",
         "sourcePath": "src/appManifest/findInvalidThemeColorReferences.ts"
       },
       {
@@ -47244,12 +47374,18 @@
       },
       {
         "fromSymbol": "isThemeColorSwatchReference",
+        "toSymbol": "isPossibleThemeColorSwatchReference",
+        "callExpression": "isPossibleThemeColorSwatchReference",
+        "sourcePath": "src/appManifest/themeColors.ts"
+      },
+      {
+        "fromSymbol": "isPossibleThemeColorSwatchReference",
         "toSymbol": "hasOnlyKeys",
         "callExpression": "hasOnlyKeys",
         "sourcePath": "src/appManifest/themeColors.ts"
       },
       {
-        "fromSymbol": "isThemeColorSwatchReference",
+        "fromSymbol": "isPossibleThemeColorSwatchReference",
         "toSymbol": "isGeneratedSwatch",
         "callExpression": "isGeneratedSwatch",
         "sourcePath": "src/appManifest/themeColors.ts"

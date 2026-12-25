@@ -3373,11 +3373,12 @@ Source: `src/secrets.ts:183:1`
 
 Kind: `function`
 Module: `src/appManifest/findInvalidThemeColorReferences.ts`
-Source: `src/appManifest/findInvalidThemeColorReferences.ts:22:1`
+Source: `src/appManifest/findInvalidThemeColorReferences.ts:24:1`
 
-Report Component color values whose swatch references do not resolve in their applicable Theme
-and color mode. Input must already be structurally valid; `components` is the metadata published
-by the packages that own the node types, and nodes without metadata are not inspected.
+Report Component color values that are not a string accepted by their `colorDomain` or a swatch
+reference resolving in the applicable Theme and color mode. Input must already be structurally
+valid; `components` is the metadata published by the packages that own the node types, and nodes
+without metadata are not inspected.
 
 Both modes apply unless a node or ancestor pins a literal `mode`. A `themeId` naming a registered
 Theme selects it for that subtree; otherwise the inherited Theme applies.
@@ -8777,7 +8778,7 @@ Source: `src/types/themeColorReferences.ts:10:1`
 | mode | property | `"dark" \| "light"` | yes |  |
 | nodeId | property | `string` | yes |  |
 | path | property | `string` | yes |  |
-| reason | property | `"invalid-reference" \| "reference-not-accepted"` | yes |  |
+| reason | property | `"invalid-reference" \| "reference-not-accepted" \| "unsupported-color-value"` | yes |  |
 | screenId | property | `string` | yes |  |
 | themeId | property | `string` | yes |  |
 
