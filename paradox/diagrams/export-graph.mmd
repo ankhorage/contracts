@@ -704,6 +704,7 @@ graph LR
   export_DataOperationConfig["DataOperationConfig"]
   module_src_data_operations_ts --> export_DataOperationConfig
   export_DataOperationConfig -.-> export_CredentialRef
+  export_DataOperationConfig -.-> export_DataOperationConflictError
   export_DataOperationConfig -.-> export_DataOperationDatabaseTarget
   export_DataOperationConfig -.-> export_DataOperationIntent
   export_DataOperationConfig -.-> export_DataOperationMethod
@@ -713,6 +714,8 @@ graph LR
   export_DataOperationConfig -.-> export_DataOperationResponse
   export_DataOperationConfig -.-> export_DataOperationValidationError
   export_DataOperationConfig -.-> export_SerializableValue
+  export_DataOperationConflictError["DataOperationConflictError"]
+  module_src_data_operations_ts --> export_DataOperationConflictError
   export_DataOperationDatabaseTarget["DataOperationDatabaseTarget"]
   module_src_data_operations_ts --> export_DataOperationDatabaseTarget
   export_DataOperationDatabaseTarget -.-> export_DbCrudOperation

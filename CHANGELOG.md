@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 31.4.0
+
+### Minor Changes
+
+- 08d5ffe: Add the optional `DataOperationConfig.conflictError` declaration (`DataOperationConflictError`: `codePath` and `codes`) for HTTP 409 conflict codes, with structural validation. The HTTP 400 `validationError` declaration is unchanged.
+
 ## 31.3.0
 
 ### Minor Changes

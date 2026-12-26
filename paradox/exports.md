@@ -2215,12 +2215,13 @@ Source: `src/data/endpoints.ts:22:1`
 
 Kind: `type`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:82:1`
+Source: `src/data/operations.ts:103:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| conflictError | property | `DataOperationConflictError \| undefined` | no |  |
 | credential | property | `CredentialRef \| undefined` | no |  |
 | database | property | `DataOperationDatabaseTarget \| undefined` | no |  |
 | description | property | `string \| undefined` | no |  |
@@ -2236,6 +2237,35 @@ Source: `src/data/operations.ts:82:1`
 | request | property | `DataOperationRequest \| undefined` | no |  |
 | response | property | `DataOperationResponse \| undefined` | no |  |
 | validationError | property | `DataOperationValidationError \| undefined` | no |  |
+
+## DataOperationConflictError
+
+Kind: `type`
+Module: `src/data/operations.ts`
+Source: `src/data/operations.ts:98:1`
+
+Declares which HTTP 409 conflict codes of an operation a consumer may surface. It is opt-in per
+operation and independent of both `response` and `validationError`.
+
+`codePath` is a dot-separated chain of own properties in the parsed JSON error body, for example
+`error.code`. `codes` is the complete allow-list of lowercase snake_case identifiers of at most
+64 characters.
+
+
+Apply the declaration only to HTTP 409. Surface the value at `codePath` only when it is
+a string that exactly equals a declared code, for example as the diagnostic `code`, with a
+consumer-owned message. In every other case (undeclared operation or code, other status, missing
+or malformed body) keep the normal diagnostic. Never forward the raw body, server messages or
+credentials.
+
+Security tests: `conflictError.test.ts#admits only a body path and allow-listed codes, never server messages`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| codePath | property | `string` | yes |  |
+| codes | property | `readonly string[]` | yes |  |
 
 ## DataOperationDatabaseTarget
 
@@ -2315,7 +2345,7 @@ Source: `src/data/operations.ts:15:1`
 
 Kind: `unknown`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:100:1`
+Source: `src/data/operations.ts:122:1`
 
 ## DataOperationRequest
 
@@ -5176,7 +5206,7 @@ Validate the complete serialized `AppManifest.navigator` slice.
 
 Kind: `function`
 Module: `src/data/dataValidation.ts`
-Source: `src/data/dataValidation.ts:256:1`
+Source: `src/data/dataValidation.ts:260:1`
 
 Validate supported schema types, constraints and compositions.
 
@@ -5190,7 +5220,7 @@ Validate supported schema types, constraints and compositions.
 
 Kind: `function`
 Module: `src/data/dataValidation.ts`
-Source: `src/data/dataValidation.ts:247:1`
+Source: `src/data/dataValidation.ts:251:1`
 
 Validate an inline schema or named schema-reference slot.
 
