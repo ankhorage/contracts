@@ -9243,7 +9243,7 @@
     "modulePath": "src/db.ts",
     "sourceLocation": {
       "filePath": "src/db.ts",
-      "line": 228,
+      "line": 238,
       "column": 1
     },
     "exportPaths": [
@@ -9306,7 +9306,7 @@
     "modulePath": "src/db.ts",
     "sourceLocation": {
       "filePath": "src/db.ts",
-      "line": 223,
+      "line": 233,
       "column": 1
     },
     "exportPaths": [
@@ -9343,7 +9343,7 @@
     "modulePath": "src/db.ts",
     "sourceLocation": {
       "filePath": "src/db.ts",
-      "line": 204,
+      "line": 214,
       "column": 1
     },
     "exportPaths": [
@@ -9476,7 +9476,7 @@
     "modulePath": "src/db.ts",
     "sourceLocation": {
       "filePath": "src/db.ts",
-      "line": 166,
+      "line": 176,
       "column": 1
     },
     "exportPaths": [
@@ -9513,7 +9513,7 @@
     "modulePath": "src/db.ts",
     "sourceLocation": {
       "filePath": "src/db.ts",
-      "line": 153,
+      "line": 163,
       "column": 1
     },
     "exportPaths": [
@@ -9566,7 +9566,7 @@
     "modulePath": "src/db.ts",
     "sourceLocation": {
       "filePath": "src/db.ts",
-      "line": 184,
+      "line": 194,
       "column": 1
     },
     "exportPaths": [
@@ -9588,7 +9588,7 @@
     "modulePath": "src/db.ts",
     "sourceLocation": {
       "filePath": "src/db.ts",
-      "line": 160,
+      "line": 170,
       "column": 1
     },
     "exportPaths": [
@@ -9715,13 +9715,14 @@
     "modulePath": "src/db.ts",
     "sourceLocation": {
       "filePath": "src/db.ts",
-      "line": 145,
+      "line": 154,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
     "relatedSymbols": [
+      "DbFieldGeneration",
       "DbFieldType"
     ],
     "signatures": [],
@@ -9730,6 +9731,13 @@
         "name": "defaultValue",
         "kind": "property",
         "type": "string | number | boolean | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "generatedOnInsert",
+        "kind": "property",
+        "type": "DbFieldGeneration | undefined",
         "required": false,
         "description": null
       },
@@ -9762,6 +9770,28 @@
         "description": null
       }
     ],
+    "structuredRows": []
+  },
+  {
+    "name": "DbFieldGeneration",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/db.ts",
+    "sourceLocation": {
+      "filePath": "src/db.ts",
+      "line": 152,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
     "structuredRows": []
   },
   {
@@ -18344,7 +18374,7 @@
     "modulePath": "src/data/dataValidation.ts",
     "sourceLocation": {
       "filePath": "src/data/dataValidation.ts",
-      "line": 240,
+      "line": 256,
       "column": 1
     },
     "exportPaths": [
@@ -18380,7 +18410,7 @@
     "modulePath": "src/data/dataValidation.ts",
     "sourceLocation": {
       "filePath": "src/data/dataValidation.ts",
-      "line": 231,
+      "line": 247,
       "column": 1
     },
     "exportPaths": [

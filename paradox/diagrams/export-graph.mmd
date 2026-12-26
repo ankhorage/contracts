@@ -830,7 +830,10 @@ graph LR
   export_DbDeleteInput -.-> export_DbFilter
   export_DbFieldDefinition["DbFieldDefinition"]
   module_src_db_ts --> export_DbFieldDefinition
+  export_DbFieldDefinition -.-> export_DbFieldGeneration
   export_DbFieldDefinition -.-> export_DbFieldType
+  export_DbFieldGeneration["DbFieldGeneration"]
+  module_src_db_ts --> export_DbFieldGeneration
   export_DbFieldType["DbFieldType"]
   module_src_db_ts --> export_DbFieldType
   export_DbFilter["DbFilter"]

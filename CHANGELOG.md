@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 31.3.0
+
+### Minor Changes
+
+- df8dcba: Declare server-generated UUID and UTC receipt-time database fields for authorized insert handlers.
+
 ## 31.2.0
 
 ### Minor Changes

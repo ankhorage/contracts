@@ -2566,7 +2566,7 @@ Source: `src/db.ts:3:1`
 
 Kind: `type`
 Module: `src/db.ts`
-Source: `src/db.ts:228:1`
+Source: `src/db.ts:238:1`
 
 ### Members
 
@@ -2582,7 +2582,7 @@ Source: `src/db.ts:228:1`
 
 Kind: `type`
 Module: `src/db.ts`
-Source: `src/db.ts:223:1`
+Source: `src/db.ts:233:1`
 
 ### Members
 
@@ -2595,7 +2595,7 @@ Source: `src/db.ts:223:1`
 
 Kind: `unknown`
 Module: `src/db.ts`
-Source: `src/db.ts:204:1`
+Source: `src/db.ts:214:1`
 
 ## DbChangeEvent
 
@@ -2630,7 +2630,7 @@ Source: `src/db.ts:115:1`
 
 Kind: `type`
 Module: `src/db.ts`
-Source: `src/db.ts:166:1`
+Source: `src/db.ts:176:1`
 
 ### Members
 
@@ -2643,7 +2643,7 @@ Source: `src/db.ts:166:1`
 
 Kind: `type`
 Module: `src/db.ts`
-Source: `src/db.ts:153:1`
+Source: `src/db.ts:163:1`
 
 ### Members
 
@@ -2658,13 +2658,13 @@ Source: `src/db.ts:153:1`
 
 Kind: `unknown`
 Module: `src/db.ts`
-Source: `src/db.ts:184:1`
+Source: `src/db.ts:194:1`
 
 ## DbCollectionReference
 
 Kind: `type`
 Module: `src/db.ts`
-Source: `src/db.ts:160:1`
+Source: `src/db.ts:170:1`
 
 ### Members
 
@@ -2703,17 +2703,24 @@ Source: `src/db.ts:73:1`
 
 Kind: `type`
 Module: `src/db.ts`
-Source: `src/db.ts:145:1`
+Source: `src/db.ts:154:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | defaultValue | property | `string \| number \| boolean \| null \| undefined` | no |  |
+| generatedOnInsert | property | `DbFieldGeneration \| undefined` | no |  |
 | name | property | `string` | yes |  |
 | required | property | `boolean \| undefined` | no |  |
 | type | property | `DbFieldType` | yes |  |
 | unique | property | `boolean \| undefined` | no |  |
+
+## DbFieldGeneration
+
+Kind: `unknown`
+Module: `src/db.ts`
+Source: `src/db.ts:152:1`
 
 ## DbFieldType
 
@@ -5169,7 +5176,7 @@ Validate the complete serialized `AppManifest.navigator` slice.
 
 Kind: `function`
 Module: `src/data/dataValidation.ts`
-Source: `src/data/dataValidation.ts:240:1`
+Source: `src/data/dataValidation.ts:256:1`
 
 Validate supported schema types, constraints and compositions.
 
@@ -5183,7 +5190,7 @@ Validate supported schema types, constraints and compositions.
 
 Kind: `function`
 Module: `src/data/dataValidation.ts`
-Source: `src/data/dataValidation.ts:231:1`
+Source: `src/data/dataValidation.ts:247:1`
 
 Validate an inline schema or named schema-reference slot.
 

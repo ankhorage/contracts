@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v31.2.0",
+      "value": "v31.3.0",
       "color": "cb3837"
     },
     {
@@ -865,6 +865,7 @@
         "DbCrudOperation",
         "DbDeleteInput",
         "DbFieldDefinition",
+        "DbFieldGeneration",
         "DbFieldType",
         "DbFilter",
         "DbFilterOperator",
@@ -1354,6 +1355,7 @@
         "DbCrudOperation",
         "DbDeleteInput",
         "DbFieldDefinition",
+        "DbFieldGeneration",
         "DbFieldType",
         "DbFilter",
         "DbFilterOperator",
@@ -12666,7 +12668,7 @@
       "modulePath": "src/db.ts",
       "sourceLocation": {
         "filePath": "src/db.ts",
-        "line": 228,
+        "line": 238,
         "column": 1
       },
       "exportPaths": [
@@ -12729,7 +12731,7 @@
       "modulePath": "src/db.ts",
       "sourceLocation": {
         "filePath": "src/db.ts",
-        "line": 223,
+        "line": 233,
         "column": 1
       },
       "exportPaths": [
@@ -12766,7 +12768,7 @@
       "modulePath": "src/db.ts",
       "sourceLocation": {
         "filePath": "src/db.ts",
-        "line": 204,
+        "line": 214,
         "column": 1
       },
       "exportPaths": [
@@ -12899,7 +12901,7 @@
       "modulePath": "src/db.ts",
       "sourceLocation": {
         "filePath": "src/db.ts",
-        "line": 166,
+        "line": 176,
         "column": 1
       },
       "exportPaths": [
@@ -12936,7 +12938,7 @@
       "modulePath": "src/db.ts",
       "sourceLocation": {
         "filePath": "src/db.ts",
-        "line": 153,
+        "line": 163,
         "column": 1
       },
       "exportPaths": [
@@ -12989,7 +12991,7 @@
       "modulePath": "src/db.ts",
       "sourceLocation": {
         "filePath": "src/db.ts",
-        "line": 184,
+        "line": 194,
         "column": 1
       },
       "exportPaths": [
@@ -13011,7 +13013,7 @@
       "modulePath": "src/db.ts",
       "sourceLocation": {
         "filePath": "src/db.ts",
-        "line": 160,
+        "line": 170,
         "column": 1
       },
       "exportPaths": [
@@ -13138,13 +13140,14 @@
       "modulePath": "src/db.ts",
       "sourceLocation": {
         "filePath": "src/db.ts",
-        "line": 145,
+        "line": 154,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "DbFieldGeneration",
         "DbFieldType"
       ],
       "signatures": [],
@@ -13153,6 +13156,13 @@
           "name": "defaultValue",
           "kind": "property",
           "type": "string | number | boolean | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "generatedOnInsert",
+          "kind": "property",
+          "type": "DbFieldGeneration | undefined",
           "required": false,
           "description": null
         },
@@ -13185,6 +13195,28 @@
           "description": null
         }
       ],
+      "structuredRows": []
+    },
+    {
+      "name": "DbFieldGeneration",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/db.ts",
+      "sourceLocation": {
+        "filePath": "src/db.ts",
+        "line": 152,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
       "structuredRows": []
     },
     {
@@ -21767,7 +21799,7 @@
       "modulePath": "src/data/dataValidation.ts",
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 240,
+        "line": 256,
         "column": 1
       },
       "exportPaths": [
@@ -21803,7 +21835,7 @@
       "modulePath": "src/data/dataValidation.ts",
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 231,
+        "line": 247,
         "column": 1
       },
       "exportPaths": [
@@ -42508,13 +42540,35 @@
       }
     },
     {
+      "name": "isDbDefaultValue",
+      "description": "Validate the static scalar default supported by a database field.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/data/dataValidation.ts",
+        "line": 178,
+        "column": 1
+      }
+    },
+    {
+      "name": "isDbGeneratedOnInsert",
+      "description": "Validate a server-owned insert generator and its matching field type.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/data/dataValidation.ts",
+        "line": 185,
+        "column": 1
+      }
+    },
+    {
       "name": "isDataOperationRequest",
       "description": "Validate request schema, parameters and optional content type.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 179,
+        "line": 195,
         "column": 1
       }
     },
@@ -42525,7 +42579,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 190,
+        "line": 206,
         "column": 1
       }
     },
@@ -42536,7 +42590,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 204,
+        "line": 220,
         "column": 1
       }
     },
@@ -42547,7 +42601,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 217,
+        "line": 233,
         "column": 1
       }
     },
@@ -42558,7 +42612,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 231,
+        "line": 247,
         "column": 1
       }
     },
@@ -42569,7 +42623,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 240,
+        "line": 256,
         "column": 1
       }
     },
@@ -42580,7 +42634,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 248,
+        "line": 264,
         "column": 1
       }
     },
@@ -42591,7 +42645,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 258,
+        "line": 274,
         "column": 1
       }
     },
@@ -42602,7 +42656,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 273,
+        "line": 289,
         "column": 1
       }
     },
@@ -42613,7 +42667,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 286,
+        "line": 302,
         "column": 1
       }
     },
@@ -42624,7 +42678,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 294,
+        "line": 310,
         "column": 1
       }
     },
@@ -47729,6 +47783,18 @@
         "sourcePath": "src/data/dataValidation.ts"
       },
       {
+        "fromSymbol": "isDbFieldDefinition",
+        "toSymbol": "isDbDefaultValue",
+        "callExpression": "isDbDefaultValue",
+        "sourcePath": "src/data/dataValidation.ts"
+      },
+      {
+        "fromSymbol": "isDbFieldDefinition",
+        "toSymbol": "isDbGeneratedOnInsert",
+        "callExpression": "isDbGeneratedOnInsert",
+        "sourcePath": "src/data/dataValidation.ts"
+      },
+      {
         "fromSymbol": "isDataOperationRequest",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
@@ -50070,6 +50136,11 @@
       {
         "fromSymbol": "DbRealtimeAdapter",
         "toType": "TRecord",
+        "sourcePath": "src/db.ts"
+      },
+      {
+        "fromSymbol": "DbFieldDefinition",
+        "toType": "DbFieldGeneration",
         "sourcePath": "src/db.ts"
       },
       {
