@@ -4,6 +4,7 @@ import { isOptionalString } from '@ankhorage/utility/string';
 
 import { isSerializableValue } from '../serializable.js';
 
+import { isDataOperationFailureDetail } from './isDataOperationFailureDetail.js';
 import type { DataSchema, DataSchemaSlot } from './schemas.js';
 
 const DATA_SCHEMA_TYPES = new Set([
@@ -108,6 +109,7 @@ function isDataOperationDetails(value: Record<string, unknown>): boolean {
     (value.request === undefined || isDataOperationRequest(value.request)) &&
     (value.response === undefined || isDataOperationResponse(value.response)) &&
     [value.validationError, value.conflictError].every(isOptionalDataOperationErrorDeclaration) &&
+    (value.failureDetail === undefined || isDataOperationFailureDetail(value.failureDetail)) &&
     (value.pagination === undefined || isRecord(value.pagination)) &&
     (value.database === undefined || isDataOperationDatabaseTarget(value.database)) &&
     (value.credential === undefined || isCredentialRef(value.credential)) &&

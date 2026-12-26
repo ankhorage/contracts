@@ -100,6 +100,56 @@ export interface DataOperationConflictError {
   readonly codes: readonly string[];
 }
 
+/***
+ * Declares an explicitly permitted, typed projection from one operation failure response. A case
+ * applies only when both its exact HTTP `status` and the code at the enclosing `codePath` match.
+ *
+ * Consumers expose only these fields after validating their paths and types. They must distinguish
+ * a matched failure from a success response. An undeclared, unmatched or malformed response keeps
+ * the normal diagnostic.
+ *
+ * @security failureDetail.test.ts#admits only declared typed details for an exact status-and-code pair
+ */
+export interface DataOperationFailureDetail {
+  readonly cases: readonly DataOperationFailureDetailCase[];
+  readonly codePath: DataPath;
+}
+
+/*** Declares the only status-and-code pair that may expose its listed failure detail fields. */
+export interface DataOperationFailureDetailCase {
+  readonly code: string;
+  readonly details: readonly DataOperationFailureDetailField[];
+  readonly status: number;
+}
+
+/*** Declares one caller-safe failure detail field and the body path from which it may be read. */
+export type DataOperationFailureDetailField =
+  | DataOperationFailureDetailCodeField
+  | DataOperationFailureDetailIntegerArrayField
+  | DataOperationFailureDetailIntegerField;
+
+/*** Declares one approved reason-code projection from an exact failure response. */
+export interface DataOperationFailureDetailCodeField {
+  readonly codes: readonly string[];
+  readonly name: string;
+  readonly path: DataPath;
+  readonly type: 'code';
+}
+
+/*** Declares one safe integer projection from an exact failure response. */
+export interface DataOperationFailureDetailIntegerField {
+  readonly name: string;
+  readonly path: DataPath;
+  readonly type: 'integer';
+}
+
+/*** Declares one safe list of row-number integers from an exact failure response. */
+export interface DataOperationFailureDetailIntegerArrayField {
+  readonly name: string;
+  readonly path: DataPath;
+  readonly type: 'integer-array';
+}
+
 export interface DataOperationConfig {
   readonly id: OperationId;
   readonly intent: DataOperationIntent;
@@ -109,6 +159,7 @@ export interface DataOperationConfig {
   readonly database?: DataOperationDatabaseTarget;
   readonly description?: string;
   readonly endpointId?: EndpointId;
+  readonly failureDetail?: DataOperationFailureDetail;
   readonly metadata?: DataContractValue;
   readonly method?: DataOperationMethod;
   readonly name?: string;
