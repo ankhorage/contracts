@@ -2215,7 +2215,7 @@ Source: `src/data/endpoints.ts:22:1`
 
 Kind: `type`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:103:1`
+Source: `src/data/operations.ts:153:1`
 
 ### Members
 
@@ -2226,6 +2226,7 @@ Source: `src/data/operations.ts:103:1`
 | database | property | `DataOperationDatabaseTarget \| undefined` | no |  |
 | description | property | `string \| undefined` | no |  |
 | endpointId | property | `string \| undefined` | no |  |
+| failureDetail | property | `DataOperationFailureDetail \| undefined` | no |  |
 | id | property | `string` | yes |  |
 | intent | property | `DataOperationIntent` | yes |  |
 | metadata | property | `import("../serializable.js").SerializableValue \| undefined` | no |  |
@@ -2281,6 +2282,101 @@ Source: `src/data/operations.ts:54:1`
 | dataSourceId | property | `string` | yes |  |
 | operations | property | `readonly DbCrudOperation[]` | yes |  |
 | schema | property | `string \| undefined` | no |  |
+
+## DataOperationFailureDetail
+
+Kind: `type`
+Module: `src/data/operations.ts`
+Source: `src/data/operations.ts:113:1`
+
+Declares an explicitly permitted, typed projection from one operation failure response. A case
+applies only when both its exact HTTP `status` and the code at the enclosing `codePath` match.
+
+Consumers expose only these fields after validating their paths and types. They must distinguish
+a matched failure from a success response. An undeclared, unmatched or malformed response keeps
+the normal diagnostic.
+
+Security tests: `failureDetail.test.ts#admits only declared typed details for an exact status-and-code pair`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| cases | property | `readonly DataOperationFailureDetailCase[]` | yes |  |
+| codePath | property | `string` | yes |  |
+
+## DataOperationFailureDetailCase
+
+Kind: `type`
+Module: `src/data/operations.ts`
+Source: `src/data/operations.ts:119:1`
+
+Declares the only status-and-code pair that may expose its listed failure detail fields.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| code | property | `string` | yes |  |
+| details | property | `readonly DataOperationFailureDetailField[]` | yes |  |
+| status | property | `number` | yes |  |
+
+## DataOperationFailureDetailCodeField
+
+Kind: `type`
+Module: `src/data/operations.ts`
+Source: `src/data/operations.ts:132:1`
+
+Declares one approved reason-code projection from an exact failure response.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| codes | property | `readonly string[]` | yes |  |
+| name | property | `string` | yes |  |
+| path | property | `string` | yes |  |
+| type | property | `"code"` | yes |  |
+
+## DataOperationFailureDetailField
+
+Kind: `unknown`
+Module: `src/data/operations.ts`
+Source: `src/data/operations.ts:126:1`
+
+Declares one caller-safe failure detail field and the body path from which it may be read.
+
+## DataOperationFailureDetailIntegerArrayField
+
+Kind: `type`
+Module: `src/data/operations.ts`
+Source: `src/data/operations.ts:147:1`
+
+Declares one safe list of row-number integers from an exact failure response.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| name | property | `string` | yes |  |
+| path | property | `string` | yes |  |
+| type | property | `"integer-array"` | yes |  |
+
+## DataOperationFailureDetailIntegerField
+
+Kind: `type`
+Module: `src/data/operations.ts`
+Source: `src/data/operations.ts:140:1`
+
+Declares one safe integer projection from an exact failure response.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| name | property | `string` | yes |  |
+| path | property | `string` | yes |  |
+| type | property | `"integer"` | yes |  |
 
 ## DataOperationIntent
 
@@ -2345,7 +2441,7 @@ Source: `src/data/operations.ts:15:1`
 
 Kind: `unknown`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:122:1`
+Source: `src/data/operations.ts:173:1`
 
 ## DataOperationRequest
 
@@ -5206,7 +5302,7 @@ Validate the complete serialized `AppManifest.navigator` slice.
 
 Kind: `function`
 Module: `src/data/dataValidation.ts`
-Source: `src/data/dataValidation.ts:260:1`
+Source: `src/data/dataValidation.ts:262:1`
 
 Validate supported schema types, constraints and compositions.
 
@@ -5220,7 +5316,7 @@ Validate supported schema types, constraints and compositions.
 
 Kind: `function`
 Module: `src/data/dataValidation.ts`
-Source: `src/data/dataValidation.ts:251:1`
+Source: `src/data/dataValidation.ts:253:1`
 
 Validate an inline schema or named schema-reference slot.
 

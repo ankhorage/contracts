@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v31.4.0",
+      "value": "v31.5.0",
       "color": "cb3837"
     },
     {
@@ -625,6 +625,7 @@
       "path": "src/data/dataValidation.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/data/isDataOperationFailureDetail.ts",
         "src/data/schemas.ts",
         "src/serializable.ts"
       ],
@@ -708,6 +709,12 @@
         "DataOperationConfig",
         "DataOperationConflictError",
         "DataOperationDatabaseTarget",
+        "DataOperationFailureDetail",
+        "DataOperationFailureDetailCase",
+        "DataOperationFailureDetailCodeField",
+        "DataOperationFailureDetailField",
+        "DataOperationFailureDetailIntegerArrayField",
+        "DataOperationFailureDetailIntegerField",
         "DataOperationIntent",
         "DataOperationMethod",
         "DataOperationPagination",
@@ -759,6 +766,14 @@
       ]
     },
     {
+      "path": "src/data/isDataOperationFailureDetail.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "isDataOperationFailureDetail"
+      ]
+    },
+    {
       "path": "src/data/operations.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -772,6 +787,12 @@
         "DataOperationConfig",
         "DataOperationConflictError",
         "DataOperationDatabaseTarget",
+        "DataOperationFailureDetail",
+        "DataOperationFailureDetailCase",
+        "DataOperationFailureDetailCodeField",
+        "DataOperationFailureDetailField",
+        "DataOperationFailureDetailIntegerArrayField",
+        "DataOperationFailureDetailIntegerField",
         "DataOperationIntent",
         "DataOperationMethod",
         "DataOperationPagination",
@@ -1317,6 +1338,12 @@
         "DataOperationConfig",
         "DataOperationConflictError",
         "DataOperationDatabaseTarget",
+        "DataOperationFailureDetail",
+        "DataOperationFailureDetailCase",
+        "DataOperationFailureDetailCodeField",
+        "DataOperationFailureDetailField",
+        "DataOperationFailureDetailIntegerArrayField",
+        "DataOperationFailureDetailIntegerField",
         "DataOperationIntent",
         "DataOperationMethod",
         "DataOperationPagination",
@@ -11368,7 +11395,7 @@
       "modulePath": "src/data/operations.ts",
       "sourceLocation": {
         "filePath": "src/data/operations.ts",
-        "line": 103,
+        "line": 153,
         "column": 1
       },
       "exportPaths": [
@@ -11378,6 +11405,7 @@
         "CredentialRef",
         "DataOperationConflictError",
         "DataOperationDatabaseTarget",
+        "DataOperationFailureDetail",
         "DataOperationIntent",
         "DataOperationMethod",
         "DataOperationPagination",
@@ -11421,6 +11449,13 @@
           "name": "endpointId",
           "kind": "property",
           "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "failureDetail",
+          "kind": "property",
+          "type": "DataOperationFailureDetail | undefined",
           "required": false,
           "description": null
         },
@@ -11591,6 +11626,254 @@
           "kind": "property",
           "type": "string | undefined",
           "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "DataOperationFailureDetail",
+      "title": null,
+      "description": "Declares an explicitly permitted, typed projection from one operation failure response. A case\napplies only when both its exact HTTP `status` and the code at the enclosing `codePath` match.\n\nConsumers expose only these fields after validating their paths and types. They must distinguish\na matched failure from a success response. An undeclared, unmatched or malformed response keeps\nthe normal diagnostic.",
+      "isReadme": false,
+      "see": [],
+      "security": [
+        "failureDetail.test.ts#admits only declared typed details for an exact status-and-code pair"
+      ],
+      "kind": "type",
+      "modulePath": "src/data/operations.ts",
+      "sourceLocation": {
+        "filePath": "src/data/operations.ts",
+        "line": 113,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "DataOperationFailureDetailCase"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "cases",
+          "kind": "property",
+          "type": "readonly DataOperationFailureDetailCase[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "codePath",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "DataOperationFailureDetailCase",
+      "title": null,
+      "description": "Declares the only status-and-code pair that may expose its listed failure detail fields.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/data/operations.ts",
+      "sourceLocation": {
+        "filePath": "src/data/operations.ts",
+        "line": 119,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "DataOperationFailureDetailField"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "code",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "details",
+          "kind": "property",
+          "type": "readonly DataOperationFailureDetailField[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "status",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "DataOperationFailureDetailCodeField",
+      "title": null,
+      "description": "Declares one approved reason-code projection from an exact failure response.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/data/operations.ts",
+      "sourceLocation": {
+        "filePath": "src/data/operations.ts",
+        "line": 132,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "codes",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "path",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "type",
+          "kind": "property",
+          "type": "\"code\"",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "DataOperationFailureDetailField",
+      "title": null,
+      "description": "Declares one caller-safe failure detail field and the body path from which it may be read.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/data/operations.ts",
+      "sourceLocation": {
+        "filePath": "src/data/operations.ts",
+        "line": 126,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "DataOperationFailureDetailIntegerArrayField",
+      "title": null,
+      "description": "Declares one safe list of row-number integers from an exact failure response.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/data/operations.ts",
+      "sourceLocation": {
+        "filePath": "src/data/operations.ts",
+        "line": 147,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "path",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "type",
+          "kind": "property",
+          "type": "\"integer-array\"",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "DataOperationFailureDetailIntegerField",
+      "title": null,
+      "description": "Declares one safe integer projection from an exact failure response.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/data/operations.ts",
+      "sourceLocation": {
+        "filePath": "src/data/operations.ts",
+        "line": 140,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "path",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "type",
+          "kind": "property",
+          "type": "\"integer\"",
+          "required": true,
           "description": null
         }
       ],
@@ -11837,7 +12120,7 @@
       "modulePath": "src/data/operations.ts",
       "sourceLocation": {
         "filePath": "src/data/operations.ts",
-        "line": 122,
+        "line": 173,
         "column": 1
       },
       "exportPaths": [
@@ -21849,7 +22132,7 @@
       "modulePath": "src/data/dataValidation.ts",
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 260,
+        "line": 262,
         "column": 1
       },
       "exportPaths": [
@@ -21885,7 +22168,7 @@
       "modulePath": "src/data/dataValidation.ts",
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 251,
+        "line": 253,
         "column": 1
       },
       "exportPaths": [
@@ -42464,7 +42747,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 27,
+        "line": 28,
         "column": 1
       }
     },
@@ -42475,7 +42758,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 38,
+        "line": 39,
         "column": 1
       }
     },
@@ -42486,7 +42769,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 43,
+        "line": 44,
         "column": 1
       }
     },
@@ -42497,7 +42780,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 54,
+        "line": 55,
         "column": 1
       }
     },
@@ -42508,7 +42791,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 66,
+        "line": 67,
         "column": 1
       }
     },
@@ -42519,7 +42802,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 86,
+        "line": 87,
         "column": 1
       }
     },
@@ -42530,7 +42813,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 91,
+        "line": 92,
         "column": 1
       }
     },
@@ -42541,7 +42824,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 106,
+        "line": 107,
         "column": 1
       }
     },
@@ -42552,7 +42835,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 119,
+        "line": 121,
         "column": 1
       }
     },
@@ -42563,7 +42846,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 136,
+        "line": 138,
         "column": 1
       }
     },
@@ -42574,7 +42857,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 146,
+        "line": 148,
         "column": 1
       }
     },
@@ -42585,7 +42868,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 162,
+        "line": 164,
         "column": 1
       }
     },
@@ -42596,7 +42879,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 177,
+        "line": 179,
         "column": 1
       }
     },
@@ -42607,7 +42890,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 184,
+        "line": 186,
         "column": 1
       }
     },
@@ -42618,7 +42901,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 194,
+        "line": 196,
         "column": 1
       }
     },
@@ -42629,7 +42912,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 205,
+        "line": 207,
         "column": 1
       }
     },
@@ -42640,7 +42923,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 219,
+        "line": 221,
         "column": 1
       }
     },
@@ -42651,7 +42934,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 232,
+        "line": 234,
         "column": 1
       }
     },
@@ -42662,7 +42945,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 237,
+        "line": 239,
         "column": 1
       }
     },
@@ -42673,7 +42956,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 251,
+        "line": 253,
         "column": 1
       }
     },
@@ -42684,7 +42967,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 260,
+        "line": 262,
         "column": 1
       }
     },
@@ -42695,7 +42978,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 268,
+        "line": 270,
         "column": 1
       }
     },
@@ -42706,7 +42989,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 278,
+        "line": 280,
         "column": 1
       }
     },
@@ -42717,7 +43000,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 293,
+        "line": 295,
         "column": 1
       }
     },
@@ -42728,7 +43011,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 306,
+        "line": 308,
         "column": 1
       }
     },
@@ -42739,7 +43022,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/dataValidation.ts",
-        "line": 314,
+        "line": 316,
         "column": 1
       }
     },
@@ -42850,6 +43133,50 @@
       "sourceLocation": {
         "filePath": "src/data/isApiDefinitionRegistry.ts",
         "line": 131,
+        "column": 1
+      }
+    },
+    {
+      "name": "isDataOperationFailureDetail",
+      "description": "Validate explicitly declared and caller-safe details for exact operation failure cases.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/data/isDataOperationFailureDetail.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "isDataOperationFailureDetailCase",
+      "description": "Validate an exact HTTP failure status/code pair and its bounded detail field projections.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/data/isDataOperationFailureDetail.ts",
+        "line": 28,
+        "column": 1
+      }
+    },
+    {
+      "name": "isDataOperationFailureDetailField",
+      "description": "Validate a single typed caller-safe detail field projection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/data/isDataOperationFailureDetail.ts",
+        "line": 48,
+        "column": 1
+      }
+    },
+    {
+      "name": "isDataOperationFailureDetailFieldIdentity",
+      "description": "Validate the name, path and type shared by every caller-safe detail field projection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/data/isDataOperationFailureDetail.ts",
+        "line": 64,
         "column": 1
       }
     },
@@ -44684,6 +45011,11 @@
       {
         "fromPath": "src/data/dataValidation.ts",
         "toPath": "src/serializable.ts",
+        "sourcePath": "src/data/dataValidation.ts"
+      },
+      {
+        "fromPath": "src/data/dataValidation.ts",
+        "toPath": "src/data/isDataOperationFailureDetail.ts",
         "sourcePath": "src/data/dataValidation.ts"
       },
       {
@@ -47773,6 +48105,12 @@
       },
       {
         "fromSymbol": "isDataOperationDetails",
+        "toSymbol": "isDataOperationFailureDetail",
+        "callExpression": "isDataOperationFailureDetail",
+        "sourcePath": "src/data/dataValidation.ts"
+      },
+      {
+        "fromSymbol": "isDataOperationDetails",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
         "sourcePath": "src/data/dataValidation.ts"
@@ -48214,6 +48552,54 @@
         "toSymbol": "isOptionalString",
         "callExpression": "isOptionalString",
         "sourcePath": "src/data/isApiDefinitionRegistry.ts"
+      },
+      {
+        "fromSymbol": "isDataOperationFailureDetail",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/data/isDataOperationFailureDetail.ts"
+      },
+      {
+        "fromSymbol": "isDataOperationFailureDetail",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/data/isDataOperationFailureDetail.ts"
+      },
+      {
+        "fromSymbol": "isDataOperationFailureDetailCase",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/data/isDataOperationFailureDetail.ts"
+      },
+      {
+        "fromSymbol": "isDataOperationFailureDetailCase",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/data/isDataOperationFailureDetail.ts"
+      },
+      {
+        "fromSymbol": "isDataOperationFailureDetailField",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/data/isDataOperationFailureDetail.ts"
+      },
+      {
+        "fromSymbol": "isDataOperationFailureDetailField",
+        "toSymbol": "isDataOperationFailureDetailFieldIdentity",
+        "callExpression": "isDataOperationFailureDetailFieldIdentity",
+        "sourcePath": "src/data/isDataOperationFailureDetail.ts"
+      },
+      {
+        "fromSymbol": "isDataOperationFailureDetailField",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/data/isDataOperationFailureDetail.ts"
+      },
+      {
+        "fromSymbol": "isDataOperationFailureDetailField",
+        "toSymbol": "isStringArray",
+        "callExpression": "isStringArray",
+        "sourcePath": "src/data/isDataOperationFailureDetail.ts"
       },
       {
         "fromSymbol": "optionalText",
@@ -49920,6 +50306,16 @@
         "sourcePath": "src/data/operations.ts"
       },
       {
+        "fromSymbol": "DataOperationFailureDetail",
+        "toType": "DataOperationFailureDetailCase",
+        "sourcePath": "src/data/operations.ts"
+      },
+      {
+        "fromSymbol": "DataOperationFailureDetailCase",
+        "toType": "DataOperationFailureDetailField",
+        "sourcePath": "src/data/operations.ts"
+      },
+      {
         "fromSymbol": "DataOperationConfig",
         "toType": "CredentialRef",
         "sourcePath": "src/data/operations.ts"
@@ -49932,6 +50328,11 @@
       {
         "fromSymbol": "DataOperationConfig",
         "toType": "DataOperationDatabaseTarget",
+        "sourcePath": "src/data/operations.ts"
+      },
+      {
+        "fromSymbol": "DataOperationConfig",
+        "toType": "DataOperationFailureDetail",
         "sourcePath": "src/data/operations.ts"
       },
       {

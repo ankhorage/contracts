@@ -33,6 +33,7 @@ graph LR
   module_src_data_ids_ts["src/data/ids.ts"]
   module_src_data_index_ts["src/data/index.ts"]
   module_src_data_isApiDefinitionRegistry_ts["src/data/isApiDefinitionRegistry.ts"]
+  module_src_data_isDataOperationFailureDetail_ts["src/data/isDataOperationFailureDetail.ts"]
   module_src_data_operations_ts["src/data/operations.ts"]
   module_src_data_refs_ts["src/data/refs.ts"]
   module_src_data_schemas_ts["src/data/schemas.ts"]
@@ -706,6 +707,7 @@ graph LR
   export_DataOperationConfig -.-> export_CredentialRef
   export_DataOperationConfig -.-> export_DataOperationConflictError
   export_DataOperationConfig -.-> export_DataOperationDatabaseTarget
+  export_DataOperationConfig -.-> export_DataOperationFailureDetail
   export_DataOperationConfig -.-> export_DataOperationIntent
   export_DataOperationConfig -.-> export_DataOperationMethod
   export_DataOperationConfig -.-> export_DataOperationPagination
@@ -719,6 +721,20 @@ graph LR
   export_DataOperationDatabaseTarget["DataOperationDatabaseTarget"]
   module_src_data_operations_ts --> export_DataOperationDatabaseTarget
   export_DataOperationDatabaseTarget -.-> export_DbCrudOperation
+  export_DataOperationFailureDetail["DataOperationFailureDetail"]
+  module_src_data_operations_ts --> export_DataOperationFailureDetail
+  export_DataOperationFailureDetail -.-> export_DataOperationFailureDetailCase
+  export_DataOperationFailureDetailCase["DataOperationFailureDetailCase"]
+  module_src_data_operations_ts --> export_DataOperationFailureDetailCase
+  export_DataOperationFailureDetailCase -.-> export_DataOperationFailureDetailField
+  export_DataOperationFailureDetailCodeField["DataOperationFailureDetailCodeField"]
+  module_src_data_operations_ts --> export_DataOperationFailureDetailCodeField
+  export_DataOperationFailureDetailField["DataOperationFailureDetailField"]
+  module_src_data_operations_ts --> export_DataOperationFailureDetailField
+  export_DataOperationFailureDetailIntegerArrayField["DataOperationFailureDetailIntegerArrayField"]
+  module_src_data_operations_ts --> export_DataOperationFailureDetailIntegerArrayField
+  export_DataOperationFailureDetailIntegerField["DataOperationFailureDetailIntegerField"]
+  module_src_data_operations_ts --> export_DataOperationFailureDetailIntegerField
   export_DataOperationIntent["DataOperationIntent"]
   module_src_data_operations_ts --> export_DataOperationIntent
   export_DataOperationMethod["DataOperationMethod"]

@@ -124,6 +124,7 @@ graph TD
   module_src_data_apis_ts --> module_src_data_values_ts
   module_src_data_dataValidation_ts["src/data/dataValidation.ts"]
   package__ankhorage_contracts -.-> module_src_data_dataValidation_ts
+  module_src_data_dataValidation_ts --> module_src_data_isDataOperationFailureDetail_ts
   module_src_data_dataValidation_ts --> module_src_data_schemas_ts
   module_src_data_dataValidation_ts --> module_src_serializable_ts
   module_src_data_diagnostics_ts["src/data/diagnostics.ts"]
@@ -144,6 +145,8 @@ graph TD
   module_src_data_isApiDefinitionRegistry_ts --> module_src_data_apis_ts
   module_src_data_isApiDefinitionRegistry_ts --> module_src_data_dataValidation_ts
   module_src_data_isApiDefinitionRegistry_ts --> module_src_serializable_ts
+  module_src_data_isDataOperationFailureDetail_ts["src/data/isDataOperationFailureDetail.ts"]
+  package__ankhorage_contracts -.-> module_src_data_isDataOperationFailureDetail_ts
   module_src_data_operations_ts["src/data/operations.ts"]
   package__ankhorage_contracts -.-> module_src_data_operations_ts
   module_src_data_operations_ts --> module_src_data_ids_ts
