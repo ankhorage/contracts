@@ -19,9 +19,9 @@ const OPERATION_INTENTS = new Set(['action', 'create', 'delete', 'read', 'update
 const DB_CRUD_OPERATIONS = new Set(['delete', 'findById', 'insert', 'select', 'update']);
 const DB_FIELD_TYPES = new Set(['boolean', 'datetime', 'json', 'number', 'text', 'uuid']);
 const PARAMETER_LOCATIONS = new Set(['body', 'cookie', 'header', 'path', 'query']);
-const VALIDATION_ERROR_KEYS = ['codePath', 'codes'] as const;
-const VALIDATION_ERROR_CODE = /^[a-z][a-z0-9_]{0,63}$/;
-const VALIDATION_ERROR_CODE_PATH = /^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)*$/;
+const ERROR_DECLARATION_KEYS = ['codePath', 'codes'] as const;
+const ERROR_DECLARATION_CODE = /^[a-z][a-z0-9_]{0,63}$/;
+const ERROR_DECLARATION_CODE_PATH = /^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)*$/;
 
 /*** Validate every endpoint in the data endpoint registry. */
 export function isDataEndpointRegistry(value: unknown): boolean {
@@ -107,8 +107,7 @@ function isDataOperationDetails(value: Record<string, unknown>): boolean {
   return (
     (value.request === undefined || isDataOperationRequest(value.request)) &&
     (value.response === undefined || isDataOperationResponse(value.response)) &&
-    (value.validationError === undefined ||
-      isDataOperationValidationError(value.validationError)) &&
+    [value.validationError, value.conflictError].every(isOptionalDataOperationErrorDeclaration) &&
     (value.pagination === undefined || isRecord(value.pagination)) &&
     (value.database === undefined || isDataOperationDatabaseTarget(value.database)) &&
     (value.credential === undefined || isCredentialRef(value.credential)) &&
@@ -229,16 +228,21 @@ function isDataOperationResponse(value: unknown): boolean {
   );
 }
 
-/*** Validate the body path and unique non-empty code allow-list of declared validation errors. */
-function isDataOperationValidationError(value: unknown): boolean {
+/*** Validate an opt-in operation error declaration that may be absent. */
+function isOptionalDataOperationErrorDeclaration(value: unknown): boolean {
+  return value === undefined || isDataOperationErrorDeclaration(value);
+}
+
+/*** Validate the body path and unique non-empty code allow-list of declared operation errors. */
+function isDataOperationErrorDeclaration(value: unknown): boolean {
   return (
     isRecord(value) &&
-    hasOnlyKeys(value, VALIDATION_ERROR_KEYS) &&
+    hasOnlyKeys(value, ERROR_DECLARATION_KEYS) &&
     typeof value.codePath === 'string' &&
-    VALIDATION_ERROR_CODE_PATH.test(value.codePath) &&
+    ERROR_DECLARATION_CODE_PATH.test(value.codePath) &&
     isStringArray(value.codes) &&
     value.codes.length > 0 &&
-    value.codes.every((code) => VALIDATION_ERROR_CODE.test(code)) &&
+    value.codes.every((code) => ERROR_DECLARATION_CODE.test(code)) &&
     new Set(value.codes).size === value.codes.length
   );
 }

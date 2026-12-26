@@ -79,10 +79,32 @@ export interface DataOperationValidationError {
   readonly codes: readonly string[];
 }
 
+/***
+ * Declares which HTTP 409 conflict codes of an operation a consumer may surface. It is opt-in per
+ * operation and independent of both `response` and `validationError`.
+ *
+ * `codePath` is a dot-separated chain of own properties in the parsed JSON error body, for example
+ * `error.code`. `codes` is the complete allow-list of lowercase snake_case identifiers of at most
+ * 64 characters.
+ *
+ * @security conflictError.test.ts#admits only a body path and allow-listed codes, never server messages
+ *
+ * Apply the declaration only to HTTP 409. Surface the value at `codePath` only when it is
+ * a string that exactly equals a declared code, for example as the diagnostic `code`, with a
+ * consumer-owned message. In every other case (undeclared operation or code, other status, missing
+ * or malformed body) keep the normal diagnostic. Never forward the raw body, server messages or
+ * credentials.
+ */
+export interface DataOperationConflictError {
+  readonly codePath: DataPath;
+  readonly codes: readonly string[];
+}
+
 export interface DataOperationConfig {
   readonly id: OperationId;
   readonly intent: DataOperationIntent;
   readonly protocol: DataOperationProtocol;
+  readonly conflictError?: DataOperationConflictError;
   readonly credential?: CredentialRef;
   readonly database?: DataOperationDatabaseTarget;
   readonly description?: string;
