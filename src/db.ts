@@ -142,10 +142,20 @@ export interface DbRealtimeAdapter {
 
 export type DbFieldType = 'boolean' | 'datetime' | 'json' | 'number' | 'text' | 'uuid';
 
+/**
+ * A server-owned value generated for a field when an authorized insert omits it.
+ *
+ * API implementations must generate these values only after authorization, reject client-supplied
+ * values for the declared field on insert and update, and leave ordinary client-supplied datetime
+ * fields unchanged. This declaration never evaluates a clock, expression, SQL fragment, or code.
+ */
+export type DbFieldGeneration = 'utc-receipt-time' | 'uuid';
+
 export interface DbFieldDefinition {
   readonly name: string;
   readonly type: DbFieldType;
   readonly defaultValue?: boolean | null | number | string;
+  readonly generatedOnInsert?: DbFieldGeneration;
   readonly required?: boolean;
   readonly unique?: boolean;
 }
