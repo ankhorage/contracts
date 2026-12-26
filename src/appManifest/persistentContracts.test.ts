@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'bun:test';
 
-import type { BindingExpression, DatabaseDataSourceConfig, UiNode } from '../index';
+import type {
+  BindingExpression,
+  DatabaseDataSourceConfig,
+  DbFieldDefinition,
+  UiNode,
+} from '../index';
 
 import { isBindingExpression } from './bindings';
 import { isDataSourceRegistry } from './dataSources';
@@ -107,6 +112,50 @@ describe('declarative database sources', () => {
     ];
 
     for (const collections of invalid) {
+      expect(isDataSourceRegistry({ primary: { ...source, collections } })).toBe(false);
+    }
+  });
+});
+
+describe('server-generated database fields', () => {
+  it('accepts declared server-generated UUIDs and UTC receipt timestamps', () => {
+    const fields = [
+      {
+        generatedOnInsert: 'uuid',
+        name: 'record_key',
+        required: true,
+        type: 'uuid',
+        unique: true,
+      },
+      {
+        generatedOnInsert: 'utc-receipt-time',
+        name: 'accepted_at',
+        required: true,
+        type: 'datetime',
+      },
+      { name: 'sampled_at', required: true, type: 'datetime' },
+    ] satisfies readonly DbFieldDefinition[];
+    const source = createSource();
+    const collections = {
+      items: { ...source.collections?.items, fields, primaryKey: 'record_key' },
+    };
+
+    expect(JSON.parse(JSON.stringify(fields))).toEqual(fields);
+    expect(isDataSourceRegistry({ primary: { ...source, collections } })).toBe(true);
+  });
+
+  it('rejects incompatible or ambiguous generated-field declarations', () => {
+    const source = createSource();
+    const invalidFields = [
+      [{ generatedOnInsert: 'uuid', name: 'value', type: 'text' }],
+      [{ generatedOnInsert: 'utc-receipt-time', name: 'value', type: 'uuid' }],
+      [{ defaultValue: 'fixed', generatedOnInsert: 'uuid', name: 'value', type: 'uuid' }],
+      [{ generatedOnInsert: 'random', name: 'value', type: 'uuid' }],
+    ];
+
+    for (const fields of invalidFields) {
+      const collections = { items: { ...source.collections?.items, fields } };
+
       expect(isDataSourceRegistry({ primary: { ...source, collections } })).toBe(false);
     }
   });

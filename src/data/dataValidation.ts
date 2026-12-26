@@ -169,9 +169,25 @@ function isDbFieldDefinition(value: unknown): value is { readonly name: string }
     DB_FIELD_TYPES.has(value.type) &&
     (value.required === undefined || typeof value.required === 'boolean') &&
     (value.unique === undefined || typeof value.unique === 'boolean') &&
-    (value.defaultValue === undefined ||
-      value.defaultValue === null ||
-      ['boolean', 'number', 'string'].includes(typeof value.defaultValue))
+    isDbDefaultValue(value.defaultValue) &&
+    isDbGeneratedOnInsert(value)
+  );
+}
+
+/*** Validate the static scalar default supported by a database field. */
+function isDbDefaultValue(value: unknown): boolean {
+  return (
+    value === undefined || value === null || ['boolean', 'number', 'string'].includes(typeof value)
+  );
+}
+
+/*** Validate a server-owned insert generator and its matching field type. */
+function isDbGeneratedOnInsert(value: Record<string, unknown>): boolean {
+  return (
+    value.generatedOnInsert === undefined ||
+    (value.defaultValue === undefined &&
+      ((value.generatedOnInsert === 'uuid' && value.type === 'uuid') ||
+        (value.generatedOnInsert === 'utc-receipt-time' && value.type === 'datetime')))
   );
 }
 
