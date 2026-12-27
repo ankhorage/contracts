@@ -46,23 +46,37 @@ export type WebsiteAuthoredColor =
     })
   | Extract<WebsiteAuthoredValue, { readonly status: 'unknown' }>;
 
-/*** Whether one authored color differs between color schemes. The verdict belongs to a single
- * declaration and the custom properties substituted into it, never to the whole document.
- * A class or attribute name such as `.dark` or `data-theme` alone never proves `dependent`.
+/*** Browser-resolved color values observed under each preferred color-scheme state. `computed`
+ * identifies these as browser capture evidence rather than authored literals. Both values belong
+ * to the same node and color context that carries this evidence; omitted evidence stays unknown.
+ */
+export interface WebsiteSchemeColorObservation {
+  readonly context: 'computed';
+  readonly dark: string;
+  readonly light: string;
+}
+
+/*** Whether one color differs between color schemes. The verdict belongs to a single declaration
+ * and its substituted custom properties, or to an inherited foreground when no local declaration
+ * exists; it never applies to the whole document. Observed values retain the browser's actual
+ * light and dark states independently from whether their authored cause was proven. A class or
+ * attribute name such as `.dark` or `data-theme` alone never proves `dependent`.
  */
 export type WebsiteSchemeDependence =
   /** Neither was proven: a redefinition may switch it, a source was unreadable, or substitution failed. */
   | {
       readonly reason: 'redefinition' | 'uninspectable' | 'unresolved';
       readonly status: 'unproven';
+      /** Present only when the browser stably observed both preferred-scheme states. */
+      readonly observed?: WebsiteSchemeColorObservation;
     }
   /** Proven by standard CSS: the value differs between light and dark. */
-  | { readonly status: 'dependent' }
+  | { readonly status: 'dependent'; readonly observed?: WebsiteSchemeColorObservation }
   /**
    * Both schemes and every inspected redefinition give the same value. This is a statement about the
    * inspected stylesheets only; it does not cover scripts that later set styles or swap stylesheets.
    */
-  | { readonly status: 'invariant' };
+  | { readonly status: 'invariant'; readonly observed?: WebsiteSchemeColorObservation };
 
 /*** The authored value after substituting the custom properties its `var()` references name.
  * Units stay as authored, so percentages remain percentages. `unknown` means the substitution could
@@ -162,8 +176,14 @@ export type WebsiteForegroundOrigin =
       /** Omitted means unproven. */
       readonly scheme?: WebsiteSchemeDependence;
     }
-  /** This node has no local authored foreground declaration. */
-  | { readonly kind: 'inherited' }
+  /** This node has no local authored foreground declaration. Browser observations still retain
+   * its inherited resolved light/dark values when both captures were stable.
+   */
+  | {
+      readonly kind: 'inherited';
+      /** Omitted when the browser did not stably observe both scheme states. */
+      readonly scheme?: WebsiteSchemeDependence;
+    }
   /** Cascade evidence was insufficient to determine the local authored foreground origin. */
   | { readonly kind: 'unknown' };
 
