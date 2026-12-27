@@ -30,6 +30,7 @@ export type {
   WebsiteColorSchemeEvidence,
   WebsiteForegroundOrigin,
   WebsiteResolvedAuthoredValue,
+  WebsiteSchemeColorObservation,
   WebsiteSchemeDependence,
 } from './websiteAuthoredStyle.js';
 export type {
