@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 31.6.0
+
+### Minor Changes
+
+- aa11d94: Preserve browser-observed light and dark color evidence on website scheme verdicts.
+
 ## 31.5.0
 
 ### Minor Changes
