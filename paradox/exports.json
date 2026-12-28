@@ -6191,7 +6191,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 83,
+      "line": 85,
       "column": 1
     },
     "exportPaths": [
@@ -6215,6 +6215,13 @@
         "type": "string",
         "required": true,
         "description": null
+      },
+      {
+        "name": "targetPath",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
       }
     ],
     "structuredRows": []
@@ -6230,7 +6237,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 241,
+      "line": 244,
       "column": 1
     },
     "exportPaths": [
@@ -6277,7 +6284,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 238,
+      "line": 241,
       "column": 1
     },
     "exportPaths": [
@@ -6321,7 +6328,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 93,
+      "line": 96,
       "column": 1
     },
     "exportPaths": [
@@ -6368,7 +6375,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 114,
+      "line": 117,
       "column": 1
     },
     "exportPaths": [
@@ -6412,7 +6419,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 170,
+      "line": 173,
       "column": 1
     },
     "exportPaths": [
@@ -6466,7 +6473,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 178,
+      "line": 181,
       "column": 1
     },
     "exportPaths": [
@@ -6505,7 +6512,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 135,
+      "line": 138,
       "column": 1
     },
     "exportPaths": [
@@ -6551,7 +6558,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 121,
+      "line": 124,
       "column": 1
     },
     "exportPaths": [
@@ -6595,7 +6602,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 149,
+      "line": 152,
       "column": 1
     },
     "exportPaths": [
@@ -6617,7 +6624,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 142,
+      "line": 145,
       "column": 1
     },
     "exportPaths": [
@@ -6663,7 +6670,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 106,
+      "line": 109,
       "column": 1
     },
     "exportPaths": [
@@ -6685,7 +6692,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 162,
+      "line": 165,
       "column": 1
     },
     "exportPaths": [
@@ -6738,7 +6745,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 128,
+      "line": 131,
       "column": 1
     },
     "exportPaths": [
@@ -6784,7 +6791,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 184,
+      "line": 187,
       "column": 1
     },
     "exportPaths": [
@@ -6830,7 +6837,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 191,
+      "line": 194,
       "column": 1
     },
     "exportPaths": [
@@ -6876,7 +6883,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 156,
+      "line": 159,
       "column": 1
     },
     "exportPaths": [
@@ -6898,7 +6905,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 100,
+      "line": 103,
       "column": 1
     },
     "exportPaths": [
@@ -6937,7 +6944,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 198,
+      "line": 201,
       "column": 1
     },
     "exportPaths": [
@@ -6959,7 +6966,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 237,
+      "line": 240,
       "column": 1
     },
     "exportPaths": [
@@ -6981,7 +6988,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 236,
+      "line": 239,
       "column": 1
     },
     "exportPaths": [
@@ -7118,7 +7125,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 248,
+      "line": 251,
       "column": 1
     },
     "exportPaths": [
@@ -7165,7 +7172,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 254,
+      "line": 257,
       "column": 1
     },
     "exportPaths": [
@@ -7587,7 +7594,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 271,
+      "line": 274,
       "column": 1
     },
     "exportPaths": [
@@ -7641,7 +7648,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 278,
+      "line": 281,
       "column": 1
     },
     "exportPaths": [
@@ -12739,7 +12746,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 266,
+      "line": 269,
       "column": 1
     },
     "exportPaths": [
@@ -23676,7 +23683,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 256,
+      "line": 259,
       "column": 1
     },
     "exportPaths": [
@@ -26426,7 +26433,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 264,
+      "line": 267,
       "column": 1
     },
     "exportPaths": [

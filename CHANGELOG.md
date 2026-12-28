@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 31.8.0
+
+### Minor Changes
+
+- fdde7f1: Declare additive nested destinations for collection item enrichment reads.
+
 ## 31.7.0
 
 ### Minor Changes
