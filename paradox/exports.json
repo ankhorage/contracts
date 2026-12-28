@@ -6230,7 +6230,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 132,
+      "line": 241,
       "column": 1
     },
     "exportPaths": [
@@ -6277,7 +6277,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 129,
+      "line": 238,
       "column": 1
     },
     "exportPaths": [
@@ -6311,6 +6311,622 @@
     "structuredRows": []
   },
   {
+    "name": "BindingEventCollectionInvocation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/bindings.ts",
+    "sourceLocation": {
+      "filePath": "src/bindings.ts",
+      "line": 93,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "BindingEventCollectionItemInvocation",
+      "BindingExpression"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "item",
+        "kind": "property",
+        "type": "BindingEventCollectionItemInvocation",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "result",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "source",
+        "kind": "property",
+        "type": "BindingExpression",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BindingEventCollectionInvocationEmptyResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/bindings.ts",
+    "sourceLocation": {
+      "filePath": "src/bindings.ts",
+      "line": 114,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "outcomes",
+        "kind": "property",
+        "type": "readonly []",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "source",
+        "kind": "property",
+        "type": "\"empty\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "\"empty\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BindingEventCollectionInvocationError",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/bindings.ts",
+    "sourceLocation": {
+      "filePath": "src/bindings.ts",
+      "line": 170,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "BindingEventCollectionInvocationErrorDetail",
+      "SerializableValue"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "error",
+        "kind": "property",
+        "type": "BindingEventCollectionInvocationErrorDetail | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "index",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "item",
+        "kind": "property",
+        "type": "SerializableValue",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "\"error\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BindingEventCollectionInvocationErrorDetail",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/bindings.ts",
+    "sourceLocation": {
+      "filePath": "src/bindings.ts",
+      "line": 178,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SerializableValue"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "code",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "details",
+        "kind": "property",
+        "type": "SerializableValue | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BindingEventCollectionInvocationErrorResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/bindings.ts",
+    "sourceLocation": {
+      "filePath": "src/bindings.ts",
+      "line": 135,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "BindingEventCollectionInvocationUnsuccessfulOutcome"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "outcomes",
+        "kind": "property",
+        "type": "readonly BindingEventCollectionInvocationUnsuccessfulOutcome[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "source",
+        "kind": "property",
+        "type": "\"resolved\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "\"error\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BindingEventCollectionInvocationInvalidSourceResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/bindings.ts",
+    "sourceLocation": {
+      "filePath": "src/bindings.ts",
+      "line": 121,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "outcomes",
+        "kind": "property",
+        "type": "readonly []",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "source",
+        "kind": "property",
+        "type": "\"invalid\" | \"missing\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "\"error\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BindingEventCollectionInvocationOutcome",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/bindings.ts",
+    "sourceLocation": {
+      "filePath": "src/bindings.ts",
+      "line": 149,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "BindingEventCollectionInvocationPartialResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/bindings.ts",
+    "sourceLocation": {
+      "filePath": "src/bindings.ts",
+      "line": 142,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "BindingEventCollectionInvocationOutcome"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "outcomes",
+        "kind": "property",
+        "type": "readonly BindingEventCollectionInvocationOutcome[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "source",
+        "kind": "property",
+        "type": "\"resolved\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "\"partial\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BindingEventCollectionInvocationResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/bindings.ts",
+    "sourceLocation": {
+      "filePath": "src/bindings.ts",
+      "line": 106,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "BindingEventCollectionInvocationSuccess",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/bindings.ts",
+    "sourceLocation": {
+      "filePath": "src/bindings.ts",
+      "line": 162,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SerializableValue"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "index",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "item",
+        "kind": "property",
+        "type": "SerializableValue",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "result",
+        "kind": "property",
+        "type": "SerializableValue",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "\"success\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BindingEventCollectionInvocationSuccessResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/bindings.ts",
+    "sourceLocation": {
+      "filePath": "src/bindings.ts",
+      "line": 128,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "BindingEventCollectionInvocationSuccess"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "outcomes",
+        "kind": "property",
+        "type": "readonly BindingEventCollectionInvocationSuccess[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "source",
+        "kind": "property",
+        "type": "\"resolved\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "\"success\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BindingEventCollectionInvocationUnattempted",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/bindings.ts",
+    "sourceLocation": {
+      "filePath": "src/bindings.ts",
+      "line": 184,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SerializableValue"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "index",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "item",
+        "kind": "property",
+        "type": "SerializableValue",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "\"unattempted\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BindingEventCollectionInvocationUnknown",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/bindings.ts",
+    "sourceLocation": {
+      "filePath": "src/bindings.ts",
+      "line": 191,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SerializableValue"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "index",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "item",
+        "kind": "property",
+        "type": "SerializableValue",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "\"unknown\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BindingEventCollectionInvocationUnsuccessfulOutcome",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/bindings.ts",
+    "sourceLocation": {
+      "filePath": "src/bindings.ts",
+      "line": 156,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "BindingEventCollectionItemInvocation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/bindings.ts",
+    "sourceLocation": {
+      "filePath": "src/bindings.ts",
+      "line": 100,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "BindingExpression"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "capability",
+        "kind": "property",
+        "type": "`${string}.${string}`",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "input",
+        "kind": "property",
+        "type": "Readonly<Record<string, BindingExpression>> | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "BindingExpression",
     "title": null,
     "description": null,
@@ -6321,7 +6937,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 89,
+      "line": 198,
       "column": 1
     },
     "exportPaths": [
@@ -6343,7 +6959,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 128,
+      "line": 237,
       "column": 1
     },
     "exportPaths": [
@@ -6365,7 +6981,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 127,
+      "line": 236,
       "column": 1
     },
     "exportPaths": [
@@ -6502,7 +7118,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 139,
+      "line": 248,
       "column": 1
     },
     "exportPaths": [
@@ -6549,7 +7165,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 145,
+      "line": 254,
       "column": 1
     },
     "exportPaths": [
@@ -6971,7 +7587,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 162,
+      "line": 271,
       "column": 1
     },
     "exportPaths": [
@@ -7025,7 +7641,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 169,
+      "line": 278,
       "column": 1
     },
     "exportPaths": [
@@ -12123,7 +12739,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 157,
+      "line": 266,
       "column": 1
     },
     "exportPaths": [
@@ -12131,6 +12747,7 @@
     ],
     "relatedSymbols": [
       "BindingCondition",
+      "BindingEventCollectionInvocation",
       "BindingInvocation"
     ],
     "signatures": [],
@@ -12138,7 +12755,7 @@
       {
         "name": "target",
         "kind": "property",
-        "type": "BindingInvocation",
+        "type": "BindingInvocation | BindingEventCollectionInvocation",
         "required": true,
         "description": null
       },
@@ -23059,7 +23676,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 147,
+      "line": 256,
       "column": 1
     },
     "exportPaths": [
@@ -23563,7 +24180,7 @@
       {
         "name": "rolloutStatus",
         "kind": "property",
-        "type": "\"draft\" | \"completed\" | \"halted\" | \"inProgress\" | \"missing\"",
+        "type": "\"missing\" | \"draft\" | \"completed\" | \"halted\" | \"inProgress\"",
         "required": true,
         "description": null
       },
@@ -25809,7 +26426,7 @@
     "modulePath": "src/bindings.ts",
     "sourceLocation": {
       "filePath": "src/bindings.ts",
-      "line": 155,
+      "line": 264,
       "column": 1
     },
     "exportPaths": [
@@ -34447,7 +35064,7 @@
       {
         "name": "status",
         "kind": "property",
-        "type": "\"available\" | \"missing\"",
+        "type": "\"missing\" | \"available\"",
         "required": true,
         "description": null
       }

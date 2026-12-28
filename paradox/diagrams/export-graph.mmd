@@ -581,6 +581,48 @@ graph LR
   module_src_bindings_ts --> export_BindingConditionOperator
   export_BindingDataPath["BindingDataPath"]
   module_src_bindings_ts --> export_BindingDataPath
+  export_BindingEventCollectionInvocation["BindingEventCollectionInvocation"]
+  module_src_bindings_ts --> export_BindingEventCollectionInvocation
+  export_BindingEventCollectionInvocation -.-> export_BindingEventCollectionItemInvocation
+  export_BindingEventCollectionInvocation -.-> export_BindingExpression
+  export_BindingEventCollectionInvocationEmptyResult["BindingEventCollectionInvocationEmptyResult"]
+  module_src_bindings_ts --> export_BindingEventCollectionInvocationEmptyResult
+  export_BindingEventCollectionInvocationError["BindingEventCollectionInvocationError"]
+  module_src_bindings_ts --> export_BindingEventCollectionInvocationError
+  export_BindingEventCollectionInvocationError -.-> export_BindingEventCollectionInvocationErrorDetail
+  export_BindingEventCollectionInvocationError -.-> export_SerializableValue
+  export_BindingEventCollectionInvocationErrorDetail["BindingEventCollectionInvocationErrorDetail"]
+  module_src_bindings_ts --> export_BindingEventCollectionInvocationErrorDetail
+  export_BindingEventCollectionInvocationErrorDetail -.-> export_SerializableValue
+  export_BindingEventCollectionInvocationErrorResult["BindingEventCollectionInvocationErrorResult"]
+  module_src_bindings_ts --> export_BindingEventCollectionInvocationErrorResult
+  export_BindingEventCollectionInvocationErrorResult -.-> export_BindingEventCollectionInvocationUnsuccessfulOutcome
+  export_BindingEventCollectionInvocationInvalidSourceResult["BindingEventCollectionInvocationInvalidSourceResult"]
+  module_src_bindings_ts --> export_BindingEventCollectionInvocationInvalidSourceResult
+  export_BindingEventCollectionInvocationOutcome["BindingEventCollectionInvocationOutcome"]
+  module_src_bindings_ts --> export_BindingEventCollectionInvocationOutcome
+  export_BindingEventCollectionInvocationPartialResult["BindingEventCollectionInvocationPartialResult"]
+  module_src_bindings_ts --> export_BindingEventCollectionInvocationPartialResult
+  export_BindingEventCollectionInvocationPartialResult -.-> export_BindingEventCollectionInvocationOutcome
+  export_BindingEventCollectionInvocationResult["BindingEventCollectionInvocationResult"]
+  module_src_bindings_ts --> export_BindingEventCollectionInvocationResult
+  export_BindingEventCollectionInvocationSuccess["BindingEventCollectionInvocationSuccess"]
+  module_src_bindings_ts --> export_BindingEventCollectionInvocationSuccess
+  export_BindingEventCollectionInvocationSuccess -.-> export_SerializableValue
+  export_BindingEventCollectionInvocationSuccessResult["BindingEventCollectionInvocationSuccessResult"]
+  module_src_bindings_ts --> export_BindingEventCollectionInvocationSuccessResult
+  export_BindingEventCollectionInvocationSuccessResult -.-> export_BindingEventCollectionInvocationSuccess
+  export_BindingEventCollectionInvocationUnattempted["BindingEventCollectionInvocationUnattempted"]
+  module_src_bindings_ts --> export_BindingEventCollectionInvocationUnattempted
+  export_BindingEventCollectionInvocationUnattempted -.-> export_SerializableValue
+  export_BindingEventCollectionInvocationUnknown["BindingEventCollectionInvocationUnknown"]
+  module_src_bindings_ts --> export_BindingEventCollectionInvocationUnknown
+  export_BindingEventCollectionInvocationUnknown -.-> export_SerializableValue
+  export_BindingEventCollectionInvocationUnsuccessfulOutcome["BindingEventCollectionInvocationUnsuccessfulOutcome"]
+  module_src_bindings_ts --> export_BindingEventCollectionInvocationUnsuccessfulOutcome
+  export_BindingEventCollectionItemInvocation["BindingEventCollectionItemInvocation"]
+  module_src_bindings_ts --> export_BindingEventCollectionItemInvocation
+  export_BindingEventCollectionItemInvocation -.-> export_BindingExpression
   export_BindingExpression["BindingExpression"]
   module_src_bindings_ts --> export_BindingExpression
   export_BindingInputMap["BindingInputMap"]
@@ -1011,6 +1053,7 @@ graph LR
   export_EventBinding["EventBinding"]
   module_src_bindings_ts --> export_EventBinding
   export_EventBinding -.-> export_BindingCondition
+  export_EventBinding -.-> export_BindingEventCollectionInvocation
   export_EventBinding -.-> export_BindingInvocation
   export_ExpoRouterNavigatorModule["ExpoRouterNavigatorModule"]
   module_src_navigator_planning_ts --> export_ExpoRouterNavigatorModule

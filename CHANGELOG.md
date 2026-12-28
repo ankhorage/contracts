@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 31.7.0
+
+### Minor Changes
+
+- b0f7313: Add portable event collection invocation contracts with explicit aggregate item outcomes.
+
 ## 31.6.0
 
 ### Minor Changes

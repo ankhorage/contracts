@@ -1745,7 +1745,7 @@ Source: `src/bindings.ts:83:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:132:1`
+Source: `src/bindings.ts:241:1`
 
 ### Members
 
@@ -1759,7 +1759,7 @@ Source: `src/bindings.ts:132:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:129:1`
+Source: `src/bindings.ts:238:1`
 
 ## BindingDataPath
 
@@ -1767,23 +1767,209 @@ Kind: `unknown`
 Module: `src/bindings.ts`
 Source: `src/bindings.ts:9:1`
 
+## BindingEventCollectionInvocation
+
+Kind: `type`
+Module: `src/bindings.ts`
+Source: `src/bindings.ts:93:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| item | property | `BindingEventCollectionItemInvocation` | yes |  |
+| result | property | `string` | yes |  |
+| source | property | `BindingExpression` | yes |  |
+
+## BindingEventCollectionInvocationEmptyResult
+
+Kind: `type`
+Module: `src/bindings.ts`
+Source: `src/bindings.ts:114:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| outcomes | property | `readonly []` | yes |  |
+| source | property | `"empty"` | yes |  |
+| status | property | `"empty"` | yes |  |
+
+## BindingEventCollectionInvocationError
+
+Kind: `type`
+Module: `src/bindings.ts`
+Source: `src/bindings.ts:170:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| error | property | `BindingEventCollectionInvocationErrorDetail \| undefined` | no |  |
+| index | property | `number` | yes |  |
+| item | property | `SerializableValue` | yes |  |
+| status | property | `"error"` | yes |  |
+
+## BindingEventCollectionInvocationErrorDetail
+
+Kind: `type`
+Module: `src/bindings.ts`
+Source: `src/bindings.ts:178:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| code | property | `string \| undefined` | no |  |
+| details | property | `SerializableValue \| undefined` | no |  |
+
+## BindingEventCollectionInvocationErrorResult
+
+Kind: `type`
+Module: `src/bindings.ts`
+Source: `src/bindings.ts:135:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| outcomes | property | `readonly BindingEventCollectionInvocationUnsuccessfulOutcome[]` | yes |  |
+| source | property | `"resolved"` | yes |  |
+| status | property | `"error"` | yes |  |
+
+## BindingEventCollectionInvocationInvalidSourceResult
+
+Kind: `type`
+Module: `src/bindings.ts`
+Source: `src/bindings.ts:121:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| outcomes | property | `readonly []` | yes |  |
+| source | property | `"invalid" \| "missing"` | yes |  |
+| status | property | `"error"` | yes |  |
+
+## BindingEventCollectionInvocationOutcome
+
+Kind: `unknown`
+Module: `src/bindings.ts`
+Source: `src/bindings.ts:149:1`
+
+## BindingEventCollectionInvocationPartialResult
+
+Kind: `type`
+Module: `src/bindings.ts`
+Source: `src/bindings.ts:142:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| outcomes | property | `readonly BindingEventCollectionInvocationOutcome[]` | yes |  |
+| source | property | `"resolved"` | yes |  |
+| status | property | `"partial"` | yes |  |
+
+## BindingEventCollectionInvocationResult
+
+Kind: `unknown`
+Module: `src/bindings.ts`
+Source: `src/bindings.ts:106:1`
+
+## BindingEventCollectionInvocationSuccess
+
+Kind: `type`
+Module: `src/bindings.ts`
+Source: `src/bindings.ts:162:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| index | property | `number` | yes |  |
+| item | property | `SerializableValue` | yes |  |
+| result | property | `SerializableValue` | yes |  |
+| status | property | `"success"` | yes |  |
+
+## BindingEventCollectionInvocationSuccessResult
+
+Kind: `type`
+Module: `src/bindings.ts`
+Source: `src/bindings.ts:128:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| outcomes | property | `readonly BindingEventCollectionInvocationSuccess[]` | yes |  |
+| source | property | `"resolved"` | yes |  |
+| status | property | `"success"` | yes |  |
+
+## BindingEventCollectionInvocationUnattempted
+
+Kind: `type`
+Module: `src/bindings.ts`
+Source: `src/bindings.ts:184:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| index | property | `number` | yes |  |
+| item | property | `SerializableValue` | yes |  |
+| status | property | `"unattempted"` | yes |  |
+
+## BindingEventCollectionInvocationUnknown
+
+Kind: `type`
+Module: `src/bindings.ts`
+Source: `src/bindings.ts:191:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| index | property | `number` | yes |  |
+| item | property | `SerializableValue` | yes |  |
+| status | property | `"unknown"` | yes |  |
+
+## BindingEventCollectionInvocationUnsuccessfulOutcome
+
+Kind: `unknown`
+Module: `src/bindings.ts`
+Source: `src/bindings.ts:156:1`
+
+## BindingEventCollectionItemInvocation
+
+Kind: `type`
+Module: `src/bindings.ts`
+Source: `src/bindings.ts:100:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| capability | property | ``${string}.${string}`` | yes |  |
+| input | property | `Readonly<Record<string, BindingExpression>> \| undefined` | no |  |
+
 ## BindingExpression
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:89:1`
+Source: `src/bindings.ts:198:1`
 
 ## BindingInputMap
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:128:1`
+Source: `src/bindings.ts:237:1`
 
 ## BindingInputValue
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:127:1`
+Source: `src/bindings.ts:236:1`
 
 ## BindingInvocation
 
@@ -1820,7 +2006,7 @@ Source: `src/bindings.ts:54:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:139:1`
+Source: `src/bindings.ts:248:1`
 
 ### Members
 
@@ -1834,7 +2020,7 @@ Source: `src/bindings.ts:139:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:145:1`
+Source: `src/bindings.ts:254:1`
 
 ## BindingLookupCase
 
@@ -1959,7 +2145,7 @@ Source: `src/auth.ts:526:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:162:1`
+Source: `src/bindings.ts:271:1`
 
 ### Members
 
@@ -1974,7 +2160,7 @@ Source: `src/bindings.ts:162:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:169:1`
+Source: `src/bindings.ts:278:1`
 
 ## ComponentEventDto
 
@@ -3423,13 +3609,13 @@ Source: `src/data/ids.ts:3:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:157:1`
+Source: `src/bindings.ts:266:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| target | property | `BindingInvocation` | yes |  |
+| target | property | `BindingInvocation \| BindingEventCollectionInvocation` | yes |  |
 | when | property | `BindingCondition \| undefined` | no |  |
 
 ## ExpoRouterNavigatorModule
@@ -6596,7 +6782,7 @@ Source: `src/auth.ts:250:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:147:1`
+Source: `src/bindings.ts:256:1`
 
 ### Members
 
@@ -6739,7 +6925,7 @@ Source: `src/types/deployRelease.ts:41:1`
 | --- | --- | --- | --- | --- |
 | artifactRevision | property | `string \| null` | yes |  |
 | releaseNotes | property | `readonly ReleaseNote[]` | yes |  |
-| rolloutStatus | property | `"draft" \| "completed" \| "halted" \| "inProgress" \| "missing"` | yes |  |
+| rolloutStatus | property | `"missing" \| "draft" \| "completed" \| "halted" \| "inProgress"` | yes |  |
 | target | property | `"android"` | yes |  |
 | userFraction | property | `string \| undefined` | no |  |
 | version | property | `string \| null` | yes |  |
@@ -7397,7 +7583,7 @@ The exact semantic scope of a fact or rule evaluation.
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:155:1`
+Source: `src/bindings.ts:264:1`
 
 ## ScreenMetadataSpec
 
@@ -9804,7 +9990,7 @@ Whether a source value was available without fabricating a replacement.
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | missing | property | `WebsiteMissingValue \| null` | yes |  |
-| status | property | `"available" \| "missing"` | yes |  |
+| status | property | `"missing" \| "available"` | yes |  |
 
 ## WebsiteBackgroundOrigin
 
