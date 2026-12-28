@@ -8,6 +8,8 @@ import {
 import type {
   BindingArrayFilterRule,
   BindingCollectionItemEnrichment,
+  BindingEventCollectionInvocation,
+  BindingEventCollectionInvocationResult,
   BindingExpression,
   BindingInvocation,
   ComponentDataBindingRegistry,
@@ -538,6 +540,97 @@ describe('capability binding contracts', () => {
 
     assertSerializable(loader);
     expect(isScreenDataLoaderDefinition(loader)).toBe(true);
+  });
+
+  it('declares one event collection invocation with an ordered aggregate result slot', () => {
+    const collection: BindingEventCollectionInvocation = {
+      item: {
+        capability: 'api.media.create',
+        input: {
+          reference: { capability: 'runtime.repeat.item', path: 'reference' },
+          reportId: { capability: 'api.reports.create', path: 'id', result: 'report' },
+        },
+      },
+      result: 'mediaLinks',
+      source: { capability: 'state.capture', path: 'uploadedReferences' },
+    };
+    const aggregate: BindingEventCollectionInvocationResult = {
+      outcomes: [
+        {
+          index: 0,
+          item: { reference: 'private://one' },
+          result: { id: 'media-1' },
+          status: 'success',
+        },
+        {
+          error: { code: 'conflict', details: { retryAfterSeconds: 10 } },
+          index: 1,
+          item: { reference: 'private://two' },
+          status: 'error',
+        },
+        { index: 2, item: { reference: 'private://three' }, status: 'unattempted' },
+        { index: 3, item: { reference: 'private://four' }, status: 'unknown' },
+      ],
+      source: 'resolved',
+      status: 'partial',
+    };
+    const bindings: ComponentDataBindingRegistry = {
+      submit: {
+        componentId: 'submit',
+        events: {
+          press: [
+            { target: { capability: 'api.reports.create', result: 'report' } },
+            { target: collection },
+          ],
+        },
+      },
+    };
+
+    assertSerializable(bindings);
+    assertSerializable(aggregate);
+    expect(isComponentDataBindingRegistry(bindings)).toBe(true);
+    expect(isScreenDataLoaderDefinition(collection)).toBe(false);
+  });
+
+  it('rejects malformed or unsupported event collection invocation shapes', () => {
+    const collection = (overrides: Record<string, unknown> = {}) => ({
+      item: { capability: 'api.media.create' },
+      result: 'mediaLinks',
+      source: { capability: 'state.capture', path: 'uploadedReferences' },
+      ...overrides,
+    });
+    const binding = (target: unknown) => ({
+      submit: { componentId: 'submit', events: { press: [{ target }] } },
+    });
+
+    for (const invalid of [
+      collection({ source: null }),
+      collection({ result: '' }),
+      collection({ capability: 'api.reports.create' }),
+      collection({ item: { capability: 'api.media.create', result: 'item' } }),
+      collection({
+        item: { capability: 'api.media.create', schedule: { delayMs: 1, kind: 'debounce' } },
+      }),
+      collection({
+        item: {
+          awaitSequence: { kind: 'literal', value: 'save' },
+          capability: 'api.media.create',
+        },
+      }),
+      collection({
+        item: {
+          capability: 'api.media.create',
+          enrich: { item: { capability: 'api.read', result: 'read' }, path: 'items' },
+        },
+      }),
+      collection({ schedule: { delayMs: 1, kind: 'debounce' } }),
+      collection({ awaitSequence: { kind: 'literal', value: 'save' } }),
+      collection({
+        enrich: { item: { capability: 'api.read', result: 'read' }, path: 'items' },
+      }),
+    ]) {
+      expect(isComponentDataBindingRegistry(binding(invalid))).toBe(false);
+    }
   });
 
   it('rejects collection item reads without loader, item or path contracts', () => {

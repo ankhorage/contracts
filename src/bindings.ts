@@ -85,6 +85,115 @@ export interface BindingCollectionItemEnrichment {
   readonly path: BindingDataPath;
 }
 
+/**
+ * A collection expression and one invocation applied to each resolved `runtime.repeat.item` on an
+ * event. The source is evaluated once; its aggregate result occupies `result` rather than an
+ * item-local slot.
+ */
+export interface BindingEventCollectionInvocation {
+  readonly item: BindingEventCollectionItemInvocation;
+  readonly result: string;
+  readonly source: BindingExpression;
+}
+
+/** One capability invocation applied to a resolved event collection item. */
+export interface BindingEventCollectionItemInvocation {
+  readonly capability: Capability['id'];
+  readonly input?: BindingInputMap;
+}
+
+/** A portable aggregate result retained in an event result slot after a collection invocation. */
+export type BindingEventCollectionInvocationResult =
+  | BindingEventCollectionInvocationEmptyResult
+  | BindingEventCollectionInvocationErrorResult
+  | BindingEventCollectionInvocationInvalidSourceResult
+  | BindingEventCollectionInvocationPartialResult
+  | BindingEventCollectionInvocationSuccessResult;
+
+/** A resolved empty collection without any item invocation. */
+export interface BindingEventCollectionInvocationEmptyResult {
+  readonly outcomes: readonly [];
+  readonly source: 'empty';
+  readonly status: 'empty';
+}
+
+/** A missing or invalid collection source that prevented every item invocation. */
+export interface BindingEventCollectionInvocationInvalidSourceResult {
+  readonly outcomes: readonly [];
+  readonly source: 'invalid' | 'missing';
+  readonly status: 'error';
+}
+
+/** Every resolved collection item completed successfully. */
+export interface BindingEventCollectionInvocationSuccessResult {
+  readonly outcomes: readonly BindingEventCollectionInvocationSuccess[];
+  readonly source: 'resolved';
+  readonly status: 'success';
+}
+
+/** No resolved collection item is confirmed successful. */
+export interface BindingEventCollectionInvocationErrorResult {
+  readonly outcomes: readonly BindingEventCollectionInvocationUnsuccessfulOutcome[];
+  readonly source: 'resolved';
+  readonly status: 'error';
+}
+
+/** A resolved collection contains both confirmed successes and remaining non-success outcomes. */
+export interface BindingEventCollectionInvocationPartialResult {
+  readonly outcomes: readonly BindingEventCollectionInvocationOutcome[];
+  readonly source: 'resolved';
+  readonly status: 'partial';
+}
+
+/** One ordered collection item outcome, retaining the original value for explicit reconciliation or retry. */
+export type BindingEventCollectionInvocationOutcome =
+  | BindingEventCollectionInvocationError
+  | BindingEventCollectionInvocationSuccess
+  | BindingEventCollectionInvocationUnattempted
+  | BindingEventCollectionInvocationUnknown;
+
+/** One collection item not confirmed successful. */
+export type BindingEventCollectionInvocationUnsuccessfulOutcome =
+  | BindingEventCollectionInvocationError
+  | BindingEventCollectionInvocationUnattempted
+  | BindingEventCollectionInvocationUnknown;
+
+/** A capability result confirmed for one collection item. */
+export interface BindingEventCollectionInvocationSuccess {
+  readonly index: number;
+  readonly item: BindingValue;
+  readonly result: BindingValue;
+  readonly status: 'success';
+}
+
+/** A capability failure confirmed for one collection item without exposing raw provider data. */
+export interface BindingEventCollectionInvocationError {
+  readonly index: number;
+  readonly item: BindingValue;
+  readonly status: 'error';
+  readonly error?: BindingEventCollectionInvocationErrorDetail;
+}
+
+/** A caller-safe failure projection that a capability explicitly declares. */
+export interface BindingEventCollectionInvocationErrorDetail {
+  readonly code?: string;
+  readonly details?: BindingValue;
+}
+
+/** A collection item not dispatched after the collection began. */
+export interface BindingEventCollectionInvocationUnattempted {
+  readonly index: number;
+  readonly item: BindingValue;
+  readonly status: 'unattempted';
+}
+
+/** A dispatched collection item whose outcome is not known and must be reconciled before retry. */
+export interface BindingEventCollectionInvocationUnknown {
+  readonly index: number;
+  readonly item: BindingValue;
+  readonly status: 'unknown';
+}
+
 /** A recursive, serializable value expression used by bindings and invocation inputs. */
 export type BindingExpression =
   | BindingCapabilityReference
@@ -155,7 +264,7 @@ export interface PropBinding {
 export type ScreenDataLoaderDefinition = BindingInvocation;
 
 export interface EventBinding {
-  readonly target: BindingInvocation;
+  readonly target: BindingEventCollectionInvocation | BindingInvocation;
   readonly when?: BindingCondition;
 }
 
