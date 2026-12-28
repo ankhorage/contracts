@@ -2,7 +2,7 @@
 import type { StructureDescriptorDocument } from '@ankhorage/structure';
 
 export const STRUCTURE_DESCRIPTOR_COMPILER_VERSION = '6.0.3';
-export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:69a8f0ce2dc39b9785f5f90d947d8097d35d0d5d4164d7e5cc6d9860793cbd2f';
+export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:54169e9d4719a297649a807dc5e0aa088ef992c989654e003ca16353c352b24e';
 
 export const STRUCTURE_DESCRIPTOR = {
   "protocolVersion": 1,
@@ -307,6 +307,13 @@ export const STRUCTURE_DESCRIPTOR = {
               "kind": "scalar",
               "type": "string"
             }
+          },
+          "targetPath": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            },
+            "optional": true
           }
         }
       }
