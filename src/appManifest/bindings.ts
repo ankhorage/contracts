@@ -55,8 +55,39 @@ function isPropBinding(value: unknown): boolean {
 function isEventBinding(value: unknown): boolean {
   return (
     isRecord(value) &&
-    isBindingInvocation(value.target) &&
+    (isBindingEventCollectionInvocation(value.target) || isBindingInvocation(value.target)) &&
     (value.when === undefined || isBindingCondition(value.when))
+  );
+}
+
+/*** Validate one event-only collection invocation with an explicit aggregate result slot. */
+function isBindingEventCollectionInvocation(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    isBindingExpression(value.source) &&
+    isNonEmptyString(value.result) &&
+    isBindingEventCollectionItemInvocation(value.item) &&
+    value.awaitSequence === undefined &&
+    value.capability === undefined &&
+    value.enrich === undefined &&
+    value.input === undefined &&
+    value.path === undefined &&
+    value.schedule === undefined
+  );
+}
+
+/*** Validate a per-item invocation without nested results, reads, schedules or write sequences. */
+function isBindingEventCollectionItemInvocation(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    typeof value.capability === 'string' &&
+    value.capability.includes('.') &&
+    value.awaitSequence === undefined &&
+    value.enrich === undefined &&
+    (value.input === undefined || isBindingInputMap(value.input)) &&
+    value.path === undefined &&
+    value.result === undefined &&
+    value.schedule === undefined
   );
 }
 
@@ -65,6 +96,8 @@ function isBindingInvocation(value: unknown): boolean {
   return (
     isBindingCapabilityReference(value) &&
     isRecord(value) &&
+    value.item === undefined &&
+    value.source === undefined &&
     (value.input === undefined || isBindingInputMap(value.input)) &&
     (value.schedule === undefined || isBindingInvocationSchedule(value.schedule)) &&
     (value.awaitSequence === undefined || isBindingSequenceAwait(value)) &&

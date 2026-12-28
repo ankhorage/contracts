@@ -2,7 +2,7 @@
 import type { StructureDescriptorDocument } from '@ankhorage/structure';
 
 export const STRUCTURE_DESCRIPTOR_COMPILER_VERSION = '6.0.3';
-export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:9e4d47e68dc5597991a75b082402b9944e711343a4ac3157d326a902ca8c7474';
+export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:5cfc98cba604429cc555b49ea26815e00c47857a786a01108411a9fd08be1098';
 
 export const STRUCTURE_DESCRIPTOR = {
   "protocolVersion": 1,
@@ -348,6 +348,64 @@ export const STRUCTURE_DESCRIPTOR = {
           "neq",
           "notExists"
         ]
+      }
+    },
+    "BindingEventCollectionInvocation": {
+      "id": "BindingEventCollectionInvocation",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "item": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingEventCollectionItemInvocation"
+            }
+          },
+          "result": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            }
+          },
+          "source": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingExpression"
+            }
+          }
+        }
+      }
+    },
+    "BindingEventCollectionItemInvocation": {
+      "id": "BindingEventCollectionItemInvocation",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "capability": {
+            "value": {
+              "kind": "constrained-string",
+              "segments": [
+                "",
+                ".",
+                ""
+              ]
+            }
+          },
+          "input": {
+            "value": {
+              "key": {
+                "kind": "scalar",
+                "type": "string"
+              },
+              "kind": "value-map",
+              "value": {
+                "kind": "ref",
+                "id": "BindingExpression"
+              }
+            },
+            "optional": true
+          }
+        }
       }
     },
     "BindingExpression": {
@@ -918,8 +976,17 @@ export const STRUCTURE_DESCRIPTOR = {
         "fields": {
           "target": {
             "value": {
-              "kind": "ref",
-              "id": "BindingInvocation"
+              "kind": "union",
+              "variants": [
+                {
+                  "kind": "ref",
+                  "id": "BindingEventCollectionInvocation"
+                },
+                {
+                  "kind": "ref",
+                  "id": "BindingInvocation"
+                }
+              ]
             }
           },
           "when": {
