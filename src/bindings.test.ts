@@ -542,6 +542,38 @@ describe('capability binding contracts', () => {
     expect(isScreenDataLoaderDefinition(loader)).toBe(true);
   });
 
+  it('declares an additive nested destination without changing the item result slot', () => {
+    const loader: ScreenDataLoaderDefinition = {
+      capability: 'projects.social.media.list',
+      enrich: {
+        item: {
+          capability: 'projects.social.media.content',
+          input: { mediaId: { capability: 'runtime.repeat.item', path: 'id' } },
+          result: 'content',
+        },
+        path: 'items',
+        targetPath: 'metadata.media',
+      },
+      result: 'media',
+    };
+
+    assertSerializable(loader);
+    expect(isScreenDataLoaderDefinition(loader)).toBe(true);
+  });
+
+  it('preserves dotted item result names without treating them as destination paths', () => {
+    const loader: ScreenDataLoaderDefinition = {
+      capability: 'projects.social.media.list',
+      enrich: {
+        item: { capability: 'projects.social.media.content', result: 'metadata.media' },
+        path: 'items',
+      },
+      result: 'media',
+    };
+
+    expect(isScreenDataLoaderDefinition(loader)).toBe(true);
+  });
+
   it('declares one event collection invocation with an ordered aggregate result slot', () => {
     const collection: BindingEventCollectionInvocation = {
       item: {
@@ -645,6 +677,31 @@ describe('capability binding contracts', () => {
       { path: 'items', item: { capability: 'projects.social.media.content' } },
       { path: 'items', item: { capability: 'projects.social.media.content', result: '' } },
       { path: 1, item: { capability: 'projects.social.media.content', result: 'content' } },
+      {
+        path: 'items',
+        item: { capability: 'projects.social.media.content', result: 'content' },
+        targetPath: '',
+      },
+      {
+        path: 'items',
+        item: { capability: 'projects.social.media.content', result: 'content' },
+        targetPath: 'metadata..media',
+      },
+      {
+        path: 'items',
+        item: { capability: 'projects.social.media.content', result: 'content' },
+        targetPath: '__proto__.media',
+      },
+      {
+        path: 'items',
+        item: { capability: 'projects.social.media.content', result: 'content' },
+        targetPath: 'metadata.constructor',
+      },
+      {
+        path: 'items',
+        item: { capability: 'projects.social.media.content', result: 'content' },
+        targetPath: 'metadata.prototype',
+      },
     ]) {
       expect(isScreenDataLoaderDefinition(loader(invalid))).toBe(false);
     }

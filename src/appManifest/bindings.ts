@@ -106,17 +106,21 @@ function isBindingInvocation(value: unknown): boolean {
   );
 }
 
-/*** Validate a collection path and item invocation with an explicit result slot. */
+/*** Validate a collection path, item invocation and optional safe additive destination path. */
 function isBindingCollectionItemRead(value: unknown): boolean {
   return (
     isRecord(value) &&
     typeof value.path === 'string' &&
     isBindingInvocation(value.item) &&
     isRecord(value.item) &&
-    isNonEmptyString(value.item.result)
+    isNonEmptyString(value.item.result) &&
+    (value.targetPath === undefined ||
+      (typeof value.targetPath === 'string' &&
+        /^(?!.*(?:^|\.)(?:__proto__|constructor|prototype)(?:\.|$))[^.]+(?:\.[^.]+)*$/u.test(
+          value.targetPath,
+        )))
   );
 }
-
 /*** Validate one portable trailing-edge invocation schedule. */
 function isBindingInvocationSchedule(value: unknown): boolean {
   return (

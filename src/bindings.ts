@@ -77,12 +77,15 @@ export interface BindingInvocation {
 }
 
 /**
- * A collection path and per-record read that enriches every record in a loader result. Consumers
- * retain the source records when a read is unavailable; validation requires both result slots.
+ * A collection path and per-record read that enriches every record in a loader result. `item.result`
+ * remains the item-local read slot; `targetPath`, when present, is the additive destination in the
+ * source record. Consumers retain the source record and its unrelated metadata when a read is
+ * unavailable, the destination is incompatible, or no target is declared.
  */
 export interface BindingCollectionItemEnrichment {
   readonly item: BindingInvocation;
   readonly path: BindingDataPath;
+  readonly targetPath?: BindingDataPath;
 }
 
 /**
