@@ -2,7 +2,7 @@
 import type { StructureDescriptorDocument } from '@ankhorage/structure';
 
 export const STRUCTURE_DESCRIPTOR_COMPILER_VERSION = '6.0.3';
-export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:57cf6a6c42025f55f8b60ce5ebd115c32a46e2bc20429937c05c6f07ba64f6e1';
+export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:a2a1fc98c050c0edbd0971c21172b47b984e97438bf7f7cd8bc9f6ce0ca47f53';
 
 export const STRUCTURE_DESCRIPTOR = {
   "protocolVersion": 1,
@@ -1671,6 +1671,13 @@ export const STRUCTURE_DESCRIPTOR = {
               "type": "string"
             }
           },
+          "navigation": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeNavigationMapping"
+            },
+            "optional": true
+          },
           "recipes": {
             "value": {
               "kind": "ref",
@@ -1769,6 +1776,92 @@ export const STRUCTURE_DESCRIPTOR = {
               "kind": "scalar",
               "type": "string"
             }
+          }
+        }
+      }
+    },
+    "ThemeNavigationMapping": {
+      "id": "ThemeNavigationMapping",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "dark": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeNavigationRoleMappings"
+            },
+            "optional": true
+          },
+          "light": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeNavigationRoleMappings"
+            },
+            "optional": true
+          }
+        }
+      }
+    },
+    "ThemeNavigationRoleMappings": {
+      "id": "ThemeNavigationRoleMappings",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "background": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "disabled": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "divider": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "focus": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "foreground": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "hover": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "pressed": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
+          },
+          "selected": {
+            "value": {
+              "kind": "ref",
+              "id": "ThemeColorSwatchReference"
+            },
+            "optional": true
           }
         }
       }

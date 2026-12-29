@@ -8,6 +8,41 @@ import {
 
 import { isThemeRegistry } from './appManifest/screens.js';
 
+test('navigation roles accept canonical swatches per mode and preserve themes without mappings', () => {
+  const base = createThemeRegistry(undefined);
+  const theme = base.default as Record<string, unknown>;
+  const navigation = {
+    light: {
+      background: { color: 'primary', step: 500 },
+      selected: { color: 'accent', step: 600 },
+    },
+    dark: { foreground: { alpha: 0.75, color: 'neutral', step: 100 } },
+  };
+
+  expect(isThemeRegistry(base)).toBe(true);
+  expect(isThemeRegistry({ default: { ...theme, navigation: { light: navigation.light } } })).toBe(
+    false,
+  );
+  expect(isThemeRegistry({ default: { ...theme, navigation } })).toBe(false);
+
+  const colors = {
+    definitions: { accent: '#ff6600' },
+    mapping: { light: { strategy: 'generated' }, dark: { strategy: 'generated' } },
+  };
+  expect(isThemeRegistry({ default: { ...theme, colors, navigation } })).toBe(true);
+
+  for (const invalid of [
+    { light: { unknown: { color: 'primary', step: 500 } } },
+    { light: { selected: { color: 'missing', step: 500 } } },
+    { light: { selected: { color: 'accent', step: 999 } } },
+    { light: { selected: '#ff6600' } },
+    { light: { selected: { color: 'accent', extra: true, step: 500 } } },
+    { light: {}, other: {} },
+  ]) {
+    expect(isThemeRegistry({ default: { ...theme, colors, navigation: invalid } })).toBe(false);
+  }
+});
+
 const generatedThemeModes = {
   dark: { harmony: 'analogous', primaryColor: '#6699ff' },
   light: { harmony: 'analogous', primaryColor: '#3366ff' },

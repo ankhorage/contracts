@@ -106,6 +106,23 @@ export interface ThemeColorConfig {
   mapping: ThemeColorMapping;
 }
 
+/** Optional navigation chrome colors selected from the theme's canonical swatches. */
+export interface ThemeNavigationRoleMappings {
+  readonly background?: ThemeColorSwatchReference;
+  readonly disabled?: ThemeColorSwatchReference;
+  readonly divider?: ThemeColorSwatchReference;
+  readonly focus?: ThemeColorSwatchReference;
+  readonly foreground?: ThemeColorSwatchReference;
+  readonly hover?: ThemeColorSwatchReference;
+  readonly pressed?: ThemeColorSwatchReference;
+  readonly selected?: ThemeColorSwatchReference;
+}
+
+export interface ThemeNavigationMapping {
+  readonly dark?: ThemeNavigationRoleMappings;
+  readonly light?: ThemeNavigationRoleMappings;
+}
+
 export type ThemeId = string;
 
 export interface ThemeConfig {
@@ -115,6 +132,8 @@ export interface ThemeConfig {
   name: string;
   /** Optional shared generated-color configuration; legacy theme modes remain valid when omitted. */
   colors?: ThemeColorConfig;
+  /** Per-mode navigation roles; omitted roles retain the Runtime's existing defaults. */
+  navigation?: ThemeNavigationMapping;
   /** Component/pattern recipe override values; recipe schemas remain package-owned metadata. */
   recipes?: ThemeRecipeOverrides;
   /** Theme-global authored token overrides shared by light and dark mode. */
