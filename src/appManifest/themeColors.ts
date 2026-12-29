@@ -28,6 +28,52 @@ const THEME_COLOR_MAPPING_TARGET_SET = new Set<string>([
 ]);
 const RESERVED_THEME_COLOR_DEFINITION_ID_SET = new Set<string>(THEME_COLOR_MAPPING_TARGET_SET);
 const THEME_COLOR_DEFINITION_ID_PATTERN = /^[a-z][a-z0-9-]*$/u;
+const NAVIGATION_ROLE_SET = new Set<string>([
+  'background',
+  'disabled',
+  'divider',
+  'focus',
+  'foreground',
+  'hover',
+  'pressed',
+  'selected',
+]);
+
+/*** Validate optional navigation role swatches in each theme mode. */
+export function isThemeNavigationMapping(
+  value: unknown,
+  colors: unknown,
+  light: ThemeModeConfig,
+  dark: ThemeModeConfig,
+): boolean {
+  if (value === undefined) return true;
+  if (!isRecord(value) || !hasOnlyKeys(value, ['light', 'dark'])) return false;
+
+  const definitions =
+    isRecord(colors) && isThemeColorDefinitions(colors.definitions) ? colors.definitions : {};
+
+  return (
+    isThemeNavigationModeMapping(value.light, definitions, light) &&
+    isThemeNavigationModeMapping(value.dark, definitions, dark)
+  );
+}
+
+/*** Check authored navigation roles against the same swatches as manual theme color roles. */
+function isThemeNavigationModeMapping(
+  value: unknown,
+  definitions: Record<string, string>,
+  mode: ThemeModeConfig,
+): boolean {
+  return (
+    value === undefined ||
+    (isRecord(value) &&
+      Object.entries(value).every(
+        ([role, reference]) =>
+          NAVIGATION_ROLE_SET.has(role) &&
+          isThemeColorSwatchReference(reference, definitions, mode),
+      ))
+  );
+}
 
 /*** Validate optional color mappings and recipe references for one complete Theme configuration. */
 export function isThemeColorConfiguration(

@@ -3,7 +3,7 @@ import { isRecord } from '@ankhorage/utility/object';
 
 import type { ThemeConfig, ThemeModeConfig } from '../types.js';
 
-import { isThemeColorConfiguration } from './themeColors.js';
+import { isThemeColorConfiguration, isThemeNavigationMapping } from './themeColors.js';
 
 const COLOR_HARMONY_SET = new Set<string>(COLOR_HARMONIES);
 
@@ -15,7 +15,8 @@ export function isThemeConfig(value: unknown): value is ThemeConfig {
     typeof value.name === 'string' &&
     isThemeModeConfig(value.light) &&
     isThemeModeConfig(value.dark) &&
-    isThemeColorConfiguration(value.colors, value.recipes, value.light, value.dark)
+    isThemeColorConfiguration(value.colors, value.recipes, value.light, value.dark) &&
+    isThemeNavigationMapping(value.navigation, value.colors, value.light, value.dark)
   );
 }
 

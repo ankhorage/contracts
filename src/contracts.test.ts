@@ -34,6 +34,7 @@ import {
   type ThemeColorConfig,
   type ThemeConfig,
   type ThemeModeConfig,
+  type ThemeNavigationMapping,
 } from './index';
 
 async function collectTypeScriptFiles(directory: string): Promise<string[]> {
@@ -257,6 +258,15 @@ describe('contracts', () => {
     } satisfies ThemeColorConfig;
 
     expect(JSON.parse(JSON.stringify(colors))).toEqual(colors);
+  });
+
+  it('exports serializable per-mode navigation theme role mappings', () => {
+    const navigation = {
+      light: { selected: { color: 'primary', step: 500 } },
+      dark: { background: { color: 'neutral', step: 900 } },
+    } satisfies ThemeNavigationMapping;
+
+    expect(JSON.parse(JSON.stringify(navigation))).toEqual(navigation);
   });
 
   it('serializes authored global theme tokens and recipe override values', () => {
