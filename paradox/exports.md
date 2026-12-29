@@ -4356,7 +4356,7 @@ Source: `src/types/infraManifest.ts:12:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:200:1`
+Source: `src/types/infraManifest.ts:205:1`
 
 ### Members
 
@@ -4370,13 +4370,13 @@ Source: `src/types/infraManifest.ts:200:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:253:1`
+Source: `src/types/infraManifest.ts:258:1`
 
 ## InfraAuthzConfigMap
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:226:1`
+Source: `src/types/infraManifest.ts:231:1`
 
 ### Members
 
@@ -4388,7 +4388,7 @@ Source: `src/types/infraManifest.ts:226:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:255:1`
+Source: `src/types/infraManifest.ts:260:1`
 
 ## InfraCapability
 
@@ -4503,14 +4503,14 @@ Source: `src/types/infraManifest.ts:150:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| neon | property | `{ readonly project: { readonly credentials: InfraControlPlaneCredentialRef; readonly name: string; readonly regionId: string; }; readonly branch?: { readonly name: string; }; readonly database?: { readonly name: string; }; readonly role?: { readonly name: string; }; }` | yes |  |
+| neon | property | `{ readonly project: { readonly credentials: InfraControlPlaneCredentialRef; readonly name: string; readonly regionId: string; }; readonly branch?: { readonly name: string; }; readonly connection?: { readonly credentials: InfraControlPlaneCredentialRef; }; readonly database?: { readonly name: string; }; readonly role?: { readonly name: string; }; }` | yes |  |
 | supabase | property | `{ readonly backup?: InfraScheduledDatabaseBackupSpec; readonly tier?: "dev" \| "prod"; }` | yes |  |
 
 ## InfraDatabaseSpec
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:236:1`
+Source: `src/types/infraManifest.ts:241:1`
 
 ## InfraDeploymentSpec
 
@@ -4553,7 +4553,7 @@ Source: `src/types/infraLifecycle.ts:23:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:302:1`
+Source: `src/types/infraManifest.ts:307:1`
 
 ### Members
 
@@ -4607,7 +4607,7 @@ Source: `src/types/infraLifecycle.ts:82:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:175:1`
+Source: `src/types/infraManifest.ts:180:1`
 
 ### Members
 
@@ -4621,7 +4621,7 @@ Source: `src/types/infraManifest.ts:175:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:171:1`
+Source: `src/types/infraManifest.ts:176:1`
 
 ### Members
 
@@ -4634,7 +4634,7 @@ Source: `src/types/infraManifest.ts:171:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:239:1`
+Source: `src/types/infraManifest.ts:244:1`
 
 ## InfraLedger
 
@@ -4658,7 +4658,7 @@ Source: `src/types/infraLifecycle.ts:90:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:282:1`
+Source: `src/types/infraManifest.ts:287:1`
 
 ### Members
 
@@ -4670,13 +4670,13 @@ Source: `src/types/infraManifest.ts:282:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:279:1`
+Source: `src/types/infraManifest.ts:284:1`
 
 ## InfraMailSmtpSpec
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:287:1`
+Source: `src/types/infraManifest.ts:292:1`
 
 ### Members
 
@@ -4693,13 +4693,13 @@ Source: `src/types/infraManifest.ts:287:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:300:1`
+Source: `src/types/infraManifest.ts:305:1`
 
 ## InfraManifest
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:323:1`
+Source: `src/types/infraManifest.ts:328:1`
 
 ### Members
 
@@ -4713,19 +4713,19 @@ Source: `src/types/infraManifest.ts:323:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:315:1`
+Source: `src/types/infraManifest.ts:320:1`
 
 ## InfraModuleRegistry
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:321:1`
+Source: `src/types/infraManifest.ts:326:1`
 
 ## InfraModuleSpec
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:317:1`
+Source: `src/types/infraManifest.ts:322:1`
 
 ### Members
 
@@ -4737,7 +4737,7 @@ Source: `src/types/infraManifest.ts:317:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:269:1`
+Source: `src/types/infraManifest.ts:274:1`
 
 ### Members
 
@@ -4751,7 +4751,7 @@ Source: `src/types/infraManifest.ts:269:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:262:1`
+Source: `src/types/infraManifest.ts:267:1`
 
 ### Members
 
@@ -4764,7 +4764,7 @@ Source: `src/types/infraManifest.ts:262:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:184:1`
+Source: `src/types/infraManifest.ts:189:1`
 
 ### Members
 
@@ -4778,7 +4778,7 @@ Source: `src/types/infraManifest.ts:184:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:244:1`
+Source: `src/types/infraManifest.ts:249:1`
 
 ## InfraOutput
 
@@ -4997,7 +4997,7 @@ Source: `src/types/infraSecrets.ts:10:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:232:1`
+Source: `src/types/infraManifest.ts:237:1`
 
 ### Members
 
@@ -5009,7 +5009,7 @@ Source: `src/types/infraManifest.ts:232:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:258:1`
+Source: `src/types/infraManifest.ts:263:1`
 
 ## InfraServerlessAdapter
 

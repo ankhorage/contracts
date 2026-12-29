@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v31.11.0",
+      "value": "v31.12.0",
       "color": "cb3837"
     },
     {
@@ -18755,7 +18755,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 200,
+        "line": 205,
         "column": 1
       },
       "exportPaths": [
@@ -18807,7 +18807,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 253,
+        "line": 258,
         "column": 1
       },
       "exportPaths": [
@@ -18829,7 +18829,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 226,
+        "line": 231,
         "column": 1
       },
       "exportPaths": [
@@ -18859,7 +18859,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 255,
+        "line": 260,
         "column": 1
       },
       "exportPaths": [
@@ -19266,7 +19266,7 @@
         {
           "name": "neon",
           "kind": "property",
-          "type": "{ readonly project: { readonly credentials: InfraControlPlaneCredentialRef; readonly name: string; readonly regionId: string; }; readonly branch?: { readonly name: string; }; readonly database?: { readonly name: string; }; readonly role?: { readonly name: string; }; }",
+          "type": "{ readonly project: { readonly credentials: InfraControlPlaneCredentialRef; readonly name: string; readonly regionId: string; }; readonly branch?: { readonly name: string; }; readonly connection?: { readonly credentials: InfraControlPlaneCredentialRef; }; readonly database?: { readonly name: string; }; readonly role?: { readonly name: string; }; }",
           "required": true,
           "description": null
         },
@@ -19291,7 +19291,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 236,
+        "line": 241,
         "column": 1
       },
       "exportPaths": [
@@ -19449,7 +19449,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 302,
+        "line": 307,
         "column": 1
       },
       "exportPaths": [
@@ -19682,7 +19682,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 175,
+        "line": 180,
         "column": 1
       },
       "exportPaths": [
@@ -19728,7 +19728,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 171,
+        "line": 176,
         "column": 1
       },
       "exportPaths": [
@@ -19767,7 +19767,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 239,
+        "line": 244,
         "column": 1
       },
       "exportPaths": [
@@ -19866,7 +19866,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 282,
+        "line": 287,
         "column": 1
       },
       "exportPaths": [
@@ -19896,7 +19896,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 279,
+        "line": 284,
         "column": 1
       },
       "exportPaths": [
@@ -19918,7 +19918,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 287,
+        "line": 292,
         "column": 1
       },
       "exportPaths": [
@@ -19985,7 +19985,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 300,
+        "line": 305,
         "column": 1
       },
       "exportPaths": [
@@ -20007,7 +20007,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 323,
+        "line": 328,
         "column": 1
       },
       "exportPaths": [
@@ -20055,7 +20055,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 315,
+        "line": 320,
         "column": 1
       },
       "exportPaths": [
@@ -20077,7 +20077,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 321,
+        "line": 326,
         "column": 1
       },
       "exportPaths": [
@@ -20099,7 +20099,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 317,
+        "line": 322,
         "column": 1
       },
       "exportPaths": [
@@ -20131,7 +20131,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 269,
+        "line": 274,
         "column": 1
       },
       "exportPaths": [
@@ -20177,7 +20177,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 262,
+        "line": 267,
         "column": 1
       },
       "exportPaths": [
@@ -20214,7 +20214,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 184,
+        "line": 189,
         "column": 1
       },
       "exportPaths": [
@@ -20261,7 +20261,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 244,
+        "line": 249,
         "column": 1
       },
       "exportPaths": [
@@ -21057,7 +21057,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 232,
+        "line": 237,
         "column": 1
       },
       "exportPaths": [
@@ -21087,7 +21087,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 258,
+        "line": 263,
         "column": 1
       },
       "exportPaths": [
@@ -44510,7 +44510,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 36,
+        "line": 37,
         "column": 1
       }
     },
@@ -44521,7 +44521,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 75,
+        "line": 76,
         "column": 1
       }
     },
@@ -44532,7 +44532,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 93,
+        "line": 94,
         "column": 1
       }
     },
@@ -44543,7 +44543,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 98,
+        "line": 99,
         "column": 1
       }
     },
@@ -44554,7 +44554,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 103,
+        "line": 104,
         "column": 1
       }
     },
@@ -44565,7 +44565,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 108,
+        "line": 109,
         "column": 1
       }
     },
@@ -44576,7 +44576,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 128,
+        "line": 129,
         "column": 1
       }
     },
@@ -44587,7 +44587,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 152,
+        "line": 153,
         "column": 1
       }
     },
@@ -44598,7 +44598,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 177,
+        "line": 180,
         "column": 1
       }
     },
@@ -44609,7 +44609,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 188,
+        "line": 191,
         "column": 1
       }
     },
@@ -44620,7 +44620,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 197,
+        "line": 200,
         "column": 1
       }
     },
@@ -44631,7 +44631,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 211,
+        "line": 214,
         "column": 1
       }
     },
@@ -44642,7 +44642,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 222,
+        "line": 225,
         "column": 1
       }
     },
@@ -44653,7 +44653,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 234,
+        "line": 237,
         "column": 1
       }
     },
@@ -44664,7 +44664,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 264,
+        "line": 267,
         "column": 1
       }
     },
@@ -44675,7 +44675,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 274,
+        "line": 277,
         "column": 1
       }
     },
@@ -44686,7 +44686,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 284,
+        "line": 287,
         "column": 1
       }
     },
@@ -44697,7 +44697,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 309,
+        "line": 312,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasComputeBoundNeonConnection",
+      "description": "A declared Neon connection is exclusive to compute-bound deployments, so Workers keep one source.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/infra/isInfraEnvironmentSpec.ts",
+        "line": 317,
         "column": 1
       }
     },
@@ -50158,6 +50169,12 @@
       },
       {
         "fromSymbol": "isInfraEnvironmentSpec",
+        "toSymbol": "hasComputeBoundNeonConnection",
+        "callExpression": "hasComputeBoundNeonConnection",
+        "sourcePath": "src/infra/isInfraEnvironmentSpec.ts"
+      },
+      {
+        "fromSymbol": "isInfraEnvironmentSpec",
         "toSymbol": "hasNetworkingRelationships",
         "callExpression": "hasNetworkingRelationships",
         "sourcePath": "src/infra/isInfraEnvironmentSpec.ts"
@@ -50350,6 +50367,12 @@
       },
       {
         "fromSymbol": "role",
+        "toSymbol": "isInfraShape",
+        "callExpression": "isInfraShape",
+        "sourcePath": "src/infra/isInfraEnvironmentSpec.ts"
+      },
+      {
+        "fromSymbol": "connection",
         "toSymbol": "isInfraShape",
         "callExpression": "isInfraShape",
         "sourcePath": "src/infra/isInfraEnvironmentSpec.ts"

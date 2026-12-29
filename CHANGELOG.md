@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 31.12.0
+
+### Minor Changes
+
+- d619f12: Let compute-bound environments declare the Neon connection string as a control-plane credential reference (`database.connection.credentials`).
+
 ## 31.11.0
 
 ### Minor Changes
