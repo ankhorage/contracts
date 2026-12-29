@@ -1,6 +1,8 @@
 import { isRecord } from '@ankhorage/utility/object';
 import { isOptionalString } from '@ankhorage/utility/string';
 
+import { isBindingArrayExpression } from './isBindingArrayExpression.js';
+import { isBindingArrayItemExpression } from './isBindingArrayItemExpression.js';
 import { isManifestValue } from './isManifestValue.js';
 
 /*** Validate every component binding in the authored registry. */
@@ -158,6 +160,7 @@ function isBindingExpressionNode(value: unknown): boolean {
 
   return [
     isBindingArrayExpression,
+    isBindingArrayItemExpression,
     isBindingFilterExpression,
     isBindingFallbackExpression,
     isBindingLiteralExpression,
@@ -182,13 +185,6 @@ function isBindingStringExpression(value: Record<string, unknown>): boolean {
     Array.isArray(value.parts) &&
     value.parts.length >= 2 &&
     value.parts.every(isBindingExpression)
-  );
-}
-
-/*** Validate an ordered sequence of recursively resolved binding expressions. */
-function isBindingArrayExpression(value: Record<string, unknown>): boolean {
-  return (
-    value.kind === 'array' && Array.isArray(value.items) && value.items.every(isBindingExpression)
   );
 }
 

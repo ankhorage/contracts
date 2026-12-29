@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 
 import {
+  isBindingExpression,
   isComponentDataBindingRegistry,
   isScreenDataLoaderDefinition,
 } from './appManifest/bindings';
@@ -21,6 +22,30 @@ function assertSerializable<TValue>(value: TValue): void {
 }
 
 describe('capability binding contracts', () => {
+  it('validates portable indexed array selection, removal, and record edits', () => {
+    const base = {
+      kind: 'arrayItem',
+      source: { capability: 'state.draft', path: 'destinations' },
+      index: { capability: 'runtime.repeat.item', path: 'destinationIndex' },
+    } as const;
+    for (const operation of ['select', 'remove'] as const) {
+      const expression: BindingExpression = { ...base, operation };
+      expect(isBindingExpression(expression)).toBe(true);
+      assertSerializable(expression);
+      expect(isBindingExpression({ ...expression, fields: {} })).toBe(false);
+    }
+    const edit: BindingExpression = {
+      ...base,
+      operation: 'edit',
+      fields: { text: { kind: 'literal', value: 'Updated' } },
+    };
+    expect(isBindingExpression(edit)).toBe(true);
+    assertSerializable(edit);
+    expect(
+      isBindingExpression({ ...edit, fields: { ['__proto__']: { kind: 'literal', value: 1 } } }),
+    ).toBe(false);
+    expect(isBindingExpression({ ...edit, fields: {} })).toBe(false);
+  });
   it('preserves canonical color references in nested responsive gradient binding literals', () => {
     const expression: BindingExpression = {
       kind: 'literal',

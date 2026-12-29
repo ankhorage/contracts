@@ -221,6 +221,14 @@ export type BindingExpression =
       readonly fallbacks?: ValueMap<string, readonly BindingDataPath[]>;
     }
   | { readonly fields: ValueMap<string, BindingExpression>; readonly kind: 'object' }
+  | {
+      readonly index: BindingExpression;
+      readonly kind: 'arrayItem';
+      readonly operation: 'edit' | 'remove' | 'select';
+      readonly source: BindingExpression;
+      /** Fields replaced on the selected record; unrelated fields and records are retained. */
+      readonly fields?: ValueMap<string, BindingExpression>;
+    }
   | { readonly items: readonly BindingExpression[]; readonly kind: 'array' }
   | {
       readonly kind: 'filter';

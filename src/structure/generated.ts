@@ -2,7 +2,7 @@
 import type { StructureDescriptorDocument } from '@ankhorage/structure';
 
 export const STRUCTURE_DESCRIPTOR_COMPILER_VERSION = '6.0.3';
-export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:cbdb5b535e8f4ae4a54883607105dec358abb018637f77b0225c04c40f613f7e';
+export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:85855fd86d4b5b44274deae0e6408b264c611bad1b8afb1eb21caf5273f7da25';
 
 export const STRUCTURE_DESCRIPTOR = {
   "protocolVersion": 1,
@@ -555,6 +555,55 @@ export const STRUCTURE_DESCRIPTOR = {
                   "kind": "enum",
                   "values": [
                     "project"
+                  ]
+                }
+              },
+              "source": {
+                "value": {
+                  "kind": "ref",
+                  "id": "BindingExpression"
+                }
+              }
+            }
+          },
+          {
+            "kind": "object",
+            "fields": {
+              "fields": {
+                "value": {
+                  "key": {
+                    "kind": "scalar",
+                    "type": "string"
+                  },
+                  "kind": "value-map",
+                  "value": {
+                    "kind": "ref",
+                    "id": "BindingExpression"
+                  }
+                },
+                "optional": true
+              },
+              "index": {
+                "value": {
+                  "kind": "ref",
+                  "id": "BindingExpression"
+                }
+              },
+              "kind": {
+                "value": {
+                  "kind": "enum",
+                  "values": [
+                    "arrayItem"
+                  ]
+                }
+              },
+              "operation": {
+                "value": {
+                  "kind": "enum",
+                  "values": [
+                    "edit",
+                    "remove",
+                    "select"
                   ]
                 }
               },
