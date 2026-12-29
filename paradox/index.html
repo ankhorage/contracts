@@ -130,7 +130,7 @@
             <li>
     <button class="nav-button" type="button" data-target="src/appManifest/bindings.ts">
       src/appManifest/bindings.ts
-      <small>37 functions</small>
+      <small>36 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/appManifest/dataSources.ts">
@@ -171,6 +171,16 @@
     <button class="nav-button" type="button" data-target="src/appManifest/isAppStateSpec.ts">
       src/appManifest/isAppStateSpec.ts
       <small>6 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/appManifest/isBindingArrayExpression.ts">
+      src/appManifest/isBindingArrayExpression.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/appManifest/isBindingArrayItemExpression.ts">
+      src/appManifest/isBindingArrayItemExpression.ts
+      <small>1 function</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/appManifest/isManifestValue.ts">
@@ -334,7 +344,7 @@
       <div class="summary">
         <div><strong>932</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>107</strong><span class="muted">modules</span></div>
+        <div><strong>109</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -392,10 +402,10 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>AppManifestParseResult</code>, <code>findInvalidThemeColorReferences</code>, <code>isAppManifest</code>, <code>isThemeConfig</code>, <code>parseAppManifest</code>, <code>SplashScreenModeSpec</code>, <code>SplashScreenResizeMode</code>, <code>SplashScreenSpec</code>, <code>StatusBarSpec</code>, <code>StatusBarStyle</code>, <code>ThemeColorReferenceIssue</code>, <code>ThemeColorReferenceSource</code></p>
-  </article><article class="item" data-search="src/appManifest/bindings.ts src/appManifest/isManifestValue.ts isBindingExpression isComponentDataBindingRegistry isScreenDataLoaderDefinition">
+  </article><article class="item" data-search="src/appManifest/bindings.ts src/appManifest/isBindingArrayExpression.ts src/appManifest/isBindingArrayItemExpression.ts src/appManifest/isManifestValue.ts isBindingExpression isComponentDataBindingRegistry isScreenDataLoaderDefinition">
     <h3>src/appManifest/bindings.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/appManifest/isManifestValue.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/appManifest/isBindingArrayExpression.ts</code>, <code>src/appManifest/isBindingArrayItemExpression.ts</code>, <code>src/appManifest/isManifestValue.ts</code></p>
     <p><strong>Exports:</strong> <code>isBindingExpression</code>, <code>isComponentDataBindingRegistry</code>, <code>isScreenDataLoaderDefinition</code></p>
   </article><article class="item" data-search="src/appManifest/constants.ts src/types.ts APP_MANIFEST_KEY_POLICY">
     <h3>src/appManifest/constants.ts</h3>
@@ -442,6 +452,16 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/appManifest/localStores.ts</code>, <code>src/state.ts</code></p>
     <p><strong>Exports:</strong> <code>isAppStateSpec</code></p>
+  </article><article class="item" data-search="src/appManifest/isBindingArrayExpression.ts src/appManifest/bindings.ts isBindingArrayExpression">
+    <h3>src/appManifest/isBindingArrayExpression.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/appManifest/bindings.ts</code></p>
+    <p><strong>Exports:</strong> <code>isBindingArrayExpression</code></p>
+  </article><article class="item" data-search="src/appManifest/isBindingArrayItemExpression.ts src/appManifest/bindings.ts isBindingArrayItemExpression">
+    <h3>src/appManifest/isBindingArrayItemExpression.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/appManifest/bindings.ts</code></p>
+    <p><strong>Exports:</strong> <code>isBindingArrayItemExpression</code></p>
   </article><article class="item" data-search="src/appManifest/isManifestValue.ts src/serializable.ts isManifestValue">
     <h3>src/appManifest/isManifestValue.ts</h3>
     <p class="muted">Referenced module</p>
@@ -3168,7 +3188,7 @@ Theme selects it for that subtree; otherwise the inherited Theme applies.</p>
   </article><article class="item" id="symbol-bindingcondition" data-search="BindingCondition  type src/bindings.ts  BindingConditionOperator BindingExpression">
     <h4>BindingCondition</h4>
     
-    <p class="muted">type • <code>src/bindings.ts:244:1</code></p>
+    <p class="muted">type • <code>src/bindings.ts:252:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3201,7 +3221,7 @@ Theme selects it for that subtree; otherwise the inherited Theme applies.</p>
   </article><article class="item" id="symbol-bindingconditionoperator" data-search="BindingConditionOperator  unknown src/bindings.ts ">
     <h4>BindingConditionOperator</h4>
     
-    <p class="muted">unknown • <code>src/bindings.ts:241:1</code></p>
+    <p class="muted">unknown • <code>src/bindings.ts:249:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3657,7 +3677,7 @@ Theme selects it for that subtree; otherwise the inherited Theme applies.</p>
   </article><article class="item" id="symbol-bindinginputmap" data-search="BindingInputMap  unknown src/bindings.ts ">
     <h4>BindingInputMap</h4>
     
-    <p class="muted">unknown • <code>src/bindings.ts:240:1</code></p>
+    <p class="muted">unknown • <code>src/bindings.ts:248:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3667,7 +3687,7 @@ Theme selects it for that subtree; otherwise the inherited Theme applies.</p>
   </article><article class="item" id="symbol-bindinginputvalue" data-search="BindingInputValue  unknown src/bindings.ts ">
     <h4>BindingInputValue</h4>
     
-    <p class="muted">unknown • <code>src/bindings.ts:239:1</code></p>
+    <p class="muted">unknown • <code>src/bindings.ts:247:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3761,7 +3781,7 @@ Theme selects it for that subtree; otherwise the inherited Theme applies.</p>
   </article><article class="item" id="symbol-bindinglifecyclebehavior" data-search="BindingLifecycleBehavior  type src/bindings.ts  BindingExpression BindingLifecycleState">
     <h4>BindingLifecycleBehavior</h4>
     
-    <p class="muted">type • <code>src/bindings.ts:251:1</code></p>
+    <p class="muted">type • <code>src/bindings.ts:259:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3794,7 +3814,7 @@ Theme selects it for that subtree; otherwise the inherited Theme applies.</p>
   </article><article class="item" id="symbol-bindinglifecyclestate" data-search="BindingLifecycleState  unknown src/bindings.ts ">
     <h4>BindingLifecycleState</h4>
     
-    <p class="muted">unknown • <code>src/bindings.ts:257:1</code></p>
+    <p class="muted">unknown • <code>src/bindings.ts:265:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3915,7 +3935,7 @@ Theme selects it for that subtree; otherwise the inherited Theme applies.</p>
   </article><article class="item" id="symbol-componentdatabinding" data-search="ComponentDataBinding  type src/bindings.ts  EventBinding PropBinding">
     <h4>ComponentDataBinding</h4>
     
-    <p class="muted">type • <code>src/bindings.ts:274:1</code></p>
+    <p class="muted">type • <code>src/bindings.ts:282:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3954,7 +3974,7 @@ Theme selects it for that subtree; otherwise the inherited Theme applies.</p>
   </article><article class="item" id="symbol-componentdatabindingregistry" data-search="ComponentDataBindingRegistry  unknown src/bindings.ts ">
     <h4>ComponentDataBindingRegistry</h4>
     
-    <p class="muted">unknown • <code>src/bindings.ts:281:1</code></p>
+    <p class="muted">unknown • <code>src/bindings.ts:289:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3984,7 +4004,7 @@ Theme selects it for that subtree; otherwise the inherited Theme applies.</p>
   </article><article class="item" id="symbol-eventbinding" data-search="EventBinding  type src/bindings.ts  BindingCondition BindingEventCollectionInvocation BindingInvocation">
     <h4>EventBinding</h4>
     
-    <p class="muted">type • <code>src/bindings.ts:269:1</code></p>
+    <p class="muted">type • <code>src/bindings.ts:277:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4011,7 +4031,7 @@ Theme selects it for that subtree; otherwise the inherited Theme applies.</p>
   </article><article class="item" id="symbol-propbinding" data-search="PropBinding  type src/bindings.ts  BindingExpression BindingLifecycleBehavior">
     <h4>PropBinding</h4>
     
-    <p class="muted">type • <code>src/bindings.ts:259:1</code></p>
+    <p class="muted">type • <code>src/bindings.ts:267:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4050,7 +4070,7 @@ Theme selects it for that subtree; otherwise the inherited Theme applies.</p>
   </article><article class="item" id="symbol-screendataloaderdefinition" data-search="ScreenDataLoaderDefinition  unknown src/bindings.ts ">
     <h4>ScreenDataLoaderDefinition</h4>
     
-    <p class="muted">unknown • <code>src/bindings.ts:267:1</code></p>
+    <p class="muted">unknown • <code>src/bindings.ts:275:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -26937,6 +26957,8 @@ not a substitute SVG or image.</p>
   package__ankhorage_contracts -.-&gt; module_src_appManifest_ts
   module_src_appManifest_bindings_ts[&quot;src/appManifest/bindings.ts&quot;]
   package__ankhorage_contracts -.-&gt; module_src_appManifest_bindings_ts
+  module_src_appManifest_bindings_ts --&gt; module_src_appManifest_isBindingArrayExpression_ts
+  module_src_appManifest_bindings_ts --&gt; module_src_appManifest_isBindingArrayItemExpression_ts
   module_src_appManifest_bindings_ts --&gt; module_src_appManifest_isManifestValue_ts
   module_src_appManifest_constants_ts[&quot;src/appManifest/constants.ts&quot;]
   package__ankhorage_contracts -.-&gt; module_src_appManifest_constants_ts
@@ -26984,6 +27006,12 @@ not a substitute SVG or image.</p>
   package__ankhorage_contracts -.-&gt; module_src_appManifest_isAppStateSpec_ts
   module_src_appManifest_isAppStateSpec_ts --&gt; module_src_appManifest_localStores_ts
   module_src_appManifest_isAppStateSpec_ts --&gt; module_src_state_ts
+  module_src_appManifest_isBindingArrayExpression_ts[&quot;src/appManifest/isBindingArrayExpression.ts&quot;]
+  package__ankhorage_contracts -.-&gt; module_src_appManifest_isBindingArrayExpression_ts
+  module_src_appManifest_isBindingArrayExpression_ts --&gt; module_src_appManifest_bindings_ts
+  module_src_appManifest_isBindingArrayItemExpression_ts[&quot;src/appManifest/isBindingArrayItemExpression.ts&quot;]
+  package__ankhorage_contracts -.-&gt; module_src_appManifest_isBindingArrayItemExpression_ts
+  module_src_appManifest_isBindingArrayItemExpression_ts --&gt; module_src_appManifest_bindings_ts
   module_src_appManifest_isManifestValue_ts[&quot;src/appManifest/isManifestValue.ts&quot;]
   package__ankhorage_contracts -.-&gt; module_src_appManifest_isManifestValue_ts
   module_src_appManifest_isManifestValue_ts --&gt; module_src_serializable_ts
@@ -27385,6 +27413,8 @@ not a substitute SVG or image.</p>
   package__ankhorage_contracts -.-&gt; module_src_appManifest_ts
   module_src_appManifest_bindings_ts[&quot;src/appManifest/bindings.ts&quot;]
   package__ankhorage_contracts -.-&gt; module_src_appManifest_bindings_ts
+  module_src_appManifest_bindings_ts --&gt; module_src_appManifest_isBindingArrayExpression_ts
+  module_src_appManifest_bindings_ts --&gt; module_src_appManifest_isBindingArrayItemExpression_ts
   module_src_appManifest_bindings_ts --&gt; module_src_appManifest_isManifestValue_ts
   module_src_appManifest_constants_ts[&quot;src/appManifest/constants.ts&quot;]
   package__ankhorage_contracts -.-&gt; module_src_appManifest_constants_ts
@@ -27432,6 +27462,12 @@ not a substitute SVG or image.</p>
   package__ankhorage_contracts -.-&gt; module_src_appManifest_isAppStateSpec_ts
   module_src_appManifest_isAppStateSpec_ts --&gt; module_src_appManifest_localStores_ts
   module_src_appManifest_isAppStateSpec_ts --&gt; module_src_state_ts
+  module_src_appManifest_isBindingArrayExpression_ts[&quot;src/appManifest/isBindingArrayExpression.ts&quot;]
+  package__ankhorage_contracts -.-&gt; module_src_appManifest_isBindingArrayExpression_ts
+  module_src_appManifest_isBindingArrayExpression_ts --&gt; module_src_appManifest_bindings_ts
+  module_src_appManifest_isBindingArrayItemExpression_ts[&quot;src/appManifest/isBindingArrayItemExpression.ts&quot;]
+  package__ankhorage_contracts -.-&gt; module_src_appManifest_isBindingArrayItemExpression_ts
+  module_src_appManifest_isBindingArrayItemExpression_ts --&gt; module_src_appManifest_bindings_ts
   module_src_appManifest_isManifestValue_ts[&quot;src/appManifest/isManifestValue.ts&quot;]
   package__ankhorage_contracts -.-&gt; module_src_appManifest_isManifestValue_ts
   module_src_appManifest_isManifestValue_ts --&gt; module_src_serializable_ts
@@ -27838,6 +27874,8 @@ not a substitute SVG or image.</p>
   module_src_appManifest_findInvalidThemeColorReferences_ts[&quot;src/appManifest/findInvalidThemeColorReferences.ts&quot;]
   module_src_appManifest_isAppManifest_ts[&quot;src/appManifest/isAppManifest.ts&quot;]
   module_src_appManifest_isAppStateSpec_ts[&quot;src/appManifest/isAppStateSpec.ts&quot;]
+  module_src_appManifest_isBindingArrayExpression_ts[&quot;src/appManifest/isBindingArrayExpression.ts&quot;]
+  module_src_appManifest_isBindingArrayItemExpression_ts[&quot;src/appManifest/isBindingArrayItemExpression.ts&quot;]
   module_src_appManifest_isManifestValue_ts[&quot;src/appManifest/isManifestValue.ts&quot;]
   module_src_appManifest_isThemeConfig_ts[&quot;src/appManifest/isThemeConfig.ts&quot;]
   module_src_appManifest_localStores_ts[&quot;src/appManifest/localStores.ts&quot;]
@@ -27933,6 +27971,8 @@ not a substitute SVG or image.</p>
   module_src_websiteSiteChrome_ts[&quot;src/websiteSiteChrome.ts&quot;]
   module_src_websiteSkipLink_ts[&quot;src/websiteSkipLink.ts&quot;]
   module_src_websiteVisual_ts[&quot;src/websiteVisual.ts&quot;]
+  module_src_appManifest_bindings_ts --&gt; module_src_appManifest_isBindingArrayExpression_ts
+  module_src_appManifest_bindings_ts --&gt; module_src_appManifest_isBindingArrayItemExpression_ts
   module_src_appManifest_bindings_ts --&gt; module_src_appManifest_isManifestValue_ts
   module_src_appManifest_constants_ts --&gt; module_src_types_ts
   module_src_appManifest_dataSources_ts --&gt; module_src_appManifest_isManifestValue_ts
@@ -27962,6 +28002,8 @@ not a substitute SVG or image.</p>
   module_src_appManifest_isAppManifest_ts --&gt; module_src_types_ts
   module_src_appManifest_isAppStateSpec_ts --&gt; module_src_appManifest_localStores_ts
   module_src_appManifest_isAppStateSpec_ts --&gt; module_src_state_ts
+  module_src_appManifest_isBindingArrayExpression_ts --&gt; module_src_appManifest_bindings_ts
+  module_src_appManifest_isBindingArrayItemExpression_ts --&gt; module_src_appManifest_bindings_ts
   module_src_appManifest_isManifestValue_ts --&gt; module_src_serializable_ts
   module_src_appManifest_isThemeConfig_ts --&gt; module_src_appManifest_themeColors_ts
   module_src_appManifest_isThemeConfig_ts --&gt; module_src_types_ts
@@ -28177,6 +28219,8 @@ not a substitute SVG or image.</p>
   module_src_appManifest_findInvalidThemeColorReferences_ts[&quot;src/appManifest/findInvalidThemeColorReferences.ts&quot;]
   module_src_appManifest_isAppManifest_ts[&quot;src/appManifest/isAppManifest.ts&quot;]
   module_src_appManifest_isAppStateSpec_ts[&quot;src/appManifest/isAppStateSpec.ts&quot;]
+  module_src_appManifest_isBindingArrayExpression_ts[&quot;src/appManifest/isBindingArrayExpression.ts&quot;]
+  module_src_appManifest_isBindingArrayItemExpression_ts[&quot;src/appManifest/isBindingArrayItemExpression.ts&quot;]
   module_src_appManifest_isManifestValue_ts[&quot;src/appManifest/isManifestValue.ts&quot;]
   module_src_appManifest_isThemeConfig_ts[&quot;src/appManifest/isThemeConfig.ts&quot;]
   module_src_appManifest_localStores_ts[&quot;src/appManifest/localStores.ts&quot;]
@@ -28272,6 +28316,8 @@ not a substitute SVG or image.</p>
   module_src_websiteSiteChrome_ts[&quot;src/websiteSiteChrome.ts&quot;]
   module_src_websiteSkipLink_ts[&quot;src/websiteSkipLink.ts&quot;]
   module_src_websiteVisual_ts[&quot;src/websiteVisual.ts&quot;]
+  module_src_appManifest_bindings_ts --&gt; module_src_appManifest_isBindingArrayExpression_ts
+  module_src_appManifest_bindings_ts --&gt; module_src_appManifest_isBindingArrayItemExpression_ts
   module_src_appManifest_bindings_ts --&gt; module_src_appManifest_isManifestValue_ts
   module_src_appManifest_constants_ts --&gt; module_src_types_ts
   module_src_appManifest_dataSources_ts --&gt; module_src_appManifest_isManifestValue_ts
@@ -28301,6 +28347,8 @@ not a substitute SVG or image.</p>
   module_src_appManifest_isAppManifest_ts --&gt; module_src_types_ts
   module_src_appManifest_isAppStateSpec_ts --&gt; module_src_appManifest_localStores_ts
   module_src_appManifest_isAppStateSpec_ts --&gt; module_src_state_ts
+  module_src_appManifest_isBindingArrayExpression_ts --&gt; module_src_appManifest_bindings_ts
+  module_src_appManifest_isBindingArrayItemExpression_ts --&gt; module_src_appManifest_bindings_ts
   module_src_appManifest_isManifestValue_ts --&gt; module_src_serializable_ts
   module_src_appManifest_isThemeConfig_ts --&gt; module_src_appManifest_themeColors_ts
   module_src_appManifest_isThemeConfig_ts --&gt; module_src_types_ts
@@ -28518,6 +28566,8 @@ not a substitute SVG or image.</p>
   module_src_appManifest_findInvalidThemeColorReferences_ts[&quot;src/appManifest/findInvalidThemeColorReferences.ts&quot;]
   module_src_appManifest_isAppManifest_ts[&quot;src/appManifest/isAppManifest.ts&quot;]
   module_src_appManifest_isAppStateSpec_ts[&quot;src/appManifest/isAppStateSpec.ts&quot;]
+  module_src_appManifest_isBindingArrayExpression_ts[&quot;src/appManifest/isBindingArrayExpression.ts&quot;]
+  module_src_appManifest_isBindingArrayItemExpression_ts[&quot;src/appManifest/isBindingArrayItemExpression.ts&quot;]
   module_src_appManifest_isManifestValue_ts[&quot;src/appManifest/isManifestValue.ts&quot;]
   module_src_appManifest_isThemeConfig_ts[&quot;src/appManifest/isThemeConfig.ts&quot;]
   module_src_appManifest_localStores_ts[&quot;src/appManifest/localStores.ts&quot;]
@@ -31369,6 +31419,8 @@ not a substitute SVG or image.</p>
   module_src_appManifest_findInvalidThemeColorReferences_ts[&quot;src/appManifest/findInvalidThemeColorReferences.ts&quot;]
   module_src_appManifest_isAppManifest_ts[&quot;src/appManifest/isAppManifest.ts&quot;]
   module_src_appManifest_isAppStateSpec_ts[&quot;src/appManifest/isAppStateSpec.ts&quot;]
+  module_src_appManifest_isBindingArrayExpression_ts[&quot;src/appManifest/isBindingArrayExpression.ts&quot;]
+  module_src_appManifest_isBindingArrayItemExpression_ts[&quot;src/appManifest/isBindingArrayItemExpression.ts&quot;]
   module_src_appManifest_isManifestValue_ts[&quot;src/appManifest/isManifestValue.ts&quot;]
   module_src_appManifest_isThemeConfig_ts[&quot;src/appManifest/isThemeConfig.ts&quot;]
   module_src_appManifest_localStores_ts[&quot;src/appManifest/localStores.ts&quot;]
@@ -34445,151 +34497,147 @@ not a substitute SVG or image.</p>
       <h2>src/appManifest/bindings.ts</h2>
       <article class="item" data-search="isComponentDataBindingRegistry src/appManifest/bindings.ts Validate every component binding in the authored registry.">
     <h3>isComponentDataBindingRegistry</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:7:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:9:1</code></p>
     <p>Validate every component binding in the authored registry.</p>
 </article><article class="item" data-search="isBindingExpression src/appManifest/bindings.ts Validate a readable capability reference or a recursive binding expression.">
     <h3>isBindingExpression</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:18:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:20:1</code></p>
     <p>Validate a readable capability reference or a recursive binding expression.</p>
 </article><article class="item" data-search="isScreenDataLoaderDefinition src/appManifest/bindings.ts Validate a screen loader as one portable capability invocation.">
     <h3>isScreenDataLoaderDefinition</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:23:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:25:1</code></p>
     <p>Validate a screen loader as one portable capability invocation.</p>
 </article><article class="item" data-search="isComponentDataBinding src/appManifest/bindings.ts Validate component identity and its property and event bindings.">
     <h3>isComponentDataBinding</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:28:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:30:1</code></p>
     <p>Validate component identity and its property and event bindings.</p>
 </article><article class="item" data-search="isPropBinding src/appManifest/bindings.ts Validate a property expression and its lifecycle-specific render behavior.">
     <h3>isPropBinding</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:44:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:46:1</code></p>
     <p>Validate a property expression and its lifecycle-specific render behavior.</p>
 </article><article class="item" data-search="isEventBinding src/appManifest/bindings.ts Validate an event binding and its one canonical invocation target.">
     <h3>isEventBinding</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:55:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:57:1</code></p>
     <p>Validate an event binding and its one canonical invocation target.</p>
 </article><article class="item" data-search="isBindingEventCollectionInvocation src/appManifest/bindings.ts Validate one event-only collection invocation with an explicit aggregate result slot.">
     <h3>isBindingEventCollectionInvocation</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:64:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:66:1</code></p>
     <p>Validate one event-only collection invocation with an explicit aggregate result slot.</p>
 </article><article class="item" data-search="isBindingEventCollectionItemInvocation src/appManifest/bindings.ts Validate a per-item invocation without nested results, reads, schedules or write sequences.">
     <h3>isBindingEventCollectionItemInvocation</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:80:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:82:1</code></p>
     <p>Validate a per-item invocation without nested results, reads, schedules or write sequences.</p>
 </article><article class="item" data-search="isBindingInvocation src/appManifest/bindings.ts Validate a serializable capability invocation and optional result slot.">
     <h3>isBindingInvocation</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:95:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:97:1</code></p>
     <p>Validate a serializable capability invocation and optional result slot.</p>
 </article><article class="item" data-search="isBindingCollectionItemRead src/appManifest/bindings.ts Validate a collection path, item invocation and optional safe additive destination path.">
     <h3>isBindingCollectionItemRead</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:110:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:112:1</code></p>
     <p>Validate a collection path, item invocation and optional safe additive destination path.</p>
 </article><article class="item" data-search="isBindingInvocationSchedule src/appManifest/bindings.ts Validate one portable trailing-edge invocation schedule.">
     <h3>isBindingInvocationSchedule</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:125:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:127:1</code></p>
     <p>Validate one portable trailing-edge invocation schedule.</p>
 </article><article class="item" data-search="isBindingSequenceAwait src/appManifest/bindings.ts Validate an awaited sequence identity on an invocation that is not itself a sequence member.">
     <h3>isBindingSequenceAwait</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:137:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:139:1</code></p>
     <p>Validate an awaited sequence identity on an invocation that is not itself a sequence member.</p>
 </article><article class="item" data-search="isBindingCapabilityReference src/appManifest/bindings.ts Validate a capability identity with optional output path or cached-result slot.">
     <h3>isBindingCapabilityReference</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:145:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:147:1</code></p>
     <p>Validate a capability identity with optional output path or cached-result slot.</p>
 </article><article class="item" data-search="isBindingExpressionNode src/appManifest/bindings.ts Validate array, filter, fallback, literal, lookup, object, project, state, string and transform expression forms.">
     <h3>isBindingExpressionNode</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:156:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:158:1</code></p>
     <p>Validate array, filter, fallback, literal, lookup, object, project, state, string and transform expression forms.</p>
 </article><article class="item" data-search="isBindingStateExpression src/appManifest/bindings.ts Validate a state read whose path is resolved from the same recursive expression vocabulary.">
     <h3>isBindingStateExpression</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:174:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:177:1</code></p>
     <p>Validate a state read whose path is resolved from the same recursive expression vocabulary.</p>
 </article><article class="item" data-search="isBindingStringExpression src/appManifest/bindings.ts Validate a string composition with multiple recursive parts.">
     <h3>isBindingStringExpression</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:179:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:182:1</code></p>
     <p>Validate a string composition with multiple recursive parts.</p>
-</article><article class="item" data-search="isBindingArrayExpression src/appManifest/bindings.ts Validate an ordered sequence of recursively resolved binding expressions.">
-    <h3>isBindingArrayExpression</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:189:1</code></p>
-    <p>Validate an ordered sequence of recursively resolved binding expressions.</p>
 </article><article class="item" data-search="isBindingFilterExpression src/appManifest/bindings.ts Validate a serializable array source and its conditionally active record equality rules.">
     <h3>isBindingFilterExpression</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:196:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:192:1</code></p>
     <p>Validate a serializable array source and its conditionally active record equality rules.</p>
 </article><article class="item" data-search="isBindingArrayExistenceRule src/appManifest/bindings.ts Validate one record path, a strict existence operator and an optional enablement condition.">
     <h3>isBindingArrayExistenceRule</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:208:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:204:1</code></p>
     <p>Validate one record path, a strict existence operator and an optional enablement condition.</p>
 </article><article class="item" data-search="isNonEmptyString src/appManifest/bindings.ts Validate a non-empty string.">
     <h3>isNonEmptyString</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:219:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:215:1</code></p>
     <p>Validate a non-empty string.</p>
 </article><article class="item" data-search="isBindingArrayFilterRule src/appManifest/bindings.ts Validate one record path, expected binding value and optional global enablement condition.">
     <h3>isBindingArrayFilterRule</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:224:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:220:1</code></p>
     <p>Validate one record path, expected binding value and optional global enablement condition.</p>
 </article><article class="item" data-search="isBindingProjectExpression src/appManifest/bindings.ts Validate an array source and the non-empty item-relative paths projected into each result record.">
     <h3>isBindingProjectExpression</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:235:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:231:1</code></p>
     <p>Validate an array source and the non-empty item-relative paths projected into each result record.</p>
 </article><article class="item" data-search="isBindingProjectionFallbacks src/appManifest/bindings.ts Validate ordered alternative paths that each belong to a projected field.">
     <h3>isBindingProjectionFallbacks</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:247:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:243:1</code></p>
     <p>Validate ordered alternative paths that each belong to a projected field.</p>
 </article><article class="item" data-search="isBindingFallbackExpression src/appManifest/bindings.ts Validate a primary expression and its fallback expression.">
     <h3>isBindingFallbackExpression</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:261:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:257:1</code></p>
     <p>Validate a primary expression and its fallback expression.</p>
 </article><article class="item" data-search="isBindingLiteralExpression src/appManifest/bindings.ts Validate one serializable literal binding expression.">
     <h3>isBindingLiteralExpression</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:270:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:266:1</code></p>
     <p>Validate one serializable literal binding expression.</p>
 </article><article class="item" data-search="isBindingLookupExpression src/appManifest/bindings.ts Validate a source expression, closed primitive cases, and its declared fallback.">
     <h3>isBindingLookupExpression</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:275:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:271:1</code></p>
     <p>Validate a source expression, closed primitive cases, and its declared fallback.</p>
 </article><article class="item" data-search="isBindingObjectExpression src/appManifest/bindings.ts Validate named fields whose values are recursive binding expressions.">
     <h3>isBindingObjectExpression</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:285:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:281:1</code></p>
     <p>Validate named fields whose values are recursive binding expressions.</p>
 </article><article class="item" data-search="isBindingTransformExpression src/appManifest/bindings.ts Validate one expression and its ordered portable transform names.">
     <h3>isBindingTransformExpression</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:290:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:286:1</code></p>
     <p>Validate one expression and its ordered portable transform names.</p>
 </article><article class="item" data-search="isBindingLookupCases src/appManifest/bindings.ts Validate finite, unique primitive-key lookup cases and their result expressions.">
     <h3>isBindingLookupCases</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:299:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:295:1</code></p>
     <p>Validate finite, unique primitive-key lookup cases and their result expressions.</p>
 </article><article class="item" data-search="isBindingLookupCase src/appManifest/bindings.ts Validate one closed-lookup case without accepting non-serializable key values.">
     <h3>isBindingLookupCase</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:309:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:305:1</code></p>
     <p>Validate one closed-lookup case without accepting non-serializable key values.</p>
 </article><article class="item" data-search="isBindingLookupKey src/appManifest/bindings.ts Validate the JSON primitive identity domain supported by closed lookup expressions.">
     <h3>isBindingLookupKey</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:323:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:319:1</code></p>
     <p>Validate the JSON primitive identity domain supported by closed lookup expressions.</p>
 </article><article class="item" data-search="bindingLookupKeyIdentity src/appManifest/bindings.ts Encode one primitive lookup identity so strings and other primitive kinds cannot collide.">
     <h3>bindingLookupKeyIdentity</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:333:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:329:1</code></p>
     <p>Encode one primitive lookup identity so strings and other primitive kinds cannot collide.</p>
 </article><article class="item" data-search="isBindingCondition src/appManifest/bindings.ts Validate a condition expressed through the same recursive binding vocabulary.">
     <h3>isBindingCondition</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:338:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:334:1</code></p>
     <p>Validate a condition expressed through the same recursive binding vocabulary.</p>
 </article><article class="item" data-search="isBindingConditionOperator src/appManifest/bindings.ts Validate one condition operator name without coercing non-string values.">
     <h3>isBindingConditionOperator</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:348:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:344:1</code></p>
     <p>Validate one condition operator name without coercing non-string values.</p>
 </article><article class="item" data-search="isBindingLifecycleBehavior src/appManifest/bindings.ts Validate a lifecycle state and its optional bound display expression.">
     <h3>isBindingLifecycleBehavior</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:353:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:349:1</code></p>
     <p>Validate a lifecycle state and its optional bound display expression.</p>
 </article><article class="item" data-search="isBindingInputMap src/appManifest/bindings.ts Validate every recursively authored invocation input expression.">
     <h3>isBindingInputMap</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:364:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:360:1</code></p>
     <p>Validate every recursively authored invocation input expression.</p>
 </article><article class="item" data-search="isBindingTransforms src/appManifest/bindings.ts Validate ordered expression transforms.">
     <h3>isBindingTransforms</h3>
-    <p class="muted"><code>src/appManifest/bindings.ts:369:1</code></p>
+    <p class="muted"><code>src/appManifest/bindings.ts:365:1</code></p>
     <p>Validate ordered expression transforms.</p>
 </article>
     </section>
@@ -34865,6 +34913,24 @@ Theme selects it for that subtree; otherwise the inherited Theme applies.</p>
     <h3>isAppStateSpec</h3>
     <p class="muted"><code>src/appManifest/isAppStateSpec.ts:48:1</code></p>
     <p>Validate Legend state selection and require an ordinary local store for selected persistence paths.</p>
+</article>
+    </section>
+  </section><section id="view-src-appmanifest-isbindingarrayexpression-ts" class="view" data-view="src/appManifest/isBindingArrayExpression.ts" hidden>
+    <section class="panel">
+      <h2>src/appManifest/isBindingArrayExpression.ts</h2>
+      <article class="item" data-search="isBindingArrayExpression src/appManifest/isBindingArrayExpression.ts Validate an ordered sequence of recursively resolved binding expressions.">
+    <h3>isBindingArrayExpression</h3>
+    <p class="muted"><code>src/appManifest/isBindingArrayExpression.ts:4:1</code></p>
+    <p>Validate an ordered sequence of recursively resolved binding expressions.</p>
+</article>
+    </section>
+  </section><section id="view-src-appmanifest-isbindingarrayitemexpression-ts" class="view" data-view="src/appManifest/isBindingArrayItemExpression.ts" hidden>
+    <section class="panel">
+      <h2>src/appManifest/isBindingArrayItemExpression.ts</h2>
+      <article class="item" data-search="isBindingArrayItemExpression src/appManifest/isBindingArrayItemExpression.ts Validate one indexed array operation and its optional record field edits.">
+    <h3>isBindingArrayItemExpression</h3>
+    <p class="muted"><code>src/appManifest/isBindingArrayItemExpression.ts:6:1</code></p>
+    <p>Validate one indexed array operation and its optional record field edits.</p>
 </article>
     </section>
   </section><section id="view-src-appmanifest-ismanifestvalue-ts" class="view" data-view="src/appManifest/isManifestValue.ts" hidden>

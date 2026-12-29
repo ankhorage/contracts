@@ -8,6 +8,8 @@ graph TD
   package__ankhorage_contracts -.-> module_src_appManifest_ts
   module_src_appManifest_bindings_ts["src/appManifest/bindings.ts"]
   package__ankhorage_contracts -.-> module_src_appManifest_bindings_ts
+  module_src_appManifest_bindings_ts --> module_src_appManifest_isBindingArrayExpression_ts
+  module_src_appManifest_bindings_ts --> module_src_appManifest_isBindingArrayItemExpression_ts
   module_src_appManifest_bindings_ts --> module_src_appManifest_isManifestValue_ts
   module_src_appManifest_constants_ts["src/appManifest/constants.ts"]
   package__ankhorage_contracts -.-> module_src_appManifest_constants_ts
@@ -55,6 +57,12 @@ graph TD
   package__ankhorage_contracts -.-> module_src_appManifest_isAppStateSpec_ts
   module_src_appManifest_isAppStateSpec_ts --> module_src_appManifest_localStores_ts
   module_src_appManifest_isAppStateSpec_ts --> module_src_state_ts
+  module_src_appManifest_isBindingArrayExpression_ts["src/appManifest/isBindingArrayExpression.ts"]
+  package__ankhorage_contracts -.-> module_src_appManifest_isBindingArrayExpression_ts
+  module_src_appManifest_isBindingArrayExpression_ts --> module_src_appManifest_bindings_ts
+  module_src_appManifest_isBindingArrayItemExpression_ts["src/appManifest/isBindingArrayItemExpression.ts"]
+  package__ankhorage_contracts -.-> module_src_appManifest_isBindingArrayItemExpression_ts
+  module_src_appManifest_isBindingArrayItemExpression_ts --> module_src_appManifest_bindings_ts
   module_src_appManifest_isManifestValue_ts["src/appManifest/isManifestValue.ts"]
   package__ankhorage_contracts -.-> module_src_appManifest_isManifestValue_ts
   module_src_appManifest_isManifestValue_ts --> module_src_serializable_ts

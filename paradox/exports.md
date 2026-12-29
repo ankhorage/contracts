@@ -1746,7 +1746,7 @@ Source: `src/bindings.ts:85:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:244:1`
+Source: `src/bindings.ts:252:1`
 
 ### Members
 
@@ -1760,7 +1760,7 @@ Source: `src/bindings.ts:244:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:241:1`
+Source: `src/bindings.ts:249:1`
 
 ## BindingDataPath
 
@@ -1964,13 +1964,13 @@ Source: `src/bindings.ts:201:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:240:1`
+Source: `src/bindings.ts:248:1`
 
 ## BindingInputValue
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:239:1`
+Source: `src/bindings.ts:247:1`
 
 ## BindingInvocation
 
@@ -2007,7 +2007,7 @@ Source: `src/bindings.ts:54:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:251:1`
+Source: `src/bindings.ts:259:1`
 
 ### Members
 
@@ -2021,7 +2021,7 @@ Source: `src/bindings.ts:251:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:257:1`
+Source: `src/bindings.ts:265:1`
 
 ## BindingLookupCase
 
@@ -2146,7 +2146,7 @@ Source: `src/auth.ts:526:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:274:1`
+Source: `src/bindings.ts:282:1`
 
 ### Members
 
@@ -2161,7 +2161,7 @@ Source: `src/bindings.ts:274:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:281:1`
+Source: `src/bindings.ts:289:1`
 
 ## ComponentEventDto
 
@@ -3645,7 +3645,7 @@ Source: `src/data/ids.ts:3:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:269:1`
+Source: `src/bindings.ts:277:1`
 
 ### Members
 
@@ -6818,7 +6818,7 @@ Source: `src/auth.ts:250:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:259:1`
+Source: `src/bindings.ts:267:1`
 
 ### Members
 
@@ -7619,7 +7619,7 @@ The exact semantic scope of a fact or rule evaluation.
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:267:1`
+Source: `src/bindings.ts:275:1`
 
 ## ScreenMetadataSpec
 

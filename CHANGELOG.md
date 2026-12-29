@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 31.10.0
+
+### Minor Changes
+
+- 3d5d23b: Add a validated portable expression for selecting, removing, and editing one indexed array record.
+
 ## 31.9.0
 
 ### Minor Changes
