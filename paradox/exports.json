@@ -2197,7 +2197,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 166,
+      "line": 185,
       "column": 14
     },
     "exportPaths": [
@@ -2332,7 +2332,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 191,
+      "line": 210,
       "column": 1
     },
     "exportPaths": [
@@ -2737,7 +2737,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 322,
+      "line": 341,
       "column": 1
     },
     "exportPaths": [
@@ -2988,7 +2988,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 294,
+      "line": 313,
       "column": 1
     },
     "exportPaths": [
@@ -3549,7 +3549,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 215,
+      "line": 234,
       "column": 14
     },
     "exportPaths": [
@@ -3571,7 +3571,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 202,
+      "line": 221,
       "column": 14
     },
     "exportPaths": [
@@ -3593,7 +3593,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 212,
+      "line": 231,
       "column": 14
     },
     "exportPaths": [
@@ -3615,7 +3615,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 218,
+      "line": 237,
       "column": 14
     },
     "exportPaths": [
@@ -3637,7 +3637,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 193,
+      "line": 212,
       "column": 14
     },
     "exportPaths": [
@@ -3703,7 +3703,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 196,
+      "line": 215,
       "column": 14
     },
     "exportPaths": [
@@ -3747,7 +3747,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 199,
+      "line": 218,
       "column": 14
     },
     "exportPaths": [
@@ -5285,7 +5285,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 216,
+      "line": 235,
       "column": 1
     },
     "exportPaths": [
@@ -5307,7 +5307,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 210,
+      "line": 229,
       "column": 1
     },
     "exportPaths": [
@@ -5329,7 +5329,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 213,
+      "line": 232,
       "column": 1
     },
     "exportPaths": [
@@ -5351,7 +5351,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 286,
+      "line": 305,
       "column": 1
     },
     "exportPaths": [
@@ -5411,7 +5411,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 219,
+      "line": 238,
       "column": 1
     },
     "exportPaths": [
@@ -5524,7 +5524,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 194,
+      "line": 213,
       "column": 1
     },
     "exportPaths": [
@@ -5636,7 +5636,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 197,
+      "line": 216,
       "column": 1
     },
     "exportPaths": [
@@ -5658,7 +5658,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 276,
+      "line": 295,
       "column": 1
     },
     "exportPaths": [
@@ -5749,7 +5749,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 200,
+      "line": 219,
       "column": 1
     },
     "exportPaths": [
@@ -5771,7 +5771,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 280,
+      "line": 299,
       "column": 1
     },
     "exportPaths": [
@@ -7378,7 +7378,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 148,
+      "line": 167,
       "column": 1
     },
     "exportPaths": [
@@ -7472,7 +7472,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 155,
+      "line": 174,
       "column": 1
     },
     "exportPaths": [
@@ -7494,7 +7494,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 150,
+      "line": 169,
       "column": 1
     },
     "exportPaths": [
@@ -7670,7 +7670,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 130,
+      "line": 149,
       "column": 1
     },
     "exportPaths": [
@@ -7714,7 +7714,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 160,
+      "line": 179,
       "column": 1
     },
     "exportPaths": [
@@ -7736,7 +7736,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 128,
+      "line": 147,
       "column": 1
     },
     "exportPaths": [
@@ -14659,7 +14659,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 141,
+      "line": 160,
       "column": 1
     },
     "exportPaths": [
@@ -14681,7 +14681,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 139,
+      "line": 158,
       "column": 1
     },
     "exportPaths": [
@@ -15058,7 +15058,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 238,
+      "line": 257,
       "column": 1
     },
     "exportPaths": [
@@ -19997,7 +19997,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 209,
+      "line": 228,
       "column": 1
     },
     "exportPaths": [
@@ -20041,7 +20041,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 163,
+      "line": 182,
       "column": 1
     },
     "exportPaths": [
@@ -20254,7 +20254,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 126,
+      "line": 145,
       "column": 1
     },
     "exportPaths": [
@@ -21650,7 +21650,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 226,
+      "line": 245,
       "column": 1
     },
     "exportPaths": [
@@ -26564,7 +26564,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 259,
+      "line": 278,
       "column": 1
     },
     "exportPaths": [
@@ -26615,7 +26615,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 274,
+      "line": 293,
       "column": 1
     },
     "exportPaths": [
@@ -26674,7 +26674,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 266,
+      "line": 285,
       "column": 1
     },
     "exportPaths": [
@@ -27783,7 +27783,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 303,
+      "line": 322,
       "column": 1
     },
     "exportPaths": [
@@ -27822,7 +27822,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 301,
+      "line": 320,
       "column": 1
     },
     "exportPaths": [
@@ -27844,7 +27844,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 308,
+      "line": 327,
       "column": 1
     },
     "exportPaths": [
@@ -28678,7 +28678,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 317,
+      "line": 336,
       "column": 1
     },
     "exportPaths": [
@@ -28717,7 +28717,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 314,
+      "line": 333,
       "column": 1
     },
     "exportPaths": [
@@ -31288,7 +31288,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 232,
+      "line": 251,
       "column": 1
     },
     "exportPaths": [
@@ -32096,7 +32096,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 111,
+      "line": 128,
       "column": 1
     },
     "exportPaths": [
@@ -32106,6 +32106,7 @@
       "ThemeColorConfig",
       "ThemeGlobalTokenOverrides",
       "ThemeModeConfig",
+      "ThemeNavigationMapping",
       "ThemeRecipeOverrides"
     ],
     "signatures": [],
@@ -32143,6 +32144,13 @@
         "kind": "property",
         "type": "string",
         "required": true,
+        "description": null
+      },
+      {
+        "name": "navigation",
+        "kind": "property",
+        "type": "ThemeNavigationMapping | undefined",
+        "required": false,
         "description": null
       },
       {
@@ -32226,7 +32234,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 109,
+      "line": 126,
       "column": 1
     },
     "exportPaths": [
@@ -32269,6 +32277,126 @@
         "kind": "property",
         "type": "string",
         "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ThemeNavigationMapping",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types.ts",
+    "sourceLocation": {
+      "filePath": "src/types.ts",
+      "line": 121,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ThemeNavigationRoleMappings"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "dark",
+        "kind": "property",
+        "type": "ThemeNavigationRoleMappings | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "light",
+        "kind": "property",
+        "type": "ThemeNavigationRoleMappings | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ThemeNavigationRoleMappings",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types.ts",
+    "sourceLocation": {
+      "filePath": "src/types.ts",
+      "line": 110,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ThemeColorSwatchReference"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "background",
+        "kind": "property",
+        "type": "ThemeColorSwatchReference | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "disabled",
+        "kind": "property",
+        "type": "ThemeColorSwatchReference | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "divider",
+        "kind": "property",
+        "type": "ThemeColorSwatchReference | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "focus",
+        "kind": "property",
+        "type": "ThemeColorSwatchReference | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "foreground",
+        "kind": "property",
+        "type": "ThemeColorSwatchReference | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "hover",
+        "kind": "property",
+        "type": "ThemeColorSwatchReference | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "pressed",
+        "kind": "property",
+        "type": "ThemeColorSwatchReference | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "selected",
+        "kind": "property",
+        "type": "ThemeColorSwatchReference | undefined",
+        "required": false,
         "description": null
       }
     ],
@@ -32434,7 +32562,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 124,
+      "line": 143,
       "column": 1
     },
     "exportPaths": [
@@ -33973,7 +34101,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 247,
+      "line": 266,
       "column": 1
     },
     "exportPaths": [
@@ -34054,7 +34182,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 240,
+      "line": 259,
       "column": 1
     },
     "exportPaths": [

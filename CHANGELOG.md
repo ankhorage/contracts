@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 31.11.0
+
+### Minor Changes
+
+- f64ec92: Allow themes to author per-mode navigation role color references with manifest validation.
+
 ## 31.10.0
 
 ### Minor Changes

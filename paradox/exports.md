@@ -611,7 +611,7 @@ Source: `src/data/apis.ts:23:1`
 
 Kind: `value`
 Module: `src/types.ts`
-Source: `src/types.ts:166:14`
+Source: `src/types.ts:185:14`
 
 ## APP_DEPLOY_TARGET_IDS
 
@@ -654,7 +654,7 @@ Source: `src/requirements.ts:48:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:191:1`
+Source: `src/types.ts:210:1`
 
 ## AppDeployAndroidTargetConfig
 
@@ -780,7 +780,7 @@ Source: `src/deviceAuthentication.ts:5:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:322:1`
+Source: `src/types.ts:341:1`
 
 ### Members
 
@@ -834,7 +834,7 @@ Source: `src/requirements.ts:54:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:294:1`
+Source: `src/types.ts:313:1`
 
 ### Members
 
@@ -997,31 +997,31 @@ Source: `src/auth.ts:46:14`
 
 Kind: `value`
 Module: `src/types.ts`
-Source: `src/types.ts:215:14`
+Source: `src/types.ts:234:14`
 
 ## AUTH_PROFILE_FIELDS
 
 Kind: `value`
 Module: `src/types.ts`
-Source: `src/types.ts:202:14`
+Source: `src/types.ts:221:14`
 
 ## AUTH_PROFILE_PRIMARY_KEY_STRATEGIES
 
 Kind: `value`
 Module: `src/types.ts`
-Source: `src/types.ts:212:14`
+Source: `src/types.ts:231:14`
 
 ## AUTH_PROFILE_UPDATE_STRATEGIES
 
 Kind: `value`
 Module: `src/types.ts`
-Source: `src/types.ts:218:14`
+Source: `src/types.ts:237:14`
 
 ## AUTH_SCOPES
 
 Kind: `value`
 Module: `src/types.ts`
-Source: `src/types.ts:193:14`
+Source: `src/types.ts:212:14`
 
 ## AUTH_SESSION_RESULT_SCHEMA
 
@@ -1039,7 +1039,7 @@ Source: `src/auth.ts:291:14`
 
 Kind: `value`
 Module: `src/types.ts`
-Source: `src/types.ts:196:14`
+Source: `src/types.ts:215:14`
 
 ## AUTH_SIGN_UP_FIELDS
 
@@ -1051,7 +1051,7 @@ Source: `src/auth.ts:12:14`
 
 Kind: `value`
 Module: `src/types.ts`
-Source: `src/types.ts:199:14`
+Source: `src/types.ts:218:14`
 
 ## AUTH_SUCCESS_SCHEMA
 
@@ -1476,25 +1476,25 @@ Source: `src/authorization.ts:14:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:216:1`
+Source: `src/types.ts:235:1`
 
 ## AuthProfileField
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:210:1`
+Source: `src/types.ts:229:1`
 
 ## AuthProfilePrimaryKeyStrategy
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:213:1`
+Source: `src/types.ts:232:1`
 
 ## AuthProfileSpec
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:286:1`
+Source: `src/types.ts:305:1`
 
 ### Members
 
@@ -1510,7 +1510,7 @@ Source: `src/types.ts:286:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:219:1`
+Source: `src/types.ts:238:1`
 
 ## AuthProviderConfig
 
@@ -1539,7 +1539,7 @@ Source: `src/auth.ts:220:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:194:1`
+Source: `src/types.ts:213:1`
 
 ## AuthSession
 
@@ -1573,13 +1573,13 @@ Source: `src/auth.ts:137:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:197:1`
+Source: `src/types.ts:216:1`
 
 ## AuthSignInSpec
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:276:1`
+Source: `src/types.ts:295:1`
 
 ### Members
 
@@ -1610,13 +1610,13 @@ Source: `src/auth.ts:20:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:200:1`
+Source: `src/types.ts:219:1`
 
 ## AuthSignUpSpec
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:280:1`
+Source: `src/types.ts:299:1`
 
 ### Members
 
@@ -2084,7 +2084,7 @@ Source: `src/bindings.ts:10:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:148:1`
+Source: `src/types.ts:167:1`
 
 ## CognitoUserPoolConfig
 
@@ -2108,13 +2108,13 @@ Source: `src/auth.ts:169:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:155:1`
+Source: `src/types.ts:174:1`
 
 ## CollectionItemPressPayload
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:150:1`
+Source: `src/types.ts:169:1`
 
 ### Members
 
@@ -2167,7 +2167,7 @@ Source: `src/bindings.ts:289:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:130:1`
+Source: `src/types.ts:149:1`
 
 ### Members
 
@@ -2181,13 +2181,13 @@ Source: `src/types.ts:130:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:160:1`
+Source: `src/types.ts:179:1`
 
 ## ComponentEventPayloadValue
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:128:1`
+Source: `src/types.ts:147:1`
 
 ## ComponentInstanceId
 
@@ -4186,13 +4186,13 @@ Source: `src/secrets.ts:174:14`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:141:1`
+Source: `src/types.ts:160:1`
 
 ## FormSubmitValues
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:139:1`
+Source: `src/types.ts:158:1`
 
 ## GraphProjection
 
@@ -4306,7 +4306,7 @@ Source: `src/navigator.ts:192:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:238:1`
+Source: `src/types.ts:257:1`
 
 ## ImageAssetSource
 
@@ -5733,7 +5733,7 @@ Source: `src/auth.ts:47:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:209:1`
+Source: `src/types.ts:228:1`
 
 ## KnownAuthSignUpField
 
@@ -5745,7 +5745,7 @@ Source: `src/auth.ts:19:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:163:1`
+Source: `src/types.ts:182:1`
 
 ## KnownSecretStoreProvider
 
@@ -5809,7 +5809,7 @@ Source: `src/localStores.ts:13:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:126:1`
+Source: `src/types.ts:145:1`
 
 ## MEDIA_ASSET_KINDS
 
@@ -6210,7 +6210,7 @@ Source: `src/types/deployMonetization.ts:60:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:226:1`
+Source: `src/types.ts:245:1`
 
 ### Members
 
@@ -7625,7 +7625,7 @@ Source: `src/bindings.ts:275:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:259:1`
+Source: `src/types.ts:278:1`
 
 ### Members
 
@@ -7640,7 +7640,7 @@ Source: `src/types.ts:259:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:274:1`
+Source: `src/types.ts:293:1`
 
 ## ScreenRequirements
 
@@ -7659,7 +7659,7 @@ Source: `src/requirements.ts:32:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:266:1`
+Source: `src/types.ts:285:1`
 
 ### Members
 
@@ -7971,7 +7971,7 @@ Source: `src/navigator.ts:228:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:303:1`
+Source: `src/types.ts:322:1`
 
 ### Members
 
@@ -7984,13 +7984,13 @@ Source: `src/types.ts:303:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:301:1`
+Source: `src/types.ts:320:1`
 
 ## SplashScreenSpec
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:308:1`
+Source: `src/types.ts:327:1`
 
 ### Members
 
@@ -8226,7 +8226,7 @@ Source: `src/state.ts:16:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:317:1`
+Source: `src/types.ts:336:1`
 
 ### Members
 
@@ -8239,7 +8239,7 @@ Source: `src/types.ts:317:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:314:1`
+Source: `src/types.ts:333:1`
 
 ## STORAGE_ADAPTER_ERROR_SCHEMA
 
@@ -8949,7 +8949,7 @@ Source: `src/structure/generated.ts:5:14`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:232:1`
+Source: `src/types.ts:251:1`
 
 ### Members
 
@@ -9161,7 +9161,7 @@ Source: `src/types.ts:38:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:111:1`
+Source: `src/types.ts:128:1`
 
 ### Members
 
@@ -9172,6 +9172,7 @@ Source: `src/types.ts:111:1`
 | id | property | `string` | yes |  |
 | light | property | `ThemeModeConfig` | yes |  |
 | name | property | `string` | yes |  |
+| navigation | property | `ThemeNavigationMapping \| undefined` | no |  |
 | recipes | property | `ThemeRecipeOverrides \| undefined` | no |  |
 | tokens | property | `ThemeGlobalTokenOverrides \| undefined` | no |  |
 
@@ -9194,7 +9195,7 @@ Source: `src/theme.ts:32:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:109:1`
+Source: `src/types.ts:126:1`
 
 ## ThemeModeConfig
 
@@ -9208,6 +9209,38 @@ Source: `src/types.ts:29:1`
 | --- | --- | --- | --- | --- |
 | harmony | property | `"monochromatic" \| "analogous" \| "complementary" \| "splitComplementary" \| "triadic" \| "tetradic" \| "square"` | yes |  |
 | primaryColor | property | `string` | yes |  |
+
+## ThemeNavigationMapping
+
+Kind: `type`
+Module: `src/types.ts`
+Source: `src/types.ts:121:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| dark | property | `ThemeNavigationRoleMappings \| undefined` | no |  |
+| light | property | `ThemeNavigationRoleMappings \| undefined` | no |  |
+
+## ThemeNavigationRoleMappings
+
+Kind: `type`
+Module: `src/types.ts`
+Source: `src/types.ts:110:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| background | property | `ThemeColorSwatchReference \| undefined` | no |  |
+| disabled | property | `ThemeColorSwatchReference \| undefined` | no |  |
+| divider | property | `ThemeColorSwatchReference \| undefined` | no |  |
+| focus | property | `ThemeColorSwatchReference \| undefined` | no |  |
+| foreground | property | `ThemeColorSwatchReference \| undefined` | no |  |
+| hover | property | `ThemeColorSwatchReference \| undefined` | no |  |
+| pressed | property | `ThemeColorSwatchReference \| undefined` | no |  |
+| selected | property | `ThemeColorSwatchReference \| undefined` | no |  |
 
 ## ThemeNumericTokenOverrides
 
@@ -9258,7 +9291,7 @@ Source: `src/theme.ts:40:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:124:1`
+Source: `src/types.ts:143:1`
 
 ## ThemeStringTokenOverrides
 
@@ -9675,7 +9708,7 @@ Source: `src/ui.ts:202:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:247:1`
+Source: `src/types.ts:266:1`
 
 ### Members
 
@@ -9694,7 +9727,7 @@ Source: `src/types.ts:247:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:240:1`
+Source: `src/types.ts:259:1`
 
 ### Members
 

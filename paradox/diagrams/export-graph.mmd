@@ -2475,6 +2475,7 @@ graph LR
   export_ThemeConfig -.-> export_ThemeColorConfig
   export_ThemeConfig -.-> export_ThemeGlobalTokenOverrides
   export_ThemeConfig -.-> export_ThemeModeConfig
+  export_ThemeConfig -.-> export_ThemeNavigationMapping
   export_ThemeConfig -.-> export_ThemeRecipeOverrides
   export_ThemeGlobalTokenOverrides["ThemeGlobalTokenOverrides"]
   module_src_theme_ts --> export_ThemeGlobalTokenOverrides
@@ -2483,6 +2484,12 @@ graph LR
   module_src_types_ts --> export_ThemeId
   export_ThemeModeConfig["ThemeModeConfig"]
   module_src_types_ts --> export_ThemeModeConfig
+  export_ThemeNavigationMapping["ThemeNavigationMapping"]
+  module_src_types_ts --> export_ThemeNavigationMapping
+  export_ThemeNavigationMapping -.-> export_ThemeNavigationRoleMappings
+  export_ThemeNavigationRoleMappings["ThemeNavigationRoleMappings"]
+  module_src_types_ts --> export_ThemeNavigationRoleMappings
+  export_ThemeNavigationRoleMappings -.-> export_ThemeColorSwatchReference
   export_ThemeNumericTokenOverrides["ThemeNumericTokenOverrides"]
   module_src_theme_ts --> export_ThemeNumericTokenOverrides
   export_ThemeOpaqueColorSwatchReference["ThemeOpaqueColorSwatchReference"]
