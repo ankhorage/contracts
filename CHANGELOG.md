@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 31.9.0
+
+### Minor Changes
+
+- 892a236: Declare bounded, allow-listed failure outcome records for data operations.
+
 ## 31.8.0
 
 ### Minor Changes

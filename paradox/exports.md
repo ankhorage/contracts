@@ -2402,7 +2402,7 @@ Source: `src/data/endpoints.ts:22:1`
 
 Kind: `type`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:153:1`
+Source: `src/data/operations.ts:171:1`
 
 ### Members
 
@@ -2512,7 +2512,7 @@ Declares the only status-and-code pair that may expose its listed failure detail
 
 Kind: `type`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:132:1`
+Source: `src/data/operations.ts:150:1`
 
 Declares one approved reason-code projection from an exact failure response.
 
@@ -2537,7 +2537,7 @@ Declares one caller-safe failure detail field and the body path from which it ma
 
 Kind: `type`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:147:1`
+Source: `src/data/operations.ts:165:1`
 
 Declares one safe list of row-number integers from an exact failure response.
 
@@ -2553,7 +2553,7 @@ Declares one safe list of row-number integers from an exact failure response.
 
 Kind: `type`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:140:1`
+Source: `src/data/operations.ts:158:1`
 
 Declares one safe integer projection from an exact failure response.
 
@@ -2564,6 +2564,41 @@ Declares one safe integer projection from an exact failure response.
 | name | property | `string` | yes |  |
 | path | property | `string` | yes |  |
 | type | property | `"integer"` | yes |  |
+
+## DataOperationFailureDetailOutcomeArrayField
+
+Kind: `type`
+Module: `src/data/operations.ts`
+Source: `src/data/operations.ts:133:1`
+
+Declares a bounded list of sanitized row outcomes from an exact failure response.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| codes | property | `readonly string[]` | yes |  |
+| maxItems | property | `number` | yes |  |
+| name | property | `string` | yes |  |
+| path | property | `string` | yes |  |
+| statuses | property | `readonly string[]` | yes |  |
+| type | property | `"outcome-array"` | yes |  |
+
+## DataOperationFailureOutcome
+
+Kind: `type`
+Module: `src/data/operations.ts`
+Source: `src/data/operations.ts:143:1`
+
+Carries only the input row index, approved outcome status and optional approved error code.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| code | property | `string \| undefined` | no |  |
+| rowIndex | property | `number` | yes |  |
+| status | property | `string` | yes |  |
 
 ## DataOperationIntent
 
@@ -2628,7 +2663,7 @@ Source: `src/data/operations.ts:15:1`
 
 Kind: `unknown`
 Module: `src/data/operations.ts`
-Source: `src/data/operations.ts:173:1`
+Source: `src/data/operations.ts:191:1`
 
 ## DataOperationRequest
 

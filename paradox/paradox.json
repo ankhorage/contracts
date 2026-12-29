@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v31.8.0",
+      "value": "v31.9.0",
       "color": "cb3837"
     },
     {
@@ -730,6 +730,8 @@
         "DataOperationFailureDetailField",
         "DataOperationFailureDetailIntegerArrayField",
         "DataOperationFailureDetailIntegerField",
+        "DataOperationFailureDetailOutcomeArrayField",
+        "DataOperationFailureOutcome",
         "DataOperationIntent",
         "DataOperationMethod",
         "DataOperationPagination",
@@ -808,6 +810,8 @@
         "DataOperationFailureDetailField",
         "DataOperationFailureDetailIntegerArrayField",
         "DataOperationFailureDetailIntegerField",
+        "DataOperationFailureDetailOutcomeArrayField",
+        "DataOperationFailureOutcome",
         "DataOperationIntent",
         "DataOperationMethod",
         "DataOperationPagination",
@@ -1374,6 +1378,8 @@
         "DataOperationFailureDetailField",
         "DataOperationFailureDetailIntegerArrayField",
         "DataOperationFailureDetailIntegerField",
+        "DataOperationFailureDetailOutcomeArrayField",
+        "DataOperationFailureOutcome",
         "DataOperationIntent",
         "DataOperationMethod",
         "DataOperationPagination",
@@ -12051,7 +12057,7 @@
       "modulePath": "src/data/operations.ts",
       "sourceLocation": {
         "filePath": "src/data/operations.ts",
-        "line": 153,
+        "line": 171,
         "column": 1
       },
       "exportPaths": [
@@ -12385,7 +12391,7 @@
       "modulePath": "src/data/operations.ts",
       "sourceLocation": {
         "filePath": "src/data/operations.ts",
-        "line": 132,
+        "line": 150,
         "column": 1
       },
       "exportPaths": [
@@ -12458,7 +12464,7 @@
       "modulePath": "src/data/operations.ts",
       "sourceLocation": {
         "filePath": "src/data/operations.ts",
-        "line": 147,
+        "line": 165,
         "column": 1
       },
       "exportPaths": [
@@ -12502,7 +12508,7 @@
       "modulePath": "src/data/operations.ts",
       "sourceLocation": {
         "filePath": "src/data/operations.ts",
-        "line": 140,
+        "line": 158,
         "column": 1
       },
       "exportPaths": [
@@ -12529,6 +12535,115 @@
           "name": "type",
           "kind": "property",
           "type": "\"integer\"",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "DataOperationFailureDetailOutcomeArrayField",
+      "title": null,
+      "description": "Declares a bounded list of sanitized row outcomes from an exact failure response.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/data/operations.ts",
+      "sourceLocation": {
+        "filePath": "src/data/operations.ts",
+        "line": 133,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "codes",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "maxItems",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "path",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "statuses",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "type",
+          "kind": "property",
+          "type": "\"outcome-array\"",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "DataOperationFailureOutcome",
+      "title": null,
+      "description": "Carries only the input row index, approved outcome status and optional approved error code.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/data/operations.ts",
+      "sourceLocation": {
+        "filePath": "src/data/operations.ts",
+        "line": 143,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "code",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "rowIndex",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "status",
+          "kind": "property",
+          "type": "string",
           "required": true,
           "description": null
         }
@@ -12776,7 +12891,7 @@
       "modulePath": "src/data/operations.ts",
       "sourceLocation": {
         "filePath": "src/data/operations.ts",
-        "line": 173,
+        "line": 191,
         "column": 1
       },
       "exportPaths": [
@@ -43866,7 +43981,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/isDataOperationFailureDetail.ts",
-        "line": 13,
+        "line": 21,
         "column": 1
       }
     },
@@ -43877,7 +43992,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/isDataOperationFailureDetail.ts",
-        "line": 28,
+        "line": 36,
         "column": 1
       }
     },
@@ -43888,7 +44003,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/isDataOperationFailureDetail.ts",
-        "line": 48,
+        "line": 56,
+        "column": 1
+      }
+    },
+    {
+      "name": "isAllowedCodes",
+      "description": "Validate distinct, explicitly allowed status or error codes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/data/isDataOperationFailureDetail.ts",
+        "line": 80,
         "column": 1
       }
     },
@@ -43899,7 +44025,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/data/isDataOperationFailureDetail.ts",
-        "line": 64,
+        "line": 90,
         "column": 1
       }
     },
@@ -49362,6 +49488,12 @@
       },
       {
         "fromSymbol": "isDataOperationFailureDetailField",
+        "toSymbol": "isAllowedCodes",
+        "callExpression": "isAllowedCodes",
+        "sourcePath": "src/data/isDataOperationFailureDetail.ts"
+      },
+      {
+        "fromSymbol": "isAllowedCodes",
         "toSymbol": "isStringArray",
         "callExpression": "isStringArray",
         "sourcePath": "src/data/isDataOperationFailureDetail.ts"
