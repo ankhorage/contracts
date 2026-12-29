@@ -5,6 +5,14 @@ const FAILURE_DETAIL_KEYS = ['codePath', 'cases'] as const;
 const FAILURE_DETAIL_CASE_KEYS = ['code', 'details', 'status'] as const;
 const FAILURE_DETAIL_CODE_FIELD_KEYS = ['codes', 'name', 'path', 'type'] as const;
 const FAILURE_DETAIL_INTEGER_FIELD_KEYS = ['name', 'path', 'type'] as const;
+const FAILURE_DETAIL_OUTCOME_FIELD_KEYS = [
+  'codes',
+  'maxItems',
+  'name',
+  'path',
+  'statuses',
+  'type',
+] as const;
 const ERROR_CODE = /^[a-z][a-z0-9_]{0,63}$/;
 const PROPERTY_PATH = /^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)*$/;
 const FIELD_NAME = /^[a-z][A-Za-z0-9_]{0,63}$/;
@@ -50,13 +58,31 @@ function isDataOperationFailureDetailField(value: unknown): value is { readonly 
   if (value.type === 'integer' || value.type === 'integer-array') {
     return hasOnlyKeys(value, FAILURE_DETAIL_INTEGER_FIELD_KEYS);
   }
+  if (value.type === 'outcome-array') {
+    return (
+      hasOnlyKeys(value, FAILURE_DETAIL_OUTCOME_FIELD_KEYS) &&
+      Number.isSafeInteger(value.maxItems) &&
+      typeof value.maxItems === 'number' &&
+      value.maxItems > 0 &&
+      value.maxItems <= 1000 &&
+      isAllowedCodes(value.statuses, true) &&
+      isAllowedCodes(value.codes, false)
+    );
+  }
   return (
     value.type === 'code' &&
     hasOnlyKeys(value, FAILURE_DETAIL_CODE_FIELD_KEYS) &&
-    isStringArray(value.codes) &&
-    value.codes.length > 0 &&
-    value.codes.every((code) => ERROR_CODE.test(code)) &&
-    new Set(value.codes).size === value.codes.length
+    isAllowedCodes(value.codes, true)
+  );
+}
+
+/*** Validate distinct, explicitly allowed status or error codes. */
+function isAllowedCodes(value: unknown, required: boolean): value is readonly string[] {
+  return (
+    isStringArray(value) &&
+    (!required || value.length > 0) &&
+    value.every((code) => ERROR_CODE.test(code)) &&
+    new Set(value).size === value.length
   );
 }
 

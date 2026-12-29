@@ -88,6 +88,56 @@ const malformedFailureDetails: readonly unknown[] = [
   },
 ];
 
+it('accepts a bounded outcome array with explicit status and optional error-code lists', () => {
+  const detail = {
+    ...failureDetail,
+    cases: [
+      {
+        code: 'import_incomplete',
+        status: 409,
+        details: [
+          {
+            type: 'outcome-array',
+            name: 'outcomes',
+            path: 'data.outcomes',
+            maxItems: 100,
+            statuses: ['created', 'conflict'],
+            codes: ['identity_conflict'],
+          },
+        ],
+      },
+    ],
+  };
+  expect(isValidOperation({ ...operation, failureDetail: detail })).toBe(true);
+  const field = {
+    type: 'outcome-array',
+    name: 'outcomes',
+    path: 'data.outcomes',
+    maxItems: 100,
+    statuses: ['created', 'conflict'],
+    codes: ['identity_conflict'],
+  };
+  for (const invalid of [
+    { ...field, maxItems: 0 },
+    { ...field, maxItems: 1001 },
+    { ...field, maxItems: 1.5 },
+    { ...field, statuses: [] },
+    { ...field, statuses: ['created', 'created'] },
+    { ...field, codes: ['Server message'] },
+    { ...field, identity: 'secret' },
+  ]) {
+    expect(
+      isValidOperation({
+        ...operation,
+        failureDetail: {
+          ...detail,
+          cases: [{ ...detail.cases[0], details: [invalid] }],
+        },
+      }),
+    ).toBe(false);
+  }
+});
+
 describe('operation failure detail declarations', () => {
   it('serializes typed projections for exact failure status-and-code pairs', () => {
     expect(JSON.parse(JSON.stringify(operation))).toEqual(operation);
