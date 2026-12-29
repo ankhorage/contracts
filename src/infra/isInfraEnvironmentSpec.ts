@@ -27,6 +27,7 @@ export function isInfraEnvironmentSpec(value: unknown): value is InfraEnvironmen
     isEnvironmentShape(value) &&
     hasServiceDependencies(value) &&
     hasNeonAuthDatabase(value) &&
+    hasComputeBoundNeonConnection(value) &&
     hasNetworkingRelationships(value) &&
     hasUniquePublishedPorts(value)
   );
@@ -170,6 +171,8 @@ function isDatabase(value: unknown): value is InfraDatabaseSpec {
     database: (database) =>
       database === undefined || isInfraShape(database, { name: isNonEmptyString }),
     role: (role) => role === undefined || isInfraShape(role, { name: isNonEmptyString }),
+    connection: (connection) =>
+      connection === undefined || isInfraShape(connection, { credentials: isInfraCredentialRef }),
   });
 }
 
@@ -308,4 +311,13 @@ function hasServiceDependencies(value: InfraEnvironmentSpec): boolean {
 /*** Neon Auth is provisioned on the selected Neon project, so it requires the Neon database. */
 function hasNeonAuthDatabase(value: InfraEnvironmentSpec): boolean {
   return value.auth?.provider !== 'neon' || value.database?.provider === 'neon';
+}
+
+/*** A declared Neon connection is exclusive to compute-bound deployments, so Workers keep one source. */
+function hasComputeBoundNeonConnection(value: InfraEnvironmentSpec): boolean {
+  return (
+    value.database?.provider !== 'neon' ||
+    value.database.connection === undefined ||
+    value.deployment.compute !== undefined
+  );
 }
