@@ -126,7 +126,25 @@ export interface DataOperationFailureDetailCase {
 export type DataOperationFailureDetailField =
   | DataOperationFailureDetailCodeField
   | DataOperationFailureDetailIntegerArrayField
-  | DataOperationFailureDetailIntegerField;
+  | DataOperationFailureDetailIntegerField
+  | DataOperationFailureDetailOutcomeArrayField;
+
+/*** Declares a bounded list of sanitized row outcomes from an exact failure response. */
+export interface DataOperationFailureDetailOutcomeArrayField {
+  readonly codes: readonly string[];
+  readonly maxItems: number;
+  readonly name: string;
+  readonly path: DataPath;
+  readonly statuses: readonly string[];
+  readonly type: 'outcome-array';
+}
+
+/*** Carries only the input row index, approved outcome status and optional approved error code. */
+export interface DataOperationFailureOutcome {
+  readonly rowIndex: number;
+  readonly status: string;
+  readonly code?: string;
+}
 
 /*** Declares one approved reason-code projection from an exact failure response. */
 export interface DataOperationFailureDetailCodeField {
