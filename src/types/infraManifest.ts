@@ -157,6 +157,11 @@ export interface InfraDatabaseConfigMap {
     };
     /** Optional named branch; omitting it keeps Neon’s provider-created primary branch. */
     readonly branch?: { readonly name: string };
+    /**
+     * Control-plane reference to the PostgreSQL connection string of this environment's database.
+     * Only compute-bound deployments declare it; Workers bind `runtime.secrets.DATABASE_URL`.
+     */
+    readonly connection?: { readonly credentials: InfraControlPlaneCredentialRef };
     /** Optional named database on the selected branch. */
     readonly database?: { readonly name: string };
     /** Optional named PostgreSQL role on the selected branch. */
