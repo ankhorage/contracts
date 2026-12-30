@@ -339,14 +339,10 @@ function isBindingCondition(value: unknown): boolean {
   return (
     isRecord(value) &&
     isBindingExpression(value.source) &&
-    isBindingConditionOperator(value.operator) &&
+    typeof value.operator === 'string' &&
+    ['eq', 'exists', 'neq', 'notExists'].includes(value.operator) &&
     (value.value === undefined || isBindingExpression(value.value))
   );
-}
-
-/*** Validate one condition operator name without coercing non-string values. */
-function isBindingConditionOperator(value: unknown): boolean {
-  return typeof value === 'string' && ['eq', 'exists', 'neq', 'notExists'].includes(value);
 }
 
 /*** Validate a lifecycle state and its optional bound display expression. */
