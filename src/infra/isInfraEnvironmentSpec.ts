@@ -9,6 +9,7 @@ import type {
   InfraGraphDatabaseSpec,
   InfraMailSpec,
   InfraObjectStorageSpec,
+  InfraRequestBudgetSpec,
   InfraS3PersistenceTarget,
   InfraScheduledDatabaseBackupSpec,
 } from '../types/infraManifest.js';
@@ -68,6 +69,14 @@ function isEnvironmentShape(value: unknown): value is InfraEnvironmentSpec {
             contactEmail: isNonEmptyString,
           }),
       }),
+    requestBudget: (budget) =>
+      budget === undefined ||
+      isInfraShape(budget, {
+        limit: infraFields.positiveInteger,
+        windowMs: infraFields.optionalPositiveInteger,
+        minIntervalMs: infraFields.optionalNonnegativeInteger,
+        timeoutMs: infraFields.optionalPositiveInteger,
+      } satisfies InfraShape<InfraRequestBudgetSpec>),
     workloads: (workloads) => workloads === undefined || isWorkloads(workloads),
   } satisfies InfraShape<InfraEnvironmentSpec>);
 }
