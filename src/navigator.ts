@@ -1,6 +1,7 @@
 import type { ValueMap } from '@ankhorage/structure';
 
 import type { MediaAssetReference } from './media.js';
+import type { MasterDetailRelationship } from './navigator/masterDetail.js';
 import type { IconSpec, ManifestValue } from './types.js';
 
 export { isAppNavigatorManifest } from './appManifest/navigator.js';
@@ -231,6 +232,7 @@ export interface SlotNavigatorNode extends NavigatorNodeBase {
 
 export type StackNavigatorNode = NavigatorNodeBase & {
   type: 'stack';
+  masterDetail?: MasterDetailRelationship;
 } & StackImplementationConfig;
 
 export interface DrawerNavigatorNode extends NavigatorNodeBase {
@@ -362,6 +364,7 @@ export type {
   NavigatorGenerationResult,
   NavigatorScreenModule,
 } from './navigator/generation.js';
+export * from './navigator/masterDetail.js';
 export type {
   CreateNavigatorPlanOptions,
   ExpoRouterNavigatorModule,

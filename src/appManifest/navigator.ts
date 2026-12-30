@@ -10,6 +10,7 @@ import {
   type RoutePrimaryNavigation,
 } from '../navigator.js';
 
+import { isMasterDetailRelationship } from './isMasterDetailRelationship.js';
 import {
   isDrawerNavigatorOptions,
   isNavigatorScreenReference,
@@ -45,11 +46,13 @@ function isNavigatorNode(value: unknown): boolean {
     return false;
   }
 
+  if (value.masterDetail !== undefined && value.type !== 'stack') return false;
+
   switch (value.type) {
     case 'slot':
       return value.options === undefined && value.implementation === undefined;
     case 'stack':
-      return isStackImplementationConfig(value);
+      return isStackNavigatorNode(value, value.routes, value.initialRouteName);
     case 'tabs':
       return isTabsImplementationConfig(value);
     case 'drawer':
@@ -64,6 +67,19 @@ function isNavigatorNode(value: unknown): boolean {
     default:
       return false;
   }
+}
+
+/*** Validate the stack implementation and its optional master-detail relationship. */
+function isStackNavigatorNode(
+  value: Record<string, unknown>,
+  routes: readonly unknown[],
+  initialRouteName: string | undefined,
+): boolean {
+  return (
+    isStackImplementationConfig(value) &&
+    (value.masterDetail === undefined ||
+      isMasterDetailRelationship(value.masterDetail, routes, initialRouteName))
+  );
 }
 
 /*** Check a serialized preset against the public contract without eager cyclic initialization. */
