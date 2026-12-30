@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 31.16.1
+
+### Patch Changes
+
+- 84ba986: Update dependencies: `@ankhorage/utility`.
+
 ## 31.16.0
 
 ### Minor Changes
