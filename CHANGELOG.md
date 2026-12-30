@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 31.15.0
+
+### Minor Changes
+
+- 0e8d8ee: Declare portable federated search: query classification rules, provider input and output mapping, identity merge, per-provider pagination and partial results as `EventBinding` targets.
+
 ## 31.14.0
 
 ### Minor Changes

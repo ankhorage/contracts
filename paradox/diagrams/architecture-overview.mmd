@@ -10,6 +10,8 @@ graph TD
   package__ankhorage_contracts -.-> module_src_appManifest_bindings_ts
   module_src_appManifest_bindings_ts --> module_src_appManifest_isBindingArrayExpression_ts
   module_src_appManifest_bindings_ts --> module_src_appManifest_isBindingArrayItemExpression_ts
+  module_src_appManifest_bindings_ts --> module_src_appManifest_isBindingProjectionFallbacks_ts
+  module_src_appManifest_bindings_ts --> module_src_appManifest_isBindingSearchTarget_ts
   module_src_appManifest_bindings_ts --> module_src_appManifest_isManifestValue_ts
   module_src_appManifest_constants_ts["src/appManifest/constants.ts"]
   package__ankhorage_contracts -.-> module_src_appManifest_constants_ts
@@ -63,6 +65,19 @@ graph TD
   module_src_appManifest_isBindingArrayItemExpression_ts["src/appManifest/isBindingArrayItemExpression.ts"]
   package__ankhorage_contracts -.-> module_src_appManifest_isBindingArrayItemExpression_ts
   module_src_appManifest_isBindingArrayItemExpression_ts --> module_src_appManifest_bindings_ts
+  module_src_appManifest_isBindingFederatedSearch_ts["src/appManifest/isBindingFederatedSearch.ts"]
+  package__ankhorage_contracts -.-> module_src_appManifest_isBindingFederatedSearch_ts
+  module_src_appManifest_isBindingFederatedSearch_ts --> module_src_appManifest_bindings_ts
+  module_src_appManifest_isBindingFederatedSearch_ts --> module_src_appManifest_isBindingSearchProvider_ts
+  module_src_appManifest_isBindingProjectionFallbacks_ts["src/appManifest/isBindingProjectionFallbacks.ts"]
+  package__ankhorage_contracts -.-> module_src_appManifest_isBindingProjectionFallbacks_ts
+  module_src_appManifest_isBindingSearchProvider_ts["src/appManifest/isBindingSearchProvider.ts"]
+  package__ankhorage_contracts -.-> module_src_appManifest_isBindingSearchProvider_ts
+  module_src_appManifest_isBindingSearchProvider_ts --> module_src_appManifest_bindings_ts
+  module_src_appManifest_isBindingSearchProvider_ts --> module_src_appManifest_isBindingProjectionFallbacks_ts
+  module_src_appManifest_isBindingSearchTarget_ts["src/appManifest/isBindingSearchTarget.ts"]
+  package__ankhorage_contracts -.-> module_src_appManifest_isBindingSearchTarget_ts
+  module_src_appManifest_isBindingSearchTarget_ts --> module_src_appManifest_isBindingFederatedSearch_ts
   module_src_appManifest_isManifestValue_ts["src/appManifest/isManifestValue.ts"]
   package__ankhorage_contracts -.-> module_src_appManifest_isManifestValue_ts
   module_src_appManifest_isManifestValue_ts --> module_src_serializable_ts
@@ -114,8 +129,13 @@ graph TD
   module_src_authorization_ts --> module_src_serializable_ts
   module_src_bindings_ts["src/bindings.ts"]
   package__ankhorage_contracts -.-> module_src_bindings_ts
+  module_src_bindings_ts --> module_src_bindingSearch_ts
   module_src_bindings_ts --> module_src_capability_ts
   module_src_bindings_ts --> module_src_serializable_ts
+  module_src_bindingSearch_ts["src/bindingSearch.ts"]
+  package__ankhorage_contracts -.-> module_src_bindingSearch_ts
+  module_src_bindingSearch_ts --> module_src_bindings_ts
+  module_src_bindingSearch_ts --> module_src_capability_ts
   module_src_capability_ts["src/capability.ts"]
   package__ankhorage_contracts -.-> module_src_capability_ts
   module_src_capability_ts --> module_src_data_schemas_ts

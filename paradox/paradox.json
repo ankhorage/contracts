@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v31.14.0",
+      "value": "v31.15.0",
       "color": "cb3837"
     },
     {
@@ -183,6 +183,8 @@
       "dependencies": [
         "src/appManifest/isBindingArrayExpression.ts",
         "src/appManifest/isBindingArrayItemExpression.ts",
+        "src/appManifest/isBindingProjectionFallbacks.ts",
+        "src/appManifest/isBindingSearchTarget.ts",
         "src/appManifest/isManifestValue.ts"
       ],
       "exports": [
@@ -318,6 +320,46 @@
       ],
       "exports": [
         "isBindingArrayItemExpression"
+      ]
+    },
+    {
+      "path": "src/appManifest/isBindingFederatedSearch.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/appManifest/bindings.ts",
+        "src/appManifest/isBindingSearchProvider.ts"
+      ],
+      "exports": [
+        "isBindingFederatedSearch"
+      ]
+    },
+    {
+      "path": "src/appManifest/isBindingProjectionFallbacks.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "isBindingProjectionFallbacks"
+      ]
+    },
+    {
+      "path": "src/appManifest/isBindingSearchProvider.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/appManifest/bindings.ts",
+        "src/appManifest/isBindingProjectionFallbacks.ts"
+      ],
+      "exports": [
+        "isBindingSearchProvider"
+      ]
+    },
+    {
+      "path": "src/appManifest/isBindingSearchTarget.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/appManifest/isBindingFederatedSearch.ts"
+      ],
+      "exports": [
+        "isBindingSearchTarget"
       ]
     },
     {
@@ -556,6 +598,7 @@
       "path": "src/bindings.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/bindingSearch.ts",
         "src/capability.ts",
         "src/serializable.ts"
       ],
@@ -567,6 +610,7 @@
         "BindingCondition",
         "BindingConditionOperator",
         "BindingDataPath",
+        "BindingDataPathAlternatives",
         "BindingEventCollectionInvocation",
         "BindingEventCollectionInvocationEmptyResult",
         "BindingEventCollectionInvocationError",
@@ -583,6 +627,7 @@
         "BindingEventCollectionInvocationUnsuccessfulOutcome",
         "BindingEventCollectionItemInvocation",
         "BindingExpression",
+        "BindingFederatedSearch",
         "BindingInputMap",
         "BindingInputValue",
         "BindingInvocation",
@@ -591,6 +636,15 @@
         "BindingLifecycleState",
         "BindingLookupCase",
         "BindingLookupKey",
+        "BindingSearchContinuation",
+        "BindingSearchIdentity",
+        "BindingSearchItem",
+        "BindingSearchNormalization",
+        "BindingSearchPagination",
+        "BindingSearchProvider",
+        "BindingSearchProviderOutcome",
+        "BindingSearchResult",
+        "BindingSearchRule",
         "BindingStateExpression",
         "BindingStringExpression",
         "BindingValue",
@@ -602,6 +656,26 @@
         "EventBinding",
         "PropBinding",
         "ScreenDataLoaderDefinition"
+      ]
+    },
+    {
+      "path": "src/bindingSearch.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/bindings.ts",
+        "src/capability.ts"
+      ],
+      "exports": [
+        "BindingFederatedSearch",
+        "BindingSearchContinuation",
+        "BindingSearchIdentity",
+        "BindingSearchItem",
+        "BindingSearchNormalization",
+        "BindingSearchPagination",
+        "BindingSearchProvider",
+        "BindingSearchProviderOutcome",
+        "BindingSearchResult",
+        "BindingSearchRule"
       ]
     },
     {
@@ -1334,6 +1408,7 @@
         "BindingCondition",
         "BindingConditionOperator",
         "BindingDataPath",
+        "BindingDataPathAlternatives",
         "BindingEventCollectionInvocation",
         "BindingEventCollectionInvocationEmptyResult",
         "BindingEventCollectionInvocationError",
@@ -1350,6 +1425,7 @@
         "BindingEventCollectionInvocationUnsuccessfulOutcome",
         "BindingEventCollectionItemInvocation",
         "BindingExpression",
+        "BindingFederatedSearch",
         "BindingInputMap",
         "BindingInputValue",
         "BindingInvocation",
@@ -1358,6 +1434,15 @@
         "BindingLifecycleState",
         "BindingLookupCase",
         "BindingLookupKey",
+        "BindingSearchContinuation",
+        "BindingSearchIdentity",
+        "BindingSearchItem",
+        "BindingSearchNormalization",
+        "BindingSearchPagination",
+        "BindingSearchProvider",
+        "BindingSearchProviderOutcome",
+        "BindingSearchResult",
+        "BindingSearchRule",
         "BindingStateExpression",
         "BindingStringExpression",
         "BindingValue",
@@ -9591,7 +9676,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 28,
+        "line": 33,
         "column": 1
       },
       "exportPaths": [
@@ -9637,7 +9722,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 21,
+        "line": 26,
         "column": 1
       },
       "exportPaths": [
@@ -9684,7 +9769,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 35,
+        "line": 40,
         "column": 1
       },
       "exportPaths": [
@@ -9728,7 +9813,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 85,
+        "line": 90,
         "column": 1
       },
       "exportPaths": [
@@ -9774,7 +9859,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 252,
+        "line": 257,
         "column": 1
       },
       "exportPaths": [
@@ -9821,7 +9906,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 249,
+        "line": 254,
         "column": 1
       },
       "exportPaths": [
@@ -9843,7 +9928,29 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 9,
+        "line": 12,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "BindingDataPathAlternatives",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/bindings.ts",
+      "sourceLocation": {
+        "filePath": "src/bindings.ts",
+        "line": 14,
         "column": 1
       },
       "exportPaths": [
@@ -9865,7 +9972,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 96,
+        "line": 101,
         "column": 1
       },
       "exportPaths": [
@@ -9912,7 +10019,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 117,
+        "line": 122,
         "column": 1
       },
       "exportPaths": [
@@ -9956,7 +10063,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 173,
+        "line": 178,
         "column": 1
       },
       "exportPaths": [
@@ -10010,7 +10117,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 181,
+        "line": 186,
         "column": 1
       },
       "exportPaths": [
@@ -10049,7 +10156,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 138,
+        "line": 143,
         "column": 1
       },
       "exportPaths": [
@@ -10095,7 +10202,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 124,
+        "line": 129,
         "column": 1
       },
       "exportPaths": [
@@ -10139,7 +10246,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 152,
+        "line": 157,
         "column": 1
       },
       "exportPaths": [
@@ -10161,7 +10268,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 145,
+        "line": 150,
         "column": 1
       },
       "exportPaths": [
@@ -10207,7 +10314,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 109,
+        "line": 114,
         "column": 1
       },
       "exportPaths": [
@@ -10229,7 +10336,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 165,
+        "line": 170,
         "column": 1
       },
       "exportPaths": [
@@ -10282,7 +10389,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 131,
+        "line": 136,
         "column": 1
       },
       "exportPaths": [
@@ -10328,7 +10435,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 187,
+        "line": 192,
         "column": 1
       },
       "exportPaths": [
@@ -10374,7 +10481,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 194,
+        "line": 199,
         "column": 1
       },
       "exportPaths": [
@@ -10420,7 +10527,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 159,
+        "line": 164,
         "column": 1
       },
       "exportPaths": [
@@ -10442,7 +10549,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 103,
+        "line": 108,
         "column": 1
       },
       "exportPaths": [
@@ -10481,7 +10588,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 201,
+        "line": 206,
         "column": 1
       },
       "exportPaths": [
@@ -10490,6 +10597,76 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "BindingFederatedSearch",
+      "title": null,
+      "description": "One federated search over a single query input. `rules` are tried in order; the first rule whose\nnormalized query matches selects the providers. A blank query or an unmatched query dispatches\nnothing and leaves the result `idle`.\n\nA `BindingSearchResult` is retained in the `result` slot and read with the capability reference\n`{ capability: 'runtime.search', result, path? }`. Provider inputs read the normalized query with\n`{ capability: 'runtime.search.query' }`.\n\nA filter is active unless its value is missing, null or an empty string. A provider that does not\ndeclare every active filter is not dispatched and reports `skipped`; a filter is never dropped or\nemulated.\n\n`rules[].providers` order is priority order. Records whose normalized `identity` values are equal\nmerge into one item: the highest-priority record supplies each field, and lower-priority records\nonly fill fields that are missing or null. Records without an identity never merge. Items keep\nprovider priority and then provider-native order; later pages merge into existing items or append.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/bindingSearch.ts",
+      "sourceLocation": {
+        "filePath": "src/bindingSearch.ts",
+        "line": 33,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "BindingExpression",
+        "BindingInvocationSchedule",
+        "BindingSearchIdentity",
+        "BindingSearchRule"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "filters",
+          "kind": "property",
+          "type": "Readonly<Record<string, BindingExpression>> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "identity",
+          "kind": "property",
+          "type": "BindingSearchIdentity",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "query",
+          "kind": "property",
+          "type": "BindingExpression",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "result",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "rules",
+          "kind": "property",
+          "type": "readonly BindingSearchRule[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "schedule",
+          "kind": "property",
+          "type": "Omit<BindingInvocationSchedule, \"sequence\"> | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -10503,7 +10680,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 248,
+        "line": 253,
         "column": 1
       },
       "exportPaths": [
@@ -10525,7 +10702,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 247,
+        "line": 252,
         "column": 1
       },
       "exportPaths": [
@@ -10547,7 +10724,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 66,
+        "line": 71,
         "column": 1
       },
       "exportPaths": [
@@ -10616,7 +10793,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 54,
+        "line": 59,
         "column": 1
       },
       "exportPaths": [
@@ -10662,7 +10839,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 259,
+        "line": 264,
         "column": 1
       },
       "exportPaths": [
@@ -10709,7 +10886,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 265,
+        "line": 270,
         "column": 1
       },
       "exportPaths": [
@@ -10731,7 +10908,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 15,
+        "line": 20,
         "column": 1
       },
       "exportPaths": [
@@ -10771,7 +10948,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 12,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
@@ -10780,6 +10957,415 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "BindingSearchContinuation",
+      "title": null,
+      "description": "Requests the next page of the search retained in the named result slot, for every provider of its\ncurrent query that reports `hasMore`. Each provider advances independently.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/bindingSearch.ts",
+      "sourceLocation": {
+        "filePath": "src/bindingSearch.ts",
+        "line": 46,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "continueSearch",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "BindingSearchIdentity",
+      "title": null,
+      "description": "The projected field that identifies the same record across providers.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/bindingSearch.ts",
+      "sourceLocation": {
+        "filePath": "src/bindingSearch.ts",
+        "line": 51,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "BindingSearchNormalization"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "field",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "normalize",
+          "kind": "property",
+          "type": "BindingSearchNormalization | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "BindingSearchItem",
+      "title": null,
+      "description": "One merged record and the providers that contributed to it, in priority order.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/bindingSearch.ts",
+      "sourceLocation": {
+        "filePath": "src/bindingSearch.ts",
+        "line": 120,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "SerializableValue"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "identity",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "sources",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "value",
+          "kind": "property",
+          "type": "Readonly<Record<string, import(\"./serializable.js\").SerializableValue>>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "BindingSearchNormalization",
+      "title": null,
+      "description": "Literal substrings are removed first, then the transforms apply in their declared order.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/bindingSearch.ts",
+      "sourceLocation": {
+        "filePath": "src/bindingSearch.ts",
+        "line": 57,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "remove",
+          "kind": "property",
+          "type": "readonly string[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "transforms",
+          "kind": "property",
+          "type": "readonly (\"lowercase\" | \"trim\" | \"uppercase\")[] | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "BindingSearchPagination",
+      "title": null,
+      "description": "How one provider continues. `input` names the invocation input that receives the continuation. A\n`cursor` is the opaque value at output path `next` and ends when it is missing, null or empty. A\n`page` number starts at `start` and increments by one; an `offset` starts at zero and advances by\nthe number of records returned. Both end on an empty page.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/bindingSearch.ts",
+      "sourceLocation": {
+        "filePath": "src/bindingSearch.ts",
+        "line": 96,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "BindingSearchProvider",
+      "title": null,
+      "description": "One provider capability, its input mapping and the projection of its output into the shared\ncollection. `items` is the output path of the record array; without it the output is the array.\n`fields` and `fallbacks` map shared field names to record-relative paths, like a `project`\nexpression. `filters` maps each supported search filter to the input that receives its value.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/bindingSearch.ts",
+      "sourceLocation": {
+        "filePath": "src/bindingSearch.ts",
+        "line": 79,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "BindingDataPathAlternatives",
+        "BindingExpression",
+        "BindingSearchPagination"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "capability",
+          "kind": "property",
+          "type": "`${string}.${string}`",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "fallbacks",
+          "kind": "property",
+          "type": "Readonly<Record<string, BindingDataPathAlternatives>> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "fields",
+          "kind": "property",
+          "type": "Readonly<Record<string, string>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "filters",
+          "kind": "property",
+          "type": "Readonly<Record<string, string>> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "input",
+          "kind": "property",
+          "type": "Readonly<Record<string, BindingExpression>> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "items",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "pagination",
+          "kind": "property",
+          "type": "BindingSearchPagination | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "BindingSearchProviderOutcome",
+      "title": null,
+      "description": "The state of one provider for the current query. A failed page keeps `hasMore` when it can be\nretried by continuing the search.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/bindingSearch.ts",
+      "sourceLocation": {
+        "filePath": "src/bindingSearch.ts",
+        "line": 130,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "BindingSearchResult",
+      "title": null,
+      "description": "The retained result of a federated search. `queryId` identifies the normalized query, matched rule\nand active filter values; outcomes arriving for any other identity are stale and are discarded.\n\n`status` is `loading` while any provider is loading (earlier items remain). Once settled it is\n`success` or `empty` when every provider succeeded, `partial` when only some did, and `error` when\nnone did. `idle` means no rule was dispatched.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/bindingSearch.ts",
+      "sourceLocation": {
+        "filePath": "src/bindingSearch.ts",
+        "line": 109,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "BindingLifecycleState",
+        "BindingSearchItem",
+        "BindingSearchProviderOutcome"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "hasMore",
+          "kind": "property",
+          "type": "boolean",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "items",
+          "kind": "property",
+          "type": "readonly BindingSearchItem[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "providers",
+          "kind": "property",
+          "type": "readonly BindingSearchProviderOutcome[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "query",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "queryId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "ruleId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "status",
+          "kind": "property",
+          "type": "\"success\" | \"partial\" | BindingLifecycleState | \"idle\"",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "BindingSearchRule",
+      "title": null,
+      "description": "One classification of the query. `pattern` is an ECMAScript Unicode-mode regular expression that\nmust match the whole normalized query. A rule without `pattern` matches every non-blank query.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/bindingSearch.ts",
+      "sourceLocation": {
+        "filePath": "src/bindingSearch.ts",
+        "line": 66,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "BindingSearchNormalization",
+        "BindingSearchProvider"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "normalize",
+          "kind": "property",
+          "type": "BindingSearchNormalization | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "pattern",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "providers",
+          "kind": "property",
+          "type": "readonly BindingSearchProvider[]",
+          "required": true,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -10793,7 +11379,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 42,
+        "line": 47,
         "column": 1
       },
       "exportPaths": [
@@ -10832,7 +11418,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 48,
+        "line": 53,
         "column": 1
       },
       "exportPaths": [
@@ -10871,7 +11457,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 8,
+        "line": 11,
         "column": 1
       },
       "exportPaths": [
@@ -10893,7 +11479,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 10,
+        "line": 15,
         "column": 1
       },
       "exportPaths": [
@@ -11131,7 +11717,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 282,
+        "line": 291,
         "column": 1
       },
       "exportPaths": [
@@ -11185,7 +11771,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 289,
+        "line": 298,
         "column": 1
       },
       "exportPaths": [
@@ -11295,7 +11881,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 6,
+        "line": 9,
         "column": 1
       },
       "exportPaths": [
@@ -11354,7 +11940,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 7,
+        "line": 10,
         "column": 1
       },
       "exportPaths": [
@@ -16392,7 +16978,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 277,
+        "line": 282,
         "column": 1
       },
       "exportPaths": [
@@ -16401,14 +16987,16 @@
       "relatedSymbols": [
         "BindingCondition",
         "BindingEventCollectionInvocation",
-        "BindingInvocation"
+        "BindingFederatedSearch",
+        "BindingInvocation",
+        "BindingSearchContinuation"
       ],
       "signatures": [],
       "members": [
         {
           "name": "target",
           "kind": "property",
-          "type": "BindingInvocation | BindingEventCollectionInvocation",
+          "type": "BindingInvocation | BindingEventCollectionInvocation | BindingFederatedSearch | BindingSearchContinuation",
           "required": true,
           "description": null
         },
@@ -27388,7 +27976,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 267,
+        "line": 272,
         "column": 1
       },
       "exportPaths": [
@@ -30138,7 +30726,7 @@
       "modulePath": "src/bindings.ts",
       "sourceLocation": {
         "filePath": "src/bindings.ts",
-        "line": 275,
+        "line": 280,
         "column": 1
       },
       "exportPaths": [
@@ -42001,7 +42589,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 9,
+        "line": 11,
         "column": 1
       }
     },
@@ -42012,7 +42600,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 20,
+        "line": 22,
         "column": 1
       }
     },
@@ -42023,7 +42611,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 25,
+        "line": 27,
         "column": 1
       }
     },
@@ -42034,7 +42622,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 30,
+        "line": 32,
         "column": 1
       }
     },
@@ -42045,18 +42633,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 46,
+        "line": 48,
         "column": 1
       }
     },
     {
       "name": "isEventBinding",
-      "description": "Validate an event binding and its one canonical invocation target.",
+      "description": "Validate an event binding and its one canonical target.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 57,
+        "line": 59,
         "column": 1
       }
     },
@@ -42067,7 +42655,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 66,
+        "line": 70,
         "column": 1
       }
     },
@@ -42078,7 +42666,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 82,
+        "line": 86,
         "column": 1
       }
     },
@@ -42089,7 +42677,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 97,
+        "line": 101,
         "column": 1
       }
     },
@@ -42100,7 +42688,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 112,
+        "line": 117,
         "column": 1
       }
     },
@@ -42111,7 +42699,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 127,
+        "line": 132,
         "column": 1
       }
     },
@@ -42122,7 +42710,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 139,
+        "line": 144,
         "column": 1
       }
     },
@@ -42133,7 +42721,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 147,
+        "line": 152,
         "column": 1
       }
     },
@@ -42144,7 +42732,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 158,
+        "line": 163,
         "column": 1
       }
     },
@@ -42155,7 +42743,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 177,
+        "line": 182,
         "column": 1
       }
     },
@@ -42166,7 +42754,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 182,
+        "line": 187,
         "column": 1
       }
     },
@@ -42177,7 +42765,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 192,
+        "line": 197,
         "column": 1
       }
     },
@@ -42188,7 +42776,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 204,
+        "line": 209,
         "column": 1
       }
     },
@@ -42199,7 +42787,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 215,
+        "line": 220,
         "column": 1
       }
     },
@@ -42210,7 +42798,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 220,
+        "line": 225,
         "column": 1
       }
     },
@@ -42221,18 +42809,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 231,
-        "column": 1
-      }
-    },
-    {
-      "name": "isBindingProjectionFallbacks",
-      "description": "Validate ordered alternative paths that each belong to a projected field.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/appManifest/bindings.ts",
-        "line": 243,
+        "line": 236,
         "column": 1
       }
     },
@@ -42243,7 +42820,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 257,
+        "line": 248,
         "column": 1
       }
     },
@@ -42254,7 +42831,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 266,
+        "line": 257,
         "column": 1
       }
     },
@@ -42265,7 +42842,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 271,
+        "line": 262,
         "column": 1
       }
     },
@@ -42276,7 +42853,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 281,
+        "line": 272,
         "column": 1
       }
     },
@@ -42287,7 +42864,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 286,
+        "line": 277,
         "column": 1
       }
     },
@@ -42298,7 +42875,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 295,
+        "line": 286,
         "column": 1
       }
     },
@@ -42309,7 +42886,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 305,
+        "line": 296,
         "column": 1
       }
     },
@@ -42320,7 +42897,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 319,
+        "line": 310,
         "column": 1
       }
     },
@@ -42331,7 +42908,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 329,
+        "line": 320,
         "column": 1
       }
     },
@@ -42342,18 +42919,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 334,
-        "column": 1
-      }
-    },
-    {
-      "name": "isBindingConditionOperator",
-      "description": "Validate one condition operator name without coercing non-string values.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/appManifest/bindings.ts",
-        "line": 344,
+        "line": 325,
         "column": 1
       }
     },
@@ -42364,7 +42930,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 349,
+        "line": 336,
         "column": 1
       }
     },
@@ -42375,7 +42941,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 360,
+        "line": 347,
         "column": 1
       }
     },
@@ -42386,7 +42952,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/bindings.ts",
-        "line": 365,
+        "line": 352,
         "column": 1
       }
     },
@@ -43024,6 +43590,171 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/appManifest/isBindingArrayItemExpression.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "isBindingFederatedSearch",
+      "description": "Validate one federated search, its classification rules and provider declarations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/isBindingFederatedSearch.ts",
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRule",
+      "description": "Validate one rule with a compilable pattern and uniquely identified providers.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/isBindingFederatedSearch.ts",
+        "line": 30,
+        "column": 1
+      }
+    },
+    {
+      "name": "isUniquelyIdentified",
+      "description": "Validate a non-empty list of valid entries with distinct non-empty ids.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/isBindingFederatedSearch.ts",
+        "line": 43,
+        "column": 1
+      }
+    },
+    {
+      "name": "isPattern",
+      "description": "Validate a regular expression source in Unicode mode.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/isBindingFederatedSearch.ts",
+        "line": 50,
+        "column": 1
+      }
+    },
+    {
+      "name": "isOptionalNormalization",
+      "description": "Validate optional literal removals and case or whitespace transforms.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/isBindingFederatedSearch.ts",
+        "line": 61,
+        "column": 1
+      }
+    },
+    {
+      "name": "isSearchSchedule",
+      "description": "Validate a trailing-edge debounce without a durable write sequence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/isBindingFederatedSearch.ts",
+        "line": 75,
+        "column": 1
+      }
+    },
+    {
+      "name": "isNonEmptyString",
+      "description": "Validate a non-empty string.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/isBindingFederatedSearch.ts",
+        "line": 87,
+        "column": 1
+      }
+    },
+    {
+      "name": "isBindingProjectionFallbacks",
+      "description": "Validate ordered alternative paths that each belong to a projected field.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/isBindingProjectionFallbacks.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "isBindingSearchProvider",
+      "description": "Validate one provider mapping against the search identity field and declared filters.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/isBindingSearchProvider.ts",
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
+      "name": "isInvocationMapping",
+      "description": "Validate authored inputs, filter targets and pagination without overlapping assignments.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/isBindingSearchProvider.ts",
+        "line": 38,
+        "column": 1
+      }
+    },
+    {
+      "name": "isFields",
+      "description": "Validate safe shared field names mapped to record-relative paths.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/isBindingSearchProvider.ts",
+        "line": 54,
+        "column": 1
+      }
+    },
+    {
+      "name": "isInputAssignment",
+      "description": "Validate that declared filters and pagination each own a distinct invocation input.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/isBindingSearchProvider.ts",
+        "line": 63,
+        "column": 1
+      }
+    },
+    {
+      "name": "isPagination",
+      "description": "Validate one supported continuation form.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/isBindingSearchProvider.ts",
+        "line": 79,
+        "column": 1
+      }
+    },
+    {
+      "name": "isNonEmptyString",
+      "description": "Validate a non-empty string.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/isBindingSearchProvider.ts",
+        "line": 93,
+        "column": 1
+      }
+    },
+    {
+      "name": "isBindingSearchTarget",
+      "description": "Validate a federated search or a request for the next page of a retained search result.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/appManifest/isBindingSearchTarget.ts",
         "line": 6,
         "column": 1
       }
@@ -45456,6 +46187,11 @@
       },
       {
         "fromPath": "src/bindings.ts",
+        "toPath": "src/bindingSearch.ts",
+        "sourcePath": "src/bindings.ts"
+      },
+      {
+        "fromPath": "src/bindings.ts",
         "toPath": "src/capability.ts",
         "sourcePath": "src/bindings.ts"
       },
@@ -45463,6 +46199,16 @@
         "fromPath": "src/bindings.ts",
         "toPath": "src/serializable.ts",
         "sourcePath": "src/bindings.ts"
+      },
+      {
+        "fromPath": "src/bindingSearch.ts",
+        "toPath": "src/bindings.ts",
+        "sourcePath": "src/bindingSearch.ts"
+      },
+      {
+        "fromPath": "src/bindingSearch.ts",
+        "toPath": "src/capability.ts",
+        "sourcePath": "src/bindingSearch.ts"
       },
       {
         "fromPath": "src/capability.ts",
@@ -46006,6 +46752,16 @@
       },
       {
         "fromPath": "src/appManifest/bindings.ts",
+        "toPath": "src/appManifest/isBindingProjectionFallbacks.ts",
+        "sourcePath": "src/appManifest/bindings.ts"
+      },
+      {
+        "fromPath": "src/appManifest/bindings.ts",
+        "toPath": "src/appManifest/isBindingSearchTarget.ts",
+        "sourcePath": "src/appManifest/bindings.ts"
+      },
+      {
+        "fromPath": "src/appManifest/bindings.ts",
         "toPath": "src/appManifest/isManifestValue.ts",
         "sourcePath": "src/appManifest/bindings.ts"
       },
@@ -46158,6 +46914,31 @@
         "fromPath": "src/appManifest/isBindingArrayItemExpression.ts",
         "toPath": "src/appManifest/bindings.ts",
         "sourcePath": "src/appManifest/isBindingArrayItemExpression.ts"
+      },
+      {
+        "fromPath": "src/appManifest/isBindingFederatedSearch.ts",
+        "toPath": "src/appManifest/bindings.ts",
+        "sourcePath": "src/appManifest/isBindingFederatedSearch.ts"
+      },
+      {
+        "fromPath": "src/appManifest/isBindingFederatedSearch.ts",
+        "toPath": "src/appManifest/isBindingSearchProvider.ts",
+        "sourcePath": "src/appManifest/isBindingFederatedSearch.ts"
+      },
+      {
+        "fromPath": "src/appManifest/isBindingSearchProvider.ts",
+        "toPath": "src/appManifest/bindings.ts",
+        "sourcePath": "src/appManifest/isBindingSearchProvider.ts"
+      },
+      {
+        "fromPath": "src/appManifest/isBindingSearchProvider.ts",
+        "toPath": "src/appManifest/isBindingProjectionFallbacks.ts",
+        "sourcePath": "src/appManifest/isBindingSearchProvider.ts"
+      },
+      {
+        "fromPath": "src/appManifest/isBindingSearchTarget.ts",
+        "toPath": "src/appManifest/isBindingFederatedSearch.ts",
+        "sourcePath": "src/appManifest/isBindingSearchTarget.ts"
       },
       {
         "fromPath": "src/appManifest/isManifestValue.ts",
@@ -47050,15 +47831,9 @@
         "sourcePath": "src/appManifest/bindings.ts"
       },
       {
-        "fromSymbol": "isEventBinding",
-        "toSymbol": "isBindingEventCollectionInvocation",
-        "callExpression": "isBindingEventCollectionInvocation",
-        "sourcePath": "src/appManifest/bindings.ts"
-      },
-      {
-        "fromSymbol": "isEventBinding",
-        "toSymbol": "isBindingInvocation",
-        "callExpression": "isBindingInvocation",
+        "fromSymbol": "src/appManifest/bindings.ts",
+        "toSymbol": "isTarget",
+        "callExpression": "isTarget",
         "sourcePath": "src/appManifest/bindings.ts"
       },
       {
@@ -47278,12 +48053,6 @@
         "sourcePath": "src/appManifest/bindings.ts"
       },
       {
-        "fromSymbol": "isBindingProjectionFallbacks",
-        "toSymbol": "isRecord",
-        "callExpression": "isRecord",
-        "sourcePath": "src/appManifest/bindings.ts"
-      },
-      {
         "fromSymbol": "isBindingFallbackExpression",
         "toSymbol": "isBindingExpression",
         "callExpression": "isBindingExpression",
@@ -47359,12 +48128,6 @@
         "fromSymbol": "isBindingCondition",
         "toSymbol": "isBindingExpression",
         "callExpression": "isBindingExpression",
-        "sourcePath": "src/appManifest/bindings.ts"
-      },
-      {
-        "fromSymbol": "isBindingCondition",
-        "toSymbol": "isBindingConditionOperator",
-        "callExpression": "isBindingConditionOperator",
         "sourcePath": "src/appManifest/bindings.ts"
       },
       {
@@ -48080,6 +48843,240 @@
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
         "sourcePath": "src/appManifest/isBindingArrayItemExpression.ts"
+      },
+      {
+        "fromSymbol": "isBindingFederatedSearch",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/appManifest/isBindingFederatedSearch.ts"
+      },
+      {
+        "fromSymbol": "isBindingFederatedSearch",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/appManifest/isBindingFederatedSearch.ts"
+      },
+      {
+        "fromSymbol": "isBindingFederatedSearch",
+        "toSymbol": "isNonEmptyString",
+        "callExpression": "isNonEmptyString",
+        "sourcePath": "src/appManifest/isBindingFederatedSearch.ts"
+      },
+      {
+        "fromSymbol": "isBindingFederatedSearch",
+        "toSymbol": "isOptionalNormalization",
+        "callExpression": "isOptionalNormalization",
+        "sourcePath": "src/appManifest/isBindingFederatedSearch.ts"
+      },
+      {
+        "fromSymbol": "isBindingFederatedSearch",
+        "toSymbol": "isBindingExpression",
+        "callExpression": "isBindingExpression",
+        "sourcePath": "src/appManifest/isBindingFederatedSearch.ts"
+      },
+      {
+        "fromSymbol": "isBindingFederatedSearch",
+        "toSymbol": "isSearchSchedule",
+        "callExpression": "isSearchSchedule",
+        "sourcePath": "src/appManifest/isBindingFederatedSearch.ts"
+      },
+      {
+        "fromSymbol": "isBindingFederatedSearch",
+        "toSymbol": "isUniquelyIdentified",
+        "callExpression": "isUniquelyIdentified",
+        "sourcePath": "src/appManifest/isBindingFederatedSearch.ts"
+      },
+      {
+        "fromSymbol": "src/appManifest/isBindingFederatedSearch.ts",
+        "toSymbol": "isRule",
+        "callExpression": "isRule",
+        "sourcePath": "src/appManifest/isBindingFederatedSearch.ts"
+      },
+      {
+        "fromSymbol": "isRule",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/appManifest/isBindingFederatedSearch.ts"
+      },
+      {
+        "fromSymbol": "isRule",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/appManifest/isBindingFederatedSearch.ts"
+      },
+      {
+        "fromSymbol": "isRule",
+        "toSymbol": "isOptionalNormalization",
+        "callExpression": "isOptionalNormalization",
+        "sourcePath": "src/appManifest/isBindingFederatedSearch.ts"
+      },
+      {
+        "fromSymbol": "isRule",
+        "toSymbol": "isPattern",
+        "callExpression": "isPattern",
+        "sourcePath": "src/appManifest/isBindingFederatedSearch.ts"
+      },
+      {
+        "fromSymbol": "isRule",
+        "toSymbol": "isUniquelyIdentified",
+        "callExpression": "isUniquelyIdentified",
+        "sourcePath": "src/appManifest/isBindingFederatedSearch.ts"
+      },
+      {
+        "fromSymbol": "src/appManifest/isBindingFederatedSearch.ts",
+        "toSymbol": "isBindingSearchProvider",
+        "callExpression": "isBindingSearchProvider",
+        "sourcePath": "src/appManifest/isBindingFederatedSearch.ts"
+      },
+      {
+        "fromSymbol": "src/appManifest/isBindingFederatedSearch.ts",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/appManifest/isBindingFederatedSearch.ts"
+      },
+      {
+        "fromSymbol": "isPattern",
+        "toSymbol": "isNonEmptyString",
+        "callExpression": "isNonEmptyString",
+        "sourcePath": "src/appManifest/isBindingFederatedSearch.ts"
+      },
+      {
+        "fromSymbol": "isOptionalNormalization",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/appManifest/isBindingFederatedSearch.ts"
+      },
+      {
+        "fromSymbol": "isOptionalNormalization",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/appManifest/isBindingFederatedSearch.ts"
+      },
+      {
+        "fromSymbol": "isOptionalNormalization",
+        "toSymbol": "isStringArray",
+        "callExpression": "isStringArray",
+        "sourcePath": "src/appManifest/isBindingFederatedSearch.ts"
+      },
+      {
+        "fromSymbol": "isSearchSchedule",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/appManifest/isBindingFederatedSearch.ts"
+      },
+      {
+        "fromSymbol": "isSearchSchedule",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/appManifest/isBindingFederatedSearch.ts"
+      },
+      {
+        "fromSymbol": "isBindingProjectionFallbacks",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/appManifest/isBindingProjectionFallbacks.ts"
+      },
+      {
+        "fromSymbol": "isBindingSearchProvider",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/appManifest/isBindingSearchProvider.ts"
+      },
+      {
+        "fromSymbol": "isBindingSearchProvider",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/appManifest/isBindingSearchProvider.ts"
+      },
+      {
+        "fromSymbol": "isBindingSearchProvider",
+        "toSymbol": "isFields",
+        "callExpression": "isFields",
+        "sourcePath": "src/appManifest/isBindingSearchProvider.ts"
+      },
+      {
+        "fromSymbol": "isBindingSearchProvider",
+        "toSymbol": "isNonEmptyString",
+        "callExpression": "isNonEmptyString",
+        "sourcePath": "src/appManifest/isBindingSearchProvider.ts"
+      },
+      {
+        "fromSymbol": "isBindingSearchProvider",
+        "toSymbol": "isBindingProjectionFallbacks",
+        "callExpression": "isBindingProjectionFallbacks",
+        "sourcePath": "src/appManifest/isBindingSearchProvider.ts"
+      },
+      {
+        "fromSymbol": "isBindingSearchProvider",
+        "toSymbol": "isInvocationMapping",
+        "callExpression": "isInvocationMapping",
+        "sourcePath": "src/appManifest/isBindingSearchProvider.ts"
+      },
+      {
+        "fromSymbol": "isInvocationMapping",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/appManifest/isBindingSearchProvider.ts"
+      },
+      {
+        "fromSymbol": "isInvocationMapping",
+        "toSymbol": "isPagination",
+        "callExpression": "isPagination",
+        "sourcePath": "src/appManifest/isBindingSearchProvider.ts"
+      },
+      {
+        "fromSymbol": "isInvocationMapping",
+        "toSymbol": "isInputAssignment",
+        "callExpression": "isInputAssignment",
+        "sourcePath": "src/appManifest/isBindingSearchProvider.ts"
+      },
+      {
+        "fromSymbol": "isFields",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/appManifest/isBindingSearchProvider.ts"
+      },
+      {
+        "fromSymbol": "isInputAssignment",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/appManifest/isBindingSearchProvider.ts"
+      },
+      {
+        "fromSymbol": "isPagination",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/appManifest/isBindingSearchProvider.ts"
+      },
+      {
+        "fromSymbol": "isPagination",
+        "toSymbol": "isNonEmptyString",
+        "callExpression": "isNonEmptyString",
+        "sourcePath": "src/appManifest/isBindingSearchProvider.ts"
+      },
+      {
+        "fromSymbol": "isPagination",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/appManifest/isBindingSearchProvider.ts"
+      },
+      {
+        "fromSymbol": "isBindingSearchTarget",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/appManifest/isBindingSearchTarget.ts"
+      },
+      {
+        "fromSymbol": "isBindingSearchTarget",
+        "toSymbol": "isBindingFederatedSearch",
+        "callExpression": "isBindingFederatedSearch",
+        "sourcePath": "src/appManifest/isBindingSearchTarget.ts"
+      },
+      {
+        "fromSymbol": "isBindingSearchTarget",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/appManifest/isBindingSearchTarget.ts"
       },
       {
         "fromSymbol": "isManifestValue",
@@ -51522,7 +52519,17 @@
       },
       {
         "fromSymbol": "EventBinding",
+        "toType": "BindingFederatedSearch",
+        "sourcePath": "src/bindings.ts"
+      },
+      {
+        "fromSymbol": "EventBinding",
         "toType": "BindingInvocation",
+        "sourcePath": "src/bindings.ts"
+      },
+      {
+        "fromSymbol": "EventBinding",
+        "toType": "BindingSearchContinuation",
         "sourcePath": "src/bindings.ts"
       },
       {
@@ -51539,6 +52546,96 @@
         "fromSymbol": "ComponentDataBinding",
         "toType": "Readonly",
         "sourcePath": "src/bindings.ts"
+      },
+      {
+        "fromSymbol": "BindingFederatedSearch",
+        "toType": "BindingExpression",
+        "sourcePath": "src/bindingSearch.ts"
+      },
+      {
+        "fromSymbol": "BindingFederatedSearch",
+        "toType": "BindingInvocationSchedule",
+        "sourcePath": "src/bindingSearch.ts"
+      },
+      {
+        "fromSymbol": "BindingFederatedSearch",
+        "toType": "BindingSearchIdentity",
+        "sourcePath": "src/bindingSearch.ts"
+      },
+      {
+        "fromSymbol": "BindingFederatedSearch",
+        "toType": "BindingSearchRule",
+        "sourcePath": "src/bindingSearch.ts"
+      },
+      {
+        "fromSymbol": "BindingFederatedSearch",
+        "toType": "Omit",
+        "sourcePath": "src/bindingSearch.ts"
+      },
+      {
+        "fromSymbol": "BindingFederatedSearch",
+        "toType": "Readonly",
+        "sourcePath": "src/bindingSearch.ts"
+      },
+      {
+        "fromSymbol": "BindingSearchIdentity",
+        "toType": "BindingSearchNormalization",
+        "sourcePath": "src/bindingSearch.ts"
+      },
+      {
+        "fromSymbol": "BindingSearchRule",
+        "toType": "BindingSearchNormalization",
+        "sourcePath": "src/bindingSearch.ts"
+      },
+      {
+        "fromSymbol": "BindingSearchRule",
+        "toType": "BindingSearchProvider",
+        "sourcePath": "src/bindingSearch.ts"
+      },
+      {
+        "fromSymbol": "BindingSearchProvider",
+        "toType": "BindingDataPathAlternatives",
+        "sourcePath": "src/bindingSearch.ts"
+      },
+      {
+        "fromSymbol": "BindingSearchProvider",
+        "toType": "BindingExpression",
+        "sourcePath": "src/bindingSearch.ts"
+      },
+      {
+        "fromSymbol": "BindingSearchProvider",
+        "toType": "BindingSearchPagination",
+        "sourcePath": "src/bindingSearch.ts"
+      },
+      {
+        "fromSymbol": "BindingSearchProvider",
+        "toType": "Readonly",
+        "sourcePath": "src/bindingSearch.ts"
+      },
+      {
+        "fromSymbol": "BindingSearchResult",
+        "toType": "BindingLifecycleState",
+        "sourcePath": "src/bindingSearch.ts"
+      },
+      {
+        "fromSymbol": "BindingSearchResult",
+        "toType": "BindingSearchItem",
+        "sourcePath": "src/bindingSearch.ts"
+      },
+      {
+        "fromSymbol": "BindingSearchResult",
+        "toType": "BindingSearchProviderOutcome",
+        "sourcePath": "src/bindingSearch.ts"
+      },
+      {
+        "fromSymbol": "BindingSearchItem",
+        "toType": "Readonly",
+        "sourcePath": "src/bindingSearch.ts"
+      },
+      {
+        "fromSymbol": "BindingSearchItem",
+        "toType": "SerializableValue",
+        "sourcePath": "src/bindingSearch.ts"
       },
       {
         "fromSymbol": "AnkhCommandProviderManifest",

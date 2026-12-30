@@ -1690,7 +1690,7 @@ Evidence whose serializable observations are available to consumers.
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:28:1`
+Source: `src/bindings.ts:33:1`
 
 ### Members
 
@@ -1704,7 +1704,7 @@ Source: `src/bindings.ts:28:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:21:1`
+Source: `src/bindings.ts:26:1`
 
 ### Members
 
@@ -1718,7 +1718,7 @@ Source: `src/bindings.ts:21:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:35:1`
+Source: `src/bindings.ts:40:1`
 
 ### Members
 
@@ -1732,7 +1732,7 @@ Source: `src/bindings.ts:35:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:85:1`
+Source: `src/bindings.ts:90:1`
 
 ### Members
 
@@ -1746,7 +1746,7 @@ Source: `src/bindings.ts:85:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:252:1`
+Source: `src/bindings.ts:257:1`
 
 ### Members
 
@@ -1760,19 +1760,25 @@ Source: `src/bindings.ts:252:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:249:1`
+Source: `src/bindings.ts:254:1`
 
 ## BindingDataPath
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:9:1`
+Source: `src/bindings.ts:12:1`
+
+## BindingDataPathAlternatives
+
+Kind: `unknown`
+Module: `src/bindings.ts`
+Source: `src/bindings.ts:14:1`
 
 ## BindingEventCollectionInvocation
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:96:1`
+Source: `src/bindings.ts:101:1`
 
 ### Members
 
@@ -1786,7 +1792,7 @@ Source: `src/bindings.ts:96:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:117:1`
+Source: `src/bindings.ts:122:1`
 
 ### Members
 
@@ -1800,7 +1806,7 @@ Source: `src/bindings.ts:117:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:173:1`
+Source: `src/bindings.ts:178:1`
 
 ### Members
 
@@ -1815,7 +1821,7 @@ Source: `src/bindings.ts:173:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:181:1`
+Source: `src/bindings.ts:186:1`
 
 ### Members
 
@@ -1828,7 +1834,7 @@ Source: `src/bindings.ts:181:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:138:1`
+Source: `src/bindings.ts:143:1`
 
 ### Members
 
@@ -1842,7 +1848,7 @@ Source: `src/bindings.ts:138:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:124:1`
+Source: `src/bindings.ts:129:1`
 
 ### Members
 
@@ -1856,13 +1862,13 @@ Source: `src/bindings.ts:124:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:152:1`
+Source: `src/bindings.ts:157:1`
 
 ## BindingEventCollectionInvocationPartialResult
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:145:1`
+Source: `src/bindings.ts:150:1`
 
 ### Members
 
@@ -1876,13 +1882,13 @@ Source: `src/bindings.ts:145:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:109:1`
+Source: `src/bindings.ts:114:1`
 
 ## BindingEventCollectionInvocationSuccess
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:165:1`
+Source: `src/bindings.ts:170:1`
 
 ### Members
 
@@ -1897,7 +1903,7 @@ Source: `src/bindings.ts:165:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:131:1`
+Source: `src/bindings.ts:136:1`
 
 ### Members
 
@@ -1911,7 +1917,7 @@ Source: `src/bindings.ts:131:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:187:1`
+Source: `src/bindings.ts:192:1`
 
 ### Members
 
@@ -1925,7 +1931,7 @@ Source: `src/bindings.ts:187:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:194:1`
+Source: `src/bindings.ts:199:1`
 
 ### Members
 
@@ -1939,13 +1945,13 @@ Source: `src/bindings.ts:194:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:159:1`
+Source: `src/bindings.ts:164:1`
 
 ## BindingEventCollectionItemInvocation
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:103:1`
+Source: `src/bindings.ts:108:1`
 
 ### Members
 
@@ -1958,25 +1964,59 @@ Source: `src/bindings.ts:103:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:201:1`
+Source: `src/bindings.ts:206:1`
+
+## BindingFederatedSearch
+
+Kind: `type`
+Module: `src/bindingSearch.ts`
+Source: `src/bindingSearch.ts:33:1`
+
+One federated search over a single query input. `rules` are tried in order; the first rule whose
+normalized query matches selects the providers. A blank query or an unmatched query dispatches
+nothing and leaves the result `idle`.
+
+A `BindingSearchResult` is retained in the `result` slot and read with the capability reference
+`{ capability: 'runtime.search', result, path? }`. Provider inputs read the normalized query with
+`{ capability: 'runtime.search.query' }`.
+
+A filter is active unless its value is missing, null or an empty string. A provider that does not
+declare every active filter is not dispatched and reports `skipped`; a filter is never dropped or
+emulated.
+
+`rules[].providers` order is priority order. Records whose normalized `identity` values are equal
+merge into one item: the highest-priority record supplies each field, and lower-priority records
+only fill fields that are missing or null. Records without an identity never merge. Items keep
+provider priority and then provider-native order; later pages merge into existing items or append.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| filters | property | `Readonly<Record<string, BindingExpression>> \| undefined` | no |  |
+| identity | property | `BindingSearchIdentity` | yes |  |
+| query | property | `BindingExpression` | yes |  |
+| result | property | `string` | yes |  |
+| rules | property | `readonly BindingSearchRule[]` | yes |  |
+| schedule | property | `Omit<BindingInvocationSchedule, "sequence"> \| undefined` | no |  |
 
 ## BindingInputMap
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:248:1`
+Source: `src/bindings.ts:253:1`
 
 ## BindingInputValue
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:247:1`
+Source: `src/bindings.ts:252:1`
 
 ## BindingInvocation
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:66:1`
+Source: `src/bindings.ts:71:1`
 
 ### Members
 
@@ -1993,7 +2033,7 @@ Source: `src/bindings.ts:66:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:54:1`
+Source: `src/bindings.ts:59:1`
 
 ### Members
 
@@ -2007,7 +2047,7 @@ Source: `src/bindings.ts:54:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:259:1`
+Source: `src/bindings.ts:264:1`
 
 ### Members
 
@@ -2021,13 +2061,13 @@ Source: `src/bindings.ts:259:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:265:1`
+Source: `src/bindings.ts:270:1`
 
 ## BindingLookupCase
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:15:1`
+Source: `src/bindings.ts:20:1`
 
 ### Members
 
@@ -2040,13 +2080,161 @@ Source: `src/bindings.ts:15:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:12:1`
+Source: `src/bindings.ts:17:1`
+
+## BindingSearchContinuation
+
+Kind: `type`
+Module: `src/bindingSearch.ts`
+Source: `src/bindingSearch.ts:46:1`
+
+Requests the next page of the search retained in the named result slot, for every provider of its
+current query that reports `hasMore`. Each provider advances independently.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| continueSearch | property | `string` | yes |  |
+
+## BindingSearchIdentity
+
+Kind: `type`
+Module: `src/bindingSearch.ts`
+Source: `src/bindingSearch.ts:51:1`
+
+The projected field that identifies the same record across providers.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| field | property | `string` | yes |  |
+| normalize | property | `BindingSearchNormalization \| undefined` | no |  |
+
+## BindingSearchItem
+
+Kind: `type`
+Module: `src/bindingSearch.ts`
+Source: `src/bindingSearch.ts:120:1`
+
+One merged record and the providers that contributed to it, in priority order.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| identity | property | `string \| undefined` | no |  |
+| sources | property | `readonly string[]` | yes |  |
+| value | property | `Readonly<Record<string, import("./serializable.js").SerializableValue>>` | yes |  |
+
+## BindingSearchNormalization
+
+Kind: `type`
+Module: `src/bindingSearch.ts`
+Source: `src/bindingSearch.ts:57:1`
+
+Literal substrings are removed first, then the transforms apply in their declared order.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| remove | property | `readonly string[] \| undefined` | no |  |
+| transforms | property | `readonly ("lowercase" \| "trim" \| "uppercase")[] \| undefined` | no |  |
+
+## BindingSearchPagination
+
+Kind: `unknown`
+Module: `src/bindingSearch.ts`
+Source: `src/bindingSearch.ts:96:1`
+
+How one provider continues. `input` names the invocation input that receives the continuation. A
+`cursor` is the opaque value at output path `next` and ends when it is missing, null or empty. A
+`page` number starts at `start` and increments by one; an `offset` starts at zero and advances by
+the number of records returned. Both end on an empty page.
+
+## BindingSearchProvider
+
+Kind: `type`
+Module: `src/bindingSearch.ts`
+Source: `src/bindingSearch.ts:79:1`
+
+One provider capability, its input mapping and the projection of its output into the shared
+collection. `items` is the output path of the record array; without it the output is the array.
+`fields` and `fallbacks` map shared field names to record-relative paths, like a `project`
+expression. `filters` maps each supported search filter to the input that receives its value.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| capability | property | ``${string}.${string}`` | yes |  |
+| fallbacks | property | `Readonly<Record<string, BindingDataPathAlternatives>> \| undefined` | no |  |
+| fields | property | `Readonly<Record<string, string>>` | yes |  |
+| filters | property | `Readonly<Record<string, string>> \| undefined` | no |  |
+| id | property | `string` | yes |  |
+| input | property | `Readonly<Record<string, BindingExpression>> \| undefined` | no |  |
+| items | property | `string \| undefined` | no |  |
+| pagination | property | `BindingSearchPagination \| undefined` | no |  |
+
+## BindingSearchProviderOutcome
+
+Kind: `unknown`
+Module: `src/bindingSearch.ts`
+Source: `src/bindingSearch.ts:130:1`
+
+The state of one provider for the current query. A failed page keeps `hasMore` when it can be
+retried by continuing the search.
+
+## BindingSearchResult
+
+Kind: `type`
+Module: `src/bindingSearch.ts`
+Source: `src/bindingSearch.ts:109:1`
+
+The retained result of a federated search. `queryId` identifies the normalized query, matched rule
+and active filter values; outcomes arriving for any other identity are stale and are discarded.
+
+`status` is `loading` while any provider is loading (earlier items remain). Once settled it is
+`success` or `empty` when every provider succeeded, `partial` when only some did, and `error` when
+none did. `idle` means no rule was dispatched.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| hasMore | property | `boolean` | yes |  |
+| items | property | `readonly BindingSearchItem[]` | yes |  |
+| providers | property | `readonly BindingSearchProviderOutcome[]` | yes |  |
+| query | property | `string` | yes |  |
+| queryId | property | `string \| undefined` | no |  |
+| ruleId | property | `string \| undefined` | no |  |
+| status | property | `"success" \| "partial" \| BindingLifecycleState \| "idle"` | yes |  |
+
+## BindingSearchRule
+
+Kind: `type`
+Module: `src/bindingSearch.ts`
+Source: `src/bindingSearch.ts:66:1`
+
+One classification of the query. `pattern` is an ECMAScript Unicode-mode regular expression that
+must match the whole normalized query. A rule without `pattern` matches every non-blank query.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| id | property | `string` | yes |  |
+| normalize | property | `BindingSearchNormalization \| undefined` | no |  |
+| pattern | property | `string \| undefined` | no |  |
+| providers | property | `readonly BindingSearchProvider[]` | yes |  |
 
 ## BindingStateExpression
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:42:1`
+Source: `src/bindings.ts:47:1`
 
 ### Members
 
@@ -2059,7 +2247,7 @@ Source: `src/bindings.ts:42:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:48:1`
+Source: `src/bindings.ts:53:1`
 
 ### Members
 
@@ -2072,13 +2260,13 @@ Source: `src/bindings.ts:48:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:8:1`
+Source: `src/bindings.ts:11:1`
 
 ## BindingValueTransform
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:10:1`
+Source: `src/bindings.ts:15:1`
 
 ## ButtonPressEventDto
 
@@ -2146,7 +2334,7 @@ Source: `src/auth.ts:526:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:282:1`
+Source: `src/bindings.ts:291:1`
 
 ### Members
 
@@ -2161,7 +2349,7 @@ Source: `src/bindings.ts:282:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:289:1`
+Source: `src/bindings.ts:298:1`
 
 ## ComponentEventDto
 
@@ -2193,7 +2381,7 @@ Source: `src/types.ts:147:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:6:1`
+Source: `src/bindings.ts:9:1`
 
 ## ComponentRequirements
 
@@ -2212,7 +2400,7 @@ Source: `src/requirements.ts:37:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:7:1`
+Source: `src/bindings.ts:10:1`
 
 ## CreateNavigatorPlanOptions
 
@@ -3645,13 +3833,13 @@ Source: `src/data/ids.ts:3:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:277:1`
+Source: `src/bindings.ts:282:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| target | property | `BindingInvocation \| BindingEventCollectionInvocation` | yes |  |
+| target | property | `BindingInvocation \| BindingEventCollectionInvocation \| BindingFederatedSearch \| BindingSearchContinuation` | yes |  |
 | when | property | `BindingCondition \| undefined` | no |  |
 
 ## ExpoRouterNavigatorModule
@@ -6834,7 +7022,7 @@ Source: `src/auth.ts:250:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:267:1`
+Source: `src/bindings.ts:272:1`
 
 ### Members
 
@@ -7635,7 +7823,7 @@ The exact semantic scope of a fact or rule evaluation.
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:275:1`
+Source: `src/bindings.ts:280:1`
 
 ## ScreenMetadataSpec
 

@@ -13,6 +13,10 @@ graph LR
   module_src_appManifest_isAppStateSpec_ts["src/appManifest/isAppStateSpec.ts"]
   module_src_appManifest_isBindingArrayExpression_ts["src/appManifest/isBindingArrayExpression.ts"]
   module_src_appManifest_isBindingArrayItemExpression_ts["src/appManifest/isBindingArrayItemExpression.ts"]
+  module_src_appManifest_isBindingFederatedSearch_ts["src/appManifest/isBindingFederatedSearch.ts"]
+  module_src_appManifest_isBindingProjectionFallbacks_ts["src/appManifest/isBindingProjectionFallbacks.ts"]
+  module_src_appManifest_isBindingSearchProvider_ts["src/appManifest/isBindingSearchProvider.ts"]
+  module_src_appManifest_isBindingSearchTarget_ts["src/appManifest/isBindingSearchTarget.ts"]
   module_src_appManifest_isManifestValue_ts["src/appManifest/isManifestValue.ts"]
   module_src_appManifest_isThemeConfig_ts["src/appManifest/isThemeConfig.ts"]
   module_src_appManifest_localStores_ts["src/appManifest/localStores.ts"]
@@ -26,6 +30,7 @@ graph LR
   module_src_auth_ts["src/auth.ts"]
   module_src_authorization_ts["src/authorization.ts"]
   module_src_bindings_ts["src/bindings.ts"]
+  module_src_bindingSearch_ts["src/bindingSearch.ts"]
   module_src_capability_ts["src/capability.ts"]
   module_src_cli_index_ts["src/cli/index.ts"]
   module_src_data_apis_ts["src/data/apis.ts"]
@@ -584,6 +589,8 @@ graph LR
   module_src_bindings_ts --> export_BindingConditionOperator
   export_BindingDataPath["BindingDataPath"]
   module_src_bindings_ts --> export_BindingDataPath
+  export_BindingDataPathAlternatives["BindingDataPathAlternatives"]
+  module_src_bindings_ts --> export_BindingDataPathAlternatives
   export_BindingEventCollectionInvocation["BindingEventCollectionInvocation"]
   module_src_bindings_ts --> export_BindingEventCollectionInvocation
   export_BindingEventCollectionInvocation -.-> export_BindingEventCollectionItemInvocation
@@ -628,6 +635,12 @@ graph LR
   export_BindingEventCollectionItemInvocation -.-> export_BindingExpression
   export_BindingExpression["BindingExpression"]
   module_src_bindings_ts --> export_BindingExpression
+  export_BindingFederatedSearch["BindingFederatedSearch"]
+  module_src_bindingSearch_ts --> export_BindingFederatedSearch
+  export_BindingFederatedSearch -.-> export_BindingExpression
+  export_BindingFederatedSearch -.-> export_BindingInvocationSchedule
+  export_BindingFederatedSearch -.-> export_BindingSearchIdentity
+  export_BindingFederatedSearch -.-> export_BindingSearchRule
   export_BindingInputMap["BindingInputMap"]
   module_src_bindings_ts --> export_BindingInputMap
   export_BindingInputValue["BindingInputValue"]
@@ -652,6 +665,34 @@ graph LR
   export_BindingLookupCase -.-> export_BindingLookupKey
   export_BindingLookupKey["BindingLookupKey"]
   module_src_bindings_ts --> export_BindingLookupKey
+  export_BindingSearchContinuation["BindingSearchContinuation"]
+  module_src_bindingSearch_ts --> export_BindingSearchContinuation
+  export_BindingSearchIdentity["BindingSearchIdentity"]
+  module_src_bindingSearch_ts --> export_BindingSearchIdentity
+  export_BindingSearchIdentity -.-> export_BindingSearchNormalization
+  export_BindingSearchItem["BindingSearchItem"]
+  module_src_bindingSearch_ts --> export_BindingSearchItem
+  export_BindingSearchItem -.-> export_SerializableValue
+  export_BindingSearchNormalization["BindingSearchNormalization"]
+  module_src_bindingSearch_ts --> export_BindingSearchNormalization
+  export_BindingSearchPagination["BindingSearchPagination"]
+  module_src_bindingSearch_ts --> export_BindingSearchPagination
+  export_BindingSearchProvider["BindingSearchProvider"]
+  module_src_bindingSearch_ts --> export_BindingSearchProvider
+  export_BindingSearchProvider -.-> export_BindingDataPathAlternatives
+  export_BindingSearchProvider -.-> export_BindingExpression
+  export_BindingSearchProvider -.-> export_BindingSearchPagination
+  export_BindingSearchProviderOutcome["BindingSearchProviderOutcome"]
+  module_src_bindingSearch_ts --> export_BindingSearchProviderOutcome
+  export_BindingSearchResult["BindingSearchResult"]
+  module_src_bindingSearch_ts --> export_BindingSearchResult
+  export_BindingSearchResult -.-> export_BindingLifecycleState
+  export_BindingSearchResult -.-> export_BindingSearchItem
+  export_BindingSearchResult -.-> export_BindingSearchProviderOutcome
+  export_BindingSearchRule["BindingSearchRule"]
+  module_src_bindingSearch_ts --> export_BindingSearchRule
+  export_BindingSearchRule -.-> export_BindingSearchNormalization
+  export_BindingSearchRule -.-> export_BindingSearchProvider
   export_BindingStateExpression["BindingStateExpression"]
   module_src_bindings_ts --> export_BindingStateExpression
   export_BindingStateExpression -.-> export_BindingExpression
@@ -1061,7 +1102,9 @@ graph LR
   module_src_bindings_ts --> export_EventBinding
   export_EventBinding -.-> export_BindingCondition
   export_EventBinding -.-> export_BindingEventCollectionInvocation
+  export_EventBinding -.-> export_BindingFederatedSearch
   export_EventBinding -.-> export_BindingInvocation
+  export_EventBinding -.-> export_BindingSearchContinuation
   export_ExpoRouterNavigatorModule["ExpoRouterNavigatorModule"]
   module_src_navigator_planning_ts --> export_ExpoRouterNavigatorModule
   export_ExternalGraphQlApiDefinition["ExternalGraphQlApiDefinition"]
