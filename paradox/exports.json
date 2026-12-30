@@ -115,7 +115,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 211,
+      "line": 212,
       "column": 1
     },
     "exportPaths": [
@@ -2934,7 +2934,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 334,
+      "line": 336,
       "column": 1
     },
     "exportPaths": [
@@ -8340,7 +8340,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 43,
+      "line": 44,
       "column": 1
     },
     "exportPaths": [
@@ -8536,7 +8536,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 258,
+      "line": 260,
       "column": 1
     },
     "exportPaths": [
@@ -13141,7 +13141,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 89,
+      "line": 90,
       "column": 14
     },
     "exportPaths": [
@@ -13163,7 +13163,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 92,
+      "line": 93,
       "column": 14
     },
     "exportPaths": [
@@ -13185,7 +13185,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 236,
+      "line": 238,
       "column": 1
     },
     "exportPaths": [
@@ -13239,7 +13239,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 95,
+      "line": 96,
       "column": 1
     },
     "exportPaths": [
@@ -13290,7 +13290,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 90,
+      "line": 91,
       "column": 1
     },
     "exportPaths": [
@@ -13312,7 +13312,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 93,
+      "line": 94,
       "column": 1
     },
     "exportPaths": [
@@ -13399,7 +13399,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 50,
+      "line": 51,
       "column": 1
     },
     "exportPaths": [
@@ -13737,7 +13737,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 102,
+      "line": 103,
       "column": 14
     },
     "exportPaths": [
@@ -13759,7 +13759,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 103,
+      "line": 104,
       "column": 1
     },
     "exportPaths": [
@@ -15381,7 +15381,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 105,
+      "line": 106,
       "column": 14
     },
     "exportPaths": [
@@ -15403,7 +15403,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 157,
+      "line": 158,
       "column": 1
     },
     "exportPaths": [
@@ -15473,7 +15473,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 188,
+      "line": 189,
       "column": 1
     },
     "exportPaths": [
@@ -15495,7 +15495,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 110,
+      "line": 111,
       "column": 1
     },
     "exportPaths": [
@@ -15517,7 +15517,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 167,
+      "line": 168,
       "column": 1
     },
     "exportPaths": [
@@ -15539,7 +15539,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 192,
+      "line": 193,
       "column": 1
     },
     "exportPaths": [
@@ -19936,7 +19936,7 @@
     "modulePath": "src/appManifest/navigator.ts",
     "sourceLocation": {
       "filePath": "src/appManifest/navigator.ts",
-      "line": 22,
+      "line": 23,
       "column": 1
     },
     "exportPaths": [
@@ -20368,7 +20368,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 45,
+      "line": 46,
       "column": 14
     },
     "exportPaths": [
@@ -20390,7 +20390,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 112,
+      "line": 113,
       "column": 14
     },
     "exportPaths": [
@@ -20412,7 +20412,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 46,
+      "line": 47,
       "column": 1
     },
     "exportPaths": [
@@ -20434,7 +20434,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 69,
+      "line": 70,
       "column": 1
     },
     "exportPaths": [
@@ -20456,7 +20456,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 206,
+      "line": 207,
       "column": 1
     },
     "exportPaths": [
@@ -20493,7 +20493,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 113,
+      "line": 114,
       "column": 1
     },
     "exportPaths": [
@@ -20825,6 +20825,96 @@
     "relatedSymbols": [],
     "signatures": [],
     "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "MASTER_DETAIL_PRESENTATIONS",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/navigator/masterDetail.ts",
+    "sourceLocation": {
+      "filePath": "src/navigator/masterDetail.ts",
+      "line": 1,
+      "column": 14
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "MasterDetailPresentation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/navigator/masterDetail.ts",
+    "sourceLocation": {
+      "filePath": "src/navigator/masterDetail.ts",
+      "line": 2,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "MasterDetailRelationship",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/navigator/masterDetail.ts",
+    "sourceLocation": {
+      "filePath": "src/navigator/masterDetail.ts",
+      "line": 20,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ResponsiveMasterDetailPresentation"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "detailRouteName",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "masterRouteName",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "presentation",
+        "kind": "property",
+        "type": "ResponsiveMasterDetailPresentation",
+        "required": true,
+        "description": null
+      }
+    ],
     "structuredRows": []
   },
   {
@@ -22270,7 +22360,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 115,
+      "line": 116,
       "column": 14
     },
     "exportPaths": [
@@ -22292,7 +22382,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 198,
+      "line": 199,
       "column": 1
     },
     "exportPaths": [
@@ -22338,7 +22428,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 121,
+      "line": 122,
       "column": 1
     },
     "exportPaths": [
@@ -22360,7 +22450,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 144,
+      "line": 145,
       "column": 1
     },
     "exportPaths": [
@@ -22406,7 +22496,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 135,
+      "line": 136,
       "column": 1
     },
     "exportPaths": [
@@ -22466,7 +22556,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 130,
+      "line": 131,
       "column": 1
     },
     "exportPaths": [
@@ -22496,7 +22586,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 11,
+      "line": 12,
       "column": 14
     },
     "exportPaths": [
@@ -22518,7 +22608,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 8,
+      "line": 9,
       "column": 14
     },
     "exportPaths": [
@@ -22540,7 +22630,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 60,
+      "line": 61,
       "column": 1
     },
     "exportPaths": [
@@ -22562,7 +22652,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 72,
+      "line": 73,
       "column": 1
     },
     "exportPaths": [
@@ -22631,7 +22721,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 82,
+      "line": 83,
       "column": 1
     },
     "exportPaths": [
@@ -22753,7 +22843,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 84,
+      "line": 85,
       "column": 1
     },
     "exportPaths": [
@@ -22940,7 +23030,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 312,
+      "line": 314,
       "column": 1
     },
     "exportPaths": [
@@ -23024,7 +23114,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 86,
+      "line": 87,
       "column": 1
     },
     "exportPaths": [
@@ -23325,7 +23415,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 264,
+      "line": 266,
       "column": 1
     },
     "exportPaths": [
@@ -23347,7 +23437,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 93,
+      "line": 94,
       "column": 1
     },
     "exportPaths": [
@@ -23356,6 +23446,7 @@
     "relatedSymbols": [
       "CustomNavigatorNode",
       "DrawerNavigatorOptions",
+      "MasterDetailRelationship",
       "NavigatorAdapterPlan",
       "NavigatorRoutePlan",
       "StackImplementation",
@@ -23389,6 +23480,13 @@
         "name": "initialRouteName",
         "kind": "property",
         "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "masterDetail",
+        "kind": "property",
+        "type": "MasterDetailRelationship | undefined",
         "required": false,
         "description": null
       },
@@ -23448,7 +23546,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 121,
+      "line": 123,
       "column": 1
     },
     "exportPaths": [
@@ -23519,7 +23617,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 317,
+      "line": 319,
       "column": 1
     },
     "exportPaths": [
@@ -23559,7 +23657,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 322,
+      "line": 324,
       "column": 1
     },
     "exportPaths": [
@@ -23627,7 +23725,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 29,
+      "line": 30,
       "column": 1
     },
     "exportPaths": [
@@ -23693,7 +23791,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 130,
+      "line": 132,
       "column": 1
     },
     "exportPaths": [
@@ -23715,7 +23813,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 132,
+      "line": 134,
       "column": 1
     },
     "exportPaths": [
@@ -23820,7 +23918,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 146,
+      "line": 148,
       "column": 1
     },
     "exportPaths": [
@@ -23879,7 +23977,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 194,
+      "line": 195,
       "column": 1
     },
     "exportPaths": [
@@ -23909,7 +24007,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 148,
+      "line": 150,
       "column": 1
     },
     "exportPaths": [
@@ -23931,7 +24029,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 9,
+      "line": 10,
       "column": 1
     },
     "exportPaths": [
@@ -23953,7 +24051,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 150,
+      "line": 152,
       "column": 1
     },
     "exportPaths": [
@@ -26121,7 +26219,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 14,
+      "line": 15,
       "column": 1
     },
     "exportPaths": [
@@ -26168,7 +26266,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 20,
+      "line": 21,
       "column": 1
     },
     "exportPaths": [
@@ -26190,7 +26288,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 22,
+      "line": 23,
       "column": 1
     },
     "exportPaths": [
@@ -26199,6 +26297,50 @@
     "relatedSymbols": [],
     "signatures": [],
     "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ResponsiveMasterDetailPresentation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/navigator/masterDetail.ts",
+    "sourceLocation": {
+      "filePath": "src/navigator/masterDetail.ts",
+      "line": 5,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "compact",
+        "kind": "property",
+        "type": "\"stack\" | \"split\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "expanded",
+        "kind": "property",
+        "type": "\"stack\" | \"split\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "medium",
+        "kind": "property",
+        "type": "\"stack\" | \"split\"",
+        "required": true,
+        "description": null
+      }
+    ],
     "structuredRows": []
   },
   {
@@ -26212,7 +26354,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 298,
+      "line": 300,
       "column": 1
     },
     "exportPaths": [
@@ -26256,7 +26398,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 123,
+      "line": 124,
       "column": 1
     },
     "exportPaths": [
@@ -26300,7 +26442,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 272,
+      "line": 274,
       "column": 1
     },
     "exportPaths": [
@@ -26405,7 +26547,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 305,
+      "line": 307,
       "column": 1
     },
     "exportPaths": [
@@ -28299,7 +28441,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 228,
+      "line": 229,
       "column": 1
     },
     "exportPaths": [
@@ -28468,7 +28610,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 247,
+      "line": 249,
       "column": 1
     },
     "exportPaths": [
@@ -28536,7 +28678,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 31,
+      "line": 32,
       "column": 14
     },
     "exportPaths": [
@@ -28558,7 +28700,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 34,
+      "line": 35,
       "column": 14
     },
     "exportPaths": [
@@ -28580,7 +28722,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 48,
+      "line": 49,
       "column": 1
     },
     "exportPaths": [
@@ -28631,7 +28773,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 32,
+      "line": 33,
       "column": 1
     },
     "exportPaths": [
@@ -28653,7 +28795,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 73,
+      "line": 74,
       "column": 1
     },
     "exportPaths": [
@@ -28675,7 +28817,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 232,
+      "line": 233,
       "column": 1
     },
     "exportPaths": [
@@ -28697,7 +28839,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 43,
+      "line": 44,
       "column": 1
     },
     "exportPaths": [
@@ -28719,7 +28861,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 55,
+      "line": 56,
       "column": 1
     },
     "exportPaths": [
@@ -31910,7 +32052,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 220,
+      "line": 221,
       "column": 1
     },
     "exportPaths": [
@@ -31932,7 +32074,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 241,
+      "line": 243,
       "column": 1
     },
     "exportPaths": [
@@ -31954,7 +32096,7 @@
     "modulePath": "src/navigator.ts",
     "sourceLocation": {
       "filePath": "src/navigator.ts",
-      "line": 245,
+      "line": 247,
       "column": 1
     },
     "exportPaths": [
@@ -31976,7 +32118,7 @@
     "modulePath": "src/navigator/planning.ts",
     "sourceLocation": {
       "filePath": "src/navigator/planning.ts",
-      "line": 30,
+      "line": 31,
       "column": 1
     },
     "exportPaths": [

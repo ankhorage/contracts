@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 31.16.0
+
+### Minor Changes
+
+- a413162: Add the portable responsive master-detail relationship: `StackNavigatorNode.masterDetail`, `NavigatorNodePlan.masterDetail`, and their validation.
+
 ## 31.15.0
 
 ### Minor Changes

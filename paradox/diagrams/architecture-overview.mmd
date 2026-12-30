@@ -81,6 +81,9 @@ graph TD
   module_src_appManifest_isManifestValue_ts["src/appManifest/isManifestValue.ts"]
   package__ankhorage_contracts -.-> module_src_appManifest_isManifestValue_ts
   module_src_appManifest_isManifestValue_ts --> module_src_serializable_ts
+  module_src_appManifest_isMasterDetailRelationship_ts["src/appManifest/isMasterDetailRelationship.ts"]
+  package__ankhorage_contracts -.-> module_src_appManifest_isMasterDetailRelationship_ts
+  module_src_appManifest_isMasterDetailRelationship_ts --> module_src_navigator_masterDetail_ts
   module_src_appManifest_isThemeConfig_ts["src/appManifest/isThemeConfig.ts"]
   package__ankhorage_contracts -.-> module_src_appManifest_isThemeConfig_ts
   module_src_appManifest_isThemeConfig_ts --> module_src_appManifest_themeColors_ts
@@ -93,6 +96,7 @@ graph TD
   module_src_appManifest_media_ts --> module_src_media_ts
   module_src_appManifest_navigator_ts["src/appManifest/navigator.ts"]
   package__ankhorage_contracts -.-> module_src_appManifest_navigator_ts
+  module_src_appManifest_navigator_ts --> module_src_appManifest_isMasterDetailRelationship_ts
   module_src_appManifest_navigator_ts --> module_src_appManifest_navigatorOptions_ts
   module_src_appManifest_navigator_ts --> module_src_icon_ts
   module_src_appManifest_navigator_ts --> module_src_navigator_ts
@@ -311,6 +315,7 @@ graph TD
   module_src_navigator_ts["src/navigator.ts"]
   package__ankhorage_contracts -.-> module_src_navigator_ts
   module_src_navigator_ts --> module_src_media_ts
+  module_src_navigator_ts --> module_src_navigator_masterDetail_ts
   module_src_navigator_ts --> module_src_types_ts
   module_src_navigator_catalog_ts["src/navigator/catalog.ts"]
   package__ankhorage_contracts -.-> module_src_navigator_catalog_ts
@@ -324,11 +329,14 @@ graph TD
   module_src_navigator_generation_ts["src/navigator/generation.ts"]
   package__ankhorage_contracts -.-> module_src_navigator_generation_ts
   module_src_navigator_generation_ts --> module_src_navigator_planning_ts
+  module_src_navigator_masterDetail_ts["src/navigator/masterDetail.ts"]
+  package__ankhorage_contracts -.-> module_src_navigator_masterDetail_ts
   module_src_navigator_planning_ts["src/navigator/planning.ts"]
   package__ankhorage_contracts -.-> module_src_navigator_planning_ts
   module_src_navigator_planning_ts --> module_src_navigator_ts
   module_src_navigator_planning_ts --> module_src_navigator_extensions_ts
   module_src_navigator_planning_ts --> module_src_navigator_generation_ts
+  module_src_navigator_planning_ts --> module_src_navigator_masterDetail_ts
   module_src_repository_ts["src/repository.ts"]
   package__ankhorage_contracts -.-> module_src_repository_ts
   module_src_requirements_ts["src/requirements.ts"]

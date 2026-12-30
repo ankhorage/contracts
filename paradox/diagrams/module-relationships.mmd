@@ -18,6 +18,7 @@ graph LR
   module_src_appManifest_isBindingSearchProvider_ts["src/appManifest/isBindingSearchProvider.ts"]
   module_src_appManifest_isBindingSearchTarget_ts["src/appManifest/isBindingSearchTarget.ts"]
   module_src_appManifest_isManifestValue_ts["src/appManifest/isManifestValue.ts"]
+  module_src_appManifest_isMasterDetailRelationship_ts["src/appManifest/isMasterDetailRelationship.ts"]
   module_src_appManifest_isThemeConfig_ts["src/appManifest/isThemeConfig.ts"]
   module_src_appManifest_localStores_ts["src/appManifest/localStores.ts"]
   module_src_appManifest_media_ts["src/appManifest/media.ts"]
@@ -76,6 +77,7 @@ graph LR
   module_src_navigator_catalog_ts["src/navigator/catalog.ts"]
   module_src_navigator_extensions_ts["src/navigator/extensions.ts"]
   module_src_navigator_generation_ts["src/navigator/generation.ts"]
+  module_src_navigator_masterDetail_ts["src/navigator/masterDetail.ts"]
   module_src_navigator_planning_ts["src/navigator/planning.ts"]
   module_src_repository_ts["src/repository.ts"]
   module_src_requirements_ts["src/requirements.ts"]
@@ -155,10 +157,12 @@ graph LR
   module_src_appManifest_isBindingSearchProvider_ts --> module_src_appManifest_isBindingProjectionFallbacks_ts
   module_src_appManifest_isBindingSearchTarget_ts --> module_src_appManifest_isBindingFederatedSearch_ts
   module_src_appManifest_isManifestValue_ts --> module_src_serializable_ts
+  module_src_appManifest_isMasterDetailRelationship_ts --> module_src_navigator_masterDetail_ts
   module_src_appManifest_isThemeConfig_ts --> module_src_appManifest_themeColors_ts
   module_src_appManifest_isThemeConfig_ts --> module_src_types_ts
   module_src_appManifest_localStores_ts --> module_src_localStores_ts
   module_src_appManifest_media_ts --> module_src_media_ts
+  module_src_appManifest_navigator_ts --> module_src_appManifest_isMasterDetailRelationship_ts
   module_src_appManifest_navigator_ts --> module_src_appManifest_navigatorOptions_ts
   module_src_appManifest_navigator_ts --> module_src_icon_ts
   module_src_appManifest_navigator_ts --> module_src_navigator_ts
@@ -276,6 +280,7 @@ graph LR
   module_src_infra_validateInfraAdapterSelection_ts --> module_src_types_infraLifecycle_ts
   module_src_infra_validateInfraAdapterSelection_ts --> module_src_types_infraManifest_ts
   module_src_navigator_ts --> module_src_media_ts
+  module_src_navigator_ts --> module_src_navigator_masterDetail_ts
   module_src_navigator_ts --> module_src_types_ts
   module_src_navigator_catalog_ts --> module_src_navigator_ts
   module_src_navigator_catalog_ts --> module_src_navigator_generation_ts
@@ -286,6 +291,7 @@ graph LR
   module_src_navigator_planning_ts --> module_src_navigator_ts
   module_src_navigator_planning_ts --> module_src_navigator_extensions_ts
   module_src_navigator_planning_ts --> module_src_navigator_generation_ts
+  module_src_navigator_planning_ts --> module_src_navigator_masterDetail_ts
   module_src_requirements_ts --> module_src_capability_ts
   module_src_runtimeCallbacks_ts --> module_src_types_ts
   module_src_state_ts --> module_src_serializable_ts
