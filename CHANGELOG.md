@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 31.13.0
+
+### Minor Changes
+
+- a78b766: Describe source-linked geometry and alignment observed while the primary mobile navigation panel is open.
+
 ## 31.12.0
 
 ### Minor Changes

@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v31.12.0",
+      "value": "v31.13.0",
       "color": "cb3837"
     },
     {
@@ -2059,6 +2059,7 @@
         "WebsiteLink",
         "WebsiteMediaReference",
         "WebsiteMissingValue",
+        "WebsiteMobileNavigationEvidence",
         "WebsiteNavigationItem",
         "WebsiteNodeObservation",
         "WebsiteObservationDocument",
@@ -3353,6 +3354,7 @@
         "src/types.ts",
         "src/websiteAuthoredStyle.ts",
         "src/websiteFontGlyph.ts",
+        "src/websiteMobileNavigation.ts",
         "src/websiteRecognition.ts",
         "src/websiteResource.ts",
         "src/websiteSiteChrome.ts",
@@ -3385,6 +3387,7 @@
         "WebsiteLink",
         "WebsiteMediaReference",
         "WebsiteMissingValue",
+        "WebsiteMobileNavigationEvidence",
         "WebsiteNavigationItem",
         "WebsiteNodeObservation",
         "WebsiteObservationDocument",
@@ -3455,6 +3458,16 @@
         "WebsiteFontGlyphSource",
         "WebsiteRecognizedFontGlyph",
         "WebsiteRecognizedFontGlyphObservation"
+      ]
+    },
+    {
+      "path": "src/websiteMobileNavigation.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/website.ts"
+      ],
+      "exports": [
+        "WebsiteMobileNavigationEvidence"
       ]
     },
     {
@@ -38202,7 +38215,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 202,
+        "line": 206,
         "column": 1
       },
       "exportPaths": [
@@ -38257,7 +38270,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 217,
+        "line": 221,
         "column": 1
       },
       "exportPaths": [
@@ -38296,7 +38309,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 210,
+        "line": 214,
         "column": 1
       },
       "exportPaths": [
@@ -38808,7 +38821,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 190,
+        "line": 194,
         "column": 1
       },
       "exportPaths": [
@@ -39501,7 +39514,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 138,
+        "line": 142,
         "column": 1
       },
       "exportPaths": [
@@ -39786,7 +39799,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 196,
+        "line": 200,
         "column": 1
       },
       "exportPaths": [
@@ -39813,6 +39826,123 @@
       "structuredRows": []
     },
     {
+      "name": "WebsiteMobileNavigationEvidence",
+      "title": null,
+      "description": "Source-linked evidence measured only while the primary mobile menu is open.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/websiteMobileNavigation.ts",
+      "sourceLocation": {
+        "filePath": "src/websiteMobileNavigation.ts",
+        "line": 4,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "WebsiteAvailability",
+        "WebsiteBoundingRect"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "availability",
+          "kind": "property",
+          "type": "WebsiteAvailability",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "containingBlock",
+          "kind": "property",
+          "type": "WebsiteBoundingRect | null",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "containingBlockSourceRef",
+          "kind": "property",
+          "type": "string | null",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "direction",
+          "kind": "property",
+          "type": "string | null",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "headerSourceRef",
+          "kind": "property",
+          "type": "string | null",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "linkTextAlign",
+          "kind": "property",
+          "type": "string | null",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "panel",
+          "kind": "property",
+          "type": "WebsiteBoundingRect | null",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "panelSourceRef",
+          "kind": "property",
+          "type": "string | null",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "position",
+          "kind": "property",
+          "type": "string | null",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "textAlign",
+          "kind": "property",
+          "type": "string | null",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "triggerSourceRef",
+          "kind": "property",
+          "type": "string | null",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "viewport",
+          "kind": "property",
+          "type": "WebsiteBoundingRect",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "viewportId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "WebsiteNavigationItem",
       "title": null,
       "description": "One ordered, source-linked navigation target observed on a page.",
@@ -39823,7 +39953,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 98,
+        "line": 102,
         "column": 1
       },
       "exportPaths": [
@@ -39898,7 +40028,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 160,
+        "line": 164,
         "column": 1
       },
       "exportPaths": [
@@ -40001,7 +40131,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 62,
+        "line": 64,
         "column": 1
       },
       "exportPaths": [
@@ -40114,7 +40244,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 126,
+        "line": 130,
         "column": 1
       },
       "exportPaths": [
@@ -40199,7 +40329,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 86,
+        "line": 88,
         "column": 1
       },
       "exportPaths": [
@@ -40207,6 +40337,7 @@
       ],
       "relatedSymbols": [
         "WebsiteAsset",
+        "WebsiteMobileNavigationEvidence",
         "WebsiteNavigationItem",
         "WebsiteObservedNode",
         "WebsiteState",
@@ -40226,6 +40357,13 @@
           "kind": "property",
           "type": "string",
           "required": true,
+          "description": null
+        },
+        {
+          "name": "mobileNavigation",
+          "kind": "property",
+          "type": "readonly WebsiteMobileNavigationEvidence[] | undefined",
+          "required": false,
           "description": null
         },
         {
@@ -40284,7 +40422,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 256,
+        "line": 260,
         "column": 1
       },
       "exportPaths": [
@@ -40292,6 +40430,7 @@
       ],
       "relatedSymbols": [
         "UiNode",
+        "WebsiteMobileNavigationEvidence",
         "WebsiteRecognizedNode",
         "WebsiteSkipLinkRecognition"
       ],
@@ -40302,6 +40441,13 @@
           "kind": "property",
           "type": "string",
           "required": true,
+          "description": null
+        },
+        {
+          "name": "mobileNavigation",
+          "kind": "property",
+          "type": "readonly WebsiteMobileNavigationEvidence[] | undefined",
+          "required": false,
           "description": null
         },
         {
@@ -40353,7 +40499,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 232,
+        "line": 236,
         "column": 1
       },
       "exportPaths": [
@@ -40392,7 +40538,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 223,
+        "line": 227,
         "column": 1
       },
       "exportPaths": [
@@ -40455,7 +40601,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 238,
+        "line": 242,
         "column": 1
       },
       "exportPaths": [
@@ -40771,7 +40917,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 272,
+        "line": 278,
         "column": 1
       },
       "exportPaths": [
@@ -40854,7 +41000,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 284,
+        "line": 290,
         "column": 1
       },
       "exportPaths": [
@@ -40922,7 +41068,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 291,
+        "line": 297,
         "column": 1
       },
       "exportPaths": [
@@ -41027,7 +41173,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 177,
+        "line": 181,
         "column": 1
       },
       "exportPaths": [
@@ -41049,7 +41195,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 187,
+        "line": 191,
         "column": 1
       },
       "exportPaths": [
@@ -41071,7 +41217,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 80,
+        "line": 82,
         "column": 1
       },
       "exportPaths": [
@@ -41560,7 +41706,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 72,
+        "line": 74,
         "column": 1
       },
       "exportPaths": [
@@ -41611,7 +41757,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 120,
+        "line": 124,
         "column": 1
       },
       "exportPaths": [
@@ -41648,7 +41794,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 150,
+        "line": 154,
         "column": 1
       },
       "exportPaths": [
@@ -41706,7 +41852,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 297,
+        "line": 303,
         "column": 1
       },
       "exportPaths": [
@@ -41743,7 +41889,7 @@
       "modulePath": "src/website.ts",
       "sourceLocation": {
         "filePath": "src/website.ts",
-        "line": 112,
+        "line": 116,
         "column": 1
       },
       "exportPaths": [
@@ -45718,6 +45864,11 @@
       },
       {
         "fromPath": "src/website.ts",
+        "toPath": "src/websiteMobileNavigation.ts",
+        "sourcePath": "src/website.ts"
+      },
+      {
+        "fromPath": "src/website.ts",
         "toPath": "src/websiteRecognition.ts",
         "sourcePath": "src/website.ts"
       },
@@ -45750,6 +45901,11 @@
         "fromPath": "src/websiteFontGlyph.ts",
         "toPath": "src/website.ts",
         "sourcePath": "src/websiteFontGlyph.ts"
+      },
+      {
+        "fromPath": "src/websiteMobileNavigation.ts",
+        "toPath": "src/website.ts",
+        "sourcePath": "src/websiteMobileNavigation.ts"
       },
       {
         "fromPath": "src/websiteRecognition.ts",
@@ -55242,6 +55398,16 @@
         "sourcePath": "src/websiteFontGlyph.ts"
       },
       {
+        "fromSymbol": "WebsiteMobileNavigationEvidence",
+        "toType": "WebsiteAvailability",
+        "sourcePath": "src/websiteMobileNavigation.ts"
+      },
+      {
+        "fromSymbol": "WebsiteMobileNavigationEvidence",
+        "toType": "WebsiteBoundingRect",
+        "sourcePath": "src/websiteMobileNavigation.ts"
+      },
+      {
         "fromSymbol": "WebsiteDesignToken",
         "toType": "SerializableValue",
         "sourcePath": "src/websiteRecognition.ts"
@@ -55359,6 +55525,11 @@
       {
         "fromSymbol": "WebsitePageObservation",
         "toType": "WebsiteAsset",
+        "sourcePath": "src/website.ts"
+      },
+      {
+        "fromSymbol": "WebsitePageObservation",
+        "toType": "WebsiteMobileNavigationEvidence",
         "sourcePath": "src/website.ts"
       },
       {
@@ -55574,6 +55745,11 @@
       {
         "fromSymbol": "WebsitePageRecognition",
         "toType": "UiNode",
+        "sourcePath": "src/website.ts"
+      },
+      {
+        "fromSymbol": "WebsitePageRecognition",
+        "toType": "WebsiteMobileNavigationEvidence",
         "sourcePath": "src/website.ts"
       },
       {

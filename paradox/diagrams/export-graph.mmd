@@ -103,6 +103,7 @@ graph LR
   module_src_website_ts["src/website.ts"]
   module_src_websiteAuthoredStyle_ts["src/websiteAuthoredStyle.ts"]
   module_src_websiteFontGlyph_ts["src/websiteFontGlyph.ts"]
+  module_src_websiteMobileNavigation_ts["src/websiteMobileNavigation.ts"]
   module_src_websiteRecognition_ts["src/websiteRecognition.ts"]
   module_src_websiteResource_ts["src/websiteResource.ts"]
   module_src_websiteSiteChrome_ts["src/websiteSiteChrome.ts"]
@@ -2720,6 +2721,10 @@ graph LR
   module_src_websiteResource_ts --> export_WebsiteMediaReference
   export_WebsiteMissingValue["WebsiteMissingValue"]
   module_src_website_ts --> export_WebsiteMissingValue
+  export_WebsiteMobileNavigationEvidence["WebsiteMobileNavigationEvidence"]
+  module_src_websiteMobileNavigation_ts --> export_WebsiteMobileNavigationEvidence
+  export_WebsiteMobileNavigationEvidence -.-> export_WebsiteAvailability
+  export_WebsiteMobileNavigationEvidence -.-> export_WebsiteBoundingRect
   export_WebsiteNavigationItem["WebsiteNavigationItem"]
   module_src_website_ts --> export_WebsiteNavigationItem
   export_WebsiteNavigationItem -.-> export_WebsiteAuthoredValue
@@ -2752,6 +2757,7 @@ graph LR
   export_WebsitePageObservation["WebsitePageObservation"]
   module_src_website_ts --> export_WebsitePageObservation
   export_WebsitePageObservation -.-> export_WebsiteAsset
+  export_WebsitePageObservation -.-> export_WebsiteMobileNavigationEvidence
   export_WebsitePageObservation -.-> export_WebsiteNavigationItem
   export_WebsitePageObservation -.-> export_WebsiteObservedNode
   export_WebsitePageObservation -.-> export_WebsiteState
@@ -2759,6 +2765,7 @@ graph LR
   export_WebsitePageRecognition["WebsitePageRecognition"]
   module_src_website_ts --> export_WebsitePageRecognition
   export_WebsitePageRecognition -.-> export_UiNode
+  export_WebsitePageRecognition -.-> export_WebsiteMobileNavigationEvidence
   export_WebsitePageRecognition -.-> export_WebsiteRecognizedNode
   export_WebsitePageRecognition -.-> export_WebsiteSkipLinkRecognition
   export_WebsitePseudoElementBoxSize["WebsitePseudoElementBoxSize"]
