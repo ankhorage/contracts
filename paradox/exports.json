@@ -15928,7 +15928,7 @@
     "modulePath": "src/types/infraManifest.ts",
     "sourceLocation": {
       "filePath": "src/types/infraManifest.ts",
-      "line": 307,
+      "line": 322,
       "column": 1
     },
     "exportPaths": [
@@ -15942,6 +15942,7 @@
       "InfraMailSpec",
       "InfraNetworkingSpec",
       "InfraObjectStorageSpec",
+      "InfraRequestBudgetSpec",
       "InfraWorkloadRegistry"
     ],
     "signatures": [],
@@ -15999,6 +16000,13 @@
         "name": "objectStorage",
         "kind": "property",
         "type": "InfraObjectStorageSpec | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "requestBudget",
+        "kind": "property",
+        "type": "InfraRequestBudgetSpec | undefined",
         "required": false,
         "description": null
       },
@@ -16486,7 +16494,7 @@
     "modulePath": "src/types/infraManifest.ts",
     "sourceLocation": {
       "filePath": "src/types/infraManifest.ts",
-      "line": 328,
+      "line": 344,
       "column": 1
     },
     "exportPaths": [
@@ -16534,7 +16542,7 @@
     "modulePath": "src/types/infraManifest.ts",
     "sourceLocation": {
       "filePath": "src/types/infraManifest.ts",
-      "line": 320,
+      "line": 336,
       "column": 1
     },
     "exportPaths": [
@@ -16556,7 +16564,7 @@
     "modulePath": "src/types/infraManifest.ts",
     "sourceLocation": {
       "filePath": "src/types/infraManifest.ts",
-      "line": 326,
+      "line": 342,
       "column": 1
     },
     "exportPaths": [
@@ -16578,7 +16586,7 @@
     "modulePath": "src/types/infraManifest.ts",
     "sourceLocation": {
       "filePath": "src/types/infraManifest.ts",
-      "line": 322,
+      "line": 338,
       "column": 1
     },
     "exportPaths": [
@@ -16996,6 +17004,57 @@
         "kind": "property",
         "type": "readonly InfraOwnedResource[]",
         "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "InfraRequestBudgetSpec",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/infraManifest.ts",
+    "sourceLocation": {
+      "filePath": "src/types/infraManifest.ts",
+      "line": 311,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "limit",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "minIntervalMs",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "timeoutMs",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "windowMs",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
         "description": null
       }
     ],
@@ -19590,7 +19649,7 @@
     "modulePath": "src/infra/isInfraEnvironmentSpec.ts",
     "sourceLocation": {
       "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-      "line": 25,
+      "line": 26,
       "column": 1
     },
     "exportPaths": [

@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v31.13.0",
+      "value": "v31.14.0",
       "color": "cb3837"
     },
     {
@@ -1603,6 +1603,7 @@
         "InfraPlanAction",
         "InfraProviderFor",
         "InfraReconcileResult",
+        "InfraRequestBudgetSpec",
         "InfraResourceIdentity",
         "InfraResourceStatus",
         "InfraResult",
@@ -2151,6 +2152,7 @@
         "InfraPlanAction",
         "InfraProviderFor",
         "InfraReconcileResult",
+        "InfraRequestBudgetSpec",
         "InfraResourceIdentity",
         "InfraResourceStatus",
         "InfraResult",
@@ -3201,6 +3203,7 @@
         "InfraObjectStorageConfigMap",
         "InfraObjectStorageSpec",
         "InfraProviderFor",
+        "InfraRequestBudgetSpec",
         "InfraRuntimeConfigMap",
         "InfraRuntimeProviderId",
         "InfraRuntimeSelection",
@@ -19462,7 +19465,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 307,
+        "line": 322,
         "column": 1
       },
       "exportPaths": [
@@ -19476,6 +19479,7 @@
         "InfraMailSpec",
         "InfraNetworkingSpec",
         "InfraObjectStorageSpec",
+        "InfraRequestBudgetSpec",
         "InfraWorkloadRegistry"
       ],
       "signatures": [],
@@ -19533,6 +19537,13 @@
           "name": "objectStorage",
           "kind": "property",
           "type": "InfraObjectStorageSpec | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "requestBudget",
+          "kind": "property",
+          "type": "InfraRequestBudgetSpec | undefined",
           "required": false,
           "description": null
         },
@@ -20020,7 +20031,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 328,
+        "line": 344,
         "column": 1
       },
       "exportPaths": [
@@ -20068,7 +20079,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 320,
+        "line": 336,
         "column": 1
       },
       "exportPaths": [
@@ -20090,7 +20101,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 326,
+        "line": 342,
         "column": 1
       },
       "exportPaths": [
@@ -20112,7 +20123,7 @@
       "modulePath": "src/types/infraManifest.ts",
       "sourceLocation": {
         "filePath": "src/types/infraManifest.ts",
-        "line": 322,
+        "line": 338,
         "column": 1
       },
       "exportPaths": [
@@ -20530,6 +20541,57 @@
           "kind": "property",
           "type": "readonly InfraOwnedResource[]",
           "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "InfraRequestBudgetSpec",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/infraManifest.ts",
+      "sourceLocation": {
+        "filePath": "src/types/infraManifest.ts",
+        "line": 311,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "limit",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "minIntervalMs",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "timeoutMs",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "windowMs",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
           "description": null
         }
       ],
@@ -23124,7 +23186,7 @@
       "modulePath": "src/infra/isInfraEnvironmentSpec.ts",
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 25,
+        "line": 26,
         "column": 1
       },
       "exportPaths": [
@@ -44645,7 +44707,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 25,
+        "line": 26,
         "column": 1
       }
     },
@@ -44656,7 +44718,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 37,
+        "line": 38,
         "column": 1
       }
     },
@@ -44667,7 +44729,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 76,
+        "line": 85,
         "column": 1
       }
     },
@@ -44678,7 +44740,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 94,
+        "line": 103,
         "column": 1
       }
     },
@@ -44689,7 +44751,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 99,
+        "line": 108,
         "column": 1
       }
     },
@@ -44700,7 +44762,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 104,
+        "line": 113,
         "column": 1
       }
     },
@@ -44711,7 +44773,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 109,
+        "line": 118,
         "column": 1
       }
     },
@@ -44722,7 +44784,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 129,
+        "line": 138,
         "column": 1
       }
     },
@@ -44733,7 +44795,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 153,
+        "line": 162,
         "column": 1
       }
     },
@@ -44744,7 +44806,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 180,
+        "line": 189,
         "column": 1
       }
     },
@@ -44755,7 +44817,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 191,
+        "line": 200,
         "column": 1
       }
     },
@@ -44766,7 +44828,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 200,
+        "line": 209,
         "column": 1
       }
     },
@@ -44777,7 +44839,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 214,
+        "line": 223,
         "column": 1
       }
     },
@@ -44788,7 +44850,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 225,
+        "line": 234,
         "column": 1
       }
     },
@@ -44799,7 +44861,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 237,
+        "line": 246,
         "column": 1
       }
     },
@@ -44810,7 +44872,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 267,
+        "line": 276,
         "column": 1
       }
     },
@@ -44821,7 +44883,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 277,
+        "line": 286,
         "column": 1
       }
     },
@@ -44832,7 +44894,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 287,
+        "line": 296,
         "column": 1
       }
     },
@@ -44843,7 +44905,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 312,
+        "line": 321,
         "column": 1
       }
     },
@@ -44854,7 +44916,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/infra/isInfraEnvironmentSpec.ts",
-        "line": 317,
+        "line": 326,
         "column": 1
       }
     },
@@ -50414,6 +50476,12 @@
         "sourcePath": "src/infra/isInfraEnvironmentSpec.ts"
       },
       {
+        "fromSymbol": "requestBudget",
+        "toSymbol": "isInfraShape",
+        "callExpression": "isInfraShape",
+        "sourcePath": "src/infra/isInfraEnvironmentSpec.ts"
+      },
+      {
         "fromSymbol": "workloads",
         "toSymbol": "isWorkloads",
         "callExpression": "isWorkloads",
@@ -53640,6 +53708,11 @@
       {
         "fromSymbol": "InfraEnvironmentSpec",
         "toType": "InfraObjectStorageSpec",
+        "sourcePath": "src/types/infraManifest.ts"
+      },
+      {
+        "fromSymbol": "InfraEnvironmentSpec",
+        "toType": "InfraRequestBudgetSpec",
         "sourcePath": "src/types/infraManifest.ts"
       },
       {

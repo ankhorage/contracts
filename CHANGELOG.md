@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 31.14.0
+
+### Minor Changes
+
+- 1b7f482: Add the optional `requestBudget` of an Infra environment (`limit`, `windowMs`, `minIntervalMs`, `timeoutMs`), so an application can declare the external request budget of its trusted host per environment.
+
 ## 31.13.0
 
 ### Minor Changes

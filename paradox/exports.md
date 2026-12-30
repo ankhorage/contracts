@@ -4553,7 +4553,7 @@ Source: `src/types/infraLifecycle.ts:23:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:307:1`
+Source: `src/types/infraManifest.ts:322:1`
 
 ### Members
 
@@ -4567,6 +4567,7 @@ Source: `src/types/infraManifest.ts:307:1`
 | mail | property | `InfraMailSpec \| undefined` | no |  |
 | networking | property | `InfraNetworkingSpec \| undefined` | no |  |
 | objectStorage | property | `InfraObjectStorageSpec \| undefined` | no |  |
+| requestBudget | property | `InfraRequestBudgetSpec \| undefined` | no |  |
 | secretStore | property | `({ readonly provider: "supabase-vault"; } & { readonly schema?: string; }) \| undefined` | no |  |
 | workloads | property | `InfraWorkloadRegistry \| undefined` | no |  |
 
@@ -4699,7 +4700,7 @@ Source: `src/types/infraManifest.ts:305:1`
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:328:1`
+Source: `src/types/infraManifest.ts:344:1`
 
 ### Members
 
@@ -4713,19 +4714,19 @@ Source: `src/types/infraManifest.ts:328:1`
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:320:1`
+Source: `src/types/infraManifest.ts:336:1`
 
 ## InfraModuleRegistry
 
 Kind: `unknown`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:326:1`
+Source: `src/types/infraManifest.ts:342:1`
 
 ## InfraModuleSpec
 
 Kind: `type`
 Module: `src/types/infraManifest.ts`
-Source: `src/types/infraManifest.ts:322:1`
+Source: `src/types/infraManifest.ts:338:1`
 
 ### Members
 
@@ -4850,6 +4851,21 @@ Source: `src/types/infraAdapters.ts:65:1`
 | --- | --- | --- | --- | --- |
 | outputs | property | `readonly InfraOutput[]` | yes |  |
 | resources | property | `readonly InfraOwnedResource[]` | yes |  |
+
+## InfraRequestBudgetSpec
+
+Kind: `type`
+Module: `src/types/infraManifest.ts`
+Source: `src/types/infraManifest.ts:311:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| limit | property | `number` | yes |  |
+| minIntervalMs | property | `number \| undefined` | no |  |
+| timeoutMs | property | `number \| undefined` | no |  |
+| windowMs | property | `number \| undefined` | no |  |
 
 ## InfraResourceIdentity
 
@@ -5594,7 +5610,7 @@ Validate provider-specific config and the exact same compatibility map used by T
 
 Kind: `function`
 Module: `src/infra/isInfraEnvironmentSpec.ts`
-Source: `src/infra/isInfraEnvironmentSpec.ts:25:1`
+Source: `src/infra/isInfraEnvironmentSpec.ts:26:1`
 
 Validate sibling capabilities and their required relationships within one environment.
 
