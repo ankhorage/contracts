@@ -1,6 +1,7 @@
 import { hasOnlyKeys, isRecord } from '@ankhorage/utility/object';
 
 import { isBindingExpression } from './bindings.js';
+import { isBindingProjectionFallbacks } from './isBindingProjectionFallbacks.js';
 
 const PROVIDER_KEYS = [
   'capability',
@@ -28,7 +29,7 @@ export function isBindingSearchProvider(
     typeof value.capability === 'string' &&
     value.capability.includes('.') &&
     (value.items === undefined || isNonEmptyString(value.items)) &&
-    (value.fallbacks === undefined || isFallbacks(value.fallbacks, fields)) &&
+    (value.fallbacks === undefined || isBindingProjectionFallbacks(value.fallbacks, fields)) &&
     isInvocationMapping(value, filterNames)
   );
 }
@@ -55,20 +56,6 @@ function isFields(value: unknown): value is Record<string, unknown> {
     isRecord(value) &&
     Object.keys(value).every((name) => !UNSAFE_NAMES.has(name)) &&
     Object.values(value).every(isNonEmptyString)
-  );
-}
-
-/*** Validate ordered alternative paths that each belong to a projected field. */
-function isFallbacks(value: unknown, fields: Record<string, unknown>): boolean {
-  return (
-    isRecord(value) &&
-    Object.entries(value).every(
-      ([name, paths]) =>
-        Object.hasOwn(fields, name) &&
-        Array.isArray(paths) &&
-        paths.length > 0 &&
-        paths.every(isNonEmptyString),
-    )
   );
 }
 

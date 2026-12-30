@@ -2,7 +2,7 @@
 import type { StructureDescriptorDocument } from '@ankhorage/structure';
 
 export const STRUCTURE_DESCRIPTOR_COMPILER_VERSION = '6.0.3';
-export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:790ca2c32cb3727583af79cb51e007f8e87dccd43e2c18d55a7af86b0d1ee1d0';
+export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:8a7de1b079bc38c7c2cc1c9de020baf628bef12f04a156c201211c753972ffa9';
 
 export const STRUCTURE_DESCRIPTOR = {
   "protocolVersion": 1,
@@ -357,6 +357,16 @@ export const STRUCTURE_DESCRIPTOR = {
         ]
       }
     },
+    "BindingDataPathAlternatives": {
+      "id": "BindingDataPathAlternatives",
+      "descriptor": {
+        "kind": "ordered-list",
+        "item": {
+          "kind": "scalar",
+          "type": "string"
+        }
+      }
+    },
     "BindingEventCollectionInvocation": {
       "id": "BindingEventCollectionInvocation",
       "descriptor": {
@@ -528,11 +538,8 @@ export const STRUCTURE_DESCRIPTOR = {
                   },
                   "kind": "value-map",
                   "value": {
-                    "kind": "ordered-list",
-                    "item": {
-                      "kind": "scalar",
-                      "type": "string"
-                    }
+                    "kind": "ref",
+                    "id": "BindingDataPathAlternatives"
                   }
                 },
                 "optional": true
@@ -1122,11 +1129,8 @@ export const STRUCTURE_DESCRIPTOR = {
               },
               "kind": "value-map",
               "value": {
-                "kind": "ordered-list",
-                "item": {
-                  "kind": "scalar",
-                  "type": "string"
-                }
+                "kind": "ref",
+                "id": "BindingDataPathAlternatives"
               }
             },
             "optional": true

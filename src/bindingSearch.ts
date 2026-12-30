@@ -2,6 +2,7 @@ import type { ValueMap } from '@ankhorage/structure';
 
 import type {
   BindingDataPath,
+  BindingDataPathAlternatives,
   BindingEventCollectionInvocationErrorDetail,
   BindingExpression,
   BindingInputMap,
@@ -79,7 +80,7 @@ export interface BindingSearchProvider {
   readonly capability: Capability['id'];
   readonly fields: ValueMap<string, BindingDataPath>;
   readonly id: string;
-  readonly fallbacks?: ValueMap<string, readonly BindingDataPath[]>;
+  readonly fallbacks?: ValueMap<string, BindingDataPathAlternatives>;
   readonly filters?: ValueMap<string, string>;
   readonly input?: BindingInputMap;
   readonly items?: BindingDataPath;

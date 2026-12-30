@@ -3,6 +3,7 @@ import { isOptionalString } from '@ankhorage/utility/string';
 
 import { isBindingArrayExpression } from './isBindingArrayExpression.js';
 import { isBindingArrayItemExpression } from './isBindingArrayItemExpression.js';
+import { isBindingProjectionFallbacks } from './isBindingProjectionFallbacks.js';
 import { isBindingSearchTarget } from './isBindingSearchTarget.js';
 import { isManifestValue } from './isManifestValue.js';
 
@@ -240,20 +241,6 @@ function isBindingProjectExpression(value: Record<string, unknown>): boolean {
     Object.keys(value.fields).length > 0 &&
     Object.values(value.fields).every(isNonEmptyString) &&
     (value.fallbacks === undefined || isBindingProjectionFallbacks(value.fallbacks, value.fields))
-  );
-}
-
-/*** Validate ordered alternative paths that each belong to a projected field. */
-function isBindingProjectionFallbacks(value: unknown, fields: Record<string, unknown>): boolean {
-  return (
-    isRecord(value) &&
-    Object.entries(value).every(
-      ([name, paths]) =>
-        Object.hasOwn(fields, name) &&
-        Array.isArray(paths) &&
-        paths.length > 0 &&
-        paths.every(isNonEmptyString),
-    )
   );
 }
 
