@@ -1,7 +1,10 @@
 import type { EntityRegistry, ValueMap } from '@ankhorage/structure';
 
+import type { BindingFederatedSearch, BindingSearchContinuation } from './bindingSearch.js';
 import type { Capability } from './capability.js';
 import type { SerializableValue } from './serializable.js';
+
+export type * from './bindingSearch.js';
 
 export type ComponentInstanceId = string;
 export type ComponentTypeId = string;
@@ -275,7 +278,11 @@ export interface PropBinding {
 export type ScreenDataLoaderDefinition = BindingInvocation;
 
 export interface EventBinding {
-  readonly target: BindingEventCollectionInvocation | BindingInvocation;
+  readonly target:
+    | BindingEventCollectionInvocation
+    | BindingFederatedSearch
+    | BindingInvocation
+    | BindingSearchContinuation;
   readonly when?: BindingCondition;
 }
 

@@ -2,7 +2,7 @@
 import type { StructureDescriptorDocument } from '@ankhorage/structure';
 
 export const STRUCTURE_DESCRIPTOR_COMPILER_VERSION = '6.0.3';
-export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:d1eddf56f4de469883540d806d460578d9b0a405eb8cf5356f6f5ff608fc1ed1';
+export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:790ca2c32cb3727583af79cb51e007f8e87dccd43e2c18d55a7af86b0d1ee1d0';
 
 export const STRUCTURE_DESCRIPTOR = {
   "protocolVersion": 1,
@@ -725,6 +725,63 @@ export const STRUCTURE_DESCRIPTOR = {
         ]
       }
     },
+    "BindingFederatedSearch": {
+      "id": "BindingFederatedSearch",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "filters": {
+            "value": {
+              "key": {
+                "kind": "scalar",
+                "type": "string"
+              },
+              "kind": "value-map",
+              "value": {
+                "kind": "ref",
+                "id": "BindingExpression"
+              }
+            },
+            "optional": true
+          },
+          "identity": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingSearchIdentity"
+            }
+          },
+          "query": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingExpression"
+            }
+          },
+          "result": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            }
+          },
+          "rules": {
+            "value": {
+              "kind": "ordered-list",
+              "item": {
+                "kind": "ref",
+                "id": "BindingSearchRule"
+              }
+            }
+          },
+          "schedule": {
+            "value": {
+              "kind": "ref",
+              "packageName": "typescript",
+              "id": "Omit"
+            },
+            "optional": true
+          }
+        }
+      }
+    },
     "BindingInvocation": {
       "id": "BindingInvocation",
       "descriptor": {
@@ -897,6 +954,284 @@ export const STRUCTURE_DESCRIPTOR = {
         ]
       }
     },
+    "BindingSearchContinuation": {
+      "id": "BindingSearchContinuation",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "continueSearch": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "BindingSearchIdentity": {
+      "id": "BindingSearchIdentity",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "field": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            }
+          },
+          "normalize": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingSearchNormalization"
+            },
+            "optional": true
+          }
+        }
+      }
+    },
+    "BindingSearchNormalization": {
+      "id": "BindingSearchNormalization",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "remove": {
+            "value": {
+              "kind": "ordered-list",
+              "item": {
+                "kind": "scalar",
+                "type": "string"
+              }
+            },
+            "optional": true
+          },
+          "transforms": {
+            "value": {
+              "kind": "ordered-list",
+              "item": {
+                "kind": "enum",
+                "values": [
+                  "lowercase",
+                  "trim",
+                  "uppercase"
+                ]
+              }
+            },
+            "optional": true
+          }
+        }
+      }
+    },
+    "BindingSearchPagination": {
+      "id": "BindingSearchPagination",
+      "descriptor": {
+        "kind": "union",
+        "variants": [
+          {
+            "kind": "object",
+            "fields": {
+              "input": {
+                "value": {
+                  "kind": "scalar",
+                  "type": "string"
+                }
+              },
+              "kind": {
+                "value": {
+                  "kind": "enum",
+                  "values": [
+                    "cursor"
+                  ]
+                }
+              },
+              "next": {
+                "value": {
+                  "kind": "scalar",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          {
+            "kind": "object",
+            "fields": {
+              "input": {
+                "value": {
+                  "kind": "scalar",
+                  "type": "string"
+                }
+              },
+              "kind": {
+                "value": {
+                  "kind": "enum",
+                  "values": [
+                    "offset"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "kind": "object",
+            "fields": {
+              "input": {
+                "value": {
+                  "kind": "scalar",
+                  "type": "string"
+                }
+              },
+              "kind": {
+                "value": {
+                  "kind": "enum",
+                  "values": [
+                    "page"
+                  ]
+                }
+              },
+              "start": {
+                "value": {
+                  "kind": "scalar",
+                  "type": "number"
+                }
+              }
+            }
+          }
+        ],
+        "discriminator": "kind"
+      }
+    },
+    "BindingSearchProvider": {
+      "id": "BindingSearchProvider",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "capability": {
+            "value": {
+              "kind": "constrained-string",
+              "segments": [
+                "",
+                ".",
+                ""
+              ]
+            }
+          },
+          "fallbacks": {
+            "value": {
+              "key": {
+                "kind": "scalar",
+                "type": "string"
+              },
+              "kind": "value-map",
+              "value": {
+                "kind": "ordered-list",
+                "item": {
+                  "kind": "scalar",
+                  "type": "string"
+                }
+              }
+            },
+            "optional": true
+          },
+          "fields": {
+            "value": {
+              "key": {
+                "kind": "scalar",
+                "type": "string"
+              },
+              "kind": "value-map",
+              "value": {
+                "kind": "scalar",
+                "type": "string"
+              }
+            }
+          },
+          "filters": {
+            "value": {
+              "key": {
+                "kind": "scalar",
+                "type": "string"
+              },
+              "kind": "value-map",
+              "value": {
+                "kind": "scalar",
+                "type": "string"
+              }
+            },
+            "optional": true
+          },
+          "id": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            }
+          },
+          "input": {
+            "value": {
+              "key": {
+                "kind": "scalar",
+                "type": "string"
+              },
+              "kind": "value-map",
+              "value": {
+                "kind": "ref",
+                "id": "BindingExpression"
+              }
+            },
+            "optional": true
+          },
+          "items": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            },
+            "optional": true
+          },
+          "pagination": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingSearchPagination"
+            },
+            "optional": true
+          }
+        }
+      }
+    },
+    "BindingSearchRule": {
+      "id": "BindingSearchRule",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "id": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            }
+          },
+          "normalize": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingSearchNormalization"
+            },
+            "optional": true
+          },
+          "pattern": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            },
+            "optional": true
+          },
+          "providers": {
+            "value": {
+              "kind": "ordered-list",
+              "item": {
+                "kind": "ref",
+                "id": "BindingSearchProvider"
+              }
+            }
+          }
+        }
+      }
+    },
     "BindingStateExpression": {
       "id": "BindingStateExpression",
       "descriptor": {
@@ -1040,7 +1375,15 @@ export const STRUCTURE_DESCRIPTOR = {
                 },
                 {
                   "kind": "ref",
+                  "id": "BindingFederatedSearch"
+                },
+                {
+                  "kind": "ref",
                   "id": "BindingInvocation"
+                },
+                {
+                  "kind": "ref",
+                  "id": "BindingSearchContinuation"
                 }
               ]
             }
