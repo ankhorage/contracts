@@ -10,6 +10,7 @@ import type {
 
 import type { CustomNavigatorRegistry } from './extensions.js';
 import type { NavigatorDependencyRequirement } from './generation.js';
+import type { MasterDetailRelationship } from './masterDetail.js';
 
 export interface ResolvedHeadlessTabsPresentation {
   presentation: ResolvedTabsPresentation;
@@ -103,6 +104,7 @@ export interface NavigatorNodePlan {
     options?: DrawerNavigatorOptions;
   };
   initialRouteName?: string;
+  masterDetail?: MasterDetailRelationship;
   splitView?: {
     columns: {
       primary: string;
