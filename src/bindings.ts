@@ -1,12 +1,17 @@
 import type { EntityRegistry, ValueMap } from '@ankhorage/structure';
 
+import type { BindingFederatedSearch, BindingSearchContinuation } from './bindingSearch.js';
 import type { Capability } from './capability.js';
 import type { SerializableValue } from './serializable.js';
+
+export type * from './bindingSearch.js';
 
 export type ComponentInstanceId = string;
 export type ComponentTypeId = string;
 export type BindingValue = SerializableValue;
 export type BindingDataPath = string;
+/** Ordered alternative record-relative paths; the first existing one wins. */
+export type BindingDataPathAlternatives = readonly BindingDataPath[];
 export type BindingValueTransform =
   'length' | 'lowercase' | 'number' | 'string' | 'trim' | 'uppercase';
 export type BindingLookupKey = boolean | null | number | string;
@@ -218,7 +223,7 @@ export type BindingExpression =
       readonly kind: 'project';
       readonly source: BindingExpression;
       /** Ordered alternative paths per field, tried after the field's primary path; first existing wins. */
-      readonly fallbacks?: ValueMap<string, readonly BindingDataPath[]>;
+      readonly fallbacks?: ValueMap<string, BindingDataPathAlternatives>;
     }
   | { readonly fields: ValueMap<string, BindingExpression>; readonly kind: 'object' }
   | {
@@ -275,7 +280,11 @@ export interface PropBinding {
 export type ScreenDataLoaderDefinition = BindingInvocation;
 
 export interface EventBinding {
-  readonly target: BindingEventCollectionInvocation | BindingInvocation;
+  readonly target:
+    | BindingEventCollectionInvocation
+    | BindingFederatedSearch
+    | BindingInvocation
+    | BindingSearchContinuation;
   readonly when?: BindingCondition;
 }
 

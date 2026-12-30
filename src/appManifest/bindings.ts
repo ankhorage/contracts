@@ -3,6 +3,8 @@ import { isOptionalString } from '@ankhorage/utility/string';
 
 import { isBindingArrayExpression } from './isBindingArrayExpression.js';
 import { isBindingArrayItemExpression } from './isBindingArrayItemExpression.js';
+import { isBindingProjectionFallbacks } from './isBindingProjectionFallbacks.js';
+import { isBindingSearchTarget } from './isBindingSearchTarget.js';
 import { isManifestValue } from './isManifestValue.js';
 
 /*** Validate every component binding in the authored registry. */
@@ -53,11 +55,13 @@ function isPropBinding(value: unknown): boolean {
   );
 }
 
-/*** Validate an event binding and its one canonical invocation target. */
+/*** Validate an event binding and its one canonical target. */
 function isEventBinding(value: unknown): boolean {
   return (
     isRecord(value) &&
-    (isBindingEventCollectionInvocation(value.target) || isBindingInvocation(value.target)) &&
+    [isBindingEventCollectionInvocation, isBindingInvocation, isBindingSearchTarget].some(
+      (isTarget) => isTarget(value.target),
+    ) &&
     (value.when === undefined || isBindingCondition(value.when))
   );
 }
@@ -99,6 +103,7 @@ function isBindingInvocation(value: unknown): boolean {
     isBindingCapabilityReference(value) &&
     isRecord(value) &&
     value.item === undefined &&
+    value.rules === undefined &&
     value.source === undefined &&
     (value.input === undefined || isBindingInputMap(value.input)) &&
     (value.schedule === undefined || isBindingInvocationSchedule(value.schedule)) &&
@@ -239,20 +244,6 @@ function isBindingProjectExpression(value: Record<string, unknown>): boolean {
   );
 }
 
-/*** Validate ordered alternative paths that each belong to a projected field. */
-function isBindingProjectionFallbacks(value: unknown, fields: Record<string, unknown>): boolean {
-  return (
-    isRecord(value) &&
-    Object.entries(value).every(
-      ([name, paths]) =>
-        Object.hasOwn(fields, name) &&
-        Array.isArray(paths) &&
-        paths.length > 0 &&
-        paths.every(isNonEmptyString),
-    )
-  );
-}
-
 /*** Validate a primary expression and its fallback expression. */
 function isBindingFallbackExpression(value: Record<string, unknown>): boolean {
   return (
@@ -335,14 +326,10 @@ function isBindingCondition(value: unknown): boolean {
   return (
     isRecord(value) &&
     isBindingExpression(value.source) &&
-    isBindingConditionOperator(value.operator) &&
+    typeof value.operator === 'string' &&
+    ['eq', 'exists', 'neq', 'notExists'].includes(value.operator) &&
     (value.value === undefined || isBindingExpression(value.value))
   );
-}
-
-/*** Validate one condition operator name without coercing non-string values. */
-function isBindingConditionOperator(value: unknown): boolean {
-  return typeof value === 'string' && ['eq', 'exists', 'neq', 'notExists'].includes(value);
 }
 
 /*** Validate a lifecycle state and its optional bound display expression. */
