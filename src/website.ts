@@ -9,6 +9,7 @@ import type {
   WebsiteFontGlyphObservation,
   WebsiteRecognizedFontGlyph,
 } from './websiteFontGlyph.js';
+import type { WebsiteMobileNavigationEvidence } from './websiteMobileNavigation.js';
 import type { WebsiteDesignToken, WebsiteRecognizedMedia } from './websiteRecognition.js';
 import type { WebsiteAsset, WebsiteLink, WebsiteMediaReference } from './websiteResource.js';
 import type { WebsiteSiteChromeRecognition } from './websiteSiteChrome.js';
@@ -39,6 +40,7 @@ export type {
   WebsiteRecognizedFontGlyph,
   WebsiteRecognizedFontGlyphObservation,
 } from './websiteFontGlyph.js';
+export type { WebsiteMobileNavigationEvidence } from './websiteMobileNavigation.js';
 export type { WebsiteDesignToken, WebsiteRecognizedMedia } from './websiteRecognition.js';
 export type { WebsiteAsset, WebsiteLink, WebsiteMediaReference } from './websiteResource.js';
 export type {
@@ -92,6 +94,8 @@ export interface WebsitePageObservation {
   readonly states: readonly WebsiteState[];
   readonly url: string;
   readonly viewports: readonly WebsiteViewport[];
+  /** Opened primary mobile-menu measurements; omission means the producer did not evaluate them. */
+  readonly mobileNavigation?: readonly WebsiteMobileNavigationEvidence[];
 }
 
 /*** One ordered, source-linked navigation target observed on a page. */
@@ -259,6 +263,8 @@ export interface WebsitePageRecognition {
   readonly path: string;
   readonly root: UiNode;
   readonly url: string;
+  /** Source measurements retained without changing their availability or geometry. */
+  readonly mobileNavigation?: readonly WebsiteMobileNavigationEvidence[];
   /**
    * Producer-verified skip links, a page-local accessibility navigation that is distinct from global
    * header and footer ownership in `siteChrome`. Rules Design produces this evidence and WordPress
