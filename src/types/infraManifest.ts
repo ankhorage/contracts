@@ -304,6 +304,21 @@ export interface InfraMailSmtpSpec {
 /** Declarative mail transport selection; adapters project it without owning a separate contract. */
 export type InfraMailSpec = InfraMailCaptureSpec | InfraMailSmtpSpec;
 
+/**
+ * Budget for the external API requests of one environment's trusted host. Without it, the host
+ * keeps its own default budget.
+ */
+export interface InfraRequestBudgetSpec {
+  /** Admitted requests per budget key, in total or per `windowMs`; a positive integer. */
+  readonly limit: number;
+  /** Minimum spacing between admissions of one budget key, in milliseconds; may be zero. */
+  readonly minIntervalMs?: number;
+  /** Abort window of one admitted request, in milliseconds. */
+  readonly timeoutMs?: number;
+  /** Fixed window that `limit` applies to, in milliseconds; omitted means a lifetime budget. */
+  readonly windowMs?: number;
+}
+
 export interface InfraEnvironmentSpec {
   readonly deployment: InfraDeploymentSpec;
   readonly auth?: InfraAuthSpec;
@@ -313,6 +328,7 @@ export interface InfraEnvironmentSpec {
   readonly mail?: InfraMailSpec;
   readonly networking?: InfraNetworkingSpec;
   readonly objectStorage?: InfraObjectStorageSpec;
+  readonly requestBudget?: InfraRequestBudgetSpec;
   readonly secretStore?: InfraSecretStoreSpec;
   readonly workloads?: InfraWorkloadRegistry;
 }
