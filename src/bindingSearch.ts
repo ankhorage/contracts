@@ -3,10 +3,10 @@ import type { ValueMap } from '@ankhorage/structure';
 import type {
   BindingDataPath,
   BindingDataPathAlternatives,
+  BindingDebounceSchedule,
   BindingEventCollectionInvocationErrorDetail,
   BindingExpression,
   BindingInputMap,
-  BindingInvocationSchedule,
   BindingLifecycleState,
   BindingValue,
 } from './bindings.js';
@@ -36,7 +36,7 @@ export interface BindingFederatedSearch {
   readonly result: string;
   readonly rules: readonly BindingSearchRule[];
   readonly filters?: ValueMap<string, BindingExpression>;
-  readonly schedule?: Omit<BindingInvocationSchedule, 'sequence'>;
+  readonly schedule?: BindingDebounceSchedule;
 }
 
 /***

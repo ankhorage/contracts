@@ -34,6 +34,7 @@ test('resolves every domain-owned root through the Structure package', () => {
     'auth-sign-in',
     'auth-sign-up',
     'component-data-binding-registry',
+    'navigator-master-detail',
     'screen-metadata',
     'screen-registry',
     'screen-requirements',

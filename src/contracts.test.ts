@@ -84,6 +84,10 @@ describe('contracts', () => {
             source: 'src/bindings.ts',
             export: 'ComponentDataBindingRegistry',
           },
+          'navigator-master-detail': {
+            source: 'src/navigator/masterDetail.ts',
+            export: 'MasterDetailRelationship',
+          },
           'screen-metadata': {
             source: 'src/types.ts',
             export: 'ScreenMetadataSpec',
