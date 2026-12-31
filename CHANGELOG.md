@@ -1,5 +1,13 @@
 # @ankhorage/contracts
 
+## 31.17.0
+
+### Minor Changes
+
+- f06dc50: Publish the `navigator-master-detail` structure root for the existing `MasterDetailRelationship`, and
+  replace the unresolvable `Omit` descriptor of the federated search schedule with the portable
+  `BindingDebounceSchedule`.
+
 ## 31.16.1
 
 ### Patch Changes

@@ -593,6 +593,8 @@ graph LR
   module_src_bindings_ts --> export_BindingDataPath
   export_BindingDataPathAlternatives["BindingDataPathAlternatives"]
   module_src_bindings_ts --> export_BindingDataPathAlternatives
+  export_BindingDebounceSchedule["BindingDebounceSchedule"]
+  module_src_bindings_ts --> export_BindingDebounceSchedule
   export_BindingEventCollectionInvocation["BindingEventCollectionInvocation"]
   module_src_bindings_ts --> export_BindingEventCollectionInvocation
   export_BindingEventCollectionInvocation -.-> export_BindingEventCollectionItemInvocation
@@ -639,8 +641,8 @@ graph LR
   module_src_bindings_ts --> export_BindingExpression
   export_BindingFederatedSearch["BindingFederatedSearch"]
   module_src_bindingSearch_ts --> export_BindingFederatedSearch
+  export_BindingFederatedSearch -.-> export_BindingDebounceSchedule
   export_BindingFederatedSearch -.-> export_BindingExpression
-  export_BindingFederatedSearch -.-> export_BindingInvocationSchedule
   export_BindingFederatedSearch -.-> export_BindingSearchIdentity
   export_BindingFederatedSearch -.-> export_BindingSearchRule
   export_BindingInputMap["BindingInputMap"]
