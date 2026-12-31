@@ -2,7 +2,7 @@
 import type { StructureDescriptorDocument } from '@ankhorage/structure';
 
 export const STRUCTURE_DESCRIPTOR_COMPILER_VERSION = '6.0.3';
-export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:6699d2c0fc593c6f90c2bf128d2ab5ac7d88c4f5d9b8a168cb6a21cdbd3ef5c8';
+export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:c260a77ad42b9895fde4e1b952d840fa2684f7fca0962da3d6e32223a2b9e873';
 
 export const STRUCTURE_DESCRIPTOR = {
   "protocolVersion": 1,
@@ -14,6 +14,7 @@ export const STRUCTURE_DESCRIPTOR = {
     "auth-sign-in": "AuthSignInSpec",
     "auth-sign-up": "AuthSignUpSpec",
     "component-data-binding-registry": "ComponentDataBindingRegistry",
+    "navigator-master-detail": "MasterDetailRelationship",
     "screen-metadata": "ScreenMetadataSpec",
     "screen-registry": "ScreenRegistry",
     "screen-requirements": "ScreenRequirements",
@@ -364,6 +365,28 @@ export const STRUCTURE_DESCRIPTOR = {
         "item": {
           "kind": "scalar",
           "type": "string"
+        }
+      }
+    },
+    "BindingDebounceSchedule": {
+      "id": "BindingDebounceSchedule",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "delayMs": {
+            "value": {
+              "kind": "scalar",
+              "type": "number"
+            }
+          },
+          "kind": {
+            "value": {
+              "kind": "enum",
+              "values": [
+                "debounce"
+              ]
+            }
+          }
         }
       }
     },
@@ -781,8 +804,7 @@ export const STRUCTURE_DESCRIPTOR = {
           "schedule": {
             "value": {
               "kind": "ref",
-              "packageName": "typescript",
-              "id": "Omit"
+              "id": "BindingDebounceSchedule"
             },
             "optional": true
           }
@@ -1402,6 +1424,32 @@ export const STRUCTURE_DESCRIPTOR = {
         }
       }
     },
+    "MasterDetailRelationship": {
+      "id": "MasterDetailRelationship",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "detailRouteName": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            }
+          },
+          "masterRouteName": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            }
+          },
+          "presentation": {
+            "value": {
+              "kind": "ref",
+              "id": "ResponsiveMasterDetailPresentation"
+            }
+          }
+        }
+      }
+    },
     "PropBinding": {
       "id": "PropBinding",
       "descriptor": {
@@ -1432,6 +1480,41 @@ export const STRUCTURE_DESCRIPTOR = {
             "value": {
               "kind": "ref",
               "id": "BindingExpression"
+            }
+          }
+        }
+      }
+    },
+    "ResponsiveMasterDetailPresentation": {
+      "id": "ResponsiveMasterDetailPresentation",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "compact": {
+            "value": {
+              "kind": "enum",
+              "values": [
+                "split",
+                "stack"
+              ]
+            }
+          },
+          "expanded": {
+            "value": {
+              "kind": "enum",
+              "values": [
+                "split",
+                "stack"
+              ]
+            }
+          },
+          "medium": {
+            "value": {
+              "kind": "enum",
+              "values": [
+                "split",
+                "stack"
+              ]
             }
           }
         }

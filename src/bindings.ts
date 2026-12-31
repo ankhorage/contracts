@@ -55,10 +55,14 @@ export interface BindingStringExpression {
   readonly parts: readonly BindingExpression[];
 }
 
-/** A portable trailing-edge schedule for one invocation and its dependent event actions. */
-export interface BindingInvocationSchedule {
+/** The trailing-edge debounce timing of a schedule, without a write sequence. */
+export interface BindingDebounceSchedule {
   readonly delayMs: number;
   readonly kind: 'debounce';
+}
+
+/** A portable trailing-edge schedule for one invocation and its dependent event actions. */
+export interface BindingInvocationSchedule extends BindingDebounceSchedule {
   /**
    * Identity of a shared durable-write sequence, resolving to a non-empty string. Invocations with
    * an equal identity coalesce pending changes and never abort or overlap a dispatched write.
