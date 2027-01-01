@@ -161,7 +161,7 @@ export interface HeadlessTabsAppearance {
   foreground: NavigationThemeRoleReference;
   interaction: NavigationInteractionAppearance;
   branding?: NavigationBranding;
-  /** Decorative artwork rendered only for sidebar placements. */
+  /** Decorative artwork rendered for vertical sidebar and rail placements, not bottom navigation. */
   sidebarBackground?: MediaAssetReference;
 }
 
