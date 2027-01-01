@@ -159,7 +159,7 @@ function isBindingCapabilityReference(value: unknown): value is Record<string, u
   );
 }
 
-/*** Validate array, filter, fallback, literal, lookup, object, project, state, string and transform expression forms. */
+/*** Validate array, filter, fallback, literal, lookup, object, project, sort, state, string and transform expression forms. */
 function isBindingExpressionNode(value: unknown): boolean {
   if (!isRecord(value)) return false;
 
@@ -172,10 +172,22 @@ function isBindingExpressionNode(value: unknown): boolean {
     isBindingLookupExpression,
     isBindingObjectExpression,
     isBindingProjectExpression,
+    isBindingSortExpression,
     isBindingStateExpression,
     isBindingStringExpression,
     isBindingTransformExpression,
   ].some((isExpression) => isExpression(value));
+}
+
+/*** Validate recursive array ordering and its optional portable comparison settings. */
+function isBindingSortExpression(value: Record<string, unknown>): boolean {
+  return (
+    value.kind === 'sort' &&
+    isBindingExpression(value.source) &&
+    (value.direction === undefined || value.direction === 'asc' || value.direction === 'desc') &&
+    (value.locale === undefined || isNonEmptyString(value.locale)) &&
+    (value.path === undefined || isNonEmptyString(value.path))
+  );
 }
 
 /*** Validate a state read whose path is resolved from the same recursive expression vocabulary. */
