@@ -1,5 +1,15 @@
 # @ankhorage/contracts
 
+## 31.18.0
+
+### Minor Changes
+
+- 5585225: Add a portable alphabetical array ordering descriptor and recursive sort binding expression.
+
+### Patch Changes
+
+- 5da3a83: Clarify that the existing sidebar artwork reference applies to both vertical navigation placements (rail and sidebar), not bottom navigation.
+
 ## 31.17.1
 
 ### Patch Changes

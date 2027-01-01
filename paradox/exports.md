@@ -867,6 +867,20 @@ Source: `src/state.ts:9:1`
 | persistence | property | `false \| AppStatePersistence \| undefined` | no |  |
 | provider | property | `"legend"` | yes |  |
 
+## ArrayTextOrdering
+
+Kind: `type`
+Module: `src/bindings.ts`
+Source: `src/bindings.ts:31:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| direction | property | `"asc" \| "desc" \| undefined` | no |  |
+| locale | property | `string \| undefined` | no |  |
+| path | property | `string \| undefined` | no |  |
+
 ## AUTH_ADAPTER_ERROR_SCHEMA
 
 Kind: `value`
@@ -1690,7 +1704,7 @@ Evidence whose serializable observations are available to consumers.
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:33:1`
+Source: `src/bindings.ts:51:1`
 
 ### Members
 
@@ -1704,7 +1718,7 @@ Source: `src/bindings.ts:33:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:26:1`
+Source: `src/bindings.ts:44:1`
 
 ### Members
 
@@ -1714,11 +1728,27 @@ Source: `src/bindings.ts:26:1`
 | value | property | `BindingExpression` | yes |  |
 | when | property | `BindingCondition \| undefined` | no |  |
 
+## BindingArraySortExpression
+
+Kind: `type`
+Module: `src/bindings.ts`
+Source: `src/bindings.ts:38:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| direction | property | `"asc" \| "desc" \| undefined` | no |  |
+| kind | property | `"sort"` | yes |  |
+| locale | property | `string \| undefined` | no |  |
+| path | property | `string \| undefined` | no |  |
+| source | property | `BindingExpression` | yes |  |
+
 ## BindingCapabilityReference
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:40:1`
+Source: `src/bindings.ts:58:1`
 
 ### Members
 
@@ -1732,7 +1762,7 @@ Source: `src/bindings.ts:40:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:94:1`
+Source: `src/bindings.ts:112:1`
 
 ### Members
 
@@ -1746,7 +1776,7 @@ Source: `src/bindings.ts:94:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:261:1`
+Source: `src/bindings.ts:280:1`
 
 ### Members
 
@@ -1760,7 +1790,7 @@ Source: `src/bindings.ts:261:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:258:1`
+Source: `src/bindings.ts:277:1`
 
 ## BindingDataPath
 
@@ -1778,7 +1808,7 @@ Source: `src/bindings.ts:14:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:59:1`
+Source: `src/bindings.ts:77:1`
 
 ### Members
 
@@ -1791,7 +1821,7 @@ Source: `src/bindings.ts:59:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:105:1`
+Source: `src/bindings.ts:123:1`
 
 ### Members
 
@@ -1805,7 +1835,7 @@ Source: `src/bindings.ts:105:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:126:1`
+Source: `src/bindings.ts:144:1`
 
 ### Members
 
@@ -1819,7 +1849,7 @@ Source: `src/bindings.ts:126:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:182:1`
+Source: `src/bindings.ts:200:1`
 
 ### Members
 
@@ -1834,7 +1864,7 @@ Source: `src/bindings.ts:182:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:190:1`
+Source: `src/bindings.ts:208:1`
 
 ### Members
 
@@ -1847,7 +1877,7 @@ Source: `src/bindings.ts:190:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:147:1`
+Source: `src/bindings.ts:165:1`
 
 ### Members
 
@@ -1861,7 +1891,7 @@ Source: `src/bindings.ts:147:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:133:1`
+Source: `src/bindings.ts:151:1`
 
 ### Members
 
@@ -1875,13 +1905,13 @@ Source: `src/bindings.ts:133:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:161:1`
+Source: `src/bindings.ts:179:1`
 
 ## BindingEventCollectionInvocationPartialResult
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:154:1`
+Source: `src/bindings.ts:172:1`
 
 ### Members
 
@@ -1895,13 +1925,13 @@ Source: `src/bindings.ts:154:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:118:1`
+Source: `src/bindings.ts:136:1`
 
 ## BindingEventCollectionInvocationSuccess
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:174:1`
+Source: `src/bindings.ts:192:1`
 
 ### Members
 
@@ -1916,7 +1946,7 @@ Source: `src/bindings.ts:174:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:140:1`
+Source: `src/bindings.ts:158:1`
 
 ### Members
 
@@ -1930,7 +1960,7 @@ Source: `src/bindings.ts:140:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:196:1`
+Source: `src/bindings.ts:214:1`
 
 ### Members
 
@@ -1944,7 +1974,7 @@ Source: `src/bindings.ts:196:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:203:1`
+Source: `src/bindings.ts:221:1`
 
 ### Members
 
@@ -1958,13 +1988,13 @@ Source: `src/bindings.ts:203:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:168:1`
+Source: `src/bindings.ts:186:1`
 
 ## BindingEventCollectionItemInvocation
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:112:1`
+Source: `src/bindings.ts:130:1`
 
 ### Members
 
@@ -1977,7 +2007,7 @@ Source: `src/bindings.ts:112:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:210:1`
+Source: `src/bindings.ts:228:1`
 
 ## BindingFederatedSearch
 
@@ -2017,19 +2047,19 @@ provider priority and then provider-native order; later pages merge into existin
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:257:1`
+Source: `src/bindings.ts:276:1`
 
 ## BindingInputValue
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:256:1`
+Source: `src/bindings.ts:275:1`
 
 ## BindingInvocation
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:75:1`
+Source: `src/bindings.ts:93:1`
 
 ### Members
 
@@ -2046,7 +2076,7 @@ Source: `src/bindings.ts:75:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:65:1`
+Source: `src/bindings.ts:83:1`
 
 ### Members
 
@@ -2060,7 +2090,7 @@ Source: `src/bindings.ts:65:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:268:1`
+Source: `src/bindings.ts:287:1`
 
 ### Members
 
@@ -2074,7 +2104,7 @@ Source: `src/bindings.ts:268:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:274:1`
+Source: `src/bindings.ts:293:1`
 
 ## BindingLookupCase
 
@@ -2247,7 +2277,7 @@ must match the whole normalized query. A rule without `pattern` matches every no
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:47:1`
+Source: `src/bindings.ts:65:1`
 
 ### Members
 
@@ -2260,7 +2290,7 @@ Source: `src/bindings.ts:47:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:53:1`
+Source: `src/bindings.ts:71:1`
 
 ### Members
 
@@ -2347,7 +2377,7 @@ Source: `src/auth.ts:526:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:295:1`
+Source: `src/bindings.ts:314:1`
 
 ### Members
 
@@ -2362,7 +2392,7 @@ Source: `src/bindings.ts:295:1`
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:302:1`
+Source: `src/bindings.ts:321:1`
 
 ## ComponentEventDto
 
@@ -3846,7 +3876,7 @@ Source: `src/data/ids.ts:3:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:286:1`
+Source: `src/bindings.ts:305:1`
 
 ### Members
 
@@ -7062,7 +7092,7 @@ Source: `src/auth.ts:250:1`
 
 Kind: `type`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:276:1`
+Source: `src/bindings.ts:295:1`
 
 ### Members
 
@@ -7877,7 +7907,7 @@ The exact semantic scope of a fact or rule evaluation.
 
 Kind: `unknown`
 Module: `src/bindings.ts`
-Source: `src/bindings.ts:284:1`
+Source: `src/bindings.ts:303:1`
 
 ## ScreenMetadataSpec
 
