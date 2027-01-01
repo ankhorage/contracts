@@ -22,6 +22,24 @@ export interface BindingLookupCase {
   readonly value: BindingExpression;
 }
 
+/**
+ * Optional alphabetical array ordering. Without a path, compare string items themselves.
+ * Equal values retain source order; missing or non-string values follow text values in either
+ * direction. An omitted locale uses the application's resolved locale; direction defaults to asc.
+ * Ordering applies only to the supplied array, not to provider pagination or section order.
+ */
+export interface ArrayTextOrdering {
+  readonly direction?: 'asc' | 'desc';
+  readonly locale?: string;
+  readonly path?: BindingDataPath;
+}
+
+/** A portable ordering expression evaluated before rendering or repeating array items. */
+export interface BindingArraySortExpression extends ArrayTextOrdering {
+  readonly kind: 'sort';
+  readonly source: BindingExpression;
+}
+
 /** One equality rule applied to a serializable record in a filtered binding array. */
 export interface BindingArrayFilterRule {
   readonly path: BindingDataPath;
@@ -208,6 +226,7 @@ export interface BindingEventCollectionInvocationUnknown {
 
 /** A recursive, serializable value expression used by bindings and invocation inputs. */
 export type BindingExpression =
+  | BindingArraySortExpression
   | BindingCapabilityReference
   | BindingStateExpression
   | BindingStringExpression

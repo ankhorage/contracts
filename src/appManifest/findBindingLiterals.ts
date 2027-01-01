@@ -24,6 +24,8 @@ function findExpressionLiterals(expression: BindingExpression): readonly unknown
       return [...expression.cases.map(({ value }) => value), expression.fallback].flatMap(
         findExpressionLiterals,
       );
+    case 'sort':
+      return findExpressionLiterals(expression.source);
     case 'array':
       return findArrayLiterals(expression.items);
     case 'object':

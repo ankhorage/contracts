@@ -2,7 +2,7 @@
 import type { StructureDescriptorDocument } from '@ankhorage/structure';
 
 export const STRUCTURE_DESCRIPTOR_COMPILER_VERSION = '6.0.3';
-export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:b8d38abbcc30796f113ab65ada8ce1af828558dc3c05a3a1fc9df675326024d6';
+export const STRUCTURE_DESCRIPTOR_FINGERPRINT = 'sha256:80e46c17f7fd09e7b96ac7c63d8b21b0ea1c3edbfac4111c402db7c21d0bef38';
 
 export const STRUCTURE_DESCRIPTOR = {
   "protocolVersion": 1,
@@ -256,6 +256,52 @@ export const STRUCTURE_DESCRIPTOR = {
               "id": "BindingCondition"
             },
             "optional": true
+          }
+        }
+      }
+    },
+    "BindingArraySortExpression": {
+      "id": "BindingArraySortExpression",
+      "descriptor": {
+        "kind": "object",
+        "fields": {
+          "direction": {
+            "value": {
+              "kind": "enum",
+              "values": [
+                "asc",
+                "desc"
+              ]
+            },
+            "optional": true
+          },
+          "kind": {
+            "value": {
+              "kind": "enum",
+              "values": [
+                "sort"
+              ]
+            }
+          },
+          "locale": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            },
+            "optional": true
+          },
+          "path": {
+            "value": {
+              "kind": "scalar",
+              "type": "string"
+            },
+            "optional": true
+          },
+          "source": {
+            "value": {
+              "kind": "ref",
+              "id": "BindingExpression"
+            }
           }
         }
       }
@@ -739,6 +785,10 @@ export const STRUCTURE_DESCRIPTOR = {
                 }
               }
             }
+          },
+          {
+            "kind": "ref",
+            "id": "BindingArraySortExpression"
           },
           {
             "kind": "ref",

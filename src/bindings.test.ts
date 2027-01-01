@@ -261,6 +261,25 @@ describe('capability binding contracts', () => {
     expect(isComponentDataBindingRegistry(bindings)).toBe(true);
   });
 
+  it('validates optional alphabetical array ordering with a recursively resolved source', () => {
+    const expression: BindingExpression = {
+      kind: 'sort',
+      source: { capability: 'api.items.list', result: 'items' },
+      path: 'provider.name',
+      direction: 'desc',
+      locale: 'de-CH',
+    };
+    assertSerializable(expression);
+    expect(isBindingExpression(expression)).toBe(true);
+    expect(
+      isBindingExpression({ kind: 'sort', source: { kind: 'literal', value: ['b', 'a'] } }),
+    ).toBe(true);
+    expect(isBindingExpression({ ...expression, direction: 'reverse' })).toBe(false);
+    expect(isBindingExpression({ ...expression, path: '' })).toBe(false);
+    expect(isBindingExpression({ ...expression, locale: '' })).toBe(false);
+    expect(isBindingExpression({ ...expression, source: { invalid: true } })).toBe(false);
+  });
+
   it('uses a serializable conditional array filter without provider parameters', () => {
     const expression: BindingExpression = {
       kind: 'filter',
