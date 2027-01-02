@@ -1,5 +1,11 @@
 # @ankhorage/contracts
 
+## 31.18.1
+
+### Patch Changes
+
+- b4c1327: Update dependencies: @ankhorage/ankh, @ankhorage/color-theory, @ankhorage/devtools, @ankhorage/paradox, @ankhorage/structure, @ankhorage/utility.
+
 ## 31.18.0
 
 ### Minor Changes
